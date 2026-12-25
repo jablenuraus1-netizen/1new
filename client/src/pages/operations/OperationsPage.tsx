@@ -1,20 +1,19 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../../lib/api';
-import { CrudModulePage } from '../../components/ui/CrudModule';
 import { CRUD_MODULES } from '../../lib/crudSchemas';
-import { SmartDataView } from '../../components/ui/SmartDataView';
-import { CpoePage } from './CpoePage';
-import { CdssPage } from './CdssPage';
-import { RisPacsPage } from './RisPacsPage';
-import { LisQcPage } from './LisQcPage';
-import { BiomedicalPage } from './BiomedicalPage';
-import { CodingPage } from './CodingPage';
-import { FacilityPage } from './FacilityPage';
-import { TransportPage } from './TransportPage';
-import { CafeteriaPage } from './CafeteriaPage';
-import { ParkingPage } from './ParkingPage';
-
+const CrudModulePage = React.lazy(() => import('../../components/ui/CrudModule').then((module) => ({ default: module.CrudModulePage })));
+const SmartDataView = React.lazy(() => import('../../components/ui/SmartDataView').then((module) => ({ default: module.SmartDataView })));
+const CpoePage = React.lazy(() => import('./CpoePage').then((module) => ({ default: module.CpoePage })));
+const CdssPage = React.lazy(() => import('./CdssPage').then((module) => ({ default: module.CdssPage })));
+const RisPacsPage = React.lazy(() => import('./RisPacsPage').then((module) => ({ default: module.RisPacsPage })));
+const LisQcPage = React.lazy(() => import('./LisQcPage').then((module) => ({ default: module.LisQcPage })));
+const BiomedicalPage = React.lazy(() => import('./BiomedicalPage').then((module) => ({ default: module.BiomedicalPage })));
+const CodingPage = React.lazy(() => import('./CodingPage').then((module) => ({ default: module.CodingPage })));
+const FacilityPage = React.lazy(() => import('./FacilityPage').then((module) => ({ default: module.FacilityPage })));
+const TransportPage = React.lazy(() => import('./TransportPage').then((module) => ({ default: module.TransportPage })));
+const CafeteriaPage = React.lazy(() => import('./CafeteriaPage').then((module) => ({ default: module.CafeteriaPage })));
+const ParkingPage = React.lazy(() => import('./ParkingPage').then((module) => ({ default: module.ParkingPage })));
 export function OperationsPage({ title, endpoint, subtitle }: {
   title: string; endpoint: string; subtitle: string; pdfAction?: unknown;
 }) {
