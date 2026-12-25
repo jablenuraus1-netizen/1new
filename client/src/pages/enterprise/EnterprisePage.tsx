@@ -1,8 +1,8 @@
 import React from 'react';
-const useQuery = React.lazy(() => import('@tanstack/react-query').then((module) => ({ default: module.useQuery })));
-const apiFetch = React.lazy(() => import('../../lib/api').then((module) => ({ default: module.apiFetch })));
+import { useQuery } from '@tanstack/react-query';
+import { apiFetch } from '../../lib/api';
+import { CRUD_MODULES } from '../../lib/crudSchemas';
 const CrudModulePage = React.lazy(() => import('../../components/ui/CrudModule').then((module) => ({ default: module.CrudModulePage })));
-const CRUD_MODULES = React.lazy(() => import('../../lib/crudSchemas').then((module) => ({ default: module.CRUD_MODULES })));
 const SmartDataView = React.lazy(() => import('../../components/ui/SmartDataView').then((module) => ({ default: module.SmartDataView })));
 const RcmPage = React.lazy(() => import('../finance/RcmPage').then((module) => ({ default: module.RcmPage })));
 const ArApPage = React.lazy(() => import('../finance/ArApPage').then((module) => ({ default: module.ArApPage })));
