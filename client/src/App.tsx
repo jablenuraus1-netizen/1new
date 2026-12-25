@@ -4,50 +4,62 @@ import { useAuthStore } from './store/auth.store';
 import { apiFetch } from './lib/api';
 import { AppLayout } from './components/layout/AppLayout';
 import { ErrorBoundary } from './components/ui/Primitives';
-import { ProfilePage } from './pages/auth/ProfilePage';
-import { LoginPage } from './pages/auth/LoginPage';
-import { RegisterPage } from './pages/auth/RegisterPage';
-import { DashboardPage } from './pages/dashboard/DashboardPage';
-import { OperationsOverviewPage } from './pages/dashboard/OperationsOverviewPage';
-import { EmployeesPage } from './pages/employees/EmployeesPage';
-import { DepartmentsPage } from './pages/departments/DepartmentsPage';
-import { AttendancePage } from './pages/attendance/AttendancePage';
-import { LeavesPage } from './pages/leaves/LeavesPage';
-import { PayrollPage } from './pages/payroll/PayrollPage';
-import { ShiftsPage } from './pages/shifts/ShiftsPage';
-import { PatientsPage } from './pages/patients/PatientsPage';
-import { AppointmentsPage } from './pages/appointments/AppointmentsPage';
-import { DoctorsPage } from './pages/doctors/DoctorsPage';
-import { EmrPage } from './pages/emr/EmrPage';
-import { PrescriptionsPage } from './pages/prescriptions/PrescriptionsPage';
-import { VitalsPage } from './pages/vitals/VitalsPage';
-import { WardsPage } from './pages/wards/WardsPage';
-import { AdmissionsPage } from './pages/admissions/AdmissionsPage';
-import { EmergencyPage } from './pages/emergency/EmergencyPage';
-import { AmbulancesPage } from './pages/ambulances/AmbulancesPage';
-import { SurgeryPage } from './pages/surgery/SurgeryPage';
-import { LabPage } from './pages/lab/LabPage';
-import { RadiologyPage } from './pages/radiology/RadiologyPage';
-import { PharmacyPage } from './pages/pharmacy/PharmacyPage';
-import { InventoryPage } from './pages/inventory/InventoryPage';
-import { SuppliersPage } from './pages/suppliers/SuppliersPage';
-import { BillingPage } from './pages/billing/BillingPage';
-import { PaymentsPage } from './pages/payments/PaymentsPage';
-import { InsurancePage } from './pages/insurance/InsurancePage';
-import { SettingsPage } from './pages/settings/SettingsPage';
-import { HospitalProfilePage } from './pages/settings/HospitalProfilePage';
-import { NotificationsPage } from './pages/notifications/NotificationsPage';
-import { ReportsPage } from './pages/reports/ReportsPage';
-import { AuditPage } from './pages/audit/AuditPage';
-import { PortalPage } from './pages/portal/PortalPage';
-import { DoctorPortalPage } from './pages/portal/DoctorPortalPage';
-import { NursePortalPage } from './pages/portal/NursePortalPage';
-import { ReceptionistPortalPage } from './pages/portal/ReceptionistPortalPage';
-import { SpecialtyPage } from './pages/specialty/SpecialtyPage';
-import { OperationsPage } from './pages/operations/OperationsPage';
-import { EnterprisePage } from './pages/enterprise/EnterprisePage';
+const ProfilePage = React.lazy(() => import('./pages/auth/ProfilePage').then((module) => ({ default: module.ProfilePage })));
+const LoginPage = React.lazy(() => import('./pages/auth/LoginPage').then((module) => ({ default: module.LoginPage })));
+const RegisterPage = React.lazy(() => import('./pages/auth/RegisterPage').then((module) => ({ default: module.RegisterPage })));
+const DashboardPage = React.lazy(() => import('./pages/dashboard/DashboardPage').then((module) => ({ default: module.DashboardPage })));
+const OperationsOverviewPage = React.lazy(() => import('./pages/dashboard/OperationsOverviewPage').then((module) => ({ default: module.OperationsOverviewPage })));
+const EmployeesPage = React.lazy(() => import('./pages/employees/EmployeesPage').then((module) => ({ default: module.EmployeesPage })));
+const DepartmentsPage = React.lazy(() => import('./pages/departments/DepartmentsPage').then((module) => ({ default: module.DepartmentsPage })));
+const AttendancePage = React.lazy(() => import('./pages/attendance/AttendancePage').then((module) => ({ default: module.AttendancePage })));
+const LeavesPage = React.lazy(() => import('./pages/leaves/LeavesPage').then((module) => ({ default: module.LeavesPage })));
+const PayrollPage = React.lazy(() => import('./pages/payroll/PayrollPage').then((module) => ({ default: module.PayrollPage })));
+const ShiftsPage = React.lazy(() => import('./pages/shifts/ShiftsPage').then((module) => ({ default: module.ShiftsPage })));
+const PatientsPage = React.lazy(() => import('./pages/patients/PatientsPage').then((module) => ({ default: module.PatientsPage })));
+const AppointmentsPage = React.lazy(() => import('./pages/appointments/AppointmentsPage').then((module) => ({ default: module.AppointmentsPage })));
+const DoctorsPage = React.lazy(() => import('./pages/doctors/DoctorsPage').then((module) => ({ default: module.DoctorsPage })));
+const EmrPage = React.lazy(() => import('./pages/emr/EmrPage').then((module) => ({ default: module.EmrPage })));
+const PrescriptionsPage = React.lazy(() => import('./pages/prescriptions/PrescriptionsPage').then((module) => ({ default: module.PrescriptionsPage })));
+const VitalsPage = React.lazy(() => import('./pages/vitals/VitalsPage').then((module) => ({ default: module.VitalsPage })));
+const WardsPage = React.lazy(() => import('./pages/wards/WardsPage').then((module) => ({ default: module.WardsPage })));
+const AdmissionsPage = React.lazy(() => import('./pages/admissions/AdmissionsPage').then((module) => ({ default: module.AdmissionsPage })));
+const EmergencyPage = React.lazy(() => import('./pages/emergency/EmergencyPage').then((module) => ({ default: module.EmergencyPage })));
+const AmbulancesPage = React.lazy(() => import('./pages/ambulances/AmbulancesPage').then((module) => ({ default: module.AmbulancesPage })));
+const SurgeryPage = React.lazy(() => import('./pages/surgery/SurgeryPage').then((module) => ({ default: module.SurgeryPage })));
+const LabPage = React.lazy(() => import('./pages/lab/LabPage').then((module) => ({ default: module.LabPage })));
+const RadiologyPage = React.lazy(() => import('./pages/radiology/RadiologyPage').then((module) => ({ default: module.RadiologyPage })));
+const PharmacyPage = React.lazy(() => import('./pages/pharmacy/PharmacyPage').then((module) => ({ default: module.PharmacyPage })));
+const InventoryPage = React.lazy(() => import('./pages/inventory/InventoryPage').then((module) => ({ default: module.InventoryPage })));
+const SuppliersPage = React.lazy(() => import('./pages/suppliers/SuppliersPage').then((module) => ({ default: module.SuppliersPage })));
+const BillingPage = React.lazy(() => import('./pages/billing/BillingPage').then((module) => ({ default: module.BillingPage })));
+const PaymentsPage = React.lazy(() => import('./pages/payments/PaymentsPage').then((module) => ({ default: module.PaymentsPage })));
+const InsurancePage = React.lazy(() => import('./pages/insurance/InsurancePage').then((module) => ({ default: module.InsurancePage })));
+const SettingsPage = React.lazy(() => import('./pages/settings/SettingsPage').then((module) => ({ default: module.SettingsPage })));
+const HospitalProfilePage = React.lazy(() => import('./pages/settings/HospitalProfilePage').then((module) => ({ default: module.HospitalProfilePage })));
+const NotificationsPage = React.lazy(() => import('./pages/notifications/NotificationsPage').then((module) => ({ default: module.NotificationsPage })));
+const ReportsPage = React.lazy(() => import('./pages/reports/ReportsPage').then((module) => ({ default: module.ReportsPage })));
+const AuditPage = React.lazy(() => import('./pages/audit/AuditPage').then((module) => ({ default: module.AuditPage })));
+const PortalPage = React.lazy(() => import('./pages/portal/PortalPage').then((module) => ({ default: module.PortalPage })));
+const DoctorPortalPage = React.lazy(() => import('./pages/portal/DoctorPortalPage').then((module) => ({ default: module.DoctorPortalPage })));
+const NursePortalPage = React.lazy(() => import('./pages/portal/NursePortalPage').then((module) => ({ default: module.NursePortalPage })));
+const ReceptionistPortalPage = React.lazy(() => import('./pages/portal/ReceptionistPortalPage').then((module) => ({ default: module.ReceptionistPortalPage })));
+const SpecialtyPage = React.lazy(() => import('./pages/specialty/SpecialtyPage').then((module) => ({ default: module.SpecialtyPage })));
+const OperationsPage = React.lazy(() => import('./pages/operations/OperationsPage').then((module) => ({ default: module.OperationsPage })));
+const EnterprisePage = React.lazy(() => import('./pages/enterprise/EnterprisePage').then((module) => ({ default: module.EnterprisePage })));
 import { usePermission } from './hooks/usePermission';
 import { useLanguage } from './i18n/LanguageContext';
+
+interface SessionUserResponse {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  phone?: string | null;
+  avatarUrl?: string | null;
+  twoFactorEnabled?: boolean | null;
+  roles?: string[] | null;
+  employee?: { id: string } | null;
+}
 
 function SessionBootstrapper({ onReady }: { onReady: () => void }) {
   const setSession = useAuthStore((s) => s.setSession);
@@ -55,7 +67,7 @@ function SessionBootstrapper({ onReady }: { onReady: () => void }) {
 
   useEffect(() => {
     let active = true;
-    apiFetch<any>('/auth/me')
+    apiFetch<SessionUserResponse>('/auth/me')
       .then((u) => {
         if (!active || !u?.id) return;
         const current = useAuthStore.getState();
@@ -127,6 +139,17 @@ function RoleLandingRoute() {
   return <DashboardPage />;
 }
 
+function RouteLoadingFallback() {
+  return (
+    <div className="flex min-h-[45vh] items-center justify-center" role="status" aria-live="polite">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#232A3F]/10 bg-white/90 px-6 py-5 shadow-sm dark:border-[#EEF0F6]/10 dark:bg-[#1D2334]/90">
+        <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-[#7FD1C3]/30 border-t-[#278F82]" aria-hidden="true" />
+        <span className="text-sm font-medium text-[#232A3F]/70 dark:text-[#EEF0F6]/70">Loading workspace…</span>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const [sessionReady, setSessionReady] = useState(false);
@@ -158,6 +181,7 @@ export default function App() {
       )}
       <SessionBootstrapper onReady={markSessionReady} />
       <HashRouter>
+        <React.Suspense fallback={<RouteLoadingFallback />}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
@@ -258,6 +282,7 @@ export default function App() {
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </React.Suspense>
       </HashRouter>
     </ErrorBoundary>
   );
