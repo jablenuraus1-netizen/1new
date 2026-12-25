@@ -1,19 +1,18 @@
 import React from 'react';
-import { CrudModulePage } from '../../components/ui/CrudModule';
-import { CRUD_MODULES } from '../../lib/crudSchemas';
-import { IcuPage } from './IcuPage';
-import { NursingPage } from './NursingPage';
-import { BloodBankPage } from './BloodBankPage';
-import { DialysisPage } from './DialysisPage';
-import { OncologyPage } from './OncologyPage';
-import { MaternityPage } from './MaternityPage';
-import { DentalPage } from './DentalPage';
-import { OphthalmologyPage } from './OphthalmologyPage';
-import { PhysioPage } from './PhysioPage';
-import { DietaryPage } from './DietaryPage';
-import { EndoscopyPage } from './EndoscopyPage';
-import { CardiologyPage } from './CardiologyPage';
-
+const CrudModulePage = React.lazy(() => import('../../components/ui/CrudModule').then((module) => ({ default: module.CrudModulePage })));
+const CRUD_MODULES = React.lazy(() => import('../../lib/crudSchemas').then((module) => ({ default: module.CRUD_MODULES })));
+const IcuPage = React.lazy(() => import('./IcuPage').then((module) => ({ default: module.IcuPage })));
+const NursingPage = React.lazy(() => import('./NursingPage').then((module) => ({ default: module.NursingPage })));
+const BloodBankPage = React.lazy(() => import('./BloodBankPage').then((module) => ({ default: module.BloodBankPage })));
+const DialysisPage = React.lazy(() => import('./DialysisPage').then((module) => ({ default: module.DialysisPage })));
+const OncologyPage = React.lazy(() => import('./OncologyPage').then((module) => ({ default: module.OncologyPage })));
+const MaternityPage = React.lazy(() => import('./MaternityPage').then((module) => ({ default: module.MaternityPage })));
+const DentalPage = React.lazy(() => import('./DentalPage').then((module) => ({ default: module.DentalPage })));
+const OphthalmologyPage = React.lazy(() => import('./OphthalmologyPage').then((module) => ({ default: module.OphthalmologyPage })));
+const PhysioPage = React.lazy(() => import('./PhysioPage').then((module) => ({ default: module.PhysioPage })));
+const DietaryPage = React.lazy(() => import('./DietaryPage').then((module) => ({ default: module.DietaryPage })));
+const EndoscopyPage = React.lazy(() => import('./EndoscopyPage').then((module) => ({ default: module.EndoscopyPage })));
+const CardiologyPage = React.lazy(() => import('./CardiologyPage').then((module) => ({ default: module.CardiologyPage })));
 export function SpecialtyPage({ endpoint }: { title: string; endpoint: string; subtitle: string }) {
   if (endpoint === 'icu') return <IcuPage />;
   if (endpoint === 'nursing') return <NursingPage />;
