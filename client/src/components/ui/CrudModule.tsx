@@ -54,6 +54,30 @@ function isIsoDateString(val: unknown): val is string {
 
 type CrudRow = Record<string, unknown> & { id: string };
 
+interface PatientPickerOption {
+  id: string;
+  firstName: string;
+  lastName: string;
+  patientCode: string;
+  gender?: string | null;
+}
+
+interface PregnancyPickerOption {
+  id: string;
+  patientName?: string | null;
+  eddDate: string;
+}
+
+interface BloodUnitPickerOption {
+  id: string;
+  bagCode: string;
+  bloodGroup: string;
+  component: string;
+  status: string;
+}
+
+type PatientPickerResponse = PatientPickerOption[] | { items?: PatientPickerOption[] | null };
+
 function CrudSection({ config }: { config: CrudResourceConfig }) {
   const qc = useQueryClient();
   const { t } = useLanguage();
@@ -77,25 +101,25 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
     [rawRows, config.key],
   );
 
-  const { data: patients = [] } = useQuery<any[]>({
+  const { data: patients = [] } = useQuery<PatientPickerOption[]>({
     queryKey: ['patients-picker'],
     enabled: hasPatientField,
     queryFn: async () => {
-      const r = await apiFetch<any>('/patients?limit=200');
+      const r = await apiFetch<PatientPickerResponse>('/patients?limit=200');
       return Array.isArray(r) ? r : r?.items ?? [];
     },
   });
 
-  const { data: pregRows = [] } = useQuery<any[]>({
+  const { data: pregRows = [] } = useQuery<PregnancyPickerOption[]>({
     queryKey: ['crud', 'pregnancyRecords'],
     enabled: hasPregField,
-    queryFn: () => apiFetch<any[]>('/crud/pregnancyRecords'),
+    queryFn: () => apiFetch<PregnancyPickerOption[]>('/crud/pregnancyRecords'),
   });
 
-  const { data: unitRows = [] } = useQuery<any[]>({
+  const { data: unitRows = [] } = useQuery<BloodUnitPickerOption[]>({
     queryKey: ['crud', 'bloodUnits'],
     enabled: hasUnitField,
-    queryFn: () => apiFetch<any[]>('/crud/bloodUnits'),
+    queryFn: () => apiFetch<BloodUnitPickerOption[]>('/crud/bloodUnits'),
   });
 
   const singularLabel = singularize(config.label);
@@ -354,10 +378,10 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
       {/* Create / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141824]/60 backdrop-blur-[2px] p-4">
-          <Card className="w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 pb-3">
-              <h3 className="text-base font-bold">{editing ? t(`Edit ${singularLabel}`) : t(`New ${singularLabel}`)}</h3>
-              <Button variant="ghost" className="p-1" onClick={() => setModalOpen(false)}>
+          <Card role="dialog" aria-modal="true" aria-labelledby="crud-dialog-title" className="w-full max-w-3xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4 shadow-2xl">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-white dark:bg-[#1D2334] pb-3 pt-1">
+              <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#278F82]">{editing ? t("Update record") : t("Create record")}</p><h3 id="crud-dialog-title" className="text-lg font-bold">{editing ? t(`Edit ${singularLabel}`) : t(`New ${singularLabel}`)}</h3></div>
+              <Button type="button" variant="ghost" className="p-1" aria-label="Close form" onClick={() => setModalOpen(false)}>
                 <X className="h-4 w-4" />
               </Button>
             </div>
@@ -366,10 +390,10 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
                 e.preventDefault();
                 saveMut.mutate();
               }}
-              className="space-y-3"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
             >
               {config.fields.map((f) => (
-                <div key={f.name}>
+                <div key={f.name} className={f.type === 'textarea' || f.type === 'photo' || f.name === 'patientId' ? 'sm:col-span-2 min-w-0' : 'min-w-0'}>
                   {f.type === 'checkbox' ? (
                     <label className="flex items-center gap-2 text-sm font-medium pt-1">
                       <input
@@ -393,7 +417,7 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
                       />
                       <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
                         <option value="">Select patient…</option>
-                        {filteredPatients.map((p: any) => (
+                        {filteredPatients.map((p) => (
                           <option key={p.id} value={p.id}>
                             {p.firstName} {p.lastName} ({p.patientCode}) — {p.gender}
                           </option>
@@ -407,7 +431,7 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
                       </label>
                       <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
                         <option value="">Select patient pregnancy…</option>
-                        {pregRows.map((p: any) => (
+                        {pregRows.map((p) => (
                           <option key={p.id} value={p.id}>
                             {p.patientName ?? 'Linked Patient'} — EDD {fmtDateOnly(p.eddDate)}
                           </option>
@@ -421,7 +445,7 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
                       </label>
                       <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
                         <option value="">Select blood unit…</option>
-                        {unitRows.map((u: any) => (
+                        {unitRows.map((u) => (
                           <option key={u.id} value={u.id}>
                             {u.bagCode} — {u.bloodGroup} {u.component} ({fmtEnum(u.status)})
                           </option>
@@ -474,7 +498,7 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
                   )}
                 </div>
               ))}
-              <div className="flex justify-end gap-2 pt-3 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+              <div className="sm:col-span-2 sticky bottom-0 flex justify-end gap-2 pt-3 pb-1 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-white dark:bg-[#1D2334]">
                 <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>
                   Cancel
                 </Button>
