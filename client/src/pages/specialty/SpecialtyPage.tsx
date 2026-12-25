@@ -1,6 +1,6 @@
 import React from 'react';
+import { CRUD_MODULES } from '../../lib/crudSchemas';
 const CrudModulePage = React.lazy(() => import('../../components/ui/CrudModule').then((module) => ({ default: module.CrudModulePage })));
-const CRUD_MODULES = React.lazy(() => import('../../lib/crudSchemas').then((module) => ({ default: module.CRUD_MODULES })));
 const IcuPage = React.lazy(() => import('./IcuPage').then((module) => ({ default: module.IcuPage })));
 const NursingPage = React.lazy(() => import('./NursingPage').then((module) => ({ default: module.NursingPage })));
 const BloodBankPage = React.lazy(() => import('./BloodBankPage').then((module) => ({ default: module.BloodBankPage })));
