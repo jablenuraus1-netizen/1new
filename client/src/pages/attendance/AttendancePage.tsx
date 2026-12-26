@@ -125,7 +125,7 @@ export function AttendancePage() {
       mobilePrimary: true,
       render: (r) => (
         <div className="leading-tight">
-          <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">
+          <div className="font-medium text-slate-900 dark:text-slate-100">
             {r.employee?.firstName} {r.employee?.lastName}
           </div>
           {r.employee?.designation && (
@@ -220,7 +220,7 @@ export function AttendancePage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Attendance</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Attendance</h1>
           <p className="text-sm text-slate-500">
             Daily clock-in/out tracking, shift linkage, overtime controls, and bulk marking.
           </p>

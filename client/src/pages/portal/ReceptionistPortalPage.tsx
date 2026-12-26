@@ -329,7 +329,7 @@ export function ReceptionistPortalPage() {
             />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-bold text-[#232A3F] dark:text-[#EEF0F6] truncate">
+                <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 truncate">
                   {profile.firstName} {profile.lastName}
                 </h1>
                 <Badge tone="blue">Front Desk Portal</Badge>
@@ -422,7 +422,7 @@ export function ReceptionistPortalPage() {
       {/* Live Token Display Strip */}
       <Card className="p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{t('Live Token Display Board')}</h2>
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t('Live Token Display Board')}</h2>
           <span className="text-xs text-slate-500 tabular-nums">{t(`${data.callingTokens?.length ?? 0} active tokens`)}</span>
         </div>
         {(data.callingTokens ?? []).length > 0 ? (
@@ -430,14 +430,14 @@ export function ReceptionistPortalPage() {
             {data.callingTokens.slice(0, 8).map((tok: any) => (
               <div
                 key={tok.id}
-                className="flex items-center justify-between gap-2.5 rounded-2xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-2.5 text-xs"
+                className="flex items-center justify-between gap-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 p-2.5 text-xs"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="min-w-[3rem] h-9 px-2 rounded-lg bg-[#7FD1C3] text-[#232A3F] font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums whitespace-nowrap">
+                  <div className="min-w-[3rem] h-9 px-2 rounded-lg bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950 font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums whitespace-nowrap">
                     {fmtQueueToken(tok.queueNumber, tok.doctor)}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">
+                    <p className="font-semibold text-slate-900 dark:text-slate-100 truncate">
                       {tok.patient?.firstName} {tok.patient?.lastName}
                     </p>
                     <p className="text-[11px] text-slate-500 truncate">{fmtDoctorName(tok.doctor)}</p>
@@ -455,7 +455,7 @@ export function ReceptionistPortalPage() {
       {/* Main Front-Desk Workspace Tabs */}
       <Card className="p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-[#F6F3EC] dark:bg-[#141824]">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-50 dark:bg-[#0F172A]">
             {[
               { key: 'QUEUE' as const, label: t('Check-In Queue') },
               { key: 'VISITORS' as const, label: isBn ? `দর্শনার্থী পাস (${tn(data.visitors?.length ?? 0)})` : `Visitor Passes (${data.visitors?.length ?? 0})` },
@@ -467,7 +467,7 @@ export function ReceptionistPortalPage() {
                 onClick={() => setDeskTab(item.key)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap ${
                   deskTab === item.key
-                    ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm'
+                    ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -521,7 +521,7 @@ export function ReceptionistPortalPage() {
         {deskTab === 'QUEUE' && (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-xs border-collapse">
-              <thead className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-slate-500 whitespace-nowrap">
+              <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="py-2.5 pr-3 font-medium">Token</th>
                   <th className="py-2.5 pr-3 font-medium">Patient</th>
@@ -531,9 +531,9 @@ export function ReceptionistPortalPage() {
                   <th className="py-2.5 text-right font-medium">Desk Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredQueue.slice(0, 15).map((a: any) => (
-                  <tr key={a.id} className="hover:bg-[#F6F3EC]/60 dark:hover:bg-[#252D42]/60">
+                  <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="py-2.5 pr-3 font-mono font-semibold tabular-nums whitespace-nowrap">
                       {fmtQueueToken(a.queueNumber, a.doctor)}
                     </td>
@@ -541,7 +541,7 @@ export function ReceptionistPortalPage() {
                       <div className="flex items-center gap-2.5">
                         <Avatar src={a.patient?.photoUrl} name={`${a.patient?.firstName ?? ''} ${a.patient?.lastName ?? ''}`} size="sm" />
                         <div>
-                          <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">
+                          <p className="font-medium text-slate-900 dark:text-slate-100">
                             {a.patient?.firstName} {a.patient?.lastName}
                           </p>
                           <p className="text-[11px] text-slate-500 tabular-nums">{a.patient?.phone || '—'}</p>
@@ -604,7 +604,7 @@ export function ReceptionistPortalPage() {
         {deskTab === 'VISITORS' && (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-xs border-collapse">
-              <thead className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-slate-500 whitespace-nowrap">
+              <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="py-2.5 pr-3 font-medium">Badge</th>
                   <th className="py-2.5 pr-3 font-medium">Visitor</th>
@@ -614,14 +614,14 @@ export function ReceptionistPortalPage() {
                   <th className="py-2.5 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {(data.visitors ?? []).map((v: any) => (
                   <tr key={v.id}>
                     <td className="py-2.5 pr-3 font-mono font-semibold">{v.badgeNumber || 'PASS'}</td>
                     <td className="py-2.5 pr-3">
                       <div className="flex items-center gap-2.5">
                         <Avatar src={v.photoUrl} name={v.visitorName} size="sm" />
-                        <span className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{v.visitorName}</span>
+                        <span className="font-medium text-slate-900 dark:text-slate-100">{v.visitorName}</span>
                       </div>
                     </td>
                     <td className="py-2.5 pr-3 text-slate-600 dark:text-slate-300">
@@ -651,7 +651,7 @@ export function ReceptionistPortalPage() {
         {deskTab === 'BILLING' && (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[740px] text-left text-xs border-collapse">
-              <thead className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-slate-500 whitespace-nowrap">
+              <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="py-2.5 pr-3 font-medium">Patient</th>
                   <th className="py-2.5 pr-3 font-medium">Issued</th>
@@ -662,11 +662,11 @@ export function ReceptionistPortalPage() {
                   <th className="py-2.5 text-right font-medium">Receipt & Pay</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredInvoices.slice(0, 15).map((inv: any) => (
                   <tr key={inv.id}>
                     <td className="py-2.5 pr-3">
-                      <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">
+                      <div className="font-medium text-slate-900 dark:text-slate-100">
                         {inv.patient?.firstName} {inv.patient?.lastName}
                       </div>
                       <div className="text-[11px] text-slate-500">{inv.patient?.phone || 'Walk-in'}</div>
@@ -789,7 +789,7 @@ export function ReceptionistPortalPage() {
             </div>
           </div>
 
-          <div className="pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 space-y-2">
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
             <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Guardian / Attendant Details</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <Input placeholder="Guardian full name" value={regForm.guardianName} onChange={(e) => setRegForm((f) => ({ ...f, guardianName: e.target.value }))} />
@@ -968,14 +968,14 @@ export function ReceptionistPortalPage() {
           <div className="space-y-3 text-xs">
             <div className="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-3 flex justify-between">
               <div>
-                <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+                <p className="font-semibold text-slate-900 dark:text-slate-100">
                   {receiptInv.patient?.firstName} {receiptInv.patient?.lastName}
                 </p>
                 <p className="text-slate-500">{receiptInv.patient?.patientCode} · {isBn ? 'ইস্যু:' : 'Issued'} {fmtDateOnly(receiptInv.createdAt)}</p>
               </div>
               <Badge tone={receiptInv.status === 'PAID' ? 'emerald' : 'amber'}>{fmtEnum(receiptInv.status)}</Badge>
             </div>
-            <div className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+            <div className="divide-y divide-slate-200 dark:divide-slate-800">
               {(receiptInv.items ?? []).map((it: any) => (
                 <div key={it.id} className="py-1.5 flex justify-between">
                   <span>{it.description} × {tn(it.quantity)}</span>
@@ -983,7 +983,7 @@ export function ReceptionistPortalPage() {
                 </div>
               ))}
             </div>
-            <div className="border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 pt-2 space-y-1">
+            <div className="border-t border-slate-200 dark:border-slate-800 pt-2 space-y-1">
               <div className="flex justify-between font-medium"><span>{t('Total')}</span><span className="font-mono tabular-nums">{fmtCurrency(receiptInv.totalAmount)}</span></div>
               <div className="flex justify-between text-emerald-600"><span>{t('Paid')}</span><span className="font-mono tabular-nums">{fmtCurrency(receiptInv.paidAmount)}</span></div>
               <div className="flex justify-between font-bold"><span>{t('Balance Due')}</span><span className="font-mono tabular-nums">{fmtCurrency(receiptInv.balanceDue)}</span></div>

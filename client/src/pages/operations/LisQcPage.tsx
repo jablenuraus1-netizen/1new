@@ -109,8 +109,8 @@ export function LisQcPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">LIS Analyzer QC</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">LIS Analyzer QC</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Levey-Jennings QC control charts (Mean, ±1SD, ±2SD, ±3SD), Westgard rules (1-2s, 1-3s, 2-2s), calibration status, and corrective action log.
           </p>
         </div>
@@ -242,9 +242,9 @@ export function LisQcPage() {
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-sm text-left border-collapse">
+          <table className="w-full text-[13px] ">
             <thead>
-              <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                 <th className="px-3.5 py-2.5">Analyzer / Analyte</th>
                 <th className="px-3.5 py-2.5">Lot # / Level</th>
                 <th className="px-3.5 py-2.5">Result / Mean / SD</th>
@@ -256,9 +256,9 @@ export function LisQcPage() {
             </thead>
             <tbody>
               {filtered.map((r: any) => (
-                <tr key={r.id} className={`border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top ${r.outOfControl ? 'bg-rose-50/30 dark:bg-rose-950/10' : ''}`}>
+                <tr key={r.id} className={`border-b border-slate-200 dark:border-slate-800 align-top ${r.outOfControl ? 'bg-rose-50/30 dark:bg-rose-950/10' : ''}`}>
                   <td className="px-3.5 py-3">
-                    <div className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{r.analyzer}</div>
+                    <div className="font-semibold text-slate-900 dark:text-slate-100">{r.analyzer}</div>
                     <div className="text-xs text-slate-500">{r.analyte} ({r.unit})</div>
                   </td>
                   <td className="px-3.5 py-3 font-mono text-xs whitespace-nowrap">

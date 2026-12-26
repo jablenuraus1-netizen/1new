@@ -321,12 +321,12 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
 
   if (isCheckingAuth) {
     return (
-      <Card className="p-6 space-y-4 rounded-[20px]">
+      <Card className="p-6 space-y-4 rounded-xl">
         <Skeleton className="h-8 w-64" />
         <Skeleton className="h-24 w-full" />
         <div className="grid sm:grid-cols-2 gap-4">
-          <Skeleton className="h-32 rounded-[16px]" />
-          <Skeleton className="h-32 rounded-[16px]" />
+          <Skeleton className="h-32 rounded-xl" />
+          <Skeleton className="h-32 rounded-xl" />
         </div>
       </Card>
     );
@@ -334,16 +334,16 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
 
   if (needsAuth) {
     return (
-      <Card className="p-8 rounded-[20px]">
+      <Card className="p-8 rounded-xl">
         <div className="max-w-xl mx-auto text-center space-y-5">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#CDEFE8] dark:bg-[#7FD1C3]/20 text-[#115E59] dark:text-[#7FD1C3]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/55 text-teal-800 dark:text-teal-400">
             <CalendarIcon className="h-7 w-7" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
               Connect Google Calendar
             </h2>
-            <p className="text-sm text-[#232A3F]/70 dark:text-[#EEF0F6]/70">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
               Sign in with your Google account to view your subscribed Google Calendars, inspect
               upcoming events, sync Evercare HMS appointments, and manage schedule entries with
               explicit confirmation.
@@ -359,7 +359,7 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
 
           <div className="flex flex-col items-center gap-3 pt-1">
             <GoogleSignInButton onClick={handleGoogleLogin} loading={signingIn} />
-            <p className="text-[11px] text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               Access tokens remain strictly in browser memory for your active session.
             </p>
           </div>
@@ -370,14 +370,14 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 sm:p-5 rounded-[20px]">
+      <Card className="p-4 sm:p-5 rounded-xl">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             <Badge tone="emerald">
               <CheckCircle2 className="h-3 w-3 mr-1" />
               Google Calendar Connected
             </Badge>
-            <span className="text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75">
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
               {firebaseUser.email || firebaseUser.displayName}
             </span>
           </div>
@@ -449,13 +449,13 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Live Google Calendar Events */}
-        <Card className="xl:col-span-7 p-5 rounded-[20px] space-y-4">
+        <Card className="xl:col-span-7 p-5 rounded-xl space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Upcoming Events · {selectedCalendarName}
               </h2>
-              <p className="text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Live events fetched directly from Google Calendar
               </p>
             </div>
@@ -465,16 +465,16 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
           {loadingEvents ? (
             <div className="space-y-3">
               {Array.from({ length: 4 }).map((_, idx) => (
-                <Skeleton key={idx} className="h-20 rounded-[14px]" />
+                <Skeleton key={idx} className="h-20 rounded-xl" />
               ))}
             </div>
           ) : events.length === 0 ? (
-            <div className="rounded-[16px] border border-dashed border-[#232A3F]/15 dark:border-[#EEF0F6]/15 py-10 px-4 text-center space-y-2">
-              <CalendarIcon className="h-8 w-8 mx-auto text-[#232A3F]/35 dark:text-[#EEF0F6]/35" />
-              <p className="text-sm font-medium text-[#232A3F] dark:text-[#EEF0F6]">
+            <div className="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 py-10 px-4 text-center space-y-2">
+              <CalendarIcon className="h-8 w-8 mx-auto text-slate-900/35 dark:text-slate-100/35" />
+              <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
                 No upcoming events on this calendar
               </p>
-              <p className="text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Create a new event or sync a hospital appointment from the panel on the right.
               </p>
             </div>
@@ -483,14 +483,14 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
               {events.map((ev) => (
                 <div
                   key={ev.id}
-                  className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/55 dark:bg-[#141824]/60 p-3.5 space-y-2"
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/60 p-3.5 space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
                         {ev.summary || '(No title)'}
                       </p>
-                      <p className="inline-flex items-center gap-1.5 text-xs text-[#232A3F]/70 dark:text-[#EEF0F6]/70 mt-0.5">
+                      <p className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                         <Clock className="h-3.5 w-3.5 shrink-0" />
                         <span>{formatEventTimeRange(ev)}</span>
                       </p>
@@ -501,7 +501,7 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
                           href={ev.htmlLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 rounded-lg text-[#232A3F]/65 dark:text-[#EEF0F6]/65 hover:bg-white dark:hover:bg-[#1D2334]"
+                          className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800"
                           title="Open in Google Calendar"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -510,7 +510,7 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
                       <button
                         type="button"
                         onClick={() => openEditEventEditor(ev)}
-                        className="p-1.5 rounded-lg text-[#232A3F]/70 dark:text-[#EEF0F6]/70 hover:bg-white dark:hover:bg-[#1D2334]"
+                        className="p-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800"
                         title="Edit event"
                       >
                         <Edit2 className="h-3.5 w-3.5" />
@@ -534,14 +534,14 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
                   </div>
 
                   {ev.location && (
-                    <p className="inline-flex items-center gap-1.5 text-xs text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+                    <p className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                       <MapPin className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">{ev.location}</span>
                     </p>
                   )}
 
                   {ev.description && (
-                    <p className="text-xs text-[#232A3F]/65 dark:text-[#EEF0F6]/65 line-clamp-2 whitespace-pre-line">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 whitespace-pre-line">
                       {ev.description}
                     </p>
                   )}
@@ -552,18 +552,18 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
         </Card>
 
         {/* Sync Hospital OPD Appointments to Google Calendar */}
-        <Card className="xl:col-span-5 p-5 rounded-[20px] space-y-4">
+        <Card className="xl:col-span-5 p-5 rounded-xl space-y-4">
           <div>
-            <h2 className="text-base font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Sync HMS Appointments
             </h2>
-            <p className="text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Push scheduled Evercare appointments to {selectedCalendarName} (asks confirmation before adding)
             </p>
           </div>
 
           {upcomingAppointments.length === 0 ? (
-            <p className="text-xs text-[#232A3F]/55 dark:text-[#EEF0F6]/55 py-8 text-center">
+            <p className="text-xs text-slate-500 dark:text-slate-400 py-8 text-center">
               No active scheduled appointments available to sync.
             </p>
           ) : (
@@ -576,13 +576,13 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
                 return (
                   <div
                     key={a.id}
-                    className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 flex items-center justify-between gap-3"
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">
+                      <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
                         #{a.queueNumber ?? '—'} · {patientName}
                       </p>
-                      <p className="text-[11px] text-[#232A3F]/65 dark:text-[#EEF0F6]/65 truncate">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                         {doctorName} · {fmtDateTime(a.scheduledAt)}
                       </p>
                     </div>
@@ -611,7 +611,7 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
         >
           <form onSubmit={handleEditorSubmit} className="space-y-3">
             <div>
-              <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                 Event Title *
               </label>
               <Input
@@ -624,7 +624,7 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
 
             <div className="grid sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   Start *
                 </label>
                 <Input
@@ -635,7 +635,7 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   End *
                 </label>
                 <Input
@@ -648,7 +648,7 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                 Location
               </label>
               <Input
@@ -659,7 +659,7 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                 Description
               </label>
               <textarea
@@ -667,7 +667,7 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
                 value={draft.description}
                 onChange={(e) => setDraft({ ...draft, description: e.target.value })}
                 placeholder="Optional clinical or scheduling notes..."
-                className="w-full rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-white dark:bg-[#141824] px-3 py-2 text-sm text-[#232A3F] dark:text-[#EEF0F6] focus:outline-none focus:ring-2 focus:ring-[#7FD1C3]"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
 
@@ -708,7 +708,7 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
                     <strong>{pendingMutation.calendarName}</strong>? This action cannot be undone.
                   </span>
                 </div>
-                <div className="rounded-xl bg-[#F6F3EC] dark:bg-[#141824] p-3 text-xs space-y-1">
+                <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3 text-xs space-y-1">
                   <p>
                     <strong>Time:</strong> {formatEventTimeRange(pendingMutation.event)}
                   </p>
@@ -721,12 +721,12 @@ export function GoogleCalendarWorkspace({ appointments }: GoogleCalendarWorkspac
               </div>
             ) : (
               <div className="space-y-3">
-                <p className="text-xs text-[#232A3F]/75 dark:text-[#EEF0F6]/75">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
                   {pendingMutation.type === 'update'
                     ? `Confirm updating event "${pendingMutation.originalSummary}" in ${pendingMutation.calendarName}:`
                     : `Confirm adding this event${pendingMutation.sourceLabel ? ` (${pendingMutation.sourceLabel})` : ''} to ${pendingMutation.calendarName}:`}
                 </p>
-                <div className="rounded-xl bg-[#F6F3EC] dark:bg-[#141824] p-3.5 text-xs space-y-1.5">
+                <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3.5 text-xs space-y-1.5">
                   <p>
                     <strong>Title:</strong> {pendingMutation.input.summary}
                   </p>

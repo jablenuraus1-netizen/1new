@@ -214,7 +214,7 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
           if (c.name === 'patientId' && row.patientName) {
             return (
               <div>
-                <div className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{String(row.patientName)}</div>
+                <div className="font-semibold text-slate-900 dark:text-slate-100">{String(row.patientName)}</div>
                 <div className="text-[11px] font-mono opacity-60">{String(row.patientMeta ?? row.patientCode ?? '')}</div>
               </div>
             );
@@ -308,6 +308,8 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
         error={isError ? (error instanceof Error ? error.message : 'Failed to load module data') : null}
         onRetry={() => refetch()}
         rowActions={rowActions}
+        stickyActions
+        compactActions
         persistInUrl={false}
         defaultPageSize={25}
         pageSizeOptions={[15, 25, 50, 100]}
@@ -323,7 +325,7 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
         renderDrawer={(detailRow) => (
           <div className="space-y-3 text-xs">
             {Boolean(detailRow.patientName) && (
-              <div className="rounded-2xl bg-[#F6F3EC] dark:bg-[#141824] p-3.5">
+              <div className="rounded-2xl bg-slate-50 dark:bg-[#0F172A] p-3.5">
                 <div className="text-[10px] font-bold uppercase tracking-wider opacity-60">Patient</div>
                 <div className="font-bold text-sm mt-0.5">
                   {String(detailRow.patientName)}{' '}
@@ -336,7 +338,7 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
               .map((f) => {
                 const v = detailRow[f.name];
                 return (
-                  <div key={f.name} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8 pb-2.5">
+                  <div key={f.name} className="border-b border-slate-200 dark:border-slate-800 pb-2.5">
                     <div className="text-[11px] font-bold uppercase tracking-wider opacity-55 mb-0.5">{t(f.label)}</div>
                     {f.type === 'photo' ? (
                       v ? (
@@ -344,13 +346,13 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
                           src={String(v)}
                           alt={f.label}
                           referrerPolicy="no-referrer"
-                          className="mt-1 max-h-48 rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 object-contain"
+                          className="mt-1 max-h-48 rounded-xl border border-slate-200 dark:border-slate-800 object-contain"
                         />
                       ) : (
                         <div className="text-sm opacity-50">No photo uploaded</div>
                       )
                     ) : (
-                      <div className="text-sm text-[#232A3F] dark:text-[#EEF0F6] whitespace-pre-wrap tabular-nums">
+                      <div className="text-sm text-slate-900 dark:text-slate-100 whitespace-pre-wrap tabular-nums">
                         {typeof v === 'boolean'
                           ? v
                             ? 'Yes'
@@ -377,9 +379,9 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
 
       {/* Create / Edit Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141824]/60 backdrop-blur-[2px] p-4">
-          <Card role="dialog" aria-modal="true" aria-labelledby="crud-dialog-title" className="w-full max-w-3xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4 shadow-2xl">
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-white dark:bg-[#1D2334] pb-3 pt-1">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-4 overflow-y-auto">
+          <Card role="dialog" aria-modal="true" aria-labelledby="crud-dialog-title" className="w-full max-w-3xl max-h-[90dvh] flex flex-col overflow-hidden p-0 shadow-2xl">
+            <div className="shrink-0 z-10 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-5 sm:px-6 py-4">
               <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#278F82]">{editing ? t("Update record") : t("Create record")}</p><h3 id="crud-dialog-title" className="text-lg font-bold">{editing ? t(`Edit ${singularLabel}`) : t(`New ${singularLabel}`)}</h3></div>
               <Button type="button" variant="ghost" className="p-1" aria-label="Close form" onClick={() => setModalOpen(false)}>
                 <X className="h-4 w-4" />
@@ -390,8 +392,9 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
                 e.preventDefault();
                 saveMut.mutate();
               }}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              className="flex flex-col flex-1 min-h-0 overflow-hidden"
             >
+              <div className="flex-1 min-h-0 overflow-y-auto hms-scroll overscroll-contain px-5 sm:px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start">
               {config.fields.map((f) => (
                 <div key={f.name} className={f.type === 'textarea' || f.type === 'photo' || f.name === 'patientId' ? 'sm:col-span-2 min-w-0' : 'min-w-0'}>
                   {f.type === 'checkbox' ? (
@@ -400,7 +403,7 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
                         type="checkbox"
                         checked={Boolean(form[f.name])}
                         onChange={(e) => setForm({ ...form, [f.name]: e.target.checked })}
-                        className="accent-[#232A3F] dark:accent-[#7FD1C3]"
+                        className="accent-teal-600 dark:accent-teal-500"
                       />
                       {f.label}
                     </label>
@@ -483,7 +486,7 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
                           rows={3}
                           value={String(form[f.name] ?? '')}
                           onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}
-                          className="w-full rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#141824] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#7FD1C3]"
+                          className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
                         />
                       ) : (
                         <Input
@@ -498,7 +501,8 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
                   )}
                 </div>
               ))}
-              <div className="sm:col-span-2 sticky bottom-0 flex justify-end gap-2 pt-3 pb-1 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-white dark:bg-[#1D2334]">
+              </div>
+              <div className="shrink-0 flex justify-end gap-2 px-5 sm:px-6 py-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
                 <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>
                   Cancel
                 </Button>
@@ -527,8 +531,8 @@ export function CrudModulePage({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">{t(title)}</h1>
-        <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">{t(subtitle)}</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{t(title)}</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{t(subtitle)}</p>
       </div>
       {resources.map((r) => (
         <CrudSection key={r.key} config={r} />

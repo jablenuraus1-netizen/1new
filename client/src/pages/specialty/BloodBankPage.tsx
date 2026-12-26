@@ -107,8 +107,8 @@ export function BloodBankPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Blood Bank &amp; Transfusion</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Blood Bank &amp; Transfusion</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Blood group inventory, TTI-screened donor registry, crossmatch logs, transfusion requests, and cold-chain logs.
           </p>
         </div>
@@ -174,7 +174,7 @@ export function BloodBankPage() {
           return (
             <Card key={g} className="p-3 text-center">
               <div className="text-xs font-bold text-rose-600">{g}</div>
-              <div className={`text-xl font-bold mt-0.5 ${count === 0 ? 'text-slate-400' : 'text-[#232A3F] dark:text-[#EEF0F6]'}`}>{count}</div>
+              <div className={`text-xl font-bold mt-0.5 ${count === 0 ? 'text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>{count}</div>
               <div className="text-[10px] text-slate-500">{count === 1 ? 'unit' : 'units'}</div>
             </Card>
           );
@@ -197,7 +197,7 @@ export function BloodBankPage() {
           ['requests', `Requests (${requests.length})`],
           ['coldchain', `Cold-Chain Log (${coldChain.length})`],
         ] as const).map(([key, label]) => (
-          <button key={key} type="button" onClick={() => setTab(key)} className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${tab === key ? 'bg-[#7FD1C3] text-[#232A3F]' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'}`}>
+          <button key={key} type="button" onClick={() => setTab(key)} className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${tab === key ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'}`}>
             {label}
           </button>
         ))}
@@ -208,9 +208,9 @@ export function BloodBankPage() {
       ) : tab === 'units' ? (
         <Card className="overflow-hidden">
           <div className="w-full overflow-x-auto hms-scroll">
-            <table className="w-full text-sm text-left border-collapse">
+            <table className="w-full text-[13px] ">
               <thead>
-                <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                   <th className="px-3.5 py-2.5">Bag Code</th>
                   <th className="px-3.5 py-2.5">Group</th>
                   <th className="px-3.5 py-2.5">Component</th>
@@ -219,9 +219,9 @@ export function BloodBankPage() {
                   <th className="px-3.5 py-2.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {units.map((u: any) => (
-                  <tr key={u.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
+                  <tr key={u.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 font-mono font-medium whitespace-nowrap">{u.bagCode}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone="rose">{u.bloodGroup}</Badge></td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone="blue">{u.component}</Badge></td>
@@ -241,9 +241,9 @@ export function BloodBankPage() {
       ) : tab === 'crossmatch' ? (
         <Card className="overflow-hidden">
           <div className="w-full overflow-x-auto hms-scroll">
-            <table className="w-full text-sm text-left border-collapse">
+            <table className="w-full text-[13px] ">
               <thead>
-                <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                   <th className="px-3.5 py-2.5">Patient</th>
                   <th className="px-3.5 py-2.5">Blood Bag</th>
                   <th className="px-3.5 py-2.5">Method</th>
@@ -253,9 +253,9 @@ export function BloodBankPage() {
                   <th className="px-3.5 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {crossmatches.map((c: any) => (
-                  <tr key={c.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
+                  <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><div className="font-medium">{c.patientName}</div></td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><span className="font-mono text-xs">{c.bagCode}</span> <Badge tone="rose" className="ml-1">{c.bloodGroup}</Badge></td>
                     <td className="px-3.5 py-2.5 text-xs whitespace-nowrap">{c.method}</td>
@@ -278,9 +278,9 @@ export function BloodBankPage() {
       ) : tab === 'donors' ? (
         <Card className="overflow-hidden">
           <div className="w-full overflow-x-auto hms-scroll">
-            <table className="w-full text-sm text-left border-collapse">
+            <table className="w-full text-[13px] ">
               <thead>
-                <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                   <th className="px-3.5 py-2.5">Donor Name</th>
                   <th className="px-3.5 py-2.5">Blood Group</th>
                   <th className="px-3.5 py-2.5">Phone</th>
@@ -289,9 +289,9 @@ export function BloodBankPage() {
                   <th className="px-3.5 py-2.5">Last Donated</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {donors.map((d: any) => (
-                  <tr key={d.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
+                  <tr key={d.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{d.fullName}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone="rose">{d.bloodGroup}</Badge></td>
                     <td className="px-3.5 py-2.5 text-xs font-mono tabular-nums whitespace-nowrap">{d.phone}</td>
@@ -308,10 +308,10 @@ export function BloodBankPage() {
         <Card className="overflow-hidden">
           {requests.length === 0 ? <p className="p-6 text-sm text-slate-500">No transfusion requests yet.</p> : (
             <div className="w-full overflow-x-auto hms-scroll">
-              <table className="w-full text-sm text-left border-collapse">
-                <thead><tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap"><th className="px-3.5 py-2.5">Patient</th><th className="px-3.5 py-2.5">Group / Component</th><th className="px-3.5 py-2.5 text-right">Units</th><th className="px-3.5 py-2.5">Urgency</th><th className="px-3.5 py-2.5">Requested</th></tr></thead>
-                <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">{requests.map((r: any) => (
-                  <tr key={r.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40"><td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{r.patientName}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone="rose">{r.bloodGroup}</Badge> <Badge tone="blue">{r.component}</Badge></td><td className="px-3.5 py-2.5 text-right tabular-nums whitespace-nowrap">{r.units}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={r.urgency === 'STAT' ? 'rose' : 'amber'}>{fmtEnum(r.urgency)}</Badge></td><td className="px-3.5 py-2.5 text-xs tabular-nums whitespace-nowrap">{fmtDateTime(r.requestedAt)}</td></tr>
+              <table className="w-full text-[13px] ">
+                <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Patient</th><th className="px-3.5 py-2.5">Group / Component</th><th className="px-3.5 py-2.5 text-right">Units</th><th className="px-3.5 py-2.5">Urgency</th><th className="px-3.5 py-2.5">Requested</th></tr></thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">{requests.map((r: any) => (
+                  <tr key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40"><td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{r.patientName}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone="rose">{r.bloodGroup}</Badge> <Badge tone="blue">{r.component}</Badge></td><td className="px-3.5 py-2.5 text-right tabular-nums whitespace-nowrap">{r.units}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={r.urgency === 'STAT' ? 'rose' : 'amber'}>{fmtEnum(r.urgency)}</Badge></td><td className="px-3.5 py-2.5 text-xs tabular-nums whitespace-nowrap">{fmtDateTime(r.requestedAt)}</td></tr>
                 ))}</tbody>
               </table>
             </div>
@@ -321,10 +321,10 @@ export function BloodBankPage() {
         <Card className="overflow-hidden">
           {coldChain.length === 0 ? <p className="p-6 text-sm text-slate-500">No cold-chain temperature entries yet.</p> : (
             <div className="w-full overflow-x-auto hms-scroll">
-              <table className="w-full text-sm text-left border-collapse">
-                <thead><tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap"><th className="px-3.5 py-2.5">Storage Unit</th><th className="px-3.5 py-2.5 text-right">Temperature</th><th className="px-3.5 py-2.5">Target Range</th><th className="px-3.5 py-2.5">Status</th><th className="px-3.5 py-2.5">Recorded</th></tr></thead>
-                <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">{coldChain.map((c: any) => (
-                  <tr key={c.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40"><td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{c.unitName}</td><td className="px-3.5 py-2.5 text-right font-mono tabular-nums whitespace-nowrap">{c.tempC}°C</td><td className="px-3.5 py-2.5 text-xs text-slate-500 whitespace-nowrap">{c.targetRange}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={c.inRange ? 'emerald' : 'rose'}>{c.inRange ? 'In Range' : 'Excursion'}</Badge></td><td className="px-3.5 py-2.5 text-xs tabular-nums whitespace-nowrap">{fmtDateTime(c.recordedAt)}</td></tr>
+              <table className="w-full text-[13px] ">
+                <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Storage Unit</th><th className="px-3.5 py-2.5 text-right">Temperature</th><th className="px-3.5 py-2.5">Target Range</th><th className="px-3.5 py-2.5">Status</th><th className="px-3.5 py-2.5">Recorded</th></tr></thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">{coldChain.map((c: any) => (
+                  <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40"><td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{c.unitName}</td><td className="px-3.5 py-2.5 text-right font-mono tabular-nums whitespace-nowrap">{c.tempC}°C</td><td className="px-3.5 py-2.5 text-xs text-slate-500 whitespace-nowrap">{c.targetRange}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={c.inRange ? 'emerald' : 'rose'}>{c.inRange ? 'In Range' : 'Excursion'}</Badge></td><td className="px-3.5 py-2.5 text-xs tabular-nums whitespace-nowrap">{fmtDateTime(c.recordedAt)}</td></tr>
                 ))}</tbody>
               </table>
             </div>

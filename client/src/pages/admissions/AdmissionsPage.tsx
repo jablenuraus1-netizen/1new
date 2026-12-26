@@ -200,7 +200,7 @@ export function AdmissionsPage() {
                 e.stopPropagation();
                 if (a.patient?.id) navigate(`/emr?patientId=${a.patient.id}`);
               }}
-              className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] hover:text-teal-700 dark:hover:text-[#7FD1C3] hover:underline text-left"
+              className="font-semibold text-slate-900 dark:text-slate-100 hover:text-teal-700 dark:hover:text-teal-600 hover:underline text-left"
             >
               {a.patient ? `${a.patient.firstName} ${a.patient.lastName}` : 'Patient'}
             </button>
@@ -240,6 +240,8 @@ export function AdmissionsPage() {
       {
         id: 'diagnosis',
         label: 'Diagnosis',
+        defaultHidden: true,
+        alwaysExport: true,
         accessor: (a) => a.diagnosis ?? '—',
         filterType: 'text',
         minWidth: 185,
@@ -247,6 +249,8 @@ export function AdmissionsPage() {
       {
         id: 'admittedAt',
         label: 'Admitted',
+        defaultHidden: true,
+        alwaysExport: true,
         accessor: (a) => a.admittedAt,
         sortValue: (a) => new Date(a.admittedAt).getTime(),
         sortable: true,
@@ -328,10 +332,10 @@ export function AdmissionsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Admissions &amp; Discharges
           </h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Track inpatient stays, attending physicians, length of stay, accrued bed charges, transfers, and discharges.
           </p>
         </div>
@@ -410,7 +414,7 @@ export function AdmissionsPage() {
               <Badge tone={a.status === 'DISCHARGED' ? 'emerald' : 'amber'}>{fmtEnum(a.status)}</Badge>
               <span className="font-mono opacity-65">{fmtDateOnly(a.admittedAt)}</span>
             </div>
-            <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 space-y-2">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 space-y-2">
               <div className="flex justify-between"><span className="opacity-60">Patient</span><span className="font-semibold">{a.patient ? `${a.patient.firstName} ${a.patient.lastName}` : '—'}</span></div>
               {a.patient?.guardianName && (
                 <div className="flex justify-between"><span className="opacity-60">Guardian</span><span>{a.patient.guardianName}{a.patient.guardianRelation ? ` (${a.patient.guardianRelation})` : ''}</span></div>
@@ -419,17 +423,17 @@ export function AdmissionsPage() {
               <div className="flex justify-between"><span className="opacity-60">Attending</span><span className="font-medium">{fmtDoctorName(a.admittingDoctor)}</span></div>
               <div className="flex justify-between"><span className="opacity-60">LOS / Accrued</span><span className="font-mono font-semibold">{fmtPlural(a.losDays ?? 1, 'day')} · {fmtCurrency(Number(a.accruedCharges ?? 0))}</span></div>
             </div>
-            <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
               <p className="text-[10px] font-semibold uppercase opacity-55 mb-1">Diagnosis</p>
               <p>{a.diagnosis || '—'}</p>
             </div>
             {a.dischargeSummary && (
-              <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
                 <p className="text-[10px] font-semibold uppercase opacity-55 mb-1">Discharge Summary</p>
                 <p>{a.dischargeSummary}</p>
               </div>
             )}
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
               {a.patient?.id && (
                 <Button type="button" variant="secondary" onClick={() => navigate(`/emr?patientId=${a.patient.id}`)}>
                   Open EMR
@@ -494,7 +498,7 @@ export function AdmissionsPage() {
                 const sp = patients.find((p: any) => p.id === form.patientId);
                 if (!sp?.guardianName) return null;
                 return (
-                  <div className="mt-1.5 rounded-lg border border-teal-200 bg-[#CDEFE8]/60 dark:border-teal-900/50 dark:bg-teal-950/30 px-2.5 py-1.5 text-[11px] text-[#232A3F] dark:text-teal-200">
+                  <div className="mt-1.5 rounded-lg border border-teal-200 bg-teal-50/ dark:border-teal-900/50 dark:bg-teal-950/30 px-2.5 py-1.5 text-[11px] text-slate-900 dark:text-teal-200">
                     <span className="font-semibold">Guardian:</span> {sp.guardianName}
                     {sp.guardianRelation ? ` (${sp.guardianRelation})` : ''}
                     {sp.guardianPhone ? ` · ${sp.guardianPhone}` : ''}
@@ -604,7 +608,7 @@ export function AdmissionsPage() {
                 rows={4}
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
-                className="w-full rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-white dark:bg-[#141824] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#7FD1C3]"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">

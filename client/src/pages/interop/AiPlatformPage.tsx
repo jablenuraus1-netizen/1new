@@ -112,8 +112,8 @@ export function AiPlatformPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">AI &amp; Predictive Analytics</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">AI &amp; Predictive Analytics</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Clinical risk model monitoring, accuracy &amp; calibration tracking, drift governance, and decision-support alert review.
           </p>
         </div>
@@ -199,7 +199,7 @@ export function AiPlatformPage() {
           <div className="grid grid-cols-1 xl:grid-cols-5 gap-4">
             <Card className="p-5 xl:col-span-2 flex flex-col">
               <div className="mb-3">
-                <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Accuracy vs. ROC-AUC (%)</h2>
+                <h2 className="font-semibold text-slate-900 dark:text-slate-100">Accuracy vs. ROC-AUC (%)</h2>
                 <p className="text-xs text-slate-500">Comparison across deployed clinical &amp; ops models.</p>
               </div>
               <div className="h-64 w-full">
@@ -224,17 +224,17 @@ export function AiPlatformPage() {
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <Brain className="h-4 w-4 text-indigo-600 shrink-0" />
-                        <h3 className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6] truncate">{m.name}</h3>
+                        <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">{m.name}</h3>
                       </div>
                       <p className="text-xs text-slate-500 mt-0.5">{m.category} · {m.version}</p>
                     </div>
                     <Badge tone={DRIFT_TONE[m.driftStatus] ?? 'emerald'}>{m.driftStatus}</Badge>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+                  <div className="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-slate-200 dark:border-slate-800">
                     <div>
                       <p className="text-slate-500">Accuracy</p>
-                      <p className="font-bold tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{m.accuracyPct}%</p>
+                      <p className="font-bold tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">{m.accuracyPct}%</p>
                     </div>
                     <div>
                       <p className="text-slate-500">ROC-AUC</p>
@@ -247,7 +247,7 @@ export function AiPlatformPage() {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="h-1.5 w-full rounded-full bg-[#F6F3EC] dark:bg-[#141824] overflow-hidden">
+                    <div className="h-1.5 w-full rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
                       <div
                         className="h-full rounded-full bg-emerald-600"
                         style={{ width: `${Math.min(100, m.confidencePct)}%` }}
@@ -269,9 +269,9 @@ export function AiPlatformPage() {
 
           {/* Recent Alert Feed */}
           <Card className="overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Recent Prediction Alerts</h2>
+                <h2 className="font-semibold text-slate-900 dark:text-slate-100">Recent Prediction Alerts</h2>
                 <p className="text-xs text-slate-500">Review patient-level risk flags and record clinician disposition.</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -304,26 +304,26 @@ export function AiPlatformPage() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-sm table-auto text-left border-collapse">
-                <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+              <table className="w-full text-[13px] ">
+                <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                   <tr>
-                    <th className="px-3 py-2.5 text-left font-medium">Patient</th>
-                    <th className="px-3 py-2.5 text-left font-medium">Model &amp; Unit</th>
-                    <th className="px-3 py-2.5 text-left font-medium">Risk Signal</th>
-                    <th className="px-3 py-2.5 text-left font-medium">Score</th>
-                    <th className="px-3 py-2.5 text-left font-medium">Status</th>
-                    <th className="px-3 py-2.5 text-right font-medium">Actions</th>
+                    <th className="px-3.5 py-2.5 text-left font-medium">Patient</th>
+                    <th className="px-3.5 py-2.5 text-left font-medium">Model &amp; Unit</th>
+                    <th className="px-3.5 py-2.5 text-left font-medium">Risk Signal</th>
+                    <th className="px-3.5 py-2.5 text-left font-medium">Score</th>
+                    <th className="px-3.5 py-2.5 text-left font-medium">Status</th>
+                    <th className="px-3.5 py-2.5 text-right font-medium">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {filteredAlerts.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="px-4 py-8 text-center text-slate-500">No alerts match your filters.</td>
                     </tr>
                   ) : filteredAlerts.map((a) => (
-                    <tr key={a.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50 align-top">
+                    <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50 align-top">
                       <td className="px-3 py-3 whitespace-nowrap">
-                        <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{a.patientName}</p>
+                        <p className="font-medium text-slate-900 dark:text-slate-100">{a.patientName}</p>
                       </td>
                       <td className="px-3 py-3 whitespace-nowrap text-xs">
                         <p className="font-medium text-slate-800 dark:text-slate-200">{a.modelName}</p>
@@ -336,7 +336,7 @@ export function AiPlatformPage() {
                       </td>
                       <td className="px-3 py-3 whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold tabular-nums text-[#232A3F] dark:text-[#EEF0F6]">{a.riskScore}%</span>
+                          <span className="font-bold tabular-nums text-slate-900 dark:text-slate-100">{a.riskScore}%</span>
                           <Badge tone={SEV_TONE[a.severity] ?? 'blue'}>{a.severity}</Badge>
                         </div>
                       </td>

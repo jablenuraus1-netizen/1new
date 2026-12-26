@@ -132,8 +132,8 @@ export function NotificationsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Notifications &amp; Alert Center</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Notifications &amp; Alert Center</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Unified clinical, billing, HR, approval, and system alerts with channel routing policies and hospital announcements.
           </p>
         </div>
@@ -218,7 +218,7 @@ export function NotificationsPage() {
 
       {/* Category Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F6F3EC] dark:bg-[#141824]">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-50 dark:bg-[#0F172A]">
           {CATEGORIES.map((cat) => {
             const count = cat === 'All'
               ? notifications.filter((n) => !n.isRead).length
@@ -230,7 +230,7 @@ export function NotificationsPage() {
                 type="button"
                 onClick={() => setCategory(cat)}
                 className={`px-2.5 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
-                  active ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                  active ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
                 <span>{t(cat)}</span>
@@ -273,20 +273,20 @@ export function NotificationsPage() {
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
           {/* Unified Alert Feed */}
           <Card className="xl:col-span-2 overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8 flex items-center justify-between">
-              <h2 className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6]">
+            <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <h2 className="font-semibold text-sm text-slate-900 dark:text-slate-100">
                 {isBn ? `সতর্কতা তালিকা (${tn(filtered.length)})` : `Alert Feed (${filtered.length})`}
               </h2>
               <span className="text-xs text-slate-500 tabular-nums">{t(`${unreadInTab} unread`)}</span>
             </div>
-            <div className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8 max-h-[600px] overflow-y-auto">
+            <div className="divide-y divide-slate-200 dark:divide-slate-800 max-h-[600px] overflow-y-auto hms-scroll overscroll-contain">
               {filtered.length === 0 ? (
                 <p className="p-8 text-center text-sm text-slate-500">No notifications match the selected tab or search.</p>
               ) : filtered.map((n) => (
                 <div
                   key={n.id}
                   className={`p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3 transition ${
-                    n.isRead ? 'bg-[#FFFFFF] dark:bg-[#1D2334] opacity-85' : 'bg-indigo-50/40 dark:bg-indigo-950/20'
+                    n.isRead ? 'bg-white dark:bg-[#111827] opacity-85' : 'bg-indigo-50/40 dark:bg-indigo-950/20'
                   }`}
                 >
                   <div className="space-y-1.5 min-w-0">
@@ -296,7 +296,7 @@ export function NotificationsPage() {
                       <span className="text-[11px] font-mono text-slate-400">{n.refCode}</span>
                       {!n.isRead && <span className="text-[10px] font-semibold uppercase tracking-wide text-indigo-600">Unread</span>}
                     </div>
-                    <p className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6]">{n.title}</p>
+                    <p className="font-semibold text-sm text-slate-900 dark:text-slate-100">{n.title}</p>
                     <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{n.body}</p>
                     <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 tabular-nums pt-0.5">
                       <span>Module: <span className="font-medium text-slate-700 dark:text-slate-300">{n.moduleLabel}</span></span>
@@ -331,18 +331,18 @@ export function NotificationsPage() {
           <div className="space-y-4">
             <Card className="p-4 space-y-3">
               <div>
-                <h2 className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6]">Channel Routing Rules</h2>
+                <h2 className="font-semibold text-sm text-slate-900 dark:text-slate-100">Channel Routing Rules</h2>
                 <p className="text-xs text-slate-500">Alert severities that trigger each delivery channel.</p>
               </div>
               <div className="space-y-3">
                 {routingRules.map((rule) => {
                   const Icon = channelIcon(rule.channel);
                   return (
-                    <div key={rule.channel} className="rounded-2xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 space-y-2">
+                    <div key={rule.channel} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
                       <div className="flex items-start gap-2">
                         <Icon className="h-4 w-4 text-indigo-600 mt-0.5 shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-semibold text-xs text-[#232A3F] dark:text-[#EEF0F6]">{rule.channel}</p>
+                          <p className="font-semibold text-xs text-slate-900 dark:text-slate-100">{rule.channel}</p>
                           <p className="text-[11px] text-slate-500">{rule.description}</p>
                         </div>
                       </div>
@@ -374,13 +374,13 @@ export function NotificationsPage() {
 
             <Card className="p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6]">{t(`Announcements (${announcements.length})`)}</h2>
+                <h2 className="font-semibold text-sm text-slate-900 dark:text-slate-100">{t(`Announcements (${announcements.length})`)}</h2>
               </div>
               <div className="space-y-2.5">
                 {announcements.map((a) => (
-                  <div key={a.id} className="rounded-2xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-slate-50/70 dark:bg-slate-800/40 p-3 space-y-1">
+                  <div key={a.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3 space-y-1">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="font-semibold text-xs text-[#232A3F] dark:text-[#EEF0F6]">{a.title}</p>
+                      <p className="font-semibold text-xs text-slate-900 dark:text-slate-100">{a.title}</p>
                       <Badge tone="blue">{a.audienceLabel ?? a.audience}</Badge>
                     </div>
                     <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">{a.body}</p>
@@ -417,7 +417,7 @@ export function NotificationsPage() {
                 rows={3}
                 value={form.body}
                 onChange={(e) => setForm({ ...form, body: e.target.value })}
-                className="w-full rounded-lg border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">

@@ -97,7 +97,7 @@ export function TransportPage() {
       subtitle: h.address,
       badge: fmtEnum(h.category),
       position: h.position,
-      pinColor: h.category === 'CAMPUS' ? '#0D9488' : '#232A3F',
+      pinColor: h.category === 'CAMPUS' ? '#0D9488' : '#0F172A',
       pinBorder: '#0F172A',
     }));
     const cloudMarkers: MapMarkerItem[] = savedLocations.map((loc) => ({
@@ -177,8 +177,8 @@ export function TransportPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Transport &amp; Fleet</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Transport &amp; Fleet</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Non-ambulance hospital fleet: supply vans, staff shuttles, mobile clinics, trip logs, and service alerts.
           </p>
         </div>
@@ -267,14 +267,14 @@ export function TransportPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
           {([['fleet', `Fleet (${vehicles.length})`], ['trips', `Trip Logs (${trips.length})`], ['fuel', `Fuel & Maint. (${fuelLogs.length})`], ['map', 'Campus & Route Map']] as const).map(([k, label]) => (
             <button
               key={k}
               type="button"
               onClick={() => setTab(k)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-                tab === k ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                tab === k ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
               }`}
             >
               {label}
@@ -303,8 +303,8 @@ export function TransportPage() {
       ) : tab === 'fleet' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-3 font-medium">Vehicle</th>
                   <th className="text-left px-3.5 py-3 font-medium">Driver &amp; Route</th>
@@ -314,11 +314,11 @@ export function TransportPage() {
                   <th className="text-right px-3.5 py-3 font-medium">Update</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredVehicles.map((v) => (
-                  <tr key={v.id} className="hover:bg-[#F6F3EC]/60 dark:hover:bg-[#252D42]/60">
+                  <tr key={v.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-3 whitespace-nowrap">
-                      <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] font-mono text-xs">{v.plateNumber}</p>
+                      <p className="font-semibold text-slate-900 dark:text-slate-100 font-mono text-xs">{v.plateNumber}</p>
                       <p className="text-xs text-slate-500">{v.type} · {v.capacity}</p>
                     </td>
                     <td className="px-3.5 py-3 text-xs">
@@ -327,7 +327,7 @@ export function TransportPage() {
                     </td>
                     <td className="px-3.5 py-3 whitespace-nowrap text-xs tabular-nums">
                       <div className="flex items-center gap-2">
-                        <div className="w-16 h-2 rounded-full bg-[#F6F3EC] dark:bg-[#141824] overflow-hidden">
+                        <div className="w-16 h-2 rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
                           <div className={`h-full rounded-full ${v.fuelLevelPct < 40 ? 'bg-amber-500' : 'bg-emerald-500'}`} style={{ width: `${v.fuelLevelPct}%` }} />
                         </div>
                         <span>{v.fuelLevelPct}%</span>
@@ -360,8 +360,8 @@ export function TransportPage() {
       ) : tab === 'trips' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-3 font-medium">Vehicle &amp; Driver</th>
                   <th className="text-left px-3.5 py-3 font-medium">Purpose &amp; Route</th>
@@ -371,15 +371,15 @@ export function TransportPage() {
                   <th className="text-right px-3.5 py-3 font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {trips.map((t) => (
-                  <tr key={t.id} className="hover:bg-[#F6F3EC]/60 dark:hover:bg-[#252D42]/60">
+                  <tr key={t.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-3 whitespace-nowrap text-xs">
-                      <p className="font-mono font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{t.plateNumber}</p>
+                      <p className="font-mono font-semibold text-slate-900 dark:text-slate-100">{t.plateNumber}</p>
                       <p className="text-slate-500">{t.driverName} · {t.vehicleType}</p>
                     </td>
                     <td className="px-3.5 py-3 text-xs">
-                      <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{t.purpose}</p>
+                      <p className="font-medium text-slate-900 dark:text-slate-100">{t.purpose}</p>
                       <p className="text-slate-500">{t.origin} → {t.destination}</p>
                     </td>
                     <td className="px-3.5 py-3 whitespace-nowrap text-xs tabular-nums text-slate-600 dark:text-slate-400">{fmtDateTime(t.departureAt)}</td>
@@ -403,8 +403,8 @@ export function TransportPage() {
       ) : tab === 'fuel' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-3 font-medium">Vehicle</th>
                   <th className="text-left px-3.5 py-3 font-medium">Type</th>
@@ -414,9 +414,9 @@ export function TransportPage() {
                   <th className="text-left px-3.5 py-3 font-medium">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {fuelLogs.map((l) => (
-                  <tr key={l.id} className="hover:bg-[#F6F3EC]/60 dark:hover:bg-[#252D42]/60">
+                  <tr key={l.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-3 font-mono text-xs font-semibold whitespace-nowrap">{l.plateNumber}</td>
                     <td className="px-3.5 py-3 whitespace-nowrap">
                       <Badge tone={l.entryType === 'FUEL' ? 'blue' : 'amber'}>{fmtEnum(l.entryType)}</Badge>
@@ -435,7 +435,7 @@ export function TransportPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <Card className="lg:col-span-5 p-5 space-y-4">
             <div>
-              <h2 className="font-semibold text-base text-[#232A3F] dark:text-[#EEF0F6] flex items-center gap-2">
+              <h2 className="font-semibold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
                 <Route className="h-4 w-4 text-teal-600" /> Non-Emergency Fleet Route Planner
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -485,7 +485,7 @@ export function TransportPage() {
                       });
                       setWaypointName(hub.name);
                     }}
-                    className="rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 px-2.5 py-1 text-[11px] font-medium hover:bg-[#F6F3EC] dark:hover:bg-[#252D42] transition"
+                    className="rounded-full border border-slate-200 dark:border-slate-800 px-2.5 py-1 text-[11px] font-medium hover:bg-slate-100/80 dark:hover:bg-slate-800 transition"
                   >
                     {hub.name}
                   </button>
@@ -528,7 +528,7 @@ export function TransportPage() {
               )}
 
               {routeSummary && (
-                <div className="grid grid-cols-2 gap-2.5 rounded-2xl bg-[#CDEFE8]/60 dark:bg-[#7FD1C3]/15 p-3.5 text-xs">
+                <div className="grid grid-cols-2 gap-2.5 rounded-2xl bg-teal-50/80 dark:bg-teal-950/45 p-3.5 text-xs">
                   <div>
                     <p className="text-[11px] opacity-70">Estimated Distance</p>
                     <p className="text-base font-bold tabular-nums">{routeSummary.distanceKm} km</p>
@@ -542,7 +542,7 @@ export function TransportPage() {
             </div>
 
             {/* Firestore Cloud-Synced Logistics Waypoints */}
-            <div className="border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 pt-4 space-y-3">
+            <div className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">
                   <Cloud className="h-3.5 w-3.5 text-teal-600" /> Cloud-Synced Waypoints
@@ -561,7 +561,7 @@ export function TransportPage() {
               </div>
 
               {firebaseUser && selectedPlace && (
-                <div className="rounded-xl bg-[#F6F3EC] dark:bg-[#141824] p-3 space-y-2 text-xs">
+                <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3 space-y-2 text-xs">
                   <p className="font-semibold">Save Selected Destination to Firestore</p>
                   <div className="grid grid-cols-2 gap-2">
                     <Input
@@ -624,7 +624,7 @@ export function TransportPage() {
                     {savedLocations.map((loc) => (
                       <div
                         key={loc.id}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 px-3 py-2 text-xs"
+                        className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2 text-xs"
                       >
                         <button
                           type="button"

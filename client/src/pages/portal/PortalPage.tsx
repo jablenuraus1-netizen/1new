@@ -98,7 +98,7 @@ export function PortalPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card className="p-4 space-y-2">
-          <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+          <h2 className="font-semibold text-slate-900 dark:text-slate-100">
             {t('Appointments')} ({fmtNumber(patient.appointments?.length ?? 0)})
           </h2>
           {(patient.appointments ?? []).map((a: any) => (
@@ -110,7 +110,7 @@ export function PortalPage() {
         </Card>
 
         <Card className="p-4 space-y-2">
-          <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+          <h2 className="font-semibold text-slate-900 dark:text-slate-100">
             {t('Prescriptions')} ({fmtNumber(patient.prescriptions?.length ?? 0)})
           </h2>
           {(patient.prescriptions ?? []).map((rx: any) => (
@@ -122,7 +122,7 @@ export function PortalPage() {
         </Card>
 
         <Card className="p-4 space-y-2">
-          <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+          <h2 className="font-semibold text-slate-900 dark:text-slate-100">
             {t('Lab Orders')} ({fmtNumber(patient.labOrders?.length ?? 0)})
           </h2>
           {(patient.labOrders ?? []).map((l: any) => (
@@ -134,7 +134,7 @@ export function PortalPage() {
         </Card>
 
         <Card className="p-4 space-y-2">
-          <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+          <h2 className="font-semibold text-slate-900 dark:text-slate-100">
             {t('Invoices')} ({fmtNumber(patient.invoices?.length ?? 0)})
           </h2>
           {(patient.invoices ?? []).map((inv: any) => (

@@ -237,8 +237,8 @@ export function DoctorsPage() {
           <div className="flex items-center gap-2.5 min-w-0">
             <Avatar src={d.avatarUrl} name={fmtDoctorName(d)} size="sm" />
             <div className="min-w-0">
-              <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">{fmtDoctorName(d)}</p>
-              <p className="text-[11px] font-mono text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+              <p className="font-semibold text-slate-900 dark:text-slate-100 truncate">{fmtDoctorName(d)}</p>
+              <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 {d.licenseNumber ? `Lic: ${d.licenseNumber}` : 'License pending'}
               </p>
             </div>
@@ -265,7 +265,7 @@ export function DoctorsPage() {
                   {qualifications.slice(0, 2).map((q: string) => (
                     <span
                       key={q}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] px-2 py-0.5 text-[10px]"
+                      className="inline-flex items-center gap-1 rounded-full bg-slate-50 dark:bg-[#0F172A] px-2 py-0.5 text-[10px]"
                     >
                       <Award className="h-2.5 w-2.5 text-teal-600" />
                       {q}
@@ -399,8 +399,8 @@ export function DoctorsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Doctors Management</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Doctors Management</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Manage clinical physicians, specialties, licenses, qualifications, shift availability, and consultation fees.
           </p>
         </div>
@@ -468,12 +468,12 @@ export function DoctorsPage() {
         itemLabel={onlyDoctors ? ['doctor', 'doctors'] : ['staff member', 'staff members']}
         exportFilename="evercare-doctors"
         headerActions={
-          <label className="inline-flex items-center gap-2 rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC] dark:bg-[#141824] px-3.5 py-2 text-xs font-medium cursor-pointer select-none whitespace-nowrap">
+          <label className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A] px-3.5 py-2 text-xs font-medium cursor-pointer select-none whitespace-nowrap">
             <input
               type="checkbox"
               checked={onlyDoctors}
               onChange={(e) => setOnlyDoctors(e.target.checked)}
-              className="rounded accent-[#232A3F] dark:accent-[#7FD1C3]"
+              className="rounded accent-teal-600 dark:accent-teal-500"
             />
             <span>Clinical doctors only</span>
           </label>
@@ -497,17 +497,17 @@ export function DoctorsPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="rounded-[14px] bg-[#CDEFE8]/65 text-[#232A3F] p-3">
+                <div className="rounded-xl bg-teal-50/ text-slate-900 p-3">
                   <p className="uppercase opacity-70 font-semibold text-[10px]">Consultation Fee</p>
                   <p className="text-lg font-bold font-mono mt-0.5">{fmtCurrency(Number(d.consultationFee ?? 0), 0)}</p>
                 </div>
-                <div className="rounded-[14px] bg-[#FBEBB5]/75 text-[#232A3F] p-3">
+                <div className="rounded-xl bg-amber-50/ text-slate-900 p-3">
                   <p className="uppercase opacity-70 font-semibold text-[10px]">Follow-Up Fee</p>
                   <p className="text-lg font-bold font-mono mt-0.5">{fmtCurrency(Number(d.followUpFee ?? 0), 0)}</p>
                 </div>
               </div>
 
-              <div className="rounded-[16px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-4 space-y-2.5 text-xs">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5 text-xs">
                 <div className="flex justify-between gap-2">
                   <span className="opacity-60">Department</span>
                   <span className="font-semibold">{d.department?.name ?? '—'}</span>
@@ -539,7 +539,7 @@ export function DoctorsPage() {
                     {qualifications.map((q: string) => (
                       <span
                         key={q}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] px-3 py-1 text-xs"
+                        className="inline-flex items-center gap-1 rounded-full bg-slate-50 dark:bg-[#0F172A] px-3 py-1 text-xs"
                       >
                         <Award className="h-3.5 w-3.5 text-teal-600" />
                         {q}
@@ -549,7 +549,7 @@ export function DoctorsPage() {
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <Button
                   type="button"
                   onClick={() => {
@@ -725,7 +725,7 @@ export function DoctorsPage() {
       {removeTarget && (
         <QuickModal title="Deactivate Doctor" onClose={() => setRemoveTarget(null)}>
           <div className="space-y-4">
-            <p className="text-sm text-[#232A3F]/75 dark:text-[#EEF0F6]/75">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
               Deactivate <strong>{fmtDoctorName(removeTarget)}</strong> ({removeTarget.employeeCode}) from active
               clinical scheduling?
             </p>

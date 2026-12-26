@@ -58,10 +58,10 @@ export function SidebarRail() {
   } | null>(null);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
   const activeItemRef = useRef<HTMLButtonElement | null>(null);
   const collapsedBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  // Responsive breakpoint sync: 1280px+ full rail, 768-1279px compact rail stays (unless user manually toggled)
   useEffect(() => {
     if (manualOverride) return;
     const onResize = () => {
@@ -75,9 +75,7 @@ export function SidebarRail() {
 
   const visibleItemsByGroup = useMemo(() => {
     const map = new Map<NavGroupId, NavItem[]>();
-    for (const group of NAV_GROUPS) {
-      map.set(group.id, []);
-    }
+    for (const group of NAV_GROUPS) map.set(group.id, []);
     for (const item of NAV_ITEMS) {
       if (item.roles && !hasRole(...item.roles)) continue;
       map.get(item.groupId)?.push(item);
@@ -87,9 +85,7 @@ export function SidebarRail() {
         const aPin = pinned.includes(a.to) ? 1 : 0;
         const bPin = pinned.includes(b.to) ? 1 : 0;
         if (aPin !== bPin) return bPin - aPin;
-        const aImp = a.important ? 1 : 0;
-        const bImp = b.important ? 1 : 0;
-        return bImp - aImp;
+        return (b.important ? 1 : 0) - (a.important ? 1 : 0);
       });
       map.set(gId, sorted);
     }
@@ -113,18 +109,25 @@ export function SidebarRail() {
 
   const activeGroupId: NavGroupId = activeItem?.groupId ?? visibleGroups[0]?.id ?? 'overview';
 
-  // Auto-expand the group containing the active route & scroll active item into view
   useEffect(() => {
     setExpandedGroupId(activeGroupId);
     setGroupFilter('');
     setCollapsedFlyoutGroup(null);
     const t = window.setTimeout(() => {
-      activeItemRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      const nav = navRef.current;
+      const item = activeItemRef.current;
+      if (!nav || !item) return;
+      const navRect = nav.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
+      if (itemRect.top < navRect.top) {
+        nav.scrollTo({ top: nav.scrollTop + (itemRect.top - navRect.top) - 12, behavior: 'smooth' });
+      } else if (itemRect.bottom > navRect.bottom) {
+        nav.scrollTo({ top: nav.scrollTop + (itemRect.bottom - navRect.bottom) + 12, behavior: 'smooth' });
+      }
     }, 60);
     return () => window.clearTimeout(t);
-  }, [activeGroupId, location.pathname, location.search]);
+  }, [activeGroupId, location.pathname]);
 
-  // Close collapsed flyout on outside click / Esc
   useEffect(() => {
     if (!collapsedFlyoutGroup) return;
     const onDown = (e: MouseEvent) => {
@@ -133,9 +136,7 @@ export function SidebarRail() {
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setCollapsedFlyoutGroup(null);
-      }
+      if (e.key === 'Escape') setCollapsedFlyoutGroup(null);
     };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
@@ -177,8 +178,8 @@ export function SidebarRail() {
 
   const handleLogout = () => {
     logout();
-    toast.success('Workspace session reset to Super Admin');
-    navigate('/');
+    toast.success('Signed out');
+    navigate('/login');
   };
 
   const showCollapsedTooltip = (groupId: NavGroupId, label: string) => {
@@ -189,7 +190,7 @@ export function SidebarRail() {
       id: groupId,
       label,
       top: rect.top + rect.height / 2,
-      left: rect.right + 12,
+      left: rect.right + 10,
     });
   };
 
@@ -206,8 +207,7 @@ export function SidebarRail() {
   };
 
   const groupItemsWithSubgroups = (items: NavItem[]) => {
-    const hasSub = items.some((i) => Boolean(i.subGroup));
-    if (!hasSub) return null;
+    if (!items.some((i) => Boolean(i.subGroup))) return null;
     const map = new Map<string, NavItem[]>();
     for (const item of items) {
       const key = item.subGroup || 'Modules';
@@ -226,113 +226,120 @@ export function SidebarRail() {
     : [];
 
   return (
-    <div ref={containerRef} className="hidden md:flex py-3 pl-3 shrink-0 z-40 relative">
-      {/* Floating Rounded Sidebar Card (80px compact on Tablet 768-1279px, 264px full rail on Desktop 1280px+) */}
+    <div ref={containerRef} className="hidden md:flex shrink-0 z-40 relative h-full min-h-0">
       <aside
         aria-label="Primary navigation"
         className={`${
-          collapsed ? 'w-[80px]' : 'w-[276px]'
-        } h-full rounded-[24px] bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] border border-[#232A3F]/8 dark:border-[#EEF0F6]/10 shadow-[0_10px_35px_rgba(35,42,63,0.07)] dark:shadow-2xl flex flex-col overflow-hidden transition-[width] duration-200 ease-out`}
+          collapsed ? 'w-[68px]' : 'w-[260px]'
+        } h-full bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 border-r border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden transition-[width] duration-200 ease-out`}
       >
-        {/* Top Brand Header + Quick Filter / Search Trigger */}
-        <div className={`pt-4 pb-3 shrink-0 ${collapsed ? 'px-3' : 'px-4'}`}>
-          <div className={`flex items-center ${collapsed ? 'flex-col gap-2.5' : 'justify-between gap-2'}`}>
-            <button
-              type="button"
-              onClick={() => navigate('/')}
-              title="Evercare HMS — Core Overview"
-              className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3] rounded-xl"
-            >
-              <span className="h-10 w-10 rounded-2xl bg-[#232A3F] dark:bg-[#7FD1C3] text-[#7FD1C3] dark:text-[#232A3F] flex items-center justify-center shadow-sm shrink-0">
-                <HeartPulse className="h-5 w-5" />
+        {/* Brand Header */}
+        <div
+          className={`h-16 border-b border-slate-200 dark:border-slate-800 flex items-center shrink-0 ${
+            collapsed ? 'justify-center px-2' : 'justify-between px-4'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            title="Evercare HMS"
+            className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-lg"
+          >
+            <span className="h-8 w-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0">
+              <HeartPulse className="h-4.5 w-4.5" />
+            </span>
+            {!collapsed && (
+              <span className="text-[17px] font-bold tracking-tight text-slate-900 dark:text-slate-100 truncate">
+                Evercare HMS
               </span>
-              {!collapsed && (
-                <span className="text-[19px] font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6] truncate">
-                  Evercare
-                </span>
-              )}
-            </button>
+            )}
+          </button>
 
+          {!collapsed && (
             <button
               type="button"
               onClick={toggleCollapsed}
-              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              className="h-8 w-8 rounded-full flex items-center justify-center text-[#232A3F]/60 dark:text-[#EEF0F6]/65 hover:text-[#232A3F] dark:hover:text-[#EEF0F6] hover:bg-[#F6F3EC] dark:hover:bg-[#141824] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3]"
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar"
+              className="h-7 w-7 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-              {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-            </button>
-          </div>
-
-          {!collapsed ? (
-            <>
-              <div className="mt-2.5 flex items-center gap-2 pl-0.5 text-xs font-medium text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
-                <span className="truncate">Hospital Command · Live Ops</span>
-              </div>
-
-              {/* Compact Quick-Filter Input for Sidebar Modules */}
-              <div className="relative mt-3">
-                <Search className="h-4 w-4 text-[#232A3F]/45 dark:text-[#EEF0F6]/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={quickFilter}
-                  onChange={(e) => setQuickFilter(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape' && quickFilter) {
-                      e.stopPropagation();
-                      setQuickFilter('');
-                    }
-                  }}
-                  placeholder="Quick-filter modules…"
-                  aria-label="Filter sidebar modules"
-                  className="w-full rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/10 dark:border-[#EEF0F6]/12 pl-9 pr-8 py-1.5 text-xs text-[#232A3F] dark:text-[#EEF0F6] placeholder:text-[#232A3F]/45 dark:placeholder:text-[#EEF0F6]/45 outline-none focus:border-[#7FD1C3] focus:ring-2 focus:ring-[#7FD1C3]/30 transition"
-                />
-                {quickFilter && (
-                  <button
-                    type="button"
-                    onClick={() => setQuickFilter('')}
-                    aria-label="Clear module filter"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full flex items-center justify-center text-[#232A3F]/50 dark:text-[#EEF0F6]/50 hover:text-[#232A3F] dark:hover:text-[#EEF0F6]"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </div>
-            </>
-          ) : (
-            <button
-              type="button"
-              onClick={() => openUniversalSearch('')}
-              aria-label="Open universal search"
-              title="Universal Search (Ctrl+K)"
-              className="mt-3 mx-auto h-11 w-11 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 flex items-center justify-center text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#7FD1C3] hover:text-[#232A3F] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3]"
-            >
-              <Search className="h-5 w-5" />
+              <ChevronLeft className="h-4 w-4" />
             </button>
           )}
         </div>
 
-        {/* Scrollable Accordion Group List */}
+        {/* Filter Input / Expand Control */}
+        <div className={`py-3 shrink-0 ${collapsed ? 'px-2 flex flex-col items-center gap-2' : 'px-3'}`}>
+          {!collapsed ? (
+            <div className="relative">
+              <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={quickFilter}
+                onChange={(e) => setQuickFilter(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape' && quickFilter) {
+                    e.stopPropagation();
+                    setQuickFilter('');
+                  }
+                }}
+                placeholder="Filter modules…"
+                aria-label="Filter sidebar modules"
+                className="w-full h-9 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 pl-8.5 pr-7 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition"
+                style={{ paddingLeft: '2rem' }}
+              />
+              {quickFilter && (
+                <button
+                  type="button"
+                  onClick={() => setQuickFilter('')}
+                  aria-label="Clear filter"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={toggleCollapsed}
+                aria-label="Expand sidebar"
+                title="Expand sidebar"
+                className="h-9 w-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => openUniversalSearch('')}
+                aria-label="Search"
+                title="Search (Ctrl+K)"
+                className="h-9 w-9 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-teal-500 hover:text-teal-600 transition-colors"
+              >
+                <Search className="h-4 w-4" />
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Scrollable Navigation Groups */}
         <nav
+          ref={navRef}
           aria-label="Hospital modules"
-          className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden hms-scroll pb-3 ${
-            collapsed ? 'px-2.5 space-y-1.5 flex flex-col items-center' : 'px-3 space-y-1'
+          className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden hms-scroll overscroll-contain pb-4 ${
+            collapsed ? 'px-2 space-y-1 flex flex-col items-center' : 'px-3 space-y-1'
           }`}
         >
           {visibleGroups.map((group) => {
             const GroupIcon = getNavIcon(group.icon);
             const rawItems = visibleItemsByGroup.get(group.id) ?? [];
-            const globalMatches = quickFilter.trim()
-              ? filterItems(rawItems, quickFilter)
-              : rawItems;
-            if (!collapsed && quickFilter.trim() && globalMatches.length === 0) {
-              return null;
-            }
+            const globalMatches = quickFilter.trim() ? filterItems(rawItems, quickFilter) : rawItems;
+            if (!collapsed && quickFilter.trim() && globalMatches.length === 0) return null;
+
             const isActiveGroup = activeGroupId === group.id;
             const isExpanded = !collapsed && (Boolean(quickFilter.trim()) || expandedGroupId === group.id);
-            const isPillHighlighted =
-              isExpanded || (collapsed && (collapsedFlyoutGroup === group.id || isActiveGroup));
+            const isCollapsedActive = collapsed && (collapsedFlyoutGroup === group.id || isActiveGroup);
             const filteredItems = isExpanded
               ? quickFilter.trim()
                 ? globalMatches
@@ -355,312 +362,288 @@ export function SidebarRail() {
                   onBlur={() => setHoveredCollapsedGroup((c) => (c?.id === group.id ? null : c))}
                   aria-label={group.label}
                   aria-expanded={collapsedFlyoutGroup === group.id}
-                  className={`relative h-11 w-11 rounded-full flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3] ${
-                    isPillHighlighted
-                      ? 'bg-[#232A3F] text-[#FFFFFF] dark:bg-[#7FD1C3] dark:text-[#232A3F] shadow-sm'
-                      : 'text-[#232A3F]/75 dark:text-[#EEF0F6]/75 hover:bg-[#F6F3EC] dark:hover:bg-[#141824]'
+                  className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+                    isCollapsedActive
+                      ? 'bg-teal-600 text-white'
+                      : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100'
                   }`}
                 >
-                  <GroupIcon className="h-5 w-5" />
-                  {group.id === 'overview' && (
-                    <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-[#FFFFFF] dark:ring-[#1D2334]" />
-                  )}
+                  <GroupIcon className="h-[18px] w-[18px]" />
                 </button>
               );
             }
 
             return (
               <div key={group.id} className="w-full">
-                {/* Group Accordion Header */}
                 <button
                   type="button"
                   onClick={() => handleGroupClick(group.id)}
                   aria-expanded={isExpanded}
                   title={group.description}
-                  className={`w-full flex items-center justify-between gap-2 rounded-2xl px-3 py-2 text-left transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3] ${
+                  className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                     isExpanded
-                      ? 'bg-slate-100/90 dark:bg-[#141824]/90 text-[#232A3F] dark:text-[#EEF0F6] border border-slate-200/90 dark:border-slate-800 font-semibold shadow-xs'
+                      ? 'bg-slate-100/90 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 font-semibold'
                       : isActiveGroup
-                        ? 'bg-[#F6F3EC] dark:bg-[#141824] text-[#232A3F] dark:text-[#EEF0F6]'
-                        : 'text-[#232A3F]/80 dark:text-[#EEF0F6]/80 hover:bg-[#F6F3EC]/80 dark:hover:bg-[#141824]/60'
+                        ? 'text-teal-700 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/30 font-semibold'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 font-medium'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
-                    <span
-                      className={`h-7 w-7 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                    <GroupIcon
+                      className={`h-4 w-4 shrink-0 ${
                         isExpanded || isActiveGroup
-                          ? 'bg-[#7FD1C3] text-[#232A3F]'
-                          : 'bg-[#F6F3EC] dark:bg-[#141824] text-[#232A3F]/70 dark:text-[#EEF0F6]/70'
+                          ? 'text-teal-600 dark:text-teal-400'
+                          : 'text-slate-400 dark:text-slate-500'
                       }`}
-                    >
-                      <GroupIcon className="h-4 w-4" />
-                    </span>
-                    <span className="text-[13px] font-semibold truncate">{group.label}</span>
+                    />
+                    <span className="text-[13px] truncate">{group.label}</span>
                   </span>
 
                   <span className="flex items-center gap-1.5 shrink-0">
-                    <span
-                      className={`min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold tabular-nums flex items-center justify-center ${
-                        isExpanded
-                          ? 'bg-[#7FD1C3]/30 text-[#232A3F] dark:text-[#7FD1C3]'
-                          : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
-                      }`}
-                    >
+                    <span className="text-[11px] font-medium tabular-nums text-slate-400 dark:text-slate-500">
                       {rawItems.length}
                     </span>
                     {isExpanded ? (
-                      <ChevronUp className="h-4 w-4 opacity-70" />
+                      <ChevronUp className="h-3.5 w-3.5 text-slate-400" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 opacity-50" />
+                      <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
                     )}
                   </span>
                 </button>
 
-                {/* Nested Modern Sub-items List */}
                 {isExpanded && (
-                  <div className="mt-1 mb-2 ml-2 pl-2 space-y-1 border-l-2 border-[#7FD1C3]/35 dark:border-[#7FD1C3]/25">
+                  <div className="mt-1 mb-2 ml-3 pl-2.5 space-y-0.5 border-l border-slate-200 dark:border-slate-800">
                     {rawItems.length > 8 && (
-                      <div className="mb-2 pr-1">
+                      <div className="mb-1.5 pr-1">
                         <div className="relative">
-                          <Search className="h-3.5 w-3.5 text-[#232A3F]/45 dark:text-[#EEF0F6]/45 absolute left-2.5 top-2" />
+                          <Search className="h-3 w-3 text-slate-400 absolute left-2.5 top-2" />
                           <input
                             type="text"
                             value={groupFilter}
                             onChange={(e) => setGroupFilter(e.target.value)}
-                            placeholder={`Filter ${group.label.split(' ')[0]}...`}
-                            className="w-full rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/10 dark:border-[#EEF0F6]/12 pl-8 pr-3 py-1 text-xs text-[#232A3F] dark:text-[#EEF0F6] placeholder:text-[#232A3F]/45 dark:placeholder:text-[#EEF0F6]/45 outline-none focus:border-[#7FD1C3]"
+                            placeholder={`Filter ${group.label.split(' ')[0]}…`}
+                            className="w-full h-7 rounded-md bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 pl-7 pr-2.5 text-[11px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:border-teal-500"
                           />
                         </div>
                       </div>
                     )}
 
-                    <div className="space-y-1">
-                      {filteredItems.length === 0 ? (
-                        <p className="py-2 text-xs text-[#232A3F]/50 dark:text-[#EEF0F6]/50">
-                          No matching modules.
-                        </p>
-                      ) : subGrouped ? (
-                        subGrouped.map(([subTitle, subItems]) => (
-                          <div key={subTitle} className="pt-2 first:pt-0.5 space-y-1">
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#232A3F]/45 dark:text-[#EEF0F6]/45 pb-0.5 pl-1">
-                              {subTitle}
-                            </p>
-                            {subItems.map((item) => {
-                              const isCurrent = isNavItemActive(item.to, location.pathname, location.search);
-                              const isPin = pinned.includes(item.to);
-                              const ItemIcon = getNavIcon(item.icon);
-                              return (
-                                <div
-                                  key={item.to}
-                                  className={`group relative flex items-center justify-between rounded-xl transition-all duration-150 ${
-                                    isCurrent
-                                      ? 'bg-[#7FD1C3] text-[#232A3F] shadow-xs'
-                                      : 'text-[#232A3F]/85 dark:text-[#EEF0F6]/85 hover:bg-[#F6F3EC] dark:hover:bg-[#141824] hover:text-[#232A3F] dark:hover:text-[#EEF0F6]'
-                                  }`}
-                                >
-                                  <button
-                                    ref={isCurrent ? activeItemRef : undefined}
-                                    type="button"
-                                    onClick={() => selectRoute(item.to)}
-                                    title={item.description}
-                                    className="flex-1 min-w-0 flex items-center gap-2.5 py-2 pl-2 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3] rounded-xl"
-                                  >
-                                    <span
-                                      className={`h-6 w-6 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                                        isCurrent
-                                          ? 'bg-[#232A3F] text-[#7FD1C3]'
-                                          : 'bg-[#232A3F]/6 dark:bg-[#EEF0F6]/10 text-[#232A3F]/70 dark:text-[#EEF0F6]/70 group-hover:text-[#232A3F] dark:group-hover:text-[#EEF0F6]'
-                                      }`}
-                                    >
-                                      <ItemIcon className="h-3.5 w-3.5" />
-                                    </span>
-                                    <span className={`text-[13px] truncate ${isCurrent ? 'font-bold' : 'font-medium'}`}>
-                                      {item.label}
-                                    </span>
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      togglePin(item.to);
-                                    }}
-                                    title={isPin ? 'Unpin favorite' : 'Pin favorite'}
-                                    aria-label={isPin ? `Unpin ${item.label}` : `Pin ${item.label}`}
-                                    className={`h-6 w-6 mr-1.5 rounded-lg flex items-center justify-center shrink-0 transition-opacity ${
-                                      isPin
-                                        ? 'opacity-100 text-amber-500'
-                                        : 'opacity-0 group-hover:opacity-100 text-[#232A3F]/35 dark:text-[#EEF0F6]/35 hover:text-[#232A3F] dark:hover:text-[#EEF0F6]'
-                                    }`}
-                                  >
-                                    <Star className={`h-3.5 w-3.5 ${isPin ? 'fill-current' : ''}`} />
-                                  </button>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        ))
-                      ) : (
-                        filteredItems.map((item) => {
-                          const isCurrent = isNavItemActive(item.to, location.pathname, location.search);
-                          const isPin = pinned.includes(item.to);
-                          const ItemIcon = getNavIcon(item.icon);
-                          return (
-                            <div
-                              key={item.to}
-                              className={`group relative flex items-center justify-between rounded-xl transition-all duration-150 ${
-                                isCurrent
-                                  ? 'bg-[#7FD1C3] text-[#232A3F] shadow-xs'
-                                  : 'text-[#232A3F]/85 dark:text-[#EEF0F6]/85 hover:bg-[#F6F3EC] dark:hover:bg-[#141824] hover:text-[#232A3F] dark:hover:text-[#EEF0F6]'
-                              }`}
-                            >
-                              <button
-                                ref={isCurrent ? activeItemRef : undefined}
-                                type="button"
-                                onClick={() => selectRoute(item.to)}
-                                title={item.description}
-                                className="flex-1 min-w-0 flex items-center gap-2.5 py-2 pl-2 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3] rounded-xl"
-                              >
-                                <span
-                                  className={`h-6 w-6 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                                    isCurrent
-                                      ? 'bg-[#232A3F] text-[#7FD1C3]'
-                                      : 'bg-[#232A3F]/6 dark:bg-[#EEF0F6]/10 text-[#232A3F]/70 dark:text-[#EEF0F6]/70 group-hover:text-[#232A3F] dark:group-hover:text-[#EEF0F6]'
-                                  }`}
-                                >
-                                  <ItemIcon className="h-3.5 w-3.5" />
-                                </span>
-                                <span className={`text-[13px] truncate ${isCurrent ? 'font-bold' : 'font-medium'}`}>
-                                  {item.label}
-                                </span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  togglePin(item.to);
-                                }}
-                                title={isPin ? 'Unpin favorite' : 'Pin favorite'}
-                                aria-label={isPin ? `Unpin ${item.label}` : `Pin ${item.label}`}
-                                className={`h-6 w-6 mr-1.5 rounded-lg flex items-center justify-center shrink-0 transition-opacity ${
-                                  isPin
-                                    ? 'opacity-100 text-amber-500'
-                                    : 'opacity-0 group-hover:opacity-100 text-[#232A3F]/35 dark:text-[#EEF0F6]/35 hover:text-[#232A3F] dark:hover:text-[#EEF0F6]'
+                    {filteredItems.length === 0 ? (
+                      <p className="py-1.5 px-2 text-xs text-slate-400">No matching modules.</p>
+                    ) : subGrouped ? (
+                      subGrouped.map(([subTitle, subItems]) => (
+                        <div key={subTitle} className="pt-2 first:pt-0.5 space-y-0.5">
+                          <p className="text-[11px] font-medium text-slate-400 dark:text-slate-500 px-2 pb-0.5">
+                            {subTitle}
+                          </p>
+                          {subItems.map((item) => {
+                            const isCurrent = isNavItemActive(item.to, location.pathname, location.search);
+                            const isPin = pinned.includes(item.to);
+                            const ItemIcon = getNavIcon(item.icon);
+                            return (
+                              <div
+                                key={item.to}
+                                className={`group flex items-center justify-between rounded-lg transition-colors ${
+                                  isCurrent
+                                    ? 'bg-teal-600 text-white'
+                                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-100'
                                 }`}
                               >
-                                <Star className={`h-3.5 w-3.5 ${isPin ? 'fill-current' : ''}`} />
-                              </button>
-                            </div>
-                          );
-                        })
-                      )}
-                    </div>
+                                <button
+                                  ref={isCurrent ? activeItemRef : undefined}
+                                  type="button"
+                                  onClick={() => selectRoute(item.to)}
+                                  title={item.description}
+                                  className="flex-1 min-w-0 flex items-center gap-2 py-1.5 pl-2 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-lg"
+                                >
+                                  <ItemIcon className={`h-3.5 w-3.5 shrink-0 ${isCurrent ? 'text-white' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'}`} />
+                                  <span className={`text-[13px] truncate ${isCurrent ? 'font-semibold' : 'font-medium'}`}>
+                                    {item.label}
+                                  </span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    togglePin(item.to);
+                                  }}
+                                  title={isPin ? 'Unpin' : 'Pin'}
+                                  aria-label={isPin ? `Unpin ${item.label}` : `Pin ${item.label}`}
+                                  className={`h-6 w-6 mr-1 rounded flex items-center justify-center shrink-0 transition-opacity ${
+                                    isPin
+                                      ? isCurrent
+                                        ? 'opacity-100 text-amber-200'
+                                        : 'opacity-100 text-amber-500'
+                                      : isCurrent
+                                        ? 'opacity-0 group-hover:opacity-100 text-white/75 hover:text-white'
+                                        : 'opacity-0 group-hover:opacity-100 text-slate-300 hover:text-slate-600 dark:text-slate-600 dark:hover:text-slate-300'
+                                  }`}
+                                >
+                                  <Star className={`h-3 w-3 ${isPin ? 'fill-current' : ''}`} />
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ))
+                    ) : (
+                      filteredItems.map((item) => {
+                        const isCurrent = isNavItemActive(item.to, location.pathname, location.search);
+                        const isPin = pinned.includes(item.to);
+                        const ItemIcon = getNavIcon(item.icon);
+                        return (
+                          <div
+                            key={item.to}
+                            className={`group flex items-center justify-between rounded-lg transition-colors ${
+                              isCurrent
+                                ? 'bg-teal-600 text-white'
+                                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-100'
+                            }`}
+                          >
+                            <button
+                              ref={isCurrent ? activeItemRef : undefined}
+                              type="button"
+                              onClick={() => selectRoute(item.to)}
+                              title={item.description}
+                              className="flex-1 min-w-0 flex items-center gap-2 py-1.5 pl-2 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-lg"
+                            >
+                              <ItemIcon className={`h-3.5 w-3.5 shrink-0 ${isCurrent ? 'text-white' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'}`} />
+                              <span className={`text-[13px] truncate ${isCurrent ? 'font-semibold' : 'font-medium'}`}>
+                                {item.label}
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                togglePin(item.to);
+                              }}
+                              title={isPin ? 'Unpin' : 'Pin'}
+                              aria-label={isPin ? `Unpin ${item.label}` : `Pin ${item.label}`}
+                              className={`h-6 w-6 mr-1 rounded flex items-center justify-center shrink-0 transition-opacity ${
+                                isPin
+                                  ? isCurrent
+                                    ? 'opacity-100 text-amber-200'
+                                    : 'opacity-100 text-amber-500'
+                                  : isCurrent
+                                    ? 'opacity-0 group-hover:opacity-100 text-white/75 hover:text-white'
+                                    : 'opacity-0 group-hover:opacity-100 text-slate-300 hover:text-slate-600 dark:text-slate-600 dark:hover:text-slate-300'
+                              }`}
+                            >
+                              <Star className={`h-3 w-3 ${isPin ? 'fill-current' : ''}`} />
+                            </button>
+                          </div>
+                        );
+                      })
+                    )}
                   </div>
                 )}
               </div>
             );
           })}
+
           {!collapsed &&
             quickFilter.trim() &&
             visibleGroups.every((g) => filterItems(visibleItemsByGroup.get(g.id) ?? [], quickFilter).length === 0) && (
               <div className="px-3 py-6 text-center space-y-1.5">
-                <p className="text-xs font-semibold text-[#232A3F]/70 dark:text-[#EEF0F6]/70">
+                <p className="text-xs font-medium text-slate-500">
                   No modules match &ldquo;{quickFilter.trim()}&rdquo;
                 </p>
                 <button
                   type="button"
                   onClick={() => openUniversalSearch(quickFilter.trim())}
-                  className="text-xs font-semibold text-[#232A3F] dark:text-[#7FD1C3] underline"
+                  className="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline"
                 >
-                  Search patients &amp; records instead
+                  Search records instead
                 </button>
               </div>
             )}
         </nav>
 
-        {/* Bottom User Profile & Session Controls */}
+        {/* Bottom User Profile & Sign Out */}
         {collapsed ? (
-          <div className="p-2.5 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex flex-col items-center gap-2 shrink-0">
+          <div className="p-2.5 border-t border-slate-200 dark:border-slate-800 flex flex-col items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => navigate('/profile')}
-              title={`${user?.firstName ?? 'Super'} ${user?.lastName ?? 'User'} · Profile & Security`}
-              aria-label="Profile & Security"
-              className="rounded-full hover:ring-2 hover:ring-[#7FD1C3] transition"
+              title={`${user?.firstName ?? 'Super'} ${user?.lastName ?? 'User'}`}
+              aria-label="Profile"
+              className="rounded-lg hover:ring-2 hover:ring-teal-500 transition"
             >
               <Avatar
                 src={user?.avatarUrl}
                 name={`${user?.firstName ?? ''} ${user?.lastName ?? ''}`.trim() || 'Super User'}
                 size="sm"
+                shape="rounded"
               />
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              title="Reset session"
-              aria-label="Logout"
-              className="h-9 w-9 rounded-full flex items-center justify-center text-[#232A3F]/65 dark:text-[#EEF0F6]/65 hover:bg-[#7FD1C3] hover:text-[#232A3F] transition-colors"
+              title="Sign out"
+              aria-label="Sign out"
+              className="h-9 w-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
             >
               <LogOut className="h-4 w-4" />
             </button>
           </div>
         ) : (
-          <div className="p-3 shrink-0 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
-            <div className="flex items-center justify-between gap-2 px-1">
-              <button
-                type="button"
-                onClick={() => navigate('/profile')}
-                className="flex items-center gap-2.5 min-w-0 text-left hover:opacity-85 transition-opacity"
-              >
-                <Avatar
-                  src={user?.avatarUrl}
-                  name={`${user?.firstName ?? ''} ${user?.lastName ?? ''}`.trim() || 'Super User'}
-                  size="sm"
-                />
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold truncate">
-                    {user?.firstName ?? 'Super'} {user?.lastName ?? 'User'}
-                  </p>
-                  <p className="text-[10.5px] text-[#232A3F]/55 dark:text-[#EEF0F6]/55 truncate">
-                    Profile &amp; Security
-                  </p>
-                </div>
-              </button>
-              <button
-                type="button"
-                onClick={handleLogout}
-                title="Reset session"
-                aria-label="Logout"
-                className="h-8 w-8 rounded-full flex items-center justify-center text-[#232A3F]/60 dark:text-[#EEF0F6]/60 hover:bg-[#7FD1C3] hover:text-[#232A3F] transition-colors shrink-0"
-              >
-                <LogOut className="h-4 w-4" />
-              </button>
-            </div>
+          <div className="p-3 shrink-0 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => navigate('/profile')}
+              className="flex items-center gap-2.5 min-w-0 text-left hover:opacity-85 transition-opacity"
+            >
+              <Avatar
+                src={user?.avatarUrl}
+                name={`${user?.firstName ?? ''} ${user?.lastName ?? ''}`.trim() || 'Super User'}
+                size="sm"
+                shape="rounded"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+                  {user?.firstName ?? 'Super'} {user?.lastName ?? 'User'}
+                </p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  Account &amp; Security
+                </p>
+              </div>
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Sign out"
+              aria-label="Sign out"
+              className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors shrink-0"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
         )}
       </aside>
 
-      {/* Tooltip when sidebar is collapsed */}
+      {/* Collapsed Tooltip */}
       {collapsed && !collapsedFlyoutGroup && hoveredCollapsedGroup && (
         <div
           role="tooltip"
           style={{ top: `${hoveredCollapsedGroup.top}px`, left: `${hoveredCollapsedGroup.left}px` }}
-          className="pointer-events-none fixed -translate-y-1/2 z-50 whitespace-nowrap rounded-full bg-[#232A3F] text-[#EEF0F6] border border-[#EEF0F6]/15 px-3 py-1.5 text-xs font-semibold shadow-xl"
+          className="pointer-events-none fixed -translate-y-1/2 z-50 whitespace-nowrap rounded-lg bg-slate-900 text-white px-2.5 py-1.5 text-xs font-medium shadow-lg"
         >
           {hoveredCollapsedGroup.label}
         </div>
       )}
 
-      {/* Flyout when sidebar is collapsed and user clicks an icon */}
+      {/* Collapsed Flyout Drawer */}
       {collapsed && collapsedFlyoutGroup && collapsedFlyoutMeta && (
         <div
           role="menu"
           aria-label={collapsedFlyoutMeta.label}
-          className="fixed top-3 bottom-3 left-[104px] z-50 w-[260px] rounded-[24px] bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] border border-[#232A3F]/10 dark:border-[#EEF0F6]/12 shadow-2xl flex flex-col overflow-hidden"
+          className="fixed top-2 bottom-2 left-[76px] z-50 w-[264px] rounded-xl bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col overflow-hidden"
         >
-          <div className="px-4 py-3.5 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-start justify-between gap-2 shrink-0">
+          <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2 shrink-0">
             <div className="min-w-0">
               <p className="text-sm font-bold leading-snug">{collapsedFlyoutMeta.label}</p>
-              <p className="text-[11px] text-[#232A3F]/60 dark:text-[#EEF0F6]/60 line-clamp-2 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">
                 {collapsedFlyoutMeta.description}
               </p>
             </div>
@@ -668,7 +651,7 @@ export function SidebarRail() {
               type="button"
               onClick={() => setCollapsedFlyoutGroup(null)}
               aria-label="Close menu"
-              className="h-8 w-8 rounded-full flex items-center justify-center text-[#232A3F]/60 dark:text-[#EEF0F6]/60 hover:bg-[#F6F3EC] dark:hover:bg-[#141824] shrink-0"
+              className="h-7 w-7 rounded-md flex items-center justify-center text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
             >
               <X className="h-4 w-4" />
             </button>
@@ -677,19 +660,19 @@ export function SidebarRail() {
           {(visibleItemsByGroup.get(collapsedFlyoutGroup)?.length ?? 0) > 6 && (
             <div className="px-3 pt-3 pb-1 shrink-0">
               <div className="relative">
-                <Search className="h-4 w-4 text-[#232A3F]/45 dark:text-[#EEF0F6]/45 absolute left-3 top-2.5" />
+                <Search className="h-3.5 w-3.5 text-slate-400 absolute left-2.5 top-2.5" />
                 <input
                   type="text"
                   value={groupFilter}
                   onChange={(e) => setGroupFilter(e.target.value)}
-                  placeholder="Filter modules..."
-                  className="w-full rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/10 dark:border-[#EEF0F6]/12 pl-9 pr-3 py-1.5 text-xs outline-none focus:border-[#7FD1C3]"
+                  placeholder="Filter modules…"
+                  className="w-full h-8 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 pl-8 pr-3 text-xs outline-none focus:border-teal-500"
                 />
               </div>
             </div>
           )}
 
-          <div className="flex-1 overflow-y-auto hms-scroll p-2.5 space-y-1">
+          <div className="flex-1 min-h-0 overflow-y-auto hms-scroll overscroll-contain p-2 space-y-0.5">
             {collapsedFlyoutItems.map((item) => {
               const Icon = getNavIcon(item.icon);
               const isCurrent = isNavItemActive(item.to, location.pathname, location.search);
@@ -698,21 +681,21 @@ export function SidebarRail() {
                   key={item.to}
                   type="button"
                   onClick={() => selectRoute(item.to)}
-                  className={`w-full flex items-center gap-2.5 rounded-2xl px-3 py-2 text-left transition-colors ${
+                  className={`w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors ${
                     isCurrent
-                      ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]'
-                      : 'hover:bg-[#F6F3EC] dark:hover:bg-[#141824]'
+                      ? 'bg-teal-600 text-white'
+                      : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
                   }`}
                 >
-                  <Icon className="h-5 w-5 shrink-0" />
+                  <Icon className={`h-4 w-4 shrink-0 ${isCurrent ? 'text-white' : 'text-slate-400'}`} />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 min-w-0">
+                    <div className="flex items-center gap-1 min-w-0">
                       {pinned.includes(item.to) && (
-                        <Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-500" />
+                        <Star className={`h-3 w-3 shrink-0 fill-current ${isCurrent ? 'text-amber-200' : 'text-amber-500'}`} />
                       )}
                       <p className="text-xs font-semibold truncate">{item.label}</p>
                     </div>
-                    <p className={`text-[10.5px] truncate ${isCurrent ? 'opacity-75' : 'opacity-60'}`}>
+                    <p className={`text-[11px] truncate ${isCurrent ? 'text-teal-50' : 'text-slate-500 dark:text-slate-400'}`}>
                       {item.description}
                     </p>
                   </div>

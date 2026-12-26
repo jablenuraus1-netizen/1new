@@ -226,15 +226,15 @@ export function DashboardPage() {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        <Skeleton className="h-24 w-full rounded-[20px]" />
+        <Skeleton className="h-24 w-full rounded-xl" />
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-32 rounded-[20px]" />
+            <Skeleton key={i} className="h-32 rounded-xl" />
           ))}
         </div>
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <Skeleton className="xl:col-span-8 h-80 rounded-[20px]" />
-          <Skeleton className="xl:col-span-4 h-80 rounded-[20px]" />
+          <Skeleton className="xl:col-span-8 h-80 rounded-xl" />
+          <Skeleton className="xl:col-span-4 h-80 rounded-xl" />
         </div>
       </div>
     );
@@ -408,94 +408,96 @@ export function DashboardPage() {
   const wards = data.wardBreakdown ?? [];
   const tasks = data.pendingTasks ?? [];
 
-  const gridLineColor = darkMode ? 'rgba(238,240,246,0.08)' : 'rgba(35,42,63,0.08)';
-  const tickTextColor = darkMode ? '#EEF0F6' : '#232A3F';
+  const gridLineColor = darkMode ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.07)';
+  const tickTextColor = darkMode ? '#94A3B8' : '#64748B';
 
   return (
     <div className="space-y-6">
       {/* Greeting Bar & Role Actions */}
-      <Card className="p-5 sm:p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div className="min-w-0 space-y-1">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">
-              {getTimeGreeting()}, {user?.firstName || 'Doctor'}
-            </h1>
-            <p className="text-sm text-[#232A3F]/70 dark:text-[#EEF0F6]/70">
-              {fmtNumber(k.activeAdmissions)} active inpatients · {fmtNumber(freeBeds)} beds available ·{' '}
-              {fmtNumber(k.activeEmergency)} ER cases in queue · {fmtNumber(pendingReports)} pending diagnostic reports
-            </p>
-            <div className="flex items-center gap-3 pt-1 text-xs text-[#232A3F]/55 dark:text-[#EEF0F6]/55 tabular-nums">
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5" />
-                Last updated: {data.lastUpdated ? fmtDateTime(data.lastUpdated) : 'Just now'}
-              </span>
-              <button
-                type="button"
-                onClick={() => refetch()}
-                disabled={isFetching}
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 bg-[#F6F3EC] dark:bg-[#141824] text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#7FD1C3] hover:text-[#232A3F] font-medium transition-colors"
-              >
-                <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`} />
-                Refresh
-              </button>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {roleActions.secondary.map((act) => (
-              <Button key={act.to} variant="secondary" onClick={() => navigate(act.to)}>
-                {act.label}
-              </Button>
-            ))}
-            <Button onClick={() => navigate(roleActions.primary.to)}>
-              {roleActions.primary.label}
-              <ArrowRight className="h-4 w-4" />
-            </Button>
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-1">
+        <div className="min-w-0 space-y-1">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            {getTimeGreeting()}, {user?.firstName || 'Doctor'}
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            {fmtNumber(k.activeAdmissions)} active inpatients · {fmtNumber(freeBeds)} beds available ·{' '}
+            {fmtNumber(k.activeEmergency)} ER cases in queue · {fmtNumber(pendingReports)} pending diagnostics
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5" />
+              Updated {data.lastUpdated ? fmtDateTime(data.lastUpdated) : 'just now'}
+            </span>
+            <button
+              type="button"
+              onClick={() => refetch()}
+              disabled={isFetching}
+              className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 font-medium transition-colors"
+            >
+              <RefreshCw className={`h-3 w-3 ${isFetching ? 'animate-spin' : ''}`} />
+              Refresh
+            </button>
           </div>
         </div>
-      </Card>
 
-      {/* Friendly Quick Action Hub */}
-      <Card className="p-4 sm:p-5 bg-gradient-to-r from-[#7FD1C3]/15 via-[#CFE5F8]/20 to-[#FBEBB5]/20 border-[#7FD1C3]/30">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {roleActions.secondary.map((act) => (
+            <Button key={act.to} variant="secondary" onClick={() => navigate(act.to)}>
+              {act.label}
+            </Button>
+          ))}
+          <Button onClick={() => navigate(roleActions.primary.to)}>
+            {roleActions.primary.label}
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+
+      {/* Quick Actions Strip */}
+      <Card className="p-3.5 sm:p-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 className="text-sm font-bold text-[#232A3F] dark:text-[#EEF0F6]">Quick Hospital Actions</h2>
-            <p className="text-xs text-[#232A3F]/70 dark:text-[#EEF0F6]/70">Frequently used clinical and administrative workflows</p>
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Quick Actions</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Jump directly into common hospital workflows</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => navigate('/patients')}
-              className="rounded-full bg-white dark:bg-[#1D2334] border border-[#232A3F]/12 dark:border-[#EEF0F6]/15 px-3.5 py-1.5 text-xs font-semibold hover:border-[#7FD1C3] transition shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-teal-500/60 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
             >
-              + Register Patient
+              <UserRound className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+              Register Patient
             </button>
             <button
               type="button"
               onClick={() => navigate('/appointments')}
-              className="rounded-full bg-white dark:bg-[#1D2334] border border-[#232A3F]/12 dark:border-[#EEF0F6]/15 px-3.5 py-1.5 text-xs font-semibold hover:border-[#7FD1C3] transition shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-teal-500/60 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
             >
-              📅 Book Appointment
+              <CalendarCheck className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+              Book Appointment
             </button>
             <button
               type="button"
               onClick={() => navigate('/emergency')}
-              className="rounded-full bg-white dark:bg-[#1D2334] border border-[#232A3F]/12 dark:border-[#EEF0F6]/15 px-3.5 py-1.5 text-xs font-semibold hover:border-[#7FD1C3] transition shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-rose-500/50 hover:text-rose-700 dark:hover:text-rose-300 transition-colors"
             >
-              🚨 Emergency Triage
+              <Siren className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+              Emergency Triage
             </button>
             <button
               type="button"
               onClick={() => navigate('/wards')}
-              className="rounded-full bg-white dark:bg-[#1D2334] border border-[#232A3F]/12 dark:border-[#EEF0F6]/15 px-3.5 py-1.5 text-xs font-semibold hover:border-[#7FD1C3] transition shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-teal-500/60 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
             >
-              🛏️ Bed & Wards
+              <BedDouble className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
+              Beds &amp; Wards
             </button>
           </div>
         </div>
       </Card>
 
-      {/* Eight Clickable Pastel KPI Tiles (2 rows of 4) */}
+      {/* Eight Clickable KPI Tiles (2 rows of 4) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {kpiTiles.map((tile) => (
           <KpiCard
@@ -524,27 +526,27 @@ export function DashboardPage() {
           <Card className="p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h2 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Patient Flow
                 </h2>
-                <p className="text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Daily outpatient appointments, inpatient admissions, and emergency arrivals.
                 </p>
               </div>
               <div
                 role="group"
                 aria-label="Patient flow timeframe"
-                className="inline-flex items-center gap-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] p-1"
+                className="inline-flex items-center gap-0.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 p-1"
               >
                 {([7, 30, 90] as const).map((days) => (
                   <button
                     key={days}
                     type="button"
                     onClick={() => setFlowRange(days)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                    className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                       flowRange === days
-                        ? 'bg-[#7FD1C3] text-[#232A3F]'
-                        : 'text-[#232A3F]/70 dark:text-[#EEF0F6]/70 hover:text-[#232A3F] dark:hover:text-[#EEF0F6]'
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                     }`}
                   >
                     {days} Days
@@ -553,15 +555,15 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs mb-3">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400 mb-3">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#7FD1C3]" /> Appointments
+                <span className="h-2 w-2 rounded-sm bg-teal-600" /> Appointments
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8]" /> Admissions
+                <span className="h-2 w-2 rounded-sm bg-sky-600" /> Admissions
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Emergency
+                <span className="h-2 w-2 rounded-sm bg-amber-500" /> Emergency
               </span>
             </div>
 
@@ -573,30 +575,31 @@ export function DashboardPage() {
                   <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: tickTextColor }} axisLine={false} tickLine={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#232A3F',
-                      borderColor: 'rgba(238,240,246,0.15)',
-                      borderRadius: '14px',
-                      color: '#EEF0F6',
+                      backgroundColor: darkMode ? '#0F172A' : '#FFFFFF',
+                      borderColor: darkMode ? '#334155' : '#E2E8F0',
+                      borderRadius: '10px',
+                      color: darkMode ? '#F1F5F9' : '#0F172A',
                       fontSize: '12px',
+                      boxShadow: '0 8px 24px rgba(15,23,42,0.08)',
                     }}
                   />
                   <Area
                     type="monotone"
                     dataKey="appointments"
                     name="Appointments"
-                    stroke="#2BB39E"
-                    strokeWidth={2.5}
-                    fill="#7FD1C3"
-                    fillOpacity={0.35}
+                    stroke="#0D9488"
+                    strokeWidth={2}
+                    fill="#0D9488"
+                    fillOpacity={0.14}
                   />
                   <Area
                     type="monotone"
                     dataKey="admissions"
                     name="Admissions"
-                    stroke="#38BDF8"
+                    stroke="#0284C7"
                     strokeWidth={2}
-                    fill="#CFE5F8"
-                    fillOpacity={0.28}
+                    fill="#0284C7"
+                    fillOpacity={0.12}
                   />
                   <Area
                     type="monotone"
@@ -604,8 +607,8 @@ export function DashboardPage() {
                     name="Emergency"
                     stroke="#D97706"
                     strokeWidth={2}
-                    fill="#FBEBB5"
-                    fillOpacity={0.25}
+                    fill="#D97706"
+                    fillOpacity={0.1}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -616,10 +619,10 @@ export function DashboardPage() {
           <Card className="p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Bed Occupancy by Ward
                 </h2>
-                <p className="text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Real-time ward capacity synced with Admissions &amp; ICU.
                 </p>
               </div>
@@ -629,11 +632,11 @@ export function DashboardPage() {
             </div>
 
             {wards.length === 0 ? (
-              <p className="text-sm text-[#232A3F]/55 dark:text-[#EEF0F6]/55 py-6 text-center">
+              <p className="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
                 No wards configured.
               </p>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {wards.map((w) => {
                   const isHigh = w.occupancyPct >= 85;
                   return (
@@ -641,34 +644,34 @@ export function DashboardPage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate(w.wardType === 'ICU' ? '/icu' : '/wards')}
-                      className="text-left rounded-[16px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/55 dark:bg-[#141824]/70 p-4 hover:border-[#7FD1C3] transition-colors space-y-2.5"
+                      className="text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 p-4 hover:border-teal-500/60 transition-colors space-y-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="font-semibold text-sm truncate">{w.name}</p>
-                          <p className="text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+                          <p className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">{w.name}</p>
+                          <p className="text-xs text-slate-500 dark:text-slate-400">
                             {w.floor || 'Main Wing'} · {fmtEnum(w.wardType)}
                           </p>
                         </div>
                         {isHigh ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 px-2.5 py-0.5 text-xs font-semibold shrink-0">
-                            <AlertTriangle className="h-3.5 w-3.5" /> {w.occupancyPct}%
+                          <span className="inline-flex items-center gap-1 rounded-md bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-900 px-2 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
+                            <AlertTriangle className="h-3 w-3" /> {w.occupancyPct}%
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#CDEFE8] text-[#232A3F] px-2.5 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
+                          <span className="inline-flex items-center rounded-md bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 px-2 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
                             {w.occupancyPct}%
                           </span>
                         )}
                       </div>
 
-                      <div className="h-2.5 w-full rounded-full bg-[#232A3F]/10 dark:bg-[#EEF0F6]/10 overflow-hidden">
+                      <div className="h-2 w-full rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${isHigh ? 'bg-rose-500' : 'bg-[#7FD1C3]'}`}
+                          className={`h-full rounded-full transition-all ${isHigh ? 'bg-rose-500' : 'bg-teal-600 dark:bg-teal-500'}`}
                           style={{ width: `${Math.min(100, w.occupancyPct)}%` }}
                         />
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-[#232A3F]/70 dark:text-[#EEF0F6]/70 tabular-nums">
+                      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                         <span>{w.occupied} occupied</span>
                         <span>{w.available} free of {w.totalBeds}</span>
                       </div>
@@ -683,10 +686,10 @@ export function DashboardPage() {
           <Card className="p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Today&apos;s Appointments
                 </h2>
-                <p className="text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Upcoming and in-progress patient consultations.
                 </p>
               </div>
@@ -696,21 +699,21 @@ export function DashboardPage() {
             </div>
 
             {appointmentsList.length === 0 ? (
-              <div className="py-8 text-center text-sm text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+              <div className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">
                 No appointments scheduled for today.
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm text-left border-collapse">
+                <table className="w-full text-[13px] ">
                   <thead>
-                    <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs font-semibold text-[#232A3F]/60 dark:text-[#EEF0F6]/60 whitespace-nowrap">
+                    <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
                       <th className="py-2.5 pr-3">Patient</th>
                       <th className="py-2.5 pr-3">Doctor</th>
                       <th className="py-2.5 pr-3">Scheduled</th>
                       <th className="py-2.5 text-right">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8 tabular-nums">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 tabular-nums">
                     {appointmentsList.map((a) => {
                       const isCritical = a.status === 'CANCELLED' || a.status === 'NO_SHOW';
                       const isWarning = a.status === 'CHECKED_IN';
@@ -718,43 +721,43 @@ export function DashboardPage() {
                         <tr
                           key={a.id}
                           onClick={() => navigate('/appointments')}
-                          className="cursor-pointer hover:bg-[#F6F3EC]/60 dark:hover:bg-[#141824]/50 transition-colors"
+                          className="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
                         >
                           <td className="py-3 pr-3">
-                            <div className="font-semibold">
+                            <div className="font-semibold text-slate-900 dark:text-slate-100">
                               {a.patient.firstName} {a.patient.lastName}
                             </div>
-                            <div className="text-xs font-mono text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+                            <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
                               {a.patient.patientCode}
                             </div>
                           </td>
                           <td className="py-3 pr-3">
-                            <div className="font-medium">{fmtDoctorName(a.doctor)}</div>
+                            <div className="font-medium text-slate-800 dark:text-slate-200">{fmtDoctorName(a.doctor)}</div>
                             {a.doctor.department?.name && (
-                              <div className="text-xs text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+                              <div className="text-xs text-slate-500 dark:text-slate-400">
                                 {a.doctor.department.name}
                               </div>
                             )}
                           </td>
-                          <td className="py-3 pr-3 whitespace-nowrap text-xs">
+                          <td className="py-3 pr-3 whitespace-nowrap text-xs text-slate-600 dark:text-slate-400">
                             {fmtDateTime(a.scheduledAt)}
                           </td>
                           <td className="py-3 text-right">
                             <span
-                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${
+                              className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap ${
                                 isCritical
-                                  ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200'
+                                  ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
                                   : isWarning
-                                    ? 'bg-[#FBEBB5] text-[#232A3F]'
-                                    : 'bg-[#CDEFE8] text-[#232A3F]'
+                                    ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+                                    : 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300'
                               }`}
                             >
                               {isCritical ? (
-                                <AlertTriangle className="h-3.5 w-3.5" />
+                                <AlertTriangle className="h-3 w-3" />
                               ) : isWarning ? (
-                                <Clock className="h-3.5 w-3.5" />
+                                <Clock className="h-3 w-3" />
                               ) : (
-                                <CheckCircle2 className="h-3.5 w-3.5" />
+                                <CheckCircle2 className="h-3 w-3" />
                               )}
                               {fmtEnum(a.status)}
                             </span>
@@ -772,17 +775,17 @@ export function DashboardPage() {
         {/* Right One-Third: Urgent Alerts + Pending Tasks */}
         <div className="xl:col-span-4 space-y-5 min-w-0">
           {/* Urgent Alerts */}
-          <Card className="p-5 sm:p-6 space-y-4">
+          <Card className="p-5 sm:p-6 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Urgent Alerts
               </h2>
-              <Button variant="ghost" className="text-xs px-3 py-1.5" onClick={() => navigate('/notifications')}>
+              <Button variant="ghost" className="text-xs px-2.5 py-1" onClick={() => navigate('/notifications')}>
                 View All
               </Button>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {data.alerts.map((alert) => {
                 const isCritical = alert.severity === 'critical';
                 const isWarning = alert.severity === 'warning';
@@ -791,46 +794,46 @@ export function DashboardPage() {
                     key={alert.id}
                     type="button"
                     onClick={() => navigate(alert.to || '/notifications')}
-                    className={`w-full text-left rounded-[16px] p-3.5 border transition-colors flex items-start justify-between gap-3 ${
+                    className={`w-full text-left rounded-xl p-3.5 border transition-colors flex items-start justify-between gap-3 ${
                       isCritical
-                        ? 'bg-rose-50 dark:bg-rose-950/35 border-rose-200 dark:border-rose-800 hover:border-rose-400'
+                        ? 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/70 hover:border-rose-400'
                         : isWarning
-                          ? 'bg-[#FBEBB5]/55 dark:bg-amber-950/30 border-amber-300/70 dark:border-amber-800 hover:border-amber-500'
-                          : 'bg-[#CFE5F8]/45 dark:bg-sky-950/30 border-sky-300/60 dark:border-sky-800 hover:border-sky-400'
+                          ? 'bg-amber-50/70 dark:bg-amber-950/25 border-amber-200 dark:border-amber-900/60 hover:border-amber-400'
+                          : 'bg-sky-50/60 dark:bg-sky-950/25 border-sky-200 dark:border-sky-900/60 hover:border-sky-400'
                     }`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
                       {isCritical ? (
-                        <Siren className="h-5 w-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                        <Siren className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                       ) : isWarning ? (
-                        <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                        <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                       ) : (
-                        <Info className="h-5 w-5 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
+                        <Info className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
                       )}
                       <div className="min-w-0">
                         <span
-                          className={`inline-block text-[10px] font-bold uppercase tracking-wider mb-0.5 ${
+                          className={`inline-block text-[11px] font-semibold mb-0.5 ${
                             isCritical
                               ? 'text-rose-700 dark:text-rose-300'
                               : isWarning
-                                ? 'text-amber-800 dark:text-amber-300'
-                                : 'text-sky-800 dark:text-sky-300'
+                                ? 'text-amber-700 dark:text-amber-300'
+                                : 'text-sky-700 dark:text-sky-300'
                           }`}
                         >
                           {isCritical ? 'Critical' : isWarning ? 'Warning' : 'Notice'}
                         </span>
-                        <p className="text-sm font-medium text-[#232A3F] dark:text-[#EEF0F6] leading-snug">
+                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100 leading-snug">
                           {alert.label}
                         </p>
                       </div>
                     </div>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums shrink-0 ${
+                      className={`rounded-md px-2 py-0.5 text-xs font-semibold tabular-nums shrink-0 ${
                         isCritical
                           ? 'bg-rose-600 text-white'
                           : isWarning
                             ? 'bg-amber-600 text-white'
-                            : 'bg-[#232A3F] text-[#EEF0F6]'
+                            : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
                       }`}
                     >
                       {alert.count}
@@ -842,38 +845,38 @@ export function DashboardPage() {
           </Card>
 
           {/* Pending Tasks */}
-          <Card className="p-5 sm:p-6 space-y-4">
+          <Card className="p-5 sm:p-6 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Pending Tasks
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] px-2.5 py-1 text-xs font-semibold tabular-nums">
-                <ClipboardCheck className="h-4 w-4 text-[#2BB39E]" />
+              <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
+                <ClipboardCheck className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
                 {tasks.reduce((s, t) => s + t.count, 0)} open
               </span>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {tasks.map((task) => (
                 <button
                   key={task.id}
                   type="button"
                   onClick={() => navigate(task.to)}
-                  className="w-full text-left rounded-[16px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/50 dark:bg-[#141824]/60 hover:border-[#7FD1C3] p-3.5 transition-colors flex items-center justify-between gap-3"
+                  className="w-full text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 hover:border-teal-500/60 p-3.5 transition-colors flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                       {task.category}
                     </p>
-                    <p className="text-sm font-medium text-[#232A3F] dark:text-[#EEF0F6] truncate mt-0.5">
+                    <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate mt-0.5">
                       {task.title}
                     </p>
                   </div>
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-bold tabular-nums shrink-0 ${
+                    className={`rounded-md px-2.5 py-0.5 text-xs font-semibold tabular-nums shrink-0 ${
                       task.count > 0
-                        ? 'bg-[#7FD1C3] text-[#232A3F]'
-                        : 'bg-[#232A3F]/10 dark:bg-[#EEF0F6]/10 text-[#232A3F]/60 dark:text-[#EEF0F6]/60'
+                        ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
+                        : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                     }`}
                   >
                     {task.count}

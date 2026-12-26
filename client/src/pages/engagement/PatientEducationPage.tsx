@@ -156,8 +156,8 @@ export function PatientEducationPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Patient Education Library</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Patient Education Library</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Clinician-reviewed guides for post-op recovery, diabetes diet, asthma inhalers, and prenatal care with multilingual patient assignment tracking.
           </p>
         </div>
@@ -230,12 +230,12 @@ export function PatientEducationPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('library')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'library' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'library' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Content Library ({items.length})
@@ -244,7 +244,7 @@ export function PatientEducationPage() {
             type="button"
             onClick={() => setTab('assignments')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'assignments' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'assignments' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Patient Assignments ({assignments.length})
@@ -300,7 +300,7 @@ export function PatientEducationPage() {
             return (
               <Card key={r.id} className="p-4 flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="p-2 rounded-lg bg-[#F6F3EC] dark:bg-[#141824] text-slate-700 dark:text-slate-200 shrink-0">
+                  <div className="p-2 rounded-lg bg-slate-50 dark:bg-[#0F172A] text-slate-700 dark:text-slate-200 shrink-0">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div className="flex items-center gap-1.5 flex-wrap justify-end">
@@ -311,22 +311,22 @@ export function PatientEducationPage() {
 
                 <div>
                   <p className="text-[11px] text-slate-500">{r.topic}</p>
-                  <h3 className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6] mt-0.5 line-clamp-2">{r.title}</h3>
+                  <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 mt-0.5 line-clamp-2">{r.title}</h3>
                   <p className="text-xs text-slate-500 mt-1 line-clamp-2">{r.summary}</p>
                 </div>
 
                 <div className="flex flex-wrap gap-1">
                   {(r.languages ?? []).map((lang: string) => (
-                    <span key={lang} className="text-[11px] px-2 py-0.5 rounded bg-[#F6F3EC] dark:bg-[#141824] text-slate-600 dark:text-slate-300">
+                    <span key={lang} className="text-[11px] px-2 py-0.5 rounded bg-slate-50 dark:bg-[#0F172A] text-slate-600 dark:text-slate-300">
                       {lang}
                     </span>
                   ))}
-                  <span className="text-[11px] px-2 py-0.5 rounded bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-slate-500">
+                  <span className="text-[11px] px-2 py-0.5 rounded bg-slate-50 dark:bg-[#0F172A]/70 text-slate-500">
                     {r.durationLabel}
                   </span>
                 </div>
 
-                <div className="pt-2.5 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8 text-xs space-y-1.5 mt-auto">
+                <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 text-xs space-y-1.5 mt-auto">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="text-slate-500 truncate">{r.reviewedBy}</span>
                     <span className="text-slate-400 tabular-nums shrink-0">{fmtDateOnly(r.reviewedAt)}</span>
@@ -364,34 +364,34 @@ export function PatientEducationPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-xs table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
-                  <th className="px-3 py-2.5 text-left font-medium">Patient</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Guide</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Format</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Language</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Assigned By</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Sent</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Status</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Patient</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Guide</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Format</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Language</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Assigned By</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Sent</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredAssignments.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No patient assignments match your filters.</td>
                   </tr>
                 ) : filteredAssignments.map((a) => (
-                  <tr key={a.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-3 py-2.5 whitespace-nowrap">
-                      <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{a.patientName}</p>
+                  <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
+                      <p className="font-semibold text-slate-900 dark:text-slate-100">{a.patientName}</p>
                     </td>
-                    <td className="px-3 py-2.5 max-w-[260px] truncate text-slate-800 dark:text-slate-200">{a.resourceTitle}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap"><Badge tone={FORMAT_TONE[a.format] ?? 'blue'}>{a.format}</Badge></td>
-                    <td className="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-300">{a.language}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap text-slate-600 dark:text-slate-300">{a.assignedBy}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap tabular-nums text-slate-500">{fmtDateTime(a.assignedAt)}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap"><Badge tone={ASSIGN_TONE[a.status] ?? 'blue'}>{a.status}</Badge></td>
+                    <td className="px-3.5 py-2.5 max-w-[260px] truncate text-slate-800 dark:text-slate-200">{a.resourceTitle}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={FORMAT_TONE[a.format] ?? 'blue'}>{a.format}</Badge></td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-300">{a.language}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-slate-600 dark:text-slate-300">{a.assignedBy}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap tabular-nums text-slate-500">{fmtDateTime(a.assignedAt)}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={ASSIGN_TONE[a.status] ?? 'blue'}>{a.status}</Badge></td>
                   </tr>
                 ))}
               </tbody>

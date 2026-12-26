@@ -199,7 +199,7 @@ export function DentalPage() {
         {arch.map((t) => {
           const rec = toothMap.get(t);
           const cond = rec?.condition ?? 'Healthy';
-          const cls = rec ? (COND_TILE[cond] ?? COND_TILE.Healthy) : 'bg-[#FFFFFF] dark:bg-[#1D2334] border-[#232A3F]/12 dark:border-[#EEF0F6]/12 text-slate-700 dark:text-slate-300 hover:border-emerald-500';
+          const cls = rec ? (COND_TILE[cond] ?? COND_TILE.Healthy) : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500';
           return (
             <button
               key={t}
@@ -223,12 +223,12 @@ export function DentalPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Dental / Odontogram</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Dental / Odontogram</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Interactive Universal (1–32) / FDI tooth chart, M/O/D/B/L surface selector, CDT procedure codes, provider tracking, and X-ray attachments.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="secondary"
             onClick={() => setNumbering(numbering === 'UNIVERSAL' ? 'FDI' : 'UNIVERSAL')}
@@ -316,9 +316,9 @@ export function DentalPage() {
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-sm text-left border-collapse">
+          <table className="w-full text-[13px] ">
             <thead>
-              <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                 <th className="px-3.5 py-2.5">Patient</th>
                 <th className="px-3.5 py-2.5">Tooth #</th>
                 <th className="px-3.5 py-2.5">Condition / Surfaces</th>
@@ -330,7 +330,7 @@ export function DentalPage() {
             </thead>
             <tbody>
               {filtered.map((r: any) => (
-                <tr key={r.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top">
+                <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
                   <td className="px-3.5 py-2.5">
                     <div className="font-medium">{r.patientName}</div>
                   </td>
@@ -344,7 +344,7 @@ export function DentalPage() {
                     <Badge tone={COND_TONE[r.condition] ?? 'neutral'}>{r.condition}</Badge>
                     <div className="flex gap-1 flex-wrap">
                       {(Array.isArray(r.surfaces) && r.surfaces.length > 0 ? r.surfaces : ['—']).map((s: string) => (
-                        <span key={s} className="px-1.5 py-0.5 text-[10px] font-mono rounded bg-[#F6F3EC] dark:bg-[#141824] text-slate-600 dark:text-slate-300">{s}</span>
+                        <span key={s} className="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-50 dark:bg-[#0F172A] text-slate-600 dark:text-slate-300">{s}</span>
                       ))}
                     </div>
                   </td>
@@ -428,7 +428,7 @@ export function DentalPage() {
                   return (
                     <label
                       key={s.code}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs cursor-pointer ${checked ? 'bg-emerald-50 border-emerald-500 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300' : 'border-[#232A3F]/12 dark:border-[#EEF0F6]/12'}`}
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs cursor-pointer ${checked ? 'bg-emerald-50 border-emerald-500 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300' : 'border-slate-200 dark:border-slate-800'}`}
                     >
                       <input type="checkbox" checked={checked} onChange={() => toggleSurface(s.code)} className="sr-only" />
                       <span className="font-mono font-bold">{s.code}</span>

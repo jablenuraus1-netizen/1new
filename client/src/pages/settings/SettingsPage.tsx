@@ -136,8 +136,8 @@ export function SettingsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Settings &amp; RBAC</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Settings &amp; RBAC</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Role-permission governance, hospital profile details, session security policies, feature toggles, and database snapshots.
           </p>
         </div>
@@ -212,7 +212,7 @@ export function SettingsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F6F3EC] dark:bg-[#141824] w-fit">
+      <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-50 dark:bg-[#0F172A] w-fit">
         {[
           { key: 'rbac', label: t('Role-Permission Matrix'), icon: Shield },
           { key: 'profile', label: t('Hospital Profile'), icon: Building2 },
@@ -227,7 +227,7 @@ export function SettingsPage() {
               type="button"
               onClick={() => setTab(item.key as any)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
-                active ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                active ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
               }`}
             >
               <Icon className="h-3.5 w-3.5" /> {item.label}
@@ -245,9 +245,9 @@ export function SettingsPage() {
         <Card><ListSkeleton rows={5} /></Card>
       ) : tab === 'rbac' ? (
         <Card className="overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8 flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6]">Access Matrix by Role</h2>
+              <h2 className="font-semibold text-sm text-slate-900 dark:text-slate-100">Access Matrix by Role</h2>
               <p className="text-xs text-slate-500">Select a role to toggle View, Create, Edit, Delete, and Approve privileges per module group.</p>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -259,7 +259,7 @@ export function SettingsPage() {
                   className={`px-2.5 py-1 text-xs font-medium rounded-md border transition whitespace-nowrap shrink-0 ${
                     selectedRole === role
                       ? 'bg-indigo-600 border-indigo-600 text-white'
-                      : 'bg-[#FFFFFF] dark:bg-[#1D2334] border-[#232A3F]/12 dark:border-[#EEF0F6]/12 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                      : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
                   }`}
                 >
                   {t(role)}
@@ -269,21 +269,21 @@ export function SettingsPage() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-xs table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] text-slate-500 uppercase">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 ">
                 <tr>
                   <th className="px-4 py-2.5 text-left font-medium">{t(`Module Group (${selectedRole})`)}</th>
                   {PERM_ACTIONS.map((a) => (
-                    <th key={a.key} className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{t(a.label)}</th>
+                    <th key={a.key} className="px-3.5 py-2.5 text-center font-medium whitespace-nowrap">{t(a.label)}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {(rbacMatrix.modules ?? []).map((mod: any) => {
                   const p = rolePerms[mod.key] ?? {};
                   return (
-                    <tr key={mod.key} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                      <td className="px-4 py-3 font-medium text-[#232A3F] dark:text-[#EEF0F6] whitespace-nowrap">
+                    <tr key={mod.key} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                      <td className="px-4 py-3 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
                         {t(mod.label)}
                       </td>
                       {PERM_ACTIONS.map((a) => {
@@ -316,7 +316,7 @@ export function SettingsPage() {
         <Card className="p-5">
           <form className="space-y-4 max-w-3xl" onSubmit={(e) => { e.preventDefault(); profileMut.mutate(); }}>
             <div>
-              <h2 className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6]">Hospital Profile &amp; Accreditation</h2>
+              <h2 className="font-semibold text-sm text-slate-900 dark:text-slate-100">Hospital Profile &amp; Accreditation</h2>
               <p className="text-xs text-slate-500">Displayed on invoices, discharge summaries, lab reports, and regulatory filings.</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -378,7 +378,7 @@ export function SettingsPage() {
           <Card className="p-5">
             <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); secMut.mutate(); }}>
               <div>
-                <h2 className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6]">Session &amp; Password Policy</h2>
+                <h2 className="font-semibold text-sm text-slate-900 dark:text-slate-100">Session &amp; Password Policy</h2>
                 <p className="text-xs text-slate-500">Controls idle timeouts, lockout thresholds, and audit log retention.</p>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -418,15 +418,15 @@ export function SettingsPage() {
             <div className="flex items-center gap-2">
               <Sliders className="h-4 w-4 text-indigo-600" />
               <div>
-                <h2 className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6]">System Feature Toggles</h2>
+                <h2 className="font-semibold text-sm text-slate-900 dark:text-slate-100">System Feature Toggles</h2>
                 <p className="text-xs text-slate-500">Enable or pause hospital-wide platform behaviors.</p>
               </div>
             </div>
-            <div className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+            <div className="divide-y divide-slate-200 dark:divide-slate-800">
               {featureToggles.map((ft) => (
                 <div key={ft.key} className="py-3 flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-medium text-xs text-[#232A3F] dark:text-[#EEF0F6]">{ft.label}</p>
+                    <p className="font-medium text-xs text-slate-900 dark:text-slate-100">{ft.label}</p>
                     <p className="text-[11px] text-slate-500">{ft.description}</p>
                   </div>
                   <Button
@@ -447,22 +447,22 @@ export function SettingsPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-xs table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-2.5 text-left font-medium">Snapshot File</th>
-                  <th className="px-3 py-2.5 text-right font-medium">Size</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Status</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Size</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Status</th>
                   <th className="px-4 py-2.5 text-left font-medium">Completed At</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {backups.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="px-4 py-8 text-center text-slate-500">No backups recorded yet. Click Run Backup to create one.</td>
                   </tr>
                 ) : backups.map((b: any) => (
-                  <tr key={b.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
+                  <tr key={b.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3 font-mono text-slate-800 dark:text-slate-200">{b.fileName}</td>
                     <td className="px-3 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">
                       {b.sizeBytes ? `${tn((b.sizeBytes / (1024 * 1024)).toFixed(2))} MB` : '—'}

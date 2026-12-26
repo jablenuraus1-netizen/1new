@@ -1,15 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import {
-  Bell,
-  Mail,
-  Moon,
-  Search,
-  Settings,
-  Sun,
-} from 'lucide-react';
+import { Bell, Moon, Search, Settings, Sun } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
+import { isNavItemActive, NAV_GROUPS, NAV_ITEMS } from '../../lib/constants';
 import { useAuthStore } from '../../store/auth.store';
 import { useUiStore } from '../../store/ui.store';
 import { Avatar } from '../ui/Avatar';
@@ -26,46 +20,22 @@ export function TopBar() {
     closeUniversalSearch,
   } = useUiStore();
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const [now, setNow] = useState(() => new Date());
   const desktopSearchTriggerRef = useRef<HTMLInputElement | null>(null);
   const mobileSearchTriggerRef = useRef<HTMLButtonElement | null>(null);
 
-  // Update date pill every minute
-  useEffect(() => {
-    const t = window.setInterval(() => setNow(new Date()), 60_000);
-    return () => window.clearInterval(t);
-  }, []);
-
-  // Global Ctrl+K / Cmd+K shortcut
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (universalSearchOpen) {
-          closeUniversalSearch();
-        } else {
-          openUniversalSearch('');
-        }
+        if (universalSearchOpen) closeUniversalSearch();
+        else openUniversalSearch('');
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [universalSearchOpen, openUniversalSearch, closeUniversalSearch]);
-
-  const { data: healthOk } = useQuery({
-    queryKey: ['health-pill'],
-    queryFn: async () => {
-      try {
-        const res = await fetch('/api/health');
-        return res.ok;
-      } catch {
-        return false;
-      }
-    },
-    refetchInterval: 60_000,
-    initialData: true,
-  });
 
   const { data: notifData } = useQuery<any>({
     queryKey: ['system-notifications'],
@@ -80,93 +50,74 @@ export function TopBar() {
     return list.filter((n) => !n.isRead && !n.readAt).length;
   }, [notifData]);
 
-  const unreadMailCount: number = useMemo(() => {
-    const list: any[] = notifData?.notifications ?? [];
-    const unreadNotices = list.filter(
-      (n) => !n.isRead && !n.readAt && ['Approvals', 'HR', 'Billing', 'System'].includes(n.category),
-    ).length;
-    const announcements = Number(notifData?.summary?.announcementsCount ?? notifData?.announcements?.length ?? 0);
-    return unreadNotices > 0 ? unreadNotices : announcements;
-  }, [notifData]);
-
-  const formattedDate = now.toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  const activeBreadcrumb = useMemo(() => {
+    const item = NAV_ITEMS.find((i) => isNavItemActive(i.to, location.pathname, location.search));
+    if (!item) return { group: 'Workspace', page: 'Overview' };
+    const group = NAV_GROUPS.find((g) => g.id === item.groupId);
+    return { group: group?.label ?? 'Workspace', page: item.label };
+  }, [location.pathname, location.search]);
 
   const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.platform);
   const fullName = `${user?.firstName ?? ''} ${user?.lastName ?? ''}`.trim() || 'Super User';
 
   return (
     <>
-      <header className="shrink-0 z-30 flex flex-col gap-2 px-4 md:px-6 pt-3 pb-2">
-        {/* Main Row */}
-        <div className="flex items-center justify-between gap-3">
-          {/* Left: Live Date Pill + Always-visible wide Universal Search Bar (Desktop/Tablet) */}
-          <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div
-              className="hidden xl:inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] dark:bg-[#1D2334] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 px-3.5 py-2 text-xs font-medium text-[#232A3F] dark:text-[#EEF0F6] whitespace-nowrap shrink-0 min-h-[42px]"
-              title={healthOk ? 'Hospital systems live' : 'Reconnecting'}
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${healthOk ? 'bg-emerald-500' : 'bg-amber-500'}`}
-                aria-hidden="true"
-              />
-              <span className="tabular-nums">{formattedDate}</span>
-            </div>
-
-            {/* Wide Pill-Shaped Universal Search Input (Desktop & Tablet) */}
-            <div className="hidden md:flex items-center gap-2.5 w-full min-w-[280px] max-w-[440px] rounded-full bg-[#FFFFFF] dark:bg-[#1D2334] border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 hover:border-[#7FD1C3] focus-within:border-[#7FD1C3] focus-within:ring-2 focus-within:ring-[#7FD1C3]/35 px-4 min-h-[44px] shadow-[0_2px_10px_rgba(35,42,63,0.04)] transition-all">
-              <Search className="h-5 w-5 shrink-0 text-[#232A3F]/55 dark:text-[#EEF0F6]/55" />
-              <input
-                ref={desktopSearchTriggerRef}
-                type="text"
-                readOnly={false}
-                value=""
-                onClick={() => openUniversalSearch('')}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    openUniversalSearch('');
-                  }
-                }}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  if (val) openUniversalSearch(val);
-                }}
-                placeholder="Search patients, doctors, modules, IDs…"
-                aria-label="Universal search"
-                className="flex-1 min-w-0 bg-transparent text-sm text-[#232A3F] dark:text-[#EEF0F6] placeholder:text-[#232A3F]/55 dark:placeholder:text-[#EEF0F6]/50 outline-none cursor-text"
-              />
-              <kbd className="inline-flex items-center rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#232A3F]/75 dark:text-[#EEF0F6]/75 whitespace-nowrap shrink-0">
-                {isMac ? '⌘K' : 'Ctrl+K'}
-              </kbd>
-            </div>
-
-            {/* Mobile compact brand/date indicator */}
-            <div className="flex md:hidden items-center gap-2 min-w-0">
-              <span
-                className={`h-2.5 w-2.5 rounded-full shrink-0 ${healthOk ? 'bg-emerald-500' : 'bg-amber-500'}`}
-                aria-hidden="true"
-              />
-              <span className="text-sm font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6] truncate">
-                Evercare
+      <header className="shrink-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-sm">
+        <div className="flex items-center justify-between gap-4 px-4 md:px-6 lg:px-7 h-14 md:h-16">
+          {/* Left: Contextual Breadcrumb (Desktop) / Wordmark (Mobile) */}
+          <div className="flex items-center gap-2 min-w-0 shrink-0">
+            <span className="md:hidden text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap">
+              Evercare
+            </span>
+            <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-sm min-w-0">
+              <span className="text-slate-500 dark:text-slate-400 truncate max-w-[160px] hidden lg:inline">
+                {activeBreadcrumb.group}
               </span>
-            </div>
+              <span className="text-slate-300 dark:text-slate-600 hidden lg:inline" aria-hidden="true">
+                /
+              </span>
+              <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[220px]">
+                {activeBreadcrumb.page}
+              </span>
+            </nav>
           </div>
 
-          {/* Right Actions: Search, Notifications, Messages, Theme, Settings, Squircle Profile Avatar */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {/* Center: Universal Search Bar (Desktop/Tablet) */}
+          <div className="hidden md:flex items-center gap-2 w-full max-w-md mx-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 focus-within:border-teal-500 focus-within:ring-2 focus-within:ring-teal-500/20 px-3 h-9 transition-all">
+            <Search className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+            <input
+              ref={desktopSearchTriggerRef}
+              type="text"
+              value=""
+              onClick={() => openUniversalSearch('')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                  e.preventDefault();
+                  openUniversalSearch('');
+                }
+              }}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (val) openUniversalSearch(val);
+              }}
+              placeholder="Search patients, doctors, modules…"
+              aria-label="Universal search"
+              className="flex-1 min-w-0 bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none cursor-text"
+            />
+            <kbd className="inline-flex items-center rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
+              {isMac ? '⌘K' : 'Ctrl K'}
+            </kbd>
+          </div>
+
+          {/* Right: Clean Functional Utility Actions */}
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => openUniversalSearch('')}
               aria-label="Search"
-              title={`Search (${isMac ? '⌘K' : 'Ctrl+K'})`}
-              className="h-11 w-11 rounded-full bg-[#FFFFFF] dark:bg-[#1D2334] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-center justify-center text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#7FD1C3]/25 hover:border-[#7FD1C3] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3]"
+              className="md:hidden h-9 w-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-              <Search className="h-[19px] w-[19px]" strokeWidth={1.9} />
+              <Search className="h-4 w-4" />
             </button>
 
             <button
@@ -174,30 +125,13 @@ export function TopBar() {
               onClick={() => navigate('/notifications')}
               aria-label={`Notifications (${unreadCount} unread)`}
               title={unreadCount > 0 ? `Notifications (${unreadCount} unread)` : 'Notifications'}
-              className="relative h-11 w-11 rounded-full bg-[#FFFFFF] dark:bg-[#1D2334] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-center justify-center text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#7FD1C3]/25 hover:border-[#7FD1C3] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3]"
+              className="relative h-9 w-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-              <Bell className="h-[19px] w-[19px]" strokeWidth={1.9} />
+              <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span
-                  className="absolute top-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-[#B91C1C] ring-2 ring-[#F6F3EC] dark:ring-[#141824]"
-                  aria-hidden="true"
-                />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => navigate('/notifications')}
-              aria-label={`Messages (${unreadMailCount} unread)`}
-              title={unreadMailCount > 0 ? `Messages & Notices (${unreadMailCount})` : 'Messages & Notices'}
-              className="relative h-11 w-11 rounded-full bg-[#FFFFFF] dark:bg-[#1D2334] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-center justify-center text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#7FD1C3]/25 hover:border-[#7FD1C3] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3]"
-            >
-              <Mail className="h-[19px] w-[19px]" strokeWidth={1.9} />
-              {unreadMailCount > 0 && (
-                <span
-                  className="absolute top-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-[#B91C1C] ring-2 ring-[#F6F3EC] dark:ring-[#141824]"
-                  aria-hidden="true"
-                />
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-semibold tabular-nums flex items-center justify-center ring-2 ring-white dark:ring-[#111827]">
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
               )}
             </button>
 
@@ -205,10 +139,10 @@ export function TopBar() {
               type="button"
               onClick={toggleDarkMode}
               aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-              title={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="h-11 w-11 rounded-full bg-[#FFFFFF] dark:bg-[#1D2334] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-center justify-center text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#7FD1C3]/25 hover:border-[#7FD1C3] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3]"
+              title={darkMode ? 'Light mode' : 'Dark mode'}
+              className="h-9 w-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-              {darkMode ? <Moon className="h-[19px] w-[19px]" strokeWidth={1.9} /> : <Sun className="h-[19px] w-[19px]" strokeWidth={1.9} />}
+              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
             <button
@@ -216,41 +150,46 @@ export function TopBar() {
               onClick={() => navigate('/settings')}
               aria-label="Settings"
               title="Settings"
-              className="hidden sm:flex h-11 w-11 rounded-full bg-[#FFFFFF] dark:bg-[#1D2334] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 items-center justify-center text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#7FD1C3]/25 hover:border-[#7FD1C3] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3]"
+              className="hidden sm:flex h-9 w-9 rounded-lg items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
-              <Settings className="h-[19px] w-[19px]" strokeWidth={1.9} />
+              <Settings className="h-4 w-4" />
             </button>
+
+            <span className="hidden sm:block h-5 w-px bg-slate-200 dark:bg-slate-700 mx-1" aria-hidden="true" />
 
             <button
               type="button"
               onClick={() => navigate('/profile')}
               aria-label="Open profile"
               title={fullName}
-              className="h-11 w-11 rounded-[16px] overflow-hidden border border-[#232A3F]/12 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] hover:ring-2 hover:ring-[#7FD1C3] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3] shrink-0"
+              className="flex items-center gap-2 rounded-lg p-1 pr-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
               <Avatar
                 src={user?.avatarUrl}
                 name={fullName}
-                size="md"
+                size="xs"
                 shape="rounded"
-                className="!w-full !h-full !rounded-[15px] !border-0"
+                className="!h-7 !w-7 !rounded-md"
               />
+              <span className="hidden xl:inline text-xs font-medium text-slate-700 dark:text-slate-200 max-w-[120px] truncate">
+                {fullName}
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Mobile Full-Width Search Trigger (<768px) */}
-        <button
-          ref={mobileSearchTriggerRef}
-          type="button"
-          onClick={() => openUniversalSearch('')}
-          className="md:hidden w-full min-h-[44px] flex items-center justify-between gap-2 rounded-full bg-[#FFFFFF] dark:bg-[#1D2334] border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 px-4 text-left text-sm text-[#232A3F]/60 dark:text-[#EEF0F6]/55 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3]"
-        >
-          <span className="inline-flex items-center gap-2.5 min-w-0 truncate">
-            <Search className="h-5 w-5 shrink-0 text-[#232A3F]/55 dark:text-[#EEF0F6]/55" />
-            <span className="truncate">Search patients, doctors, modules, IDs…</span>
-          </span>
-        </button>
+        {/* Mobile Search Bar */}
+        <div className="md:hidden px-4 pb-2.5">
+          <button
+            ref={mobileSearchTriggerRef}
+            type="button"
+            onClick={() => openUniversalSearch('')}
+            className="w-full h-10 flex items-center gap-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 text-left text-sm text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+          >
+            <Search className="h-4 w-4 shrink-0" />
+            <span className="truncate">Search patients, doctors, modules…</span>
+          </button>
+        </div>
       </header>
 
       <UniversalSearchModal

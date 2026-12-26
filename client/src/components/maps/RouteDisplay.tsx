@@ -178,7 +178,7 @@ export function RouteDisplay({
   if (!loading) return null;
 
   return (
-    <div className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-[#232A3F]/90 text-white px-3 py-1 text-xs font-medium shadow">
+    <div className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-slate-900/90 text-white px-3 py-1 text-xs font-medium shadow">
       Calculating route…
     </div>
   );

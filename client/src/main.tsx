@@ -21,6 +21,21 @@ console.error = (...args: unknown[]) => {
   }
 };
 
+// Auto-recover cleanly when a rebuild swaps lazy chunk hashes while a tab is open
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault();
+  try {
+    const key = 'evercare_chunk_reload_ts';
+    const last = Number(sessionStorage.getItem(key) || '0');
+    if (Date.now() - last > 10_000) {
+      sessionStorage.setItem(key, String(Date.now()));
+      window.location.reload();
+    }
+  } catch {
+    window.location.reload();
+  }
+});
+
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
 });

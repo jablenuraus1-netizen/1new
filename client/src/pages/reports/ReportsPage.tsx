@@ -116,11 +116,11 @@ export function ReportsPage() {
 
       <div className="flex flex-wrap items-start justify-between gap-3 print:hidden">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6] flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <BarChart3 className="h-6 w-6 text-emerald-600" />
             {t('Reports & Analytics Suite')}
           </h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             {t('Live institutional data analytics across clinical, financial, operational, diagnostic, and compliance domains.')}
           </p>
         </div>
@@ -233,7 +233,7 @@ export function ReportsPage() {
 
       {/* Category Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F6F3EC] dark:bg-[#141824]">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-50 dark:bg-[#0F172A]">
           {CATEGORIES.map((cat) => {
             const active = category === cat;
             return (
@@ -242,7 +242,7 @@ export function ReportsPage() {
                 type="button"
                 onClick={() => setCategory(cat)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-                  active ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                  active ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
                 {t(cat)}
@@ -301,7 +301,7 @@ export function ReportsPage() {
         <Card className="p-12 text-center text-sm text-slate-500">Aggregating live institutional datasets...</Card>
       ) : !anyVisible ? (
         <Card className="p-10 text-center space-y-2">
-          <p className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+          <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
             No report sections matched &ldquo;{search.trim()}&rdquo;
           </p>
           <p className="text-xs text-slate-500">
@@ -326,11 +326,11 @@ export function ReportsPage() {
           {showClinical && (
             <Card className="p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-bold text-base text-[#232A3F] dark:text-[#EEF0F6]">{t('Clinical Domain: OPD, IPD & Emergency')}</h2>
+                <h2 className="font-bold text-base text-slate-900 dark:text-slate-100">{t('Clinical Domain: OPD, IPD & Emergency')}</h2>
                 <Badge tone="emerald">Live Data</Badge>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-4 space-y-2">
+                <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-4 space-y-2">
                   <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Emergency Triage Breakdown</p>
                   {(clinical.emergencyTriage ?? []).map((trio: any) => (
                     <div key={trio.level} className="flex justify-between text-xs">
@@ -339,7 +339,7 @@ export function ReportsPage() {
                     </div>
                   ))}
                 </div>
-                <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-4 space-y-2">
+                <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-4 space-y-2">
                   <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Maternity &amp; ICU Metrics</p>
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between"><span>Deliveries / C-Sections:</span><span className="font-semibold">{clinical.maternityStats?.deliveries} ({clinical.maternityStats?.cSections} C-S)</span></div>
@@ -348,7 +348,7 @@ export function ReportsPage() {
                     <div className="flex justify-between"><span>Surgery Success Rate:</span><span className="font-semibold text-emerald-600">{clinical.surgeryVolume?.successRate}%</span></div>
                   </div>
                 </div>
-                <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-4 space-y-2">
+                <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-4 space-y-2">
                   <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Inpatient Ward Occupancy</p>
                   {(operational.wardOccupancy ?? []).slice(0, 3).map((w: any) => (
                     <div key={w.wardName} className="flex justify-between text-xs">
@@ -365,20 +365,20 @@ export function ReportsPage() {
           {showFinancial && (
             <Card className="p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-bold text-base text-[#232A3F] dark:text-[#EEF0F6]">{t('Financial Domain: Revenue, AR Aging & AP Payables (৳ BDT)')}</h2>
+                <h2 className="font-bold text-base text-slate-900 dark:text-slate-100">{t('Financial Domain: Revenue, AR Aging & AP Payables (৳ BDT)')}</h2>
                 <Badge tone="emerald">Live Data</Badge>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-4 space-y-2">
+                <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-4 space-y-2">
                   <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Accounts Receivable (AR) Aging</p>
                   {(financial.arAging ?? []).map((ar: any) => (
                     <div key={ar.bracket} className="flex justify-between text-xs">
                       <span>{ar.bracket}</span>
-                      <span className="font-semibold tabular-nums text-[#232A3F] dark:text-[#EEF0F6]">{fmtCurrency(ar.amount)}</span>
+                      <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">{fmtCurrency(ar.amount)}</span>
                     </div>
                   ))}
                 </div>
-                <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-4 space-y-2">
+                <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-4 space-y-2">
                   <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Insurance TPA Claims Status</p>
                   {(financial.insuranceClaims ?? []).map((cl: any) => (
                     <div key={cl.provider} className="flex justify-between text-xs">
@@ -395,17 +395,17 @@ export function ReportsPage() {
           {showOperational && (
             <Card className="p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-bold text-base text-[#232A3F] dark:text-[#EEF0F6]">{t('Operational Domain: Wards, Fleet & Appointments')}</h2>
+                <h2 className="font-bold text-base text-slate-900 dark:text-slate-100">{t('Operational Domain: Wards, Fleet & Appointments')}</h2>
                 <Badge tone="emerald">Live Data</Badge>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-4 space-y-1.5">
+                <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-4 space-y-1.5">
                   <p className="font-semibold text-slate-700 dark:text-slate-300">Appointment Conversion</p>
                   <p>Total Scheduled: <span className="font-bold">{operational.appointmentStats?.total}</span></p>
                   <p>Completed: <span className="font-bold text-emerald-600">{operational.appointmentStats?.completed}</span></p>
                   <p>No-Show Rate: <span className="font-bold text-rose-600">{operational.appointmentStats?.noShowRate ?? 0}%</span> <span className="text-slate-500">({operational.appointmentStats?.noShow ?? 0})</span></p>
                 </div>
-                <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-4 space-y-1.5">
+                <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-4 space-y-1.5">
                   <p className="font-semibold text-slate-700 dark:text-slate-300">Ambulance Fleet Status</p>
                   {(operational.ambulanceSummary ?? []).map((am: any) => (
                     <div key={am.plate} className="flex justify-between">
@@ -414,7 +414,7 @@ export function ReportsPage() {
                     </div>
                   ))}
                 </div>
-                <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-4 space-y-1.5">
+                <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-4 space-y-1.5">
                   <p className="font-semibold text-slate-700 dark:text-slate-300">Facility Work Orders</p>
                   {(operational.facilityWorkOrders ?? []).slice(0, 3).map((wo: any, idx: number) => (
                     <div key={idx} className="flex justify-between">
@@ -431,12 +431,12 @@ export function ReportsPage() {
           {showDiagPharm && (
             <Card className="p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-bold text-base text-[#232A3F] dark:text-[#EEF0F6]">{t('Diagnostics & Pharmacy: Lab TAT & Inventory Risk')}</h2>
+                <h2 className="font-bold text-base text-slate-900 dark:text-slate-100">{t('Diagnostics & Pharmacy: Lab TAT & Inventory Risk')}</h2>
                 <Badge tone="emerald">Live Data</Badge>
               </div>
               <div className="w-full overflow-x-auto hms-scroll">
-                <table className="w-full text-xs text-left border-collapse">
-                  <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 whitespace-nowrap border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+                <table className="w-full text-[13px] ">
+                  <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="px-3.5 py-2.5 text-left">Medicine / Item</th>
                       <th className="px-3.5 py-2.5 text-left">Category</th>
@@ -445,9 +445,9 @@ export function ReportsPage() {
                       <th className="px-3.5 py-2.5 text-center">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {filteredPharmacyRows.map((m: any, idx: number) => (
-                      <tr key={idx} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
+                      <tr key={idx} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                         <td className="px-3.5 py-2.5 font-medium">{m.name} <span className="text-slate-400">({m.generic})</span></td>
                         <td className="px-3.5 py-2.5 whitespace-nowrap">{m.category}</td>
                         <td className="px-3.5 py-2.5 text-right tabular-nums whitespace-nowrap">{fmtCurrency(m.unitPrice)}</td>
@@ -465,17 +465,17 @@ export function ReportsPage() {
           {showHrPayroll && (
             <Card className="p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-bold text-base text-[#232A3F] dark:text-[#EEF0F6]">{t('HR & Payroll: Staff Headcount & Attendance')}</h2>
+                <h2 className="font-bold text-base text-slate-900 dark:text-slate-100">{t('HR & Payroll: Staff Headcount & Attendance')}</h2>
                 <Badge tone="emerald">Live Data</Badge>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-4 space-y-2">
+                <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-4 space-y-2">
                   <p className="font-semibold text-slate-700 dark:text-slate-300">Attendance Summary</p>
                   <div className="flex justify-between"><span>Present Today:</span><span className="font-bold text-emerald-600">{hrPayroll.attendanceSummary?.present}</span></div>
                   <div className="flex justify-between"><span>Absent:</span><span className="font-bold text-rose-600">{hrPayroll.attendanceSummary?.absent}</span></div>
                   <div className="flex justify-between"><span>Late Arrivals:</span><span className="font-bold text-amber-600">{hrPayroll.attendanceSummary?.late}</span></div>
                 </div>
-                <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-4 space-y-2">
+                <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-4 space-y-2">
                   <p className="font-semibold text-slate-700 dark:text-slate-300">Department Headcounts</p>
                   {(hrPayroll.headcount ?? []).slice(0, 4).map((h: any) => (
                     <div key={h.department} className="flex justify-between">
@@ -492,23 +492,23 @@ export function ReportsPage() {
           {showQuality && (
             <Card className="p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-bold text-base text-[#232A3F] dark:text-[#EEF0F6]">{t('Quality & Compliance: Incidents, SLAs & Audits')}</h2>
+                <h2 className="font-bold text-base text-slate-900 dark:text-slate-100">{t('Quality & Compliance: Incidents, SLAs & Audits')}</h2>
                 <Badge tone="emerald">Live Data</Badge>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                <div className="rounded-[16px] bg-[#FBEBB5] text-[#232A3F] p-3.5">
+                <div className="rounded-xl bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 p-3.5">
                   <p className="text-[11px] font-bold uppercase tracking-wider opacity-70">Incident Reports</p>
                   <p className="text-xl font-extrabold font-mono mt-1">{quality.qualitySummary?.incidentsCount ?? 0}</p>
                 </div>
-                <div className="rounded-[16px] bg-[#CFE5F8] text-[#232A3F] p-3.5">
+                <div className="rounded-xl bg-sky-50 text-sky-800 dark:bg-sky-950/60 dark:text-sky-200 p-3.5">
                   <p className="text-[11px] font-bold uppercase tracking-wider opacity-70">Grievances Logged</p>
                   <p className="text-xl font-extrabold font-mono mt-1">{quality.qualitySummary?.grievancesCount ?? 0}</p>
                 </div>
-                <div className="rounded-[16px] bg-[#E3F1BC] text-[#232A3F] p-3.5">
+                <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200/70 dark:border-emerald-900/60 text-slate-900 dark:text-slate-100 p-3.5">
                   <p className="text-[11px] font-bold uppercase tracking-wider opacity-70">Consents Signed</p>
                   <p className="text-xl font-extrabold font-mono mt-1">{quality.qualitySummary?.consentsSigned ?? 0}</p>
                 </div>
-                <div className="rounded-[16px] bg-[#CDEFE8] text-[#232A3F] p-3.5">
+                <div className="rounded-xl bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-200 p-3.5">
                   <p className="text-[11px] font-bold uppercase tracking-wider opacity-70">Clinical Compliance</p>
                   <p className="text-xl font-extrabold font-mono mt-1">{quality.qualitySummary?.avgCompliance ?? 0}%</p>
                 </div>
@@ -519,14 +519,14 @@ export function ReportsPage() {
           {/* Quick Export Downloads */}
           {showExports && (
             <Card className="p-5 space-y-3 print:hidden">
-              <h2 className="font-bold text-base text-[#232A3F] dark:text-[#EEF0F6]">{t('One-Click CSV Report Downloads')}</h2>
+              <h2 className="font-bold text-base text-slate-900 dark:text-slate-100">{t('One-Click CSV Report Downloads')}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
                   { title: 'Patients Directory', url: '/api/patients/export/csv', filename: 'patients-export.csv' },
                   { title: 'Staff Roster', url: '/api/employees/export/csv', filename: 'employees-export.csv' },
                   { title: 'Invoices Ledger', url: '/api/billing/export/csv', filename: 'invoices-export.csv' },
                 ].map((ex) => (
-                  <div key={ex.url} className="rounded-2xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3.5 flex items-center justify-between gap-2">
+                  <div key={ex.url} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 flex items-center justify-between gap-2">
                     <span className="text-xs font-medium text-slate-800 dark:text-slate-200">{t(ex.title)}</span>
                     <Button variant="secondary" onClick={() => downloadAuthFile(ex.url, ex.filename)} className="text-xs px-2.5 py-1 whitespace-nowrap">
                       <Download className="h-3.5 w-3.5" /> CSV

@@ -165,8 +165,8 @@ export function IotPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">IoT &amp; Biomedical Device Feeds</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">IoT &amp; Biomedical Device Feeds</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Connected telemetry across ICU monitors, infusion pumps, cold-chain temperature probes, and oxygen tank pressure sensors.
           </p>
         </div>
@@ -244,12 +244,12 @@ export function IotPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('grid')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'grid' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'grid' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Device Grid ({devices.length})
@@ -258,7 +258,7 @@ export function IotPage() {
             type="button"
             onClick={() => setTab('feeds')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'feeds' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'feeds' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Telemetry Log ({feeds.length})
@@ -267,7 +267,7 @@ export function IotPage() {
             type="button"
             onClick={() => setTab('rules')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'rules' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'rules' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Alert Rules ({rules.length})
@@ -319,11 +319,11 @@ export function IotPage() {
                 <Card key={d.deviceCode} className="p-4 flex flex-col gap-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-start gap-2.5 min-w-0">
-                      <div className="p-2 rounded-lg bg-[#F6F3EC] dark:bg-[#141824] text-slate-700 dark:text-slate-200 shrink-0">
+                      <div className="p-2 rounded-lg bg-slate-50 dark:bg-[#0F172A] text-slate-700 dark:text-slate-200 shrink-0">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-semibold text-sm text-[#232A3F] dark:text-[#EEF0F6] truncate">{d.deviceName}</h3>
+                        <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">{d.deviceName}</h3>
                         <p className="text-[11px] text-slate-500 truncate">{d.location}</p>
                       </div>
                     </div>
@@ -333,7 +333,7 @@ export function IotPage() {
                   <div className="rounded-lg bg-slate-50 dark:bg-slate-800/60 px-3 py-2.5">
                     <p className="text-[11px] text-slate-500">{d.metric}</p>
                     <p className={`text-xl font-bold tabular-nums mt-0.5 ${
-                      d.status === 'Offline' ? 'text-rose-600' : d.status === 'Warning' ? 'text-amber-600' : 'text-[#232A3F] dark:text-[#EEF0F6]'
+                      d.status === 'Offline' ? 'text-rose-600' : d.status === 'Warning' ? 'text-amber-600' : 'text-slate-900 dark:text-slate-100'
                     }`}>
                       {d.value}
                     </p>
@@ -347,7 +347,7 @@ export function IotPage() {
                   </div>
 
                   {/* Battery & Signal Indicators */}
-                  <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8 text-xs">
+                  <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-slate-200 dark:border-slate-800 text-xs">
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="inline-flex items-center gap-1 text-slate-500">
@@ -357,7 +357,7 @@ export function IotPage() {
                           {d.batteryPct}%
                         </span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-[#F6F3EC] dark:bg-[#141824] overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
                         <div
                           className={`h-full rounded-full ${lowBattery ? 'bg-rose-500' : d.batteryPct < 60 ? 'bg-amber-500' : 'bg-emerald-500'}`}
                           style={{ width: `${d.batteryPct}%` }}
@@ -373,7 +373,7 @@ export function IotPage() {
                           {d.signalPct}%
                         </span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-[#F6F3EC] dark:bg-[#141824] overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
                         <div
                           className={`h-full rounded-full ${offline ? 'bg-rose-500' : 'bg-indigo-500'}`}
                           style={{ width: `${d.signalPct}%` }}
@@ -393,41 +393,41 @@ export function IotPage() {
       ) : tab === 'feeds' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
-                  <th className="px-3 py-2.5 text-left font-medium">Device</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Category / Location</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Patient</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Metric</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Reading</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Status</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Recorded</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Device</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Category / Location</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Patient</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Metric</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Reading</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Status</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Recorded</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredFeeds.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No telemetry readings match your filters.</td>
                   </tr>
                 ) : filteredFeeds.map((f) => (
-                  <tr key={f.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-3 py-2.5 whitespace-nowrap">
-                      <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{f.deviceName}</p>
+                  <tr key={f.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
+                      <p className="font-medium text-slate-900 dark:text-slate-100">{f.deviceName}</p>
                     </td>
-                    <td className="px-3 py-2.5 text-xs">
+                    <td className="px-3.5 py-2.5 text-xs">
                       <p className="text-slate-800 dark:text-slate-200">{f.category}</p>
                       <p className="text-slate-500">{f.location}</p>
                     </td>
-                    <td className="px-3 py-2.5 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">
                       {f.patientName}
                     </td>
-                    <td className="px-3 py-2.5 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">{f.metric}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap font-semibold tabular-nums text-[#232A3F] dark:text-[#EEF0F6]">{f.value}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">{f.metric}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap font-semibold tabular-nums text-slate-900 dark:text-slate-100">{f.value}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone={STATUS_TONE[f.status] ?? 'emerald'}>{f.status}</Badge>
                     </td>
-                    <td className="px-3 py-2.5 whitespace-nowrap text-xs text-slate-500 tabular-nums">{fmtDateTime(f.recordedAt)}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-xs text-slate-500 tabular-nums">{fmtDateTime(f.recordedAt)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -437,26 +437,26 @@ export function IotPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-2.5 text-left font-medium">Device Category</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Metric</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Threshold Condition</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Severity</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Escalation Channel</th>
-                  <th className="px-3 py-2.5 text-left font-medium">State</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Metric</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Threshold Condition</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Severity</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Escalation Channel</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">State</th>
                   <th className="px-4 py-2.5 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredRules.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No threshold rules match your filters.</td>
                   </tr>
                 ) : filteredRules.map((r) => (
-                  <tr key={r.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-4 py-3 whitespace-nowrap font-medium text-[#232A3F] dark:text-[#EEF0F6]">{r.category}</td>
+                  <tr key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-4 py-3 whitespace-nowrap font-medium text-slate-900 dark:text-slate-100">{r.category}</td>
                     <td className="px-3 py-3 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">{r.metric}</td>
                     <td className="px-3 py-3 whitespace-nowrap font-mono text-xs text-slate-800 dark:text-slate-200">{r.condition}</td>
                     <td className="px-3 py-3 whitespace-nowrap">

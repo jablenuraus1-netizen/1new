@@ -383,8 +383,8 @@ export function SuppliersPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Suppliers &amp; POs</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Suppliers &amp; POs</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Vendor directory and strict Draft → Approved → Received purchase order workflow.
           </p>
         </div>
@@ -454,12 +454,12 @@ export function SuppliersPage() {
         />
       </div>
 
-      <div className="inline-flex rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-white dark:bg-[#1D2334] p-1">
+      <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-1">
         <button
           type="button"
           onClick={() => setTab('pos')}
           className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'pos' ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]' : 'opacity-70'
+            tab === 'pos' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
           }`}
         >
           Purchase Orders ({pos.length})
@@ -468,7 +468,7 @@ export function SuppliersPage() {
           type="button"
           onClick={() => setTab('suppliers')}
           className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'suppliers' ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]' : 'opacity-70'
+            tab === 'suppliers' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
           }`}
         >
           Suppliers ({suppliers.length})
@@ -497,7 +497,7 @@ export function SuppliersPage() {
                 <Badge tone={poTone(po.status)}>{fmtEnum(po.status)}</Badge>
                 <span className="font-mono font-bold text-base">{fmtCurrency(Number(po.totalCost ?? 0))}</span>
               </div>
-              <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 space-y-2">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 space-y-2">
                 <div className="flex justify-between"><span className="opacity-60">Supplier</span><span className="font-semibold">{po.supplier?.name ?? '—'}</span></div>
                 <div className="flex justify-between"><span className="opacity-60">Ordered</span><span>{fmtDateOnly(po.orderedAt)}</span></div>
                 <div className="flex justify-between"><span className="opacity-60">Expected</span><span>{fmtDateOnly(po.expectedDate)}</span></div>
@@ -505,7 +505,7 @@ export function SuppliersPage() {
               <div className="space-y-2">
                 <p className="text-[11px] font-semibold uppercase opacity-60">Line Items</p>
                 {(po.items ?? []).map((it: any) => (
-                  <div key={it.id} className="rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 flex justify-between gap-2">
+                  <div key={it.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 flex justify-between gap-2">
                     <div>
                       <p className="font-semibold">{it.medicine?.name}</p>
                       <p className="opacity-60">{it.quantity} × {fmtCurrency(Number(it.unitCost))}</p>
@@ -515,12 +515,12 @@ export function SuppliersPage() {
                 ))}
               </div>
               {po.notes && (
-                <div className="rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
                   <p className="text-[10px] font-semibold uppercase opacity-55 mb-1">Notes</p>
                   <p>{po.notes}</p>
                 </div>
               )}
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 {po.status === 'DRAFT' && (
                   <Button type="button" onClick={() => { poActionMut.mutate({ id: po.id, action: 'approve' }); close(); }}>
                     Approve PO
@@ -635,7 +635,7 @@ export function SuppliersPage() {
               ))}
             </div>
             <div><label className="block text-xs font-medium opacity-75 mb-1">Notes</label><Input value={poNotes} onChange={(e) => setPoNotes(e.target.value)} placeholder="Delivery terms, special storage..." /></div>
-            <div className="rounded-xl bg-[#F6F3EC] dark:bg-[#141824] p-3 flex justify-between text-sm font-bold">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3 flex justify-between text-sm font-bold">
               <span>Total PO Amount</span>
               <span className="font-mono">{fmtCurrency(poTotal)}</span>
             </div>

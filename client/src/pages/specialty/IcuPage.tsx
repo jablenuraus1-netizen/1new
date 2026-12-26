@@ -169,12 +169,12 @@ export function IcuPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">ICU / Critical Care</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">ICU / Critical Care</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             SOFA &amp; NEWS2 auto-scoring with critical alerts, ABGs, vasopressor infusions, I/O balance, and ventilator telemetry.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={() => { setVentForm({ ...ventForm, patientId: patientOptions[0]?.value ?? '' }); setVentOpen(true); }}>
             <Wind className="h-4 w-4" /> Log Ventilator
           </Button>
@@ -256,11 +256,11 @@ export function IcuPage() {
 
       {/* Tabs + Search */}
       <Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-[#FFFFFF] dark:bg-[#1D2334] p-0.5">
-          <button type="button" onClick={() => setTab('records')} className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${tab === 'records' ? 'bg-[#7FD1C3] text-[#232A3F]' : 'text-slate-600 dark:text-slate-300'}`}>
+        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
+          <button type="button" onClick={() => setTab('records')} className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${tab === 'records' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300'}`}>
             ICU Records ({records.length})
           </button>
-          <button type="button" onClick={() => setTab('ventilators')} className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${tab === 'ventilators' ? 'bg-[#7FD1C3] text-[#232A3F]' : 'text-slate-600 dark:text-slate-300'}`}>
+          <button type="button" onClick={() => setTab('ventilators')} className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${tab === 'ventilators' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300'}`}>
             Ventilator Logs ({ventilators.length})
           </button>
         </div>
@@ -276,9 +276,9 @@ export function IcuPage() {
             {isLoading ? (
               <TableSkeleton rows={5} cols={5} />
             ) : (
-              <table className="w-full text-sm text-left border-collapse">
+              <table className="w-full text-[13px] ">
                 <thead>
-                  <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                     <th className="px-3.5 py-2.5">Patient / Bed</th>
                     <th className="px-3.5 py-2.5">Scores</th>
                     <th className="px-3.5 py-2.5">GCS / SpO₂</th>
@@ -292,9 +292,9 @@ export function IcuPage() {
                   {filteredRecords.map((r: any) => {
                     const bal = Number(r.fluidBalanceMl ?? 0);
                     return (
-                      <tr key={r.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
+                      <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                         <td className="px-3.5 py-2.5">
-                          <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{r.patientName}</div>
+                          <div className="font-medium text-slate-900 dark:text-slate-100">{r.patientName}</div>
                           {(r.patientAge !== null || r.patientGender) && (
                             <div className="text-xs text-slate-500">
                               {[r.patientAge !== null ? `${r.patientAge}y` : '', r.patientGender].filter(Boolean).join(' · ')}
@@ -337,9 +337,9 @@ export function IcuPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left border-collapse">
+            <table className="w-full text-[13px] ">
               <thead>
-                <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                   <th className="px-3.5 py-2.5">Patient</th>
                   <th className="px-3.5 py-2.5">Mode</th>
                   <th className="px-3.5 py-2.5">FiO₂</th>
@@ -353,7 +353,7 @@ export function IcuPage() {
                   const fio = roundFio2(v.fio2);
                   const pct = Math.round(fio * 100);
                   return (
-                    <tr key={v.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10">
+                    <tr key={v.id} className="border-b border-slate-200 dark:border-slate-800">
                       <td className="px-3.5 py-2.5">
                         <div className="font-medium">{v.patientName}</div>
                       </td>
@@ -391,7 +391,7 @@ export function IcuPage() {
               />
             </div>
 
-            <div className="rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 p-3 space-y-2">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold">
                 <span className="inline-flex items-center gap-1"><Calculator className="h-3.5 w-3.5 text-emerald-600" /> Auto SOFA Calculator</span>
                 <Badge tone={sofaTone(computedSofa)}>Total SOFA: {computedSofa}</Badge>
@@ -406,7 +406,7 @@ export function IcuPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 p-3 space-y-2">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold">
                 <span>Auto NEWS2 Calculator</span>
                 <Badge tone={newsTone(computedNews2)}>Total NEWS2: {computedNews2}</Badge>
@@ -445,7 +445,7 @@ export function IcuPage() {
             </div>
 
             <div><label className="text-[11px] font-medium text-slate-600">Vasopressors / Infusions</label><Input value={recForm.infusions} onChange={(e) => setRecForm({ ...recForm, infusions: e.target.value })} /></div>
-            <div><label className="text-[11px] font-medium text-slate-600">Clinical Notes</label><textarea rows={2} value={recForm.notes} onChange={(e) => setRecForm({ ...recForm, notes: e.target.value })} className="w-full rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-white dark:bg-slate-950 px-3 py-2 text-sm" /></div>
+            <div><label className="text-[11px] font-medium text-slate-600">Clinical Notes</label><textarea rows={2} value={recForm.notes} onChange={(e) => setRecForm({ ...recForm, notes: e.target.value })} className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm" /></div>
 
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setRecOpen(false)}>Cancel</Button>

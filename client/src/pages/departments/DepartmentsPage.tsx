@@ -102,7 +102,7 @@ export function DepartmentsPage() {
       sortable: true,
       minWidth: 175,
       mobilePrimary: true,
-      render: (r) => <span className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{r.name}</span>,
+      render: (r) => <span className="font-semibold text-slate-900 dark:text-slate-100">{r.name}</span>,
     },
     {
       id: 'description',
@@ -196,7 +196,7 @@ export function DepartmentsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Departments</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Departments</h1>
           <p className="text-sm text-slate-500">
             Clinical and operational units, department heads, budgets, cost centers, and assigned staff.
           </p>
@@ -267,7 +267,7 @@ export function DepartmentsPage() {
             <div className="space-y-4 text-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-bold text-[#232A3F] dark:text-[#EEF0F6]">{d.name}</p>
+                  <p className="font-bold text-slate-900 dark:text-slate-100">{d.name}</p>
                   <p className="text-xs font-mono text-slate-500">{d.code}{d.costCenter ? ` · ${d.costCenter}` : ''}</p>
                 </div>
                 <Badge tone={staffCount > 0 ? 'emerald' : 'neutral'}>{fmtPlural(staffCount, 'member')}</Badge>
@@ -341,20 +341,20 @@ export function DepartmentsPage() {
             <p className="text-sm text-slate-500 py-4 text-center">No staff currently assigned.</p>
           ) : (
             <div className="w-full overflow-x-auto hms-scroll">
-              <table className="w-full text-xs text-left border-collapse">
+              <table className="w-full text-[13px] ">
                 <thead>
-                  <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 whitespace-nowrap">
-                    <th className="px-3 py-2 text-left">Name</th>
-                    <th className="px-3 py-2 text-left">Role</th>
-                    <th className="px-3 py-2 text-left">Status</th>
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                    <th className="px-3.5 py-2.5 text-left">Name</th>
+                    <th className="px-3.5 py-2.5 text-left">Role</th>
+                    <th className="px-3.5 py-2.5 text-left">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {sortByNameAsc(staffDept.employees ?? [], (e: any) => `${e.firstName} ${e.lastName}`).map((e: any) => (
-                    <tr key={e.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
-                      <td className="px-3 py-2 font-medium whitespace-nowrap">{e.firstName} {e.lastName}</td>
-                      <td className="px-3 py-2 whitespace-nowrap">{e.designation}</td>
-                      <td className="px-3 py-2 whitespace-nowrap"><Badge tone={e.status === 'ACTIVE' ? 'emerald' : 'amber'}>{fmtEnum(e.status)}</Badge></td>
+                    <tr key={e.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                      <td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{e.firstName} {e.lastName}</td>
+                      <td className="px-3.5 py-2.5 whitespace-nowrap">{e.designation}</td>
+                      <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={e.status === 'ACTIVE' ? 'emerald' : 'amber'}>{fmtEnum(e.status)}</Badge></td>
                     </tr>
                   ))}
                 </tbody>

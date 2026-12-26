@@ -57,7 +57,7 @@ export function RcmPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Revenue Cycle Management (RCM)</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Revenue Cycle Management (RCM)</h1>
           <p className="text-sm text-slate-500">Charge capture, claims rollup, clean claim metrics, and AR aging buckets.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -127,15 +127,15 @@ export function RcmPage() {
                 <Link to="/billing" className="text-xs font-medium text-emerald-600 hover:underline inline-flex items-center gap-1">Drill into Invoices <ArrowRight className="h-3.5 w-3.5" /></Link>
               </div>
               <div className="w-full overflow-x-auto hms-scroll">
-                <table className="w-full text-sm text-left border-collapse">
-                  <thead><tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 whitespace-nowrap"><th className="px-3 py-2.5 text-left">Status</th><th className="px-3 py-2.5 text-right">Count</th><th className="px-3 py-2.5 text-right">Billed</th><th className="px-3 py-2.5 text-right">Collected</th></tr></thead>
-                  <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10 tabular-nums">
+                <table className="w-full text-[13px] ">
+                  <thead><tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap"><th className="px-3.5 py-2.5 text-left">Status</th><th className="px-3.5 py-2.5 text-right">Count</th><th className="px-3.5 py-2.5 text-right">Billed</th><th className="px-3.5 py-2.5 text-right">Collected</th></tr></thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
                     {invoiceBuckets.map((row) => (
-                      <tr key={row.status} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
-                        <td className="px-3 py-2.5"><Badge tone={row.status === 'PAID' ? 'emerald' : row.status === 'PARTIAL' ? 'amber' : row.status === 'VOID' ? 'neutral' : 'rose'}>{fmtEnum(row.status)}</Badge></td>
-                        <td className="px-3 py-2.5 text-right font-mono font-semibold">{row._count}</td>
-                        <td className="px-3 py-2.5 text-right">{fmtCurrency(Number(row._sum?.totalAmount ?? 0))}</td>
-                        <td className="px-3 py-2.5 text-right text-emerald-700 dark:text-emerald-400">{fmtCurrency(Number(row._sum?.paidAmount ?? 0))}</td>
+                      <tr key={row.status} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                        <td className="px-3.5 py-2.5"><Badge tone={row.status === 'PAID' ? 'emerald' : row.status === 'PARTIAL' ? 'amber' : row.status === 'VOID' ? 'neutral' : 'rose'}>{fmtEnum(row.status)}</Badge></td>
+                        <td className="px-3.5 py-2.5 text-right font-mono font-semibold">{row._count}</td>
+                        <td className="px-3.5 py-2.5 text-right">{fmtCurrency(Number(row._sum?.totalAmount ?? 0))}</td>
+                        <td className="px-3.5 py-2.5 text-right text-emerald-700 dark:text-emerald-400">{fmtCurrency(Number(row._sum?.paidAmount ?? 0))}</td>
                       </tr>
                     ))}
                     {invoiceBuckets.length === 0 && <tr><td colSpan={4} className="py-6 text-center text-xs text-slate-400">No invoices in selected range.</td></tr>}
@@ -153,15 +153,15 @@ export function RcmPage() {
                 <Link to="/insurance" className="text-xs font-medium text-emerald-600 hover:underline inline-flex items-center gap-1">Drill into Claims <ArrowRight className="h-3.5 w-3.5" /></Link>
               </div>
               <div className="w-full overflow-x-auto hms-scroll">
-                <table className="w-full text-sm text-left border-collapse">
-                  <thead><tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 whitespace-nowrap"><th className="px-3 py-2.5 text-left">Status</th><th className="px-3 py-2.5 text-right">Count</th><th className="px-3 py-2.5 text-right">Claimed</th><th className="px-3 py-2.5 text-right">Approved</th></tr></thead>
-                  <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10 tabular-nums">
+                <table className="w-full text-[13px] ">
+                  <thead><tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap"><th className="px-3.5 py-2.5 text-left">Status</th><th className="px-3.5 py-2.5 text-right">Count</th><th className="px-3.5 py-2.5 text-right">Claimed</th><th className="px-3.5 py-2.5 text-right">Approved</th></tr></thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
                     {claimBuckets.map((row) => (
-                      <tr key={row.status} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
-                        <td className="px-3 py-2.5"><Badge tone={row.status === 'APPROVED' || row.status === 'PAID' ? 'emerald' : row.status === 'REJECTED' ? 'rose' : row.status === 'PARTIAL' ? 'teal' : 'amber'}>{fmtEnum(row.status)}</Badge></td>
-                        <td className="px-3 py-2.5 text-right font-mono font-semibold">{row._count}</td>
-                        <td className="px-3 py-2.5 text-right">{fmtCurrency(Number(row._sum?.claimedAmount ?? 0))}</td>
-                        <td className="px-3 py-2.5 text-right text-emerald-700 dark:text-emerald-400">{fmtCurrency(Number(row._sum?.approvedAmount ?? 0))}</td>
+                      <tr key={row.status} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                        <td className="px-3.5 py-2.5"><Badge tone={row.status === 'APPROVED' || row.status === 'PAID' ? 'emerald' : row.status === 'REJECTED' ? 'rose' : row.status === 'PARTIAL' ? 'teal' : 'amber'}>{fmtEnum(row.status)}</Badge></td>
+                        <td className="px-3.5 py-2.5 text-right font-mono font-semibold">{row._count}</td>
+                        <td className="px-3.5 py-2.5 text-right">{fmtCurrency(Number(row._sum?.claimedAmount ?? 0))}</td>
+                        <td className="px-3.5 py-2.5 text-right text-emerald-700 dark:text-emerald-400">{fmtCurrency(Number(row._sum?.approvedAmount ?? 0))}</td>
                       </tr>
                     ))}
                     {claimBuckets.length === 0 && <tr><td colSpan={4} className="py-6 text-center text-xs text-slate-400">No claims in selected range.</td></tr>}
@@ -190,7 +190,7 @@ export function RcmPage() {
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 {arAging.map((b) => (
-                  <div key={b.bucket} className="rounded-lg bg-slate-50 dark:bg-slate-900 p-2.5 border border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+                  <div key={b.bucket} className="rounded-lg bg-slate-50 dark:bg-slate-900 p-2.5 border border-slate-200 dark:border-slate-800">
                     <p className="text-slate-500">{b.bucket}</p>
                     <p className="font-bold text-sm">{fmtCurrency(Number(b.amount))}</p>
                     <p className="text-[11px] text-slate-400">{fmtPlural(Number(b.count ?? 0), 'invoice')}</p>
@@ -205,18 +205,18 @@ export function RcmPage() {
                 <Badge tone="emerald">{fmtPlural(chargeCapture.reduce((s, c) => s + Number(c.count), 0), 'unit')}</Badge>
               </div>
               <div className="w-full overflow-x-auto hms-scroll">
-                <table className="w-full text-sm text-left border-collapse">
-                  <thead><tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 whitespace-nowrap"><th className="px-3 py-2.5 text-left">Service Category</th><th className="px-3 py-2.5 text-right">Units</th><th className="px-3 py-2.5 text-right">Captured Charges</th><th className="px-3 py-2.5 text-right">Share</th></tr></thead>
-                  <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10 tabular-nums">
+                <table className="w-full text-[13px] ">
+                  <thead><tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap"><th className="px-3.5 py-2.5 text-left">Service Category</th><th className="px-3.5 py-2.5 text-right">Units</th><th className="px-3.5 py-2.5 text-right">Captured Charges</th><th className="px-3.5 py-2.5 text-right">Share</th></tr></thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
                     {chargeCapture.map((c) => {
                       const sumCap = chargeCapture.reduce((s, x) => s + Number(x.amount), 0) || 1;
                       const pct = ((Number(c.amount) / sumCap) * 100).toFixed(1);
                       return (
-                        <tr key={c.category} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
-                          <td className="px-3 py-2.5 font-medium">{fmtEnum(c.category)}</td>
-                          <td className="px-3 py-2.5 text-right font-mono">{c.count}</td>
-                          <td className="px-3 py-2.5 text-right font-medium">{fmtCurrency(Number(c.amount))}</td>
-                          <td className="px-3 py-2.5 text-right text-xs text-slate-500">{pct}%</td>
+                        <tr key={c.category} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                          <td className="px-3.5 py-2.5 font-medium">{fmtEnum(c.category)}</td>
+                          <td className="px-3.5 py-2.5 text-right font-mono">{c.count}</td>
+                          <td className="px-3.5 py-2.5 text-right font-medium">{fmtCurrency(Number(c.amount))}</td>
+                          <td className="px-3.5 py-2.5 text-right text-xs text-slate-500">{pct}%</td>
                         </tr>
                       );
                     })}

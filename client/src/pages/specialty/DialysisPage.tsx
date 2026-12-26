@@ -118,8 +118,8 @@ export function DialysisPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Dialysis / Renal Care</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Dialysis / Renal Care</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Infectious zone segregation, UF &amp; dry weight tracking, vascular access, intra-dialytic vitals, and Kt/V adequacy trend.
           </p>
         </div>
@@ -213,51 +213,51 @@ export function DialysisPage() {
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-xs text-left border-collapse">
+          <table className="w-full text-[13px] ">
             <thead>
-              <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[10px] uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
-                <th className="px-2 py-2">Patient</th>
-                <th className="px-2 py-2">Machine / Zone</th>
-                <th className="px-2 py-2">Dialyzer / Access</th>
-                <th className="px-2 py-2">Weights / UF</th>
-                <th className="px-2 py-2">Qb / Qd / Dur</th>
-                <th className="px-2 py-2">Intra-Dialytic BP</th>
-                <th className="px-2 py-2">Kt/V</th>
-                <th className="px-2 py-2">Session Date</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                <th className="px-3.5 py-2.5">Patient</th>
+                <th className="px-3.5 py-2.5">Machine / Zone</th>
+                <th className="px-3.5 py-2.5">Dialyzer / Access</th>
+                <th className="px-3.5 py-2.5">Weights / UF</th>
+                <th className="px-3.5 py-2.5">Qb / Qd / Dur</th>
+                <th className="px-3.5 py-2.5">Intra-Dialytic BP</th>
+                <th className="px-3.5 py-2.5">Kt/V</th>
+                <th className="px-3.5 py-2.5">Session Date</th>
               </tr>
             </thead>
             <tbody>
               {filtered.map((s: any) => {
                 const ktv = Number(s.ktvValue ?? 0);
                 return (
-                  <tr key={s.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top">
-                    <td className="px-2 py-2 leading-tight">
-                      <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{s.patientName}</div>
+                  <tr key={s.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+                    <td className="px-3.5 py-2.5 leading-tight">
+                      <div className="font-medium text-slate-900 dark:text-slate-100">{s.patientName}</div>
                     </td>
-                    <td className="px-2 py-2 space-y-1 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 space-y-1 whitespace-nowrap">
                       <div className="font-mono font-semibold text-xs">{s.machineCode}</div>
                       <Badge tone={s.zone === 'POSITIVE' ? 'rose' : 'emerald'}>{fmtEnum(s.zone)}</Badge>
                     </td>
-                    <td className="px-2 py-2 text-[11px] max-w-[145px] leading-tight">
+                    <td className="px-3.5 py-2.5 text-[11px] max-w-[145px] leading-tight">
                       <div className="font-medium">{s.dialyzer ?? 'FX-80 High Flux'}</div>
                       <div className="text-slate-500">{s.vascularAccess ?? 'AV Fistula'}</div>
                     </td>
-                    <td className="px-2 py-2 text-[11px] font-mono leading-tight">
+                    <td className="px-3.5 py-2.5 text-[11px] font-mono leading-tight">
                       <div>{s.preWeightKg ?? 68}→{s.postWeightKg ?? 66} kg</div>
                       <div className="text-slate-500">Dry {s.dryWeightKg ?? 66} · UF {s.ufMl ?? 2000}</div>
                     </td>
-                    <td className="px-2 py-2 text-[11px] font-mono leading-tight">
+                    <td className="px-3.5 py-2.5 text-[11px] font-mono leading-tight">
                       <div>{s.qbMlMin ?? 300}/{s.qdMlMin ?? 500} mL/m</div>
                       <div className="text-slate-500">{s.durationMin ?? 240} min</div>
                     </td>
-                    <td className="px-2 py-2 text-[11px] font-mono leading-tight">
+                    <td className="px-3.5 py-2.5 text-[11px] font-mono leading-tight">
                       <div>{s.preBp ?? '138/84'}→{s.postBp ?? '122/76'}</div>
                       <div className="text-slate-500">Mid {s.midBp ?? '128/78'} · HR {s.pulse ?? 76}</div>
                     </td>
-                    <td className="px-2 py-2 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone={ktv >= 1.2 ? 'emerald' : 'amber'}>{s.ktvValue ? Number(s.ktvValue).toFixed(2) : '—'}</Badge>
                     </td>
-                    <td className="px-2 py-2 text-[11px] text-slate-500 leading-tight">{fmtDateTime(s.sessionDate)}</td>
+                    <td className="px-3.5 py-2.5 text-[11px] text-slate-500 leading-tight">{fmtDateTime(s.sessionDate)}</td>
                   </tr>
                 );
               })}

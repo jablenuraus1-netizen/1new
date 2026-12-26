@@ -322,7 +322,7 @@ export function ProfilePage() {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Profile &amp; Security</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Profile &amp; Security</h1>
         <p className="text-sm text-slate-500">
           Manage your profile photo, contact details, email, password, two-factor authentication, and active sessions.
         </p>
@@ -379,9 +379,9 @@ export function ProfilePage() {
 
       {/* Profile & Avatar Card */}
       <Card className="p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
           <div>
-            <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+            <p className="font-semibold text-slate-900 dark:text-slate-100">
               {user?.firstName} {user?.lastName}
             </p>
             <p className="text-sm text-slate-500">{user?.email}</p>
@@ -434,12 +434,12 @@ export function ProfilePage() {
       <Card className="p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="rounded-lg bg-[#CDEFE8] dark:bg-[#7FD1C3]/20 p-2.5 text-[#115E59] dark:text-[#7FD1C3]">
+            <div className="rounded-lg bg-teal-50 dark:bg-teal-950/55 p-2.5 text-teal-800 dark:text-teal-400">
               <Cloud className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+                <h2 className="font-semibold text-slate-900 dark:text-slate-100">
                   Cloud Sync &amp; Google Workspace
                 </h2>
                 <Badge tone={firebaseUser ? 'emerald' : 'neutral'}>
@@ -531,7 +531,7 @@ export function ProfilePage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Two-Factor Authentication (2FA)</h2>
+                <h2 className="font-semibold text-slate-900 dark:text-slate-100">Two-Factor Authentication (2FA)</h2>
                 <Badge tone={user?.twoFactorEnabled ? 'emerald' : 'neutral'}>
                   {user?.twoFactorEnabled ? 'Enabled' : 'Disabled'}
                 </Badge>
@@ -541,7 +541,7 @@ export function ProfilePage() {
               </p>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {user?.twoFactorEnabled ? (
               <>
                 <Button type="button" variant="secondary" disabled={twoFaLoading} onClick={openTwoFaSetup}>
@@ -564,7 +564,7 @@ export function ProfilePage() {
       <Card className="p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Mail className="h-4 w-4 text-emerald-600" />
-          <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Change Email Address</h2>
+          <h2 className="font-semibold text-slate-900 dark:text-slate-100">Change Email Address</h2>
         </div>
         <p className="text-xs text-slate-500">
           {isBn ? (
@@ -608,7 +608,7 @@ export function ProfilePage() {
 
       {/* Change Password */}
       <Card className="p-6 space-y-4">
-        <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Change Password</h2>
+        <h2 className="font-semibold text-slate-900 dark:text-slate-100">Change Password</h2>
         <form onSubmit={changePassword} className="space-y-3">
           <div>
             <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Current Password</label>
@@ -703,7 +703,7 @@ export function ProfilePage() {
       <Card className="p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Laptop className="h-4 w-4 text-emerald-600" />
-          <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Active Sessions &amp; Login History</h2>
+          <h2 className="font-semibold text-slate-900 dark:text-slate-100">Active Sessions &amp; Login History</h2>
         </div>
         {loadingSessions ? (
           <TableSkeleton rows={5} cols={5} />
@@ -711,28 +711,28 @@ export function ProfilePage() {
           <p className="text-sm text-slate-500">No session history recorded yet.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left border-collapse">
+            <table className="w-full text-[13px] ">
               <thead>
-                <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
-                  <th className="px-3 py-2">Device / Client</th>
-                  <th className="px-3 py-2">Event</th>
-                  <th className="px-3 py-2">IP Address</th>
-                  <th className="px-3 py-2">Date &amp; Time</th>
-                  <th className="px-3 py-2">Session</th>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                  <th className="px-3.5 py-2.5">Device / Client</th>
+                  <th className="px-3.5 py-2.5">Event</th>
+                  <th className="px-3.5 py-2.5">IP Address</th>
+                  <th className="px-3.5 py-2.5">Date &amp; Time</th>
+                  <th className="px-3.5 py-2.5">Session</th>
                 </tr>
               </thead>
               <tbody>
                 {sessions.map((s) => (
-                  <tr key={s.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10">
-                    <td className="px-3 py-2.5 font-medium text-[#232A3F] dark:text-[#EEF0F6]">{s.device}</td>
-                    <td className="px-3 py-2.5">
+                  <tr key={s.id} className="border-b border-slate-200 dark:border-slate-800">
+                    <td className="px-3.5 py-2.5 font-medium text-slate-900 dark:text-slate-100">{s.device}</td>
+                    <td className="px-3.5 py-2.5">
                       <Badge tone={s.action === 'LOGIN' ? 'blue' : 'neutral'}>{fmtEnum(s.action)}</Badge>
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-xs text-slate-600 dark:text-slate-300">{s.ipAddress}</td>
-                    <td className="px-3 py-2.5 text-xs whitespace-nowrap text-slate-600 dark:text-slate-300">
+                    <td className="px-3.5 py-2.5 font-mono text-xs text-slate-600 dark:text-slate-300">{s.ipAddress}</td>
+                    <td className="px-3.5 py-2.5 text-xs whitespace-nowrap text-slate-600 dark:text-slate-300">
                       {fmtDateTime(s.timestamp)}
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className="px-3.5 py-2.5">
                       {s.isCurrent ? (
                         <Badge tone="emerald">Current</Badge>
                       ) : (
@@ -762,7 +762,7 @@ export function ProfilePage() {
                 <div>
                   <p className="text-xs font-semibold uppercase text-slate-500 mb-1">{t('Manual Setup Key')}</p>
                   <div className="flex items-center gap-2">
-                    <code className="flex-1 rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-mono tracking-wider break-all">
+                    <code className="flex-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-mono tracking-wider break-all">
                       {twoFaSetup.secret}
                     </code>
                     <Button
@@ -787,7 +787,7 @@ export function ProfilePage() {
                 <p className="text-xs font-semibold uppercase text-amber-800 dark:text-amber-300">
                   {isBn ? 'ব্যাকআপ পুনরুদ্ধার কোড (এগুলো সংরক্ষণ করুন)' : 'Backup Recovery Codes (Save These)'}
                 </p>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button
                     type="button"
                     variant="secondary"
@@ -812,7 +812,7 @@ export function ProfilePage() {
                 {twoFaSetup.backupCodes.map((code) => (
                   <code
                     key={code}
-                    className="rounded border border-amber-200 dark:border-amber-800 bg-[#FFFFFF] dark:bg-[#1D2334] px-2 py-1 text-center text-xs font-mono"
+                    className="rounded border border-amber-200 dark:border-amber-800 bg-white dark:bg-[#111827] px-2 py-1 text-center text-xs font-mono"
                   >
                     {code}
                   </code>

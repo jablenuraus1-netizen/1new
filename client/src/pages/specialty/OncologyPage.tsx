@@ -161,8 +161,8 @@ export function OncologyPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Oncology / Chemotherapy</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Oncology / Chemotherapy</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             TNM staging, Mosteller BSA dosing, pre-chemo lab clearance gates, cycle progress, CTCAE toxicity grading, and pharmacy sign-off.
           </p>
         </div>
@@ -235,17 +235,17 @@ export function OncologyPage() {
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-xs text-left border-collapse">
+          <table className="w-full text-[13px] ">
             <thead>
-              <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[10px] uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
-                <th className="px-2 py-2">Patient</th>
-                <th className="px-2 py-2">Diagnosis / Stage</th>
-                <th className="px-2 py-2">Regimen &amp; BSA</th>
-                <th className="px-2 py-2">Cycle</th>
-                <th className="px-2 py-2">Lab Gates</th>
-                <th className="px-2 py-2">CTCAE</th>
-                <th className="px-2 py-2">Status</th>
-                <th className="px-2 py-2 text-right">Actions</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                <th className="px-3.5 py-2.5">Patient</th>
+                <th className="px-3.5 py-2.5">Diagnosis / Stage</th>
+                <th className="px-3.5 py-2.5">Regimen &amp; BSA</th>
+                <th className="px-3.5 py-2.5">Cycle</th>
+                <th className="px-3.5 py-2.5">Lab Gates</th>
+                <th className="px-3.5 py-2.5">CTCAE</th>
+                <th className="px-3.5 py-2.5">Status</th>
+                <th className="px-3.5 py-2.5 text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -259,17 +259,17 @@ export function OncologyPage() {
                 const altOk = Number(r.alt ?? 28) <= 120;
                 const biliOk = Number(r.bilirubin ?? 0.8) <= 1.5;
                 return (
-                  <tr key={r.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top">
-                    <td className="px-2 py-2 leading-tight">
-                      <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{r.patientName}</div>
+                  <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+                    <td className="px-3.5 py-2.5 leading-tight">
+                      <div className="font-medium text-slate-900 dark:text-slate-100">{r.patientName}</div>
                       <div className="text-[11px] text-slate-500 mt-0.5">{r.infusionChair ?? 'Chair A-01'}</div>
                     </td>
-                    <td className="px-2 py-2 max-w-[145px] leading-tight">
+                    <td className="px-3.5 py-2.5 max-w-[145px] leading-tight">
                       <div className="font-medium text-slate-800 dark:text-slate-200">{r.diagnosis ?? 'Solid Tumor Protocol'}</div>
                       <div className="text-[10px] font-mono text-slate-500 mt-0.5">{r.tnmStage ?? 'Stage II'}</div>
                     </td>
-                    <td className="px-2 py-2 text-[11px] leading-tight">
-                      <div className="font-semibold text-xs text-[#232A3F] dark:text-[#EEF0F6]">{r.regimen}</div>
+                    <td className="px-3.5 py-2.5 text-[11px] leading-tight">
+                      <div className="font-semibold text-xs text-slate-900 dark:text-slate-100">{r.regimen}</div>
                       <div className="font-mono text-slate-600 dark:text-slate-300 mt-0.5">
                         BSA {r.bsaM2 ? Number(r.bsaM2).toFixed(2) : '1.78'} · {r.doseMgPerM2 ?? 85} mg/m²
                       </div>
@@ -277,7 +277,7 @@ export function OncologyPage() {
                         Total: {r.calculatedDoseMg ?? Math.round((r.bsaM2 ?? 1.78) * (r.doseMgPerM2 ?? 85))} mg
                       </div>
                     </td>
-                    <td className="px-2 py-2 min-w-[105px]">
+                    <td className="px-3.5 py-2.5 min-w-[105px]">
                       <div className="flex items-center justify-between text-[11px] mb-1">
                         <span className="font-medium">C{cycle}/{total}</span>
                         <span className="font-mono text-slate-500">{pct}%</span>
@@ -290,7 +290,7 @@ export function OncologyPage() {
                         <div>→ {r.nextCycleDate ? fmtDateOnly(r.nextCycleDate) : '—'}</div>
                       </div>
                     </td>
-                    <td className="px-2 py-2 text-[10px] leading-tight">
+                    <td className="px-3.5 py-2.5 text-[10px] leading-tight">
                       <div className="mb-1">
                         {r.labCleared ? (
                           <Badge tone="emerald"><CheckCircle2 className="h-3 w-3 mr-0.5" /> Cleared</Badge>
@@ -305,11 +305,11 @@ export function OncologyPage() {
                         <span className={biliOk ? 'text-slate-600 dark:text-slate-300' : 'text-rose-600 font-semibold'}>Bili {r.bilirubin}</span>
                       </div>
                     </td>
-                    <td className="px-2 py-2 space-y-1 max-w-[115px] leading-tight">
+                    <td className="px-3.5 py-2.5 space-y-1 max-w-[115px] leading-tight">
                       <Badge tone={CTCAE_TONE[grade] ?? 'neutral'} className="whitespace-nowrap">G{grade} · {(CTCAE_LABEL[grade] ?? '').split('·')[1]?.trim() || '—'}</Badge>
                       <div className="text-[11px] text-slate-600 dark:text-slate-400">{r.toxicity || 'None'}</div>
                     </td>
-                    <td className="px-2 py-2 space-y-1 leading-tight">
+                    <td className="px-3.5 py-2.5 space-y-1 leading-tight">
                       <Badge tone={STATUS_TONE[r.status] ?? 'neutral'}>{fmtEnum(r.status)}</Badge>
                       {r.pharmacySignedBy ? (
                         <div className="text-[10px] text-emerald-700 dark:text-emerald-400 flex items-center gap-0.5">
@@ -320,7 +320,7 @@ export function OncologyPage() {
                         <div className="text-[10px] text-amber-600">Awaiting Rx</div>
                       )}
                     </td>
-                    <td className="px-2 py-2 text-right whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                       <div className="flex flex-col items-end gap-1">
                         {!r.pharmacySignedBy && (
                           <Button
@@ -399,7 +399,7 @@ export function OncologyPage() {
             </div>
 
             {/* Mosteller BSA Calculator */}
-            <div className="rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-3 space-y-2">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/70 p-3 space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-slate-700 dark:text-slate-200">Mosteller BSA &amp; Dose Calculator</span>
                 <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">BSA: {bsaPreview.toFixed(2)} m² → {dosePreview} mg</span>
@@ -412,7 +412,7 @@ export function OncologyPage() {
             </div>
 
             {/* Pre-Chemo Labs */}
-            <div className="rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-3 space-y-2">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/70 p-3 space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-slate-700 dark:text-slate-200">Pre-Chemo Lab Clearance Gates</span>
                 <Badge tone={labGatePreview.allOk ? 'emerald' : 'rose'}>{labGatePreview.allOk ? 'Cleared' : 'Hold Required'}</Badge>

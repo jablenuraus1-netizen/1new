@@ -10,12 +10,12 @@ import {
 } from 'lucide-react';
 
 const CLINICAL_ROUTES = [
-  { to: '/patients', label: 'Patient Directory', icon: UserRound, tag: 'Patients' },
-  { to: '/appointments', label: 'Appointments', icon: CalendarCheck, tag: 'Queue' },
-  { to: '/emr', label: 'Medical Records', icon: FileHeart, tag: 'EMR' },
-  { to: '/doctors', label: 'Doctors', icon: Stethoscope, tag: 'Duty' },
-  { to: '/prescriptions', label: 'Prescriptions', icon: FileText, tag: 'Rx' },
-  { to: '/vitals', label: 'Vitals & Triage', icon: HeartPulse, tag: 'NEWS2' },
+  { to: '/patients', label: 'Patients', icon: UserRound },
+  { to: '/appointments', label: 'Appointments', icon: CalendarCheck },
+  { to: '/emr', label: 'Medical Records', icon: FileHeart },
+  { to: '/doctors', label: 'Doctors', icon: Stethoscope },
+  { to: '/prescriptions', label: 'Prescriptions', icon: FileText },
+  { to: '/vitals', label: 'Vitals', icon: HeartPulse },
 ];
 
 export function ClinicalQuickBar() {
@@ -23,49 +23,34 @@ export function ClinicalQuickBar() {
   const navigate = useNavigate();
 
   const isClinicalRoute = CLINICAL_ROUTES.some((r) => location.pathname === r.to);
-
   if (!isClinicalRoute) return null;
 
   return (
-    <div className="mb-4 rounded-[20px] bg-white dark:bg-[#1D2334] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-2 sm:p-2.5 shadow-sm">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        <div className="flex items-center gap-2 pl-1.5 shrink-0">
-          <span className="h-7 w-7 rounded-xl bg-[#7FD1C3]/20 text-[#232A3F] dark:text-[#7FD1C3] flex items-center justify-center shrink-0">
-            <Stethoscope className="h-4 w-4" />
-          </span>
-          <div>
-            <h2 className="text-xs font-bold text-[#232A3F] dark:text-[#EEF0F6] leading-none">
-              Front Desk &amp; Clinical
-            </h2>
-            <p className="text-[10.5px] text-[#232A3F]/60 dark:text-[#EEF0F6]/60 leading-tight mt-0.5">
-              6 Core Clinical Modules
-            </p>
-          </div>
-        </div>
-
-        {/* 6 Friendly Module Navigation Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 hms-scroll">
-          {CLINICAL_ROUTES.map((route) => {
-            const Icon = route.icon;
-            const active = location.pathname === route.to;
-            return (
-              <button
-                key={route.to}
-                type="button"
-                onClick={() => navigate(route.to)}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all shrink-0 ${
-                  active
-                    ? 'bg-[#7FD1C3] text-[#232A3F] shadow-xs font-bold'
-                    : 'text-[#232A3F]/70 dark:text-[#EEF0F6]/70 hover:bg-[#F6F3EC] dark:hover:bg-[#141824] hover:text-[#232A3F] dark:hover:text-[#EEF0F6]'
-                }`}
-              >
-                <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#232A3F]' : 'opacity-70'}`} />
-                <span>{route.label}</span>
-              </button>
-            );
-          })}
-        </div>
+    <nav
+      aria-label="Clinical workspace navigation"
+      className="mb-5 border-b border-slate-200 dark:border-slate-800"
+    >
+      <div className="flex items-center gap-1 overflow-x-auto hms-scroll -mb-px">
+        {CLINICAL_ROUTES.map((route) => {
+          const Icon = route.icon;
+          const active = location.pathname === route.to;
+          return (
+            <button
+              key={route.to}
+              type="button"
+              onClick={() => navigate(route.to)}
+              className={`inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-500 ${
+                active
+                  ? 'border-teal-600 text-teal-700 dark:border-teal-400 dark:text-teal-300 font-semibold'
+                  : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
+              }`}
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              <span>{route.label}</span>
+            </button>
+          );
+        })}
       </div>
-    </div>
+    </nav>
   );
 }

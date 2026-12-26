@@ -163,8 +163,8 @@ export function HealthPackagesPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Health &amp; Wellness Packages</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Health &amp; Wellness Packages</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Preventive screening bundles with included lab &amp; radiology tests, transparent pricing, active enrollments, and booking availability.
           </p>
         </div>
@@ -230,12 +230,12 @@ export function HealthPackagesPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('catalog')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'catalog' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'catalog' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Packages Catalog ({packages.length})
@@ -244,7 +244,7 @@ export function HealthPackagesPage() {
             type="button"
             onClick={() => setTab('enrollments')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'enrollments' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'enrollments' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Recent Enrollments ({enrollments.length})
@@ -298,14 +298,14 @@ export function HealthPackagesPage() {
                     <Package className="h-4 w-4 text-indigo-600 shrink-0" />
                     <span className="text-[11px] text-slate-500">{p.category}</span>
                   </div>
-                  <h3 className="font-semibold text-base text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{p.name}</h3>
+                  <h3 className="font-semibold text-base text-slate-900 dark:text-slate-100 mt-0.5">{p.name}</h3>
                 </div>
                 <Badge tone={BOOKING_TONE[p.bookingStatus] ?? 'neutral'}>{p.bookingStatus}</Badge>
               </div>
 
               {/* Price & Savings */}
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-bold tabular-nums text-[#232A3F] dark:text-[#EEF0F6]">{fmtCurrency(Number(p.price), 0)}</span>
+                <span className="text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">{fmtCurrency(Number(p.price), 0)}</span>
                 {p.originalPrice > p.price && (
                   <>
                     <span className="text-xs line-through tabular-nums text-slate-400">{fmtCurrency(Number(p.originalPrice), 0)}</span>
@@ -327,10 +327,10 @@ export function HealthPackagesPage() {
               <p className="text-[11px] text-slate-500 leading-relaxed">{p.prepNote}</p>
 
               {/* Validity & Enrollments */}
-              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8 text-xs mt-auto">
+              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs mt-auto">
                 <div>
                   <p className="text-slate-500 inline-flex items-center gap-1"><Calendar className="h-3 w-3" /> Validity</p>
-                  <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{p.validityLabel}</p>
+                  <p className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">{p.validityLabel}</p>
                   <p className="text-[11px] text-slate-400 tabular-nums">Thru {fmtDateOnly(p.validUntil)}</p>
                 </div>
                 <div>
@@ -369,30 +369,30 @@ export function HealthPackagesPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-xs table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
-                  <th className="px-3 py-2.5 text-left font-medium">Patient</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Package Bundle</th>
-                  <th className="px-3 py-2.5 text-right font-medium">Amount</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Scheduled Date</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Booking Status</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Patient</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Package Bundle</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Amount</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Scheduled Date</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Booking Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredEnrollments.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="px-4 py-8 text-center text-slate-500">No enrollments found.</td>
                   </tr>
                 ) : filteredEnrollments.map((e) => (
-                  <tr key={e.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-3 py-2.5 whitespace-nowrap">
-                      <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{e.patientName}</p>
+                  <tr key={e.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
+                      <p className="font-semibold text-slate-900 dark:text-slate-100">{e.patientName}</p>
                     </td>
-                    <td className="px-3 py-2.5 text-slate-800 dark:text-slate-200">{e.packageName}</td>
-                    <td className="px-3 py-2.5 text-right whitespace-nowrap tabular-nums font-semibold">{fmtCurrency(Number(e.pricePaid), 0)}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap tabular-nums text-slate-600 dark:text-slate-300">{fmtDateOnly(e.scheduledDate)}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap"><Badge tone={ENROLL_TONE[e.status] ?? 'blue'}>{e.status}</Badge></td>
+                    <td className="px-3.5 py-2.5 text-slate-800 dark:text-slate-200">{e.packageName}</td>
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap tabular-nums font-semibold">{fmtCurrency(Number(e.pricePaid), 0)}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap tabular-nums text-slate-600 dark:text-slate-300">{fmtDateOnly(e.scheduledDate)}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={ENROLL_TONE[e.status] ?? 'blue'}>{e.status}</Badge></td>
                   </tr>
                 ))}
               </tbody>
@@ -405,7 +405,7 @@ export function HealthPackagesPage() {
       {enrollTarget && (
         <QuickModal title={`Enroll Patient — ${enrollTarget.name}`} onClose={() => setEnrollTarget(null)} size="md">
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); enrollMut.mutate(); }}>
-            <p className="text-xs text-slate-500">{t('Bundle price')}: <span className="font-semibold tabular-nums text-[#232A3F] dark:text-[#EEF0F6]">{fmtCurrency(Number(enrollTarget.price), 0)}</span> · {enrollTarget.validityLabel}</p>
+            <p className="text-xs text-slate-500">{t('Bundle price')}: <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">{fmtCurrency(Number(enrollTarget.price), 0)}</span> · {enrollTarget.validityLabel}</p>
             <div>
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Select Patient</label>
               <SearchableSelect

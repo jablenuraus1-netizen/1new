@@ -9,24 +9,23 @@ export function AppLayout() {
   const location = useLocation();
   const mainRef = useRef<HTMLElement | null>(null);
 
-  // Scroll main pane and window back to top whenever route changes
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0, left: 0 });
     window.scrollTo({ top: 0, left: 0 });
-  }, [location.pathname, location.search]);
+  }, [location.pathname]);
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#F6F3EC] text-[#232A3F] dark:bg-[#141824] dark:text-[#EEF0F6]">
+    <div className="flex h-dvh w-full overflow-hidden bg-[#F4F6F9] text-[#0F172A] dark:bg-[#0B1120] dark:text-[#F1F5F9]">
       <SidebarRail />
 
-      <div className="flex flex-1 flex-col min-w-0 h-full overflow-hidden">
+      <div className="flex flex-1 flex-col min-w-0 min-h-0 h-full overflow-hidden">
         <TopBar />
 
         <main
           ref={mainRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden hms-scroll px-4 md:px-6 pt-2 pb-24 md:pb-8"
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-clip hms-scroll overscroll-y-contain px-4 md:px-6 lg:px-7 py-5 pb-24 md:pb-8"
         >
-          <div className="mx-auto w-full max-w-[1600px] min-w-0">
+          <div className="mx-auto w-full max-w-[1440px] min-w-0">
             <ClinicalQuickBar />
             <Outlet />
           </div>

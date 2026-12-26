@@ -183,8 +183,8 @@ export function CrmPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">CRM &amp; Outreach Campaigns</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">CRM &amp; Outreach Campaigns</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Patient outreach for vaccination drives, annual checkup reminders, and chronic care follow-ups across SMS, Email, WhatsApp, and Push.
           </p>
         </div>
@@ -253,7 +253,7 @@ export function CrmPage() {
       {!isLoading && !isError && chartData.length > 0 && (
         <Card className="p-5">
           <div className="mb-3">
-            <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Campaign Engagement Rates (%)</h2>
+            <h2 className="font-semibold text-slate-900 dark:text-slate-100">Campaign Engagement Rates (%)</h2>
             <p className="text-xs text-slate-500">Delivery, open, and booking conversion performance across outreach programs.</p>
           </div>
           <div className="h-56 w-full">
@@ -285,12 +285,12 @@ export function CrmPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => { setTab('campaigns'); setStatusFilter('ALL'); }}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'campaigns' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'campaigns' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Campaigns ({campaigns.length})
@@ -299,7 +299,7 @@ export function CrmPage() {
             type="button"
             onClick={() => { setTab('leads'); setStatusFilter('ALL'); }}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'leads' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'leads' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Inquiry Leads ({leads.length})
@@ -358,59 +358,59 @@ export function CrmPage() {
       ) : tab === 'campaigns' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-xs table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Campaign</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Channels</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Audience Segment</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Delivery</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Open</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Conv.</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Status</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Workflow</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Campaign</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Channels</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Audience Segment</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Delivery</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Open</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Conv.</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Status</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Workflow</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredCampaigns.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="px-4 py-8 text-center text-slate-500">No campaigns match your filters.</td>
                   </tr>
                 ) : filteredCampaigns.map((c) => (
-                  <tr key={c.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-2.5 py-2.5 max-w-[230px]">
+                  <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 max-w-[230px]">
                       <div className="flex items-start gap-2">
                         <Megaphone className="h-3.5 w-3.5 text-indigo-500 mt-0.5 shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">{c.name}</p>
+                          <p className="font-semibold text-slate-900 dark:text-slate-100 truncate">{c.name}</p>
                           <p className="text-[11px] text-slate-500 truncate">{c.category}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <div className="flex flex-wrap gap-1">
                         {(c.channels ?? []).map((ch: string) => (
                           <Badge key={ch} tone={CHANNEL_TONE[ch] ?? 'blue'}>{ch}</Badge>
                         ))}
                       </div>
                     </td>
-                    <td className="px-2.5 py-2.5 max-w-[175px]">
+                    <td className="px-3.5 py-2.5 max-w-[175px]">
                       <p className="text-slate-800 dark:text-slate-200 truncate">{c.segmentName}</p>
                       <p className="text-[11px] text-slate-500 tabular-nums">{c.segmentSize.toLocaleString()} patients · {fmtDateOnly(c.scheduledDate)}</p>
                     </td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap tabular-nums font-medium text-slate-800 dark:text-slate-200">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap tabular-nums font-medium text-slate-800 dark:text-slate-200">
                       {c.deliveryRate > 0 ? `${c.deliveryRate}%` : '—'}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap tabular-nums font-medium text-blue-600">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap tabular-nums font-medium text-blue-600">
                       {c.openRate > 0 ? `${c.openRate}%` : '—'}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap tabular-nums font-semibold text-emerald-600">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap tabular-nums font-semibold text-emerald-600">
                       {c.conversionRate > 0 ? `${c.conversionRate}%` : '—'}
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone={STATUS_TONE[c.status] ?? 'neutral'}>{c.status}</Badge>
                     </td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                       <Select
                         value={c.status}
                         disabled={campStatusMut.isPending}
@@ -433,40 +433,40 @@ export function CrmPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-xs table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[11px] text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Lead</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Interest / Campaign</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Source</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Owner</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Status</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Stage</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Lead</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Interest / Campaign</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Source</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Owner</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Status</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Stage</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredLeads.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="px-4 py-8 text-center text-slate-500">No inquiry leads match your filters.</td>
                   </tr>
                 ) : filteredLeads.map((l) => (
-                  <tr key={l.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
-                      <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{l.name}</p>
+                  <tr key={l.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
+                      <p className="font-semibold text-slate-900 dark:text-slate-100">{l.name}</p>
                       <p className="text-[11px] text-slate-500 tabular-nums">{l.phone}</p>
                     </td>
-                    <td className="px-2.5 py-2.5 max-w-[230px]">
+                    <td className="px-3.5 py-2.5 max-w-[230px]">
                       <p className="text-slate-800 dark:text-slate-200 truncate">{l.interest}</p>
                       <p className="text-[11px] text-slate-500 truncate">{l.campaignName}</p>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone="neutral">{l.source}</Badge>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-300">{l.assignedTo}</td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-300">{l.assignedTo}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone={LEAD_TONE[l.status] ?? 'blue'}>{l.status}</Badge>
                     </td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                       <Select
                         value={l.status}
                         disabled={leadStatusMut.isPending}

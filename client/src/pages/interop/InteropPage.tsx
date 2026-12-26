@@ -142,8 +142,8 @@ export function InteropPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Interop Engine (HL7 / FHIR)</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Interop Engine (HL7 / FHIR)</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Endpoint connectivity, HL7 v2 (ADT, ORU, ORM) &amp; FHIR R4 message queues, delivery throughput, and payload inspection.
           </p>
         </div>
@@ -215,12 +215,12 @@ export function InteropPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('messages')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'messages' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'messages' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Message Monitor ({messages.length})
@@ -229,7 +229,7 @@ export function InteropPage() {
             type="button"
             onClick={() => setTab('endpoints')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'endpoints' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'endpoints' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Endpoints ({endpoints.length})
@@ -273,46 +273,46 @@ export function InteropPage() {
       ) : tab === 'messages' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Timestamp</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Protocol / Type</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Endpoint</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Patient</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Latency</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Status</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Actions</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Timestamp</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Protocol / Type</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Endpoint</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Patient</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Latency</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Status</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredMessages.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No messages match your filters.</td>
                   </tr>
                 ) : filteredMessages.map((m) => (
-                  <tr key={`${m.protocol}-${m.id}`} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                  <tr key={`${m.protocol}-${m.id}`} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <p className="text-xs font-medium tabular-nums text-slate-700 dark:text-slate-200">{fmtDateTime(m.createdAt)}</p>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
                         <Badge tone={PROTO_TONE[m.protocol] ?? 'blue'}>{m.protocol}</Badge>
                         <span className="font-mono text-xs font-medium text-slate-800 dark:text-slate-200">{m.messageType}</span>
                       </div>
                     </td>
-                    <td className="px-2.5 py-2.5 max-w-[200px]">
+                    <td className="px-3.5 py-2.5 max-w-[200px]">
                       <p className="text-slate-800 dark:text-slate-200 truncate">{m.endpointName}</p>
                       <p className="text-xs text-slate-500">{DIR_LABEL[m.direction] ?? fmtEnum(m.direction)} · Attempt {m.attempts}</p>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap font-mono text-xs text-slate-700 dark:text-slate-300">{m.patientRef}</td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap tabular-nums text-xs text-slate-600 dark:text-slate-300">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap font-mono text-xs text-slate-700 dark:text-slate-300">{m.patientRef}</td>
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap tabular-nums text-xs text-slate-600 dark:text-slate-300">
                       {m.latencyMs > 0 ? `${m.latencyMs} ms` : '—'}
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone={STATUS_TONE[m.status] ?? 'blue'}>{STATUS_LABEL[m.status] ?? fmtEnum(m.status)}</Badge>
                     </td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                       <div className="inline-flex items-center gap-1.5">
                         <Button
                           variant="secondary"
@@ -341,44 +341,44 @@ export function InteropPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Endpoint</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Protocol</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Direction</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Today</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Latency</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Error Rate</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">State</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Action</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Endpoint</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Protocol</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Direction</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Today</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Latency</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Error Rate</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">State</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredEndpoints.map((ep) => (
-                  <tr key={ep.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-2.5 py-2.5 max-w-[220px]">
+                  <tr key={ep.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 max-w-[220px]">
                       <div className="flex items-start gap-2">
                         <Network className="h-4 w-4 text-slate-400 mt-0.5 shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] truncate">{ep.name}</p>
+                          <p className="font-medium text-slate-900 dark:text-slate-100 truncate">{ep.name}</p>
                           <p className="text-xs font-mono text-slate-500 truncate">{ep.url}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone={PROTO_TONE[ep.protocol] ?? 'blue'}>{ep.protocol === 'HL7_V2' ? 'HL7 v2' : ep.protocol === 'FHIR_R4' ? 'FHIR R4' : 'REST'}</Badge>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap text-xs text-slate-600 dark:text-slate-300">{DIR_LABEL[ep.direction] ?? fmtEnum(ep.direction)}</td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap tabular-nums font-medium">{ep.messagesToday}</td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap tabular-nums text-xs">{ep.isActive ? `${ep.latencyMs} ms` : '—'}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-xs text-slate-600 dark:text-slate-300">{DIR_LABEL[ep.direction] ?? fmtEnum(ep.direction)}</td>
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap tabular-nums font-medium">{ep.messagesToday}</td>
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap tabular-nums text-xs">{ep.isActive ? `${ep.latencyMs} ms` : '—'}</td>
                     <td className={`px-2.5 py-2.5 text-right whitespace-nowrap tabular-nums text-xs font-medium ${ep.errorRatePct > 1.5 ? 'text-rose-600' : 'text-emerald-600'}`}>
                       {ep.errorRatePct}%
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone={ep.isActive ? 'emerald' : 'neutral'}>{ep.isActive ? 'Active' : 'Paused'}</Badge>
                     </td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                       <Button
                         variant="secondary"
                         disabled={toggleEpMut.isPending}
@@ -403,11 +403,11 @@ export function InteropPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div>
                 <p className="text-slate-500">Protocol</p>
-                <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{inspectMsg.protocol}</p>
+                <p className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">{inspectMsg.protocol}</p>
               </div>
               <div>
                 <p className="text-slate-500">Endpoint</p>
-                <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{inspectMsg.endpointName}</p>
+                <p className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">{inspectMsg.endpointName}</p>
               </div>
               <div>
                 <p className="text-slate-500">Status</p>
@@ -415,7 +415,7 @@ export function InteropPage() {
               </div>
               <div>
                 <p className="text-slate-500">Attempts / Latency</p>
-                <p className="font-medium tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">
+                <p className="font-medium tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
                   {inspectMsg.attempts} · {inspectMsg.latencyMs > 0 ? `${inspectMsg.latencyMs} ms` : '—'}
                 </p>
               </div>

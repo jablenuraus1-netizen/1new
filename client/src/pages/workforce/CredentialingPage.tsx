@@ -118,8 +118,8 @@ export function CredentialingPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Credentialing &amp; Privileging</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Credentialing &amp; Privileging</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Verify clinical licenses, track renewal alerts, and oversee committee-approved scope of practice privileges.
           </p>
         </div>
@@ -187,12 +187,12 @@ export function CredentialingPage() {
 
       {/* Tab & Filter Bar */}
       <Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-[#FFFFFF] dark:bg-[#1D2334] p-0.5">
+        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
           <button
             type="button"
             onClick={() => setTab('credentials')}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
-              tab === 'credentials' ? 'bg-[#7FD1C3] text-[#232A3F]' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'
+              tab === 'credentials' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'
             }`}
           >
             Credentials ({credentials.length})
@@ -201,7 +201,7 @@ export function CredentialingPage() {
             type="button"
             onClick={() => setTab('privileges')}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
-              tab === 'privileges' ? 'bg-[#7FD1C3] text-[#232A3F]' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'
+              tab === 'privileges' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'
             }`}
           >
             Clinical Privileges ({privileges.length})
@@ -241,17 +241,17 @@ export function CredentialingPage() {
             ) : filteredCreds.length === 0 ? (
               <p className="p-6 text-sm text-slate-500">No credentials match your filters.</p>
             ) : (
-              <table className="w-full text-xs text-left border-collapse">
+              <table className="w-full text-[13px] ">
                 <thead>
-                  <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[11px] uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
-                    <th className="px-2 py-2">Employee</th>
-                    <th className="px-2 py-2">Department</th>
-                    <th className="px-2 py-2">Credential</th>
-                    <th className="px-2 py-2">Issuer &amp; License #</th>
-                    <th className="px-2 py-2">Issued</th>
-                    <th className="px-2 py-2">Expiry</th>
-                    <th className="px-2 py-2">Verification</th>
-                    <th className="px-2 py-2 text-right">Action</th>
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                    <th className="px-3.5 py-2.5">Employee</th>
+                    <th className="px-3.5 py-2.5">Department</th>
+                    <th className="px-3.5 py-2.5">Credential</th>
+                    <th className="px-3.5 py-2.5">Issuer &amp; License #</th>
+                    <th className="px-3.5 py-2.5">Issued</th>
+                    <th className="px-3.5 py-2.5">Expiry</th>
+                    <th className="px-3.5 py-2.5">Verification</th>
+                    <th className="px-3.5 py-2.5 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -259,12 +259,12 @@ export function CredentialingPage() {
                     const expired = c.daysToExpiry !== null && c.daysToExpiry < 0;
                     const expiringSoon = c.daysToExpiry !== null && c.daysToExpiry >= 0 && c.daysToExpiry <= 60;
                     return (
-                      <tr key={c.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                        <td className="px-2 py-2 font-medium text-[#232A3F] dark:text-[#EEF0F6] max-w-[120px] leading-tight">
+                      <tr key={c.id} className="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                        <td className="px-3.5 py-2.5 font-medium text-slate-900 dark:text-slate-100 max-w-[120px] leading-tight">
                           {c.employeeName}
                         </td>
-                        <td className="px-2 py-2 text-xs text-slate-600 dark:text-slate-300 leading-tight">{c.departmentName}</td>
-                        <td className="px-2 py-2 max-w-[175px]">
+                        <td className="px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300 leading-tight">{c.departmentName}</td>
+                        <td className="px-3.5 py-2.5 max-w-[175px]">
                           <div className="flex items-start gap-1.5 font-medium leading-tight">
                             <Award className="h-3.5 w-3.5 text-indigo-600 shrink-0 mt-0.5" />
                             <span>{c.name}</span>
@@ -275,12 +275,12 @@ export function CredentialingPage() {
                             </span>
                           )}
                         </td>
-                        <td className="px-2 py-2 text-[11px] leading-tight">
+                        <td className="px-3.5 py-2.5 text-[11px] leading-tight">
                           <div className="font-medium text-slate-700 dark:text-slate-300">{c.issuer}</div>
                           <div className="font-mono text-slate-500">{c.licenseNumber}</div>
                         </td>
-                        <td className="px-2 py-2 text-[11px] whitespace-nowrap">{fmtDateOnly(c.issueDate)}</td>
-                        <td className="px-2 py-2 text-[11px] whitespace-nowrap">
+                        <td className="px-3.5 py-2.5 text-[11px] whitespace-nowrap">{fmtDateOnly(c.issueDate)}</td>
+                        <td className="px-3.5 py-2.5 text-[11px] whitespace-nowrap">
                           <div>{fmtDateOnly(c.expiryDate)}</div>
                           {expired && (
                             <Badge tone="rose" className="mt-0.5 text-[10px] py-0 px-1.5 gap-1">
@@ -293,7 +293,7 @@ export function CredentialingPage() {
                             </Badge>
                           )}
                         </td>
-                        <td className="px-2 py-2 text-xs">
+                        <td className="px-3.5 py-2.5 text-xs">
                           {c.verified ? (
                             <div className="space-y-0.5">
                               <Badge tone="emerald" className="gap-1">
@@ -307,7 +307,7 @@ export function CredentialingPage() {
                             <Badge tone="amber">Pending</Badge>
                           )}
                         </td>
-                        <td className="px-2 py-2 text-right whitespace-nowrap">
+                        <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                           {!c.verified && (
                             <Button
                               variant="secondary"
@@ -334,9 +334,9 @@ export function CredentialingPage() {
             {filteredPrivs.length === 0 ? (
               <p className="p-6 text-sm text-slate-500">No clinical privilege records found.</p>
             ) : (
-              <table className="w-full text-sm text-left border-collapse">
+              <table className="w-full text-[13px] ">
                 <thead>
-                  <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                     <th className="px-3.5 py-2.5">Employee</th>
                     <th className="px-3.5 py-2.5">Department</th>
                     <th className="px-3.5 py-2.5">Scope of Practice</th>
@@ -346,7 +346,7 @@ export function CredentialingPage() {
                 </thead>
                 <tbody>
                   {filteredPrivs.map((p: any) => (
-                    <tr key={p.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10">
+                    <tr key={p.id} className="border-b border-slate-200 dark:border-slate-800">
                       <td className="px-3.5 py-2.5 font-medium">{p.employeeName}</td>
                       <td className="px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300">{p.departmentName}</td>
                       <td className="px-3.5 py-2.5">{p.privilege ?? p.scope}</td>

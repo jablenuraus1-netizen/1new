@@ -107,7 +107,7 @@ function AuthenticatedLayout({ ready }: { ready: boolean }) {
   const user = useAuthStore((s) => s.user);
   if (!ready) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-sm text-slate-500">
+      <div className="min-h-dvh flex items-center justify-center text-sm text-slate-500">
         Verifying session…
       </div>
     );
@@ -142,9 +142,9 @@ function RoleLandingRoute() {
 function RouteLoadingFallback() {
   return (
     <div className="flex min-h-[45vh] items-center justify-center" role="status" aria-live="polite">
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#232A3F]/10 bg-white/90 px-6 py-5 shadow-sm dark:border-[#EEF0F6]/10 dark:bg-[#1D2334]/90">
-        <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-[#7FD1C3]/30 border-t-[#278F82]" aria-hidden="true" />
-        <span className="text-sm font-medium text-[#232A3F]/70 dark:text-[#EEF0F6]/70">Loading workspace…</span>
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white/90 px-6 py-5 shadow-sm dark:border-slate-800 dark:bg-[#111827]/90">
+        <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-teal-500/30 border-t-[#278F82]" aria-hidden="true" />
+        <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Loading workspace…</span>
       </div>
     </div>
   );

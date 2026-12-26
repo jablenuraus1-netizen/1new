@@ -95,8 +95,8 @@ export function RisPacsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">RIS / PACS Archive</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">RIS / PACS Archive</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Accession-tracked imaging studies, series/image counts, referring &amp; reporting physicians, simulated DICOM viewer, and PDF report export.
           </p>
         </div>
@@ -182,9 +182,9 @@ export function RisPacsPage() {
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-sm text-left border-collapse">
+          <table className="w-full text-[13px] ">
             <thead>
-              <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                 <th className="px-3.5 py-2.5">Study Date</th>
                 <th className="px-3.5 py-2.5">Patient</th>
                 <th className="px-3.5 py-2.5">Modality / Study</th>
@@ -195,7 +195,7 @@ export function RisPacsPage() {
             </thead>
             <tbody>
               {filtered.map((r: any) => (
-                <tr key={r.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top">
+                <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
                   <td className="px-3.5 py-3 whitespace-nowrap">
                     <div className="font-medium text-xs text-slate-700 dark:text-slate-300">{fmtDateOnly(r.studyDate)}</div>
                   </td>
@@ -291,7 +291,7 @@ export function RisPacsPage() {
               </div>
             </div>
 
-            <div className="text-xs bg-[#F6F3EC]/70 dark:bg-[#141824]/70 rounded-lg p-3 space-y-1">
+            <div className="text-xs bg-slate-50 dark:bg-[#0F172A]/70 rounded-lg p-3 space-y-1">
               <div><strong>Key Finding:</strong> {viewer.keyFinding}</div>
               <div className="text-slate-500"><strong>Radiologist:</strong> {viewer.radiologistName} · <strong>Referring:</strong> {viewer.referringMd}</div>
             </div>

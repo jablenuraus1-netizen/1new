@@ -6,27 +6,28 @@ export default {
     extend: {
       colors: {
         brand: {
-          navy: '#232A3F',
-          teal: '#7FD1C3',
-          'teal-hover': '#6AC4B5',
+          navy: '#0F172A',
+          teal: '#0D9488',
+          'teal-hover': '#0F766E',
+          'teal-soft': '#CCFBF1',
         },
         canvas: {
-          light: '#F6F3EC',
-          dark: '#141824',
+          light: '#F4F6F9',
+          dark: '#0B1120',
         },
         surface: {
           light: '#FFFFFF',
-          dark: '#1D2334',
+          dark: '#111827',
         },
         kpi: {
-          butter: '#FBEBB5',
-          sky: '#CFE5F8',
-          aqua: '#CDEFE8',
-          lime: '#E3F1BC',
+          butter: '#FEF3C7',
+          sky: '#E0F2FE',
+          aqua: '#CCFBF1',
+          lime: '#ECFCCB',
         },
       },
       borderRadius: {
-        card: '20px',
+        card: '14px',
       },
       fontFamily: {
         sans: [

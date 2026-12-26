@@ -210,7 +210,7 @@ export function LabPage() {
         minWidth: 165,
         render: (o) => (
           <div>
-            <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+            <p className="font-semibold text-slate-900 dark:text-slate-100">
               {o.patient ? `${o.patient.firstName} ${o.patient.lastName}` : '—'}
             </p>
             <p className="text-[11px] opacity-60">{fmtEnum(o.sampleType ?? 'BLOOD')}</p>
@@ -327,8 +327,8 @@ export function LabPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Laboratory (LIS)</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Laboratory (LIS)</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Order diagnostic panels, track specimens, enter results, and flag abnormal findings.
           </p>
         </div>
@@ -441,7 +441,7 @@ export function LabPage() {
                 <Badge tone={priorityTone(o.priority)}>{fmtEnum(o.priority)}</Badge>
                 <Badge tone={statusTone(o.status)}>{fmtEnum(o.status)}</Badge>
               </div>
-              <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 space-y-2">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 space-y-2">
                 <div className="flex justify-between"><span className="opacity-60">Patient</span><span className="font-semibold">{o.patient ? `${o.patient.firstName} ${o.patient.lastName}` : '—'}</span></div>
                 <div className="flex justify-between"><span className="opacity-60">Specimen</span><span className="font-mono">{o.specimenBarcode || 'N/A'} ({fmtEnum(o.sampleType ?? 'BLOOD')})</span></div>
                 <div className="flex justify-between"><span className="opacity-60">Ordered By</span><span>{o.orderingDoctor ? fmtDoctorName(o.orderingDoctor) : o.orderingDoctorName || '—'}</span></div>
@@ -452,7 +452,7 @@ export function LabPage() {
                   Panel ({fmtPlural((o.items ?? []).length, 'test', 'tests')})
                 </p>
                 {(o.items ?? []).map((it: any) => (
-                  <div key={it.id} className="rounded-[12px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 flex items-center justify-between gap-2">
+                  <div key={it.id} className="rounded-[12px] border border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between gap-2">
                     <div>
                       <p className="font-semibold">{it.labTest?.name}</p>
                       <p className="opacity-60">Ref: {it.labTest?.normalRange ?? '—'} {it.labTest?.unit ?? ''}</p>
@@ -474,7 +474,7 @@ export function LabPage() {
                   </div>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <Button type="button" onClick={() => { close(); openResults(o); }}>
                   <ClipboardEdit className="h-3.5 w-3.5" /> {hasResults ? 'Edit Results' : 'Enter Results'}
                 </Button>
@@ -545,11 +545,11 @@ export function LabPage() {
             </div>
             <div>
               <label className="block text-xs font-medium opacity-75 mb-1.5">Select Panel Tests *</label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-52 overflow-y-auto border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 rounded-xl p-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-52 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-xl p-2.5">
                 {sortByNameAsc(tests, (t: any) => t.name ?? '').map((t: any) => {
                   const checked = orderForm.testIds.includes(t.id);
                   return (
-                    <label key={t.id} className="flex items-start gap-2 text-xs p-1.5 rounded-lg hover:bg-[#F6F3EC] dark:hover:bg-[#141824] cursor-pointer">
+                    <label key={t.id} className="flex items-start gap-2 text-xs p-1.5 rounded-lg hover:bg-slate-100/80 dark:hover:bg-slate-800 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={checked}
@@ -559,7 +559,7 @@ export function LabPage() {
                             testIds: e.target.checked ? [...prev.testIds, t.id] : prev.testIds.filter((id) => id !== t.id),
                           }));
                         }}
-                        className="mt-0.5 accent-[#232A3F] dark:accent-[#7FD1C3]"
+                        className="mt-0.5 accent-teal-600 dark:accent-teal-500"
                       />
                       <div>
                         <div className="font-medium">{t.name}</div>
@@ -580,14 +580,14 @@ export function LabPage() {
 
       {resultOrder && (
         <QuickModal title={`Laboratory Results — ${resultOrder.orderCode}`} size="lg" onClose={() => setResultOrder(null)}>
-          <div className="mb-3 rounded-xl bg-[#F6F3EC] dark:bg-[#141824] p-3 text-xs flex flex-wrap gap-4">
+          <div className="mb-3 rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3 text-xs flex flex-wrap gap-4">
             <span><strong>Patient:</strong> {resultOrder.patient?.firstName} {resultOrder.patient?.lastName} ({resultOrder.patient?.patientCode})</span>
             <span><strong>Specimen:</strong> <span className="font-mono">{resultOrder.specimenBarcode ?? 'N/A'}</span></span>
             <span><strong>Ordered:</strong> {fmtDateTime(resultOrder.orderedAt)}</span>
           </div>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveResultMut.mutate(); }}>
             {drafts.map((d, idx) => (
-              <div key={d.itemId} className="rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 space-y-2">
+              <div key={d.itemId} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-sm">{d.testName}</span>
                   <span className="text-xs opacity-65">Ref Range: <strong>{d.normalRange ?? 'N/A'}</strong> {d.unit ?? ''}</span>

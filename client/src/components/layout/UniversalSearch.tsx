@@ -208,7 +208,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
         lowerTerms.has(part.toLowerCase()) ? (
           <mark
             key={i}
-            className="rounded px-0.5 bg-[#FBEBB5] text-[#232A3F] font-semibold"
+            className="rounded px-0.5 bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 font-semibold"
           >
             {part}
           </mark>
@@ -582,7 +582,7 @@ export function UniversalSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#141824]/60 backdrop-blur-[3px] p-3 sm:p-4 pt-6 sm:pt-16"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/50 backdrop-blur-[3px] p-3 sm:p-4 pt-6 sm:pt-16 overflow-y-auto"
       onClick={() => {
         onClose();
         window.setTimeout(() => restoreFocusRef?.current?.focus(), 10);
@@ -593,11 +593,11 @@ export function UniversalSearchModal({
         aria-modal="true"
         aria-label="Universal search"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl rounded-[20px] bg-[#FFFFFF] dark:bg-[#1D2334] border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+        className="w-full max-w-2xl rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]"
       >
         {/* Search Input Header */}
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 shrink-0">
-          <Search className="h-5 w-5 text-[#232A3F]/55 dark:text-[#EEF0F6]/55 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
+          <Search className="h-5 w-5 text-slate-500 dark:text-slate-400 shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -605,7 +605,7 @@ export function UniversalSearchModal({
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search patients, doctors, modules, IDs…"
-            className="flex-1 min-w-0 bg-transparent text-sm sm:text-base text-[#232A3F] dark:text-[#EEF0F6] placeholder:text-[#232A3F]/45 dark:placeholder:text-[#EEF0F6]/45 outline-none min-h-[40px]"
+            className="flex-1 min-w-0 bg-transparent text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none min-h-[40px]"
             aria-label="Search patients, doctors, modules, IDs"
           />
           {inputValue && (
@@ -618,12 +618,12 @@ export function UniversalSearchModal({
                 inputRef.current?.focus();
               }}
               aria-label="Clear search"
-              className="h-8 w-8 rounded-full flex items-center justify-center text-[#232A3F]/55 dark:text-[#EEF0F6]/55 hover:bg-[#F6F3EC] dark:hover:bg-[#141824] shrink-0"
+              className="h-8 w-8 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800 shrink-0"
             >
               <X className="h-4 w-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline-flex items-center rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#232A3F]/70 dark:text-[#EEF0F6]/70 shrink-0">
+          <kbd className="hidden sm:inline-flex items-center rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-400 shrink-0">
             Esc
           </kbd>
           <button
@@ -633,14 +633,14 @@ export function UniversalSearchModal({
               window.setTimeout(() => restoreFocusRef?.current?.focus(), 10);
             }}
             aria-label="Close universal search"
-            className="sm:hidden h-11 w-11 rounded-full flex items-center justify-center text-[#232A3F]/70 dark:text-[#EEF0F6]/70 hover:bg-[#F6F3EC] dark:hover:bg-[#141824] shrink-0"
+            className="sm:hidden h-11 w-11 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800 shrink-0"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Grouped Results */}
-        <div className="flex-1 overflow-y-auto hms-scroll p-2 sm:p-3 space-y-3">
+        <div className="flex-1 min-h-0 overflow-y-auto hms-scroll overscroll-contain p-2 sm:p-3 space-y-3">
           {showLoading ? (
             <div className="space-y-2 p-1" aria-label="Searching records">
               {[1, 2, 3, 4].map((n) => (
@@ -656,17 +656,17 @@ export function UniversalSearchModal({
           ) : isError && flatItems.length === 0 ? (
             <div className="py-10 text-center space-y-1">
               <p className="text-sm font-semibold text-rose-600">Unable to load live records right now.</p>
-              <p className="text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Try searching for a module name or check your connection.
               </p>
             </div>
           ) : flatItems.length === 0 ? (
             <div className="py-10 text-center space-y-2 px-4">
-              <Search className="h-8 w-8 mx-auto text-[#232A3F]/30 dark:text-[#EEF0F6]/30" />
-              <p className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+              <Search className="h-8 w-8 mx-auto text-slate-900/30 dark:text-slate-100/30" />
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 No matches found for &ldquo;{inputValue.trim()}&rdquo;
               </p>
-              <p className="text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60 max-w-sm mx-auto">
+              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
                 Try searching by patient name or ID (PAT-), doctor name or specialty, invoice code (INV-), lab order (LAB-), medicine, or module name.
               </p>
             </div>
@@ -674,14 +674,14 @@ export function UniversalSearchModal({
             groupedResults.map((group) => (
               <div key={group.category} className="space-y-1">
                 <div className="flex items-center justify-between px-3 pt-1 pb-0.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {group.category}
                   </p>
                   {group.category === 'Recent Searches' && (
                     <button
                       type="button"
                       onClick={clearRecent}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#232A3F]/55 dark:text-[#EEF0F6]/55 hover:text-rose-600 transition-colors"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 transition-colors"
                     >
                       <Trash2 className="h-3 w-3" />
                       Clear
@@ -703,18 +703,18 @@ export function UniversalSearchModal({
                       onMouseEnter={() => setActiveIdx(idx)}
                       className={`w-full min-h-[48px] flex items-center justify-between gap-3 rounded-2xl px-3 py-2 text-left transition-colors ${
                         isActive
-                          ? 'bg-[#7FD1C3] text-[#232A3F]'
-                          : 'text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#F6F3EC] dark:hover:bg-[#141824]'
+                          ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
+                          : 'text-slate-900 dark:text-slate-100 hover:bg-slate-100/80 dark:hover:bg-slate-800'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span
                           className={`h-9 w-9 rounded-full flex items-center justify-center shrink-0 ${
                             isActive
-                              ? 'bg-[#232A3F] text-[#7FD1C3]'
+                              ? 'bg-slate-900 text-teal-600'
                               : item.iconKind === 'star'
-                                ? 'bg-[#FBEBB5] text-[#232A3F]'
-                                : 'bg-[#F6F3EC] dark:bg-[#141824] text-[#232A3F] dark:text-[#EEF0F6]'
+                                ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                                : 'bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-slate-100'
                           }`}
                         >
                           <Icon className={`h-4 w-4 ${item.iconKind === 'star' ? 'fill-current' : ''}`} />
@@ -728,12 +728,12 @@ export function UniversalSearchModal({
                               <span
                                 className={`hidden sm:inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold shrink-0 ${
                                   isActive
-                                    ? 'bg-[#232A3F]/15 text-[#232A3F]'
+                                    ? 'bg-slate-100 text-slate-900'
                                     : item.badge === 'Out of Stock'
                                       ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
                                       : item.badge === 'Low Stock'
-                                        ? 'bg-[#FBEBB5] text-[#232A3F]'
-                                        : 'bg-[#232A3F]/8 dark:bg-[#EEF0F6]/10 text-[#232A3F]/75 dark:text-[#EEF0F6]/75'
+                                        ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                                        : 'bg-slate-100 dark:bg-slate-800/70 text-slate-600 dark:text-slate-400'
                                 }`}
                               >
                                 {item.badge}
@@ -742,7 +742,7 @@ export function UniversalSearchModal({
                           </div>
                           <p
                             className={`text-xs truncate ${
-                              isActive ? 'text-[#232A3F]/80' : 'text-[#232A3F]/60 dark:text-[#EEF0F6]/60'
+                              isActive ? 'text-slate-600' : 'text-slate-500 dark:text-slate-400'
                             }`}
                           >
                             <HighlightMatch text={item.sublabel} query={inputValue} />
@@ -753,8 +753,8 @@ export function UniversalSearchModal({
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0 ${
                           isActive
-                            ? 'bg-[#232A3F] text-[#7FD1C3]'
-                            : 'bg-[#F6F3EC] dark:bg-[#141824] text-[#232A3F]/70 dark:text-[#EEF0F6]/70'
+                            ? 'bg-slate-900 text-teal-600'
+                            : 'bg-slate-50 dark:bg-[#0F172A] text-slate-600 dark:text-slate-400'
                         }`}
                       >
                         <span className="hidden sm:inline">{item.actionLabel}</span>
@@ -768,14 +768,14 @@ export function UniversalSearchModal({
           )}
 
           {Boolean(q) && (isFetching || isTyping) && flatItems.length > 0 && (
-            <div className="px-3 py-1 text-[11px] text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+            <div className="px-3 py-1 text-[11px] text-slate-500 dark:text-slate-400">
               Searching live hospital records…
             </div>
           )}
         </div>
 
         {/* Footer Hint */}
-        <div className="px-4 py-2.5 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#232A3F]/65 dark:text-[#EEF0F6]/65 shrink-0">
+        <div className="px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
           <span className="font-mono">↑↓ Navigate · Enter Open · Esc Close</span>
           <span>
             Shortcut: <kbd className="font-mono font-semibold">{isMac ? '⌘K' : 'Ctrl+K'}</kbd> · Modules · Patients · Staff · Records

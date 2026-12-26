@@ -80,29 +80,29 @@ export function GoogleDrivePickerSection({ onSelectForDms }: GoogleDrivePickerSe
 
   if (isCheckingAuth) {
     return (
-      <Card className="p-5 rounded-[20px]">
-        <Skeleton className="h-20 w-full rounded-[14px]" />
+      <Card className="p-5 rounded-xl">
+        <Skeleton className="h-20 w-full rounded-xl" />
       </Card>
     );
   }
 
   return (
-    <Card className="p-5 rounded-[20px] space-y-4">
+    <Card className="p-5 rounded-xl space-y-4">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="rounded-xl bg-[#CDEFE8] dark:bg-[#7FD1C3]/20 p-2.5 text-[#115E59] dark:text-[#7FD1C3] shrink-0">
+          <div className="rounded-xl bg-teal-50 dark:bg-teal-950/55 p-2.5 text-teal-800 dark:text-teal-400 shrink-0">
             <FolderOpen className="h-5 w-5" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-base font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Google Drive Picker
               </h2>
               <Badge tone={needsAuth ? 'neutral' : 'emerald'}>
                 {needsAuth ? 'Sign-In Required' : 'Connected'}
               </Badge>
             </div>
-            <p className="text-xs text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {needsAuth
                 ? 'Sign in with Google to browse or upload files in your Google Drive and link them into the hospital document repository.'
                 : `Signed in as ${firebaseUser.email || firebaseUser.displayName}. Pick existing Drive documents or upload new scans via Google Picker.`}
@@ -148,14 +148,14 @@ export function GoogleDrivePickerSection({ onSelectForDms }: GoogleDrivePickerSe
       )}
 
       {!needsAuth && pickedFiles.length === 0 && (
-        <div className="rounded-[14px] border border-dashed border-[#232A3F]/15 dark:border-[#EEF0F6]/15 px-4 py-5 text-center text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+        <div className="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 px-4 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
           No Google Drive files picked in this session yet. Click <strong>Pick from Google Drive</strong> to select clinical reports, consent PDFs, or SOPs.
         </div>
       )}
 
       {!needsAuth && pickedFiles.length > 0 && (
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span className="inline-flex items-center gap-1.5 font-medium">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
               Picked Google Drive Files ({pickedFiles.length})
@@ -172,7 +172,7 @@ export function GoogleDrivePickerSection({ onSelectForDms }: GoogleDrivePickerSe
             {pickedFiles.map((file) => (
               <div
                 key={file.id || file.url}
-                className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/55 dark:bg-[#141824]/60 p-3 flex items-center justify-between gap-3"
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/60 p-3 flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   {file.iconUrl ? (
@@ -181,10 +181,10 @@ export function GoogleDrivePickerSection({ onSelectForDms }: GoogleDrivePickerSe
                     <FolderOpen className="h-4 w-4 shrink-0 text-teal-600" />
                   )}
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
                       {file.name}
                     </p>
-                    <p className="text-[11px] text-[#232A3F]/55 dark:text-[#EEF0F6]/55 truncate">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                       {fmtBytes(file.sizeBytes)} · {file.mimeType}
                     </p>
                   </div>
@@ -195,7 +195,7 @@ export function GoogleDrivePickerSection({ onSelectForDms }: GoogleDrivePickerSe
                       href={file.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1.5 rounded-lg text-[#232A3F]/65 dark:text-[#EEF0F6]/65 hover:bg-white dark:hover:bg-[#1D2334]"
+                      className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800"
                       title="Open in Google Drive"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />

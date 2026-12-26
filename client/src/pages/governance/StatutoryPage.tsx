@@ -185,8 +185,8 @@ export function StatutoryPage() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Statutory &amp; Regulatory Reporting</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Statutory &amp; Regulatory Reporting</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Regulatory filing calendar covering vital events, notifiable diseases, biomedical waste, controlled drugs, and radiation safety returns.
           </p>
         </div>
@@ -266,12 +266,12 @@ export function StatutoryPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('filings')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'filings' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'filings' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Filing Registry ({filteredFilings.length})
@@ -280,7 +280,7 @@ export function StatutoryPage() {
             type="button"
             onClick={() => setTab('calendar')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'calendar' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'calendar' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Filing Calendar ({filteredCalendar.length})
@@ -322,19 +322,19 @@ export function StatutoryPage() {
       ) : tab === 'filings' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-xs table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[10px] text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Filing &amp; Authority</th>
-                  <th className="px-2 py-2.5 text-left font-medium">Category</th>
-                  <th className="px-2 py-2.5 text-left font-medium">Period</th>
-                  <th className="px-2 py-2.5 text-left font-medium">Due Date</th>
-                  <th className="px-2 py-2.5 text-left font-medium">Status</th>
-                  <th className="px-2 py-2.5 text-left font-medium">Ack. Ref</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Actions</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Filing &amp; Authority</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Category</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Period</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Due Date</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Status</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Ack. Ref</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredFilings.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
@@ -342,36 +342,36 @@ export function StatutoryPage() {
                     </td>
                   </tr>
                 ) : filteredFilings.map((f) => (
-                  <tr key={f.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-2.5 py-2.5 max-w-[205px]">
+                  <tr key={f.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 max-w-[205px]">
                       <div className="flex items-start gap-1.5">
                         <FileText className="h-3.5 w-3.5 text-slate-400 mt-0.5 shrink-0" />
                         <div className="min-w-0">
-                          <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] leading-snug">{f.title}</p>
+                          <p className="font-medium text-slate-900 dark:text-slate-100 leading-snug">{f.title}</p>
                           <p className="text-[11px] text-slate-500">{f.authority}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-2 py-2.5">
+                    <td className="px-3.5 py-2.5">
                       <Badge tone={CAT_TONE[f.category] ?? 'neutral'}>{f.category}</Badge>
                     </td>
-                    <td className="px-2 py-2.5 whitespace-nowrap text-[11px]">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-[11px]">
                       <p className="font-medium text-slate-800 dark:text-slate-200 tabular-nums">{f.period}</p>
                       <p className="text-slate-500">{f.frequency}</p>
                     </td>
-                    <td className="px-2 py-2.5 whitespace-nowrap text-[11px] tabular-nums">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-[11px] tabular-nums">
                       <p className="font-medium text-slate-800 dark:text-slate-200">{fmtDateOnly(f.dueDate)}</p>
                       <p className={f.status === 'OVERDUE' ? 'text-rose-600 font-semibold' : 'text-slate-500'}>
                         {fmtDueCountdown(f.daysUntilDue, f.status)}
                       </p>
                     </td>
-                    <td className="px-2 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone={STATUS_TONE[f.status] ?? 'neutral'}>{fmtEnum(f.status)}</Badge>
                     </td>
-                    <td className="px-2 py-2.5 text-[11px] tabular-nums text-slate-600 dark:text-slate-300 max-w-[100px] truncate" title={f.ackNumber ?? undefined}>
+                    <td className="px-3.5 py-2.5 text-[11px] tabular-nums text-slate-600 dark:text-slate-300 max-w-[100px] truncate" title={f.ackNumber ?? undefined}>
                       {f.ackNumber ?? '—'}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                       <div className="inline-flex items-center gap-1">
                         <Button
                           variant="secondary"
@@ -421,10 +421,10 @@ export function StatutoryPage() {
                     <span className="text-xs font-medium text-slate-500 tabular-nums">{item.period} · {item.frequency}</span>
                     <Badge tone={STATUS_TONE[item.status] ?? 'neutral'}>{fmtEnum(item.status)}</Badge>
                   </div>
-                  <h3 className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6] mt-1.5">{item.title}</h3>
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1.5">{item.title}</h3>
                   <p className="text-xs text-slate-500 mt-0.5">{item.authority}</p>
                 </div>
-                <div className="pt-3 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-xs tabular-nums">
                     <CalendarClock className={`h-3.5 w-3.5 ${item.status === 'OVERDUE' ? 'text-rose-600' : 'text-slate-400'}`} />
                     <span className={item.status === 'OVERDUE' ? 'text-rose-600 font-semibold' : 'text-slate-700 dark:text-slate-300'}>
@@ -452,9 +452,9 @@ export function StatutoryPage() {
       {previewFiling && (
         <QuickModal title={`Filing Summary — ${previewFiling.filingCode}`} onClose={() => setPreviewFiling(null)} size="lg">
           <div className="space-y-4 text-sm">
-            <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
               <div>
-                <h3 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{previewFiling.title}</h3>
+                <h3 className="font-semibold text-slate-900 dark:text-slate-100">{previewFiling.title}</h3>
                 <p className="text-xs text-slate-500 mt-0.5">{previewFiling.authority} · {previewFiling.category}</p>
               </div>
               <Badge tone={STATUS_TONE[previewFiling.status] ?? 'neutral'}>{fmtEnum(previewFiling.status)}</Badge>
@@ -463,39 +463,39 @@ export function StatutoryPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
               <div>
                 <p className="text-slate-500">Reporting Period</p>
-                <p className="font-medium tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{previewFiling.period} ({previewFiling.frequency})</p>
+                <p className="font-medium tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">{previewFiling.period} ({previewFiling.frequency})</p>
               </div>
               <div>
                 <p className="text-slate-500">Due Date</p>
-                <p className="font-medium tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{fmtDateOnly(previewFiling.dueDate)}</p>
+                <p className="font-medium tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">{fmtDateOnly(previewFiling.dueDate)}</p>
               </div>
               <div>
                 <p className="text-slate-500">Prepared By</p>
-                <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{previewFiling.preparedBy}</p>
+                <p className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">{previewFiling.preparedBy}</p>
               </div>
               <div>
                 <p className="text-slate-500">Submitted On</p>
-                <p className="font-medium tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">
+                <p className="font-medium tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
                   {previewFiling.submittedAt ? fmtDateOnly(previewFiling.submittedAt) : 'Not submitted'}
                 </p>
               </div>
               <div>
                 <p className="text-slate-500">Acknowledgment Ref</p>
-                <p className="font-medium tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{previewFiling.ackNumber ?? 'Pending'}</p>
+                <p className="font-medium tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">{previewFiling.ackNumber ?? 'Pending'}</p>
               </div>
               <div>
                 <p className="text-slate-500">Records Included</p>
-                <p className="font-medium tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{previewFiling.recordCount}</p>
+                <p className="font-medium tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">{previewFiling.recordCount}</p>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="pt-3 border-t border-slate-200 dark:border-slate-800">
               <p className="text-xs font-medium text-slate-500 mb-2">Included Statutory Metrics</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {(previewFiling.keyMetrics ?? []).map((m: any) => (
-                  <div key={m.label} className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 px-3 py-2.5">
+                  <div key={m.label} className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 px-3 py-2.5">
                     <p className="text-[11px] text-slate-500">{m.label}</p>
-                    <p className="text-sm font-semibold tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{m.value}</p>
+                    <p className="text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">{m.value}</p>
                   </div>
                 ))}
               </div>
@@ -508,7 +508,7 @@ export function StatutoryPage() {
               </div>
             )}
 
-            <div className="flex flex-wrap justify-between items-center gap-2 pt-3 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="flex flex-wrap justify-between items-center gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
               <Button variant="secondary" onClick={() => handleExportSingle(previewFiling)} className="whitespace-nowrap shrink-0">
                 <Download className="h-4 w-4" /> Export Summary CSV
               </Button>

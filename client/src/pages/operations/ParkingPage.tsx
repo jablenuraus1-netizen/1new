@@ -123,8 +123,8 @@ export function ParkingPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Parking &amp; Gate Management</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Parking &amp; Gate Management</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Live gate and zone capacity across Staff, Visitors, Emergency, and Ambulance bays with permits, fees, and reserved slot control.
           </p>
         </div>
@@ -217,17 +217,17 @@ export function ParkingPage() {
               key={z.zone}
               type="button"
               onClick={() => setZoneFilter(isSelected ? 'ALL' : z.zone)}
-              className={`text-left rounded-xl border p-4 transition bg-[#FFFFFF] dark:bg-[#1D2334] ${
+              className={`text-left rounded-xl border p-4 transition bg-white dark:bg-[#111827] ${
                 isSelected
                   ? 'border-indigo-500 ring-1 ring-indigo-500'
-                  : 'border-[#232A3F]/10 dark:border-[#EEF0F6]/10 hover:border-slate-300 dark:hover:border-slate-700'
+                  : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   {meta.icon}
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">{z.zone}</p>
+                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">{z.zone}</p>
                     <p className="text-xs text-slate-500 truncate">{z.gate}</p>
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export function ParkingPage() {
                 </span>
               </div>
 
-              <div className="mt-3 h-2 w-full rounded-full bg-[#F6F3EC] dark:bg-[#141824] overflow-hidden flex">
+              <div className="mt-3 h-2 w-full rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden flex">
                 {z.total > 0 && (
                   <>
                     <div className={meta.barClass} style={{ width: `${(z.occupied / z.total) * 100}%` }} />
@@ -294,8 +294,8 @@ export function ParkingPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-3 text-left font-medium">Slot</th>
                   <th className="px-3 py-3 text-left font-medium">Zone &amp; Gate</th>
@@ -307,7 +307,7 @@ export function ParkingPage() {
                   <th className="px-4 py-3 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredSlots.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="px-4 py-8 text-center text-slate-500">No parking slots match your filters.</td>
@@ -315,8 +315,8 @@ export function ParkingPage() {
                 ) : filteredSlots.map((slot) => {
                   const zMeta = ZONE_META[slot.zone] ?? ZONE_META.Staff;
                   return (
-                    <tr key={slot.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                      <td className="px-4 py-3 whitespace-nowrap font-semibold tabular-nums text-[#232A3F] dark:text-[#EEF0F6]">
+                    <tr key={slot.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                      <td className="px-4 py-3 whitespace-nowrap font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                         {slot.slotCode}
                       </td>
                       <td className="px-3 py-3 whitespace-nowrap">
@@ -340,7 +340,7 @@ export function ParkingPage() {
                       </td>
                       <td className="px-3 py-3 text-right whitespace-nowrap tabular-nums text-xs font-medium">
                         {Number(slot.feeDue) > 0 ? (
-                          <span className="text-[#232A3F] dark:text-[#EEF0F6]">{fmtCurrency(slot.feeDue)}</span>
+                          <span className="text-slate-900 dark:text-slate-100">{fmtCurrency(slot.feeDue)}</span>
                         ) : (
                           <span className="text-slate-400">—</span>
                         )}

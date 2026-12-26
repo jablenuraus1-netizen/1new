@@ -112,12 +112,12 @@ export function CdssPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">CDSS Rules Engine</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">CDSS Rules Engine</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Clinical decision support rule builder, severity tiers, trigger logs, drug interaction database, and live rule simulator.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={() => { setSimResult(null); setSimOpen(true); }}>
             <FlaskConical className="h-4 w-4" /> Test Simulator
           </Button>
@@ -180,7 +180,7 @@ export function CdssPage() {
             key={key}
             type="button"
             onClick={() => setTab(key)}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold border transition ${tab === key ? 'bg-[#7FD1C3] text-[#232A3F] border-[#7FD1C3]' : 'bg-[#FFFFFF] dark:bg-[#1D2334] border-[#232A3F]/12 dark:border-[#EEF0F6]/12 text-[#232A3F]/75 dark:text-[#EEF0F6]/75 hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]'}`}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold border transition ${tab === key ? 'bg-teal-600 text-white border-teal-600 dark:bg-teal-500 dark:text-slate-950 dark:border-teal-500' : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800'}`}
           >
             {label}
           </button>
@@ -203,9 +203,9 @@ export function CdssPage() {
             {isLoading ? (
               <TableSkeleton rows={5} cols={5} />
             ) : (
-              <table className="w-full text-sm text-left border-collapse">
+              <table className="w-full text-[13px] ">
                 <thead>
-                  <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                     <th className="px-3.5 py-2.5">Rule &amp; Category</th>
                     <th className="px-3.5 py-2.5">Severity</th>
                     <th className="px-3.5 py-2.5">Condition / Threshold</th>
@@ -216,9 +216,9 @@ export function CdssPage() {
                 </thead>
                 <tbody>
                   {filteredRules.map((r: any) => (
-                    <tr key={r.id} className={`border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top ${!r.active ? 'opacity-60' : ''}`}>
+                    <tr key={r.id} className={`border-b border-slate-200 dark:border-slate-800 align-top ${!r.active ? 'opacity-60' : ''}`}>
                       <td className="px-3.5 py-3">
-                        <div className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{r.name}</div>
+                        <div className="font-semibold text-slate-900 dark:text-slate-100">{r.name}</div>
                         <div className="text-xs text-slate-500 mt-0.5">{r.category} · Target: <strong>{r.target}</strong></div>
                       </td>
                       <td className="px-3.5 py-3">
@@ -262,9 +262,9 @@ export function CdssPage() {
 
       {tab === 'LOG' && (
         <Card className="overflow-x-auto">
-          <table className="w-full text-sm text-left border-collapse">
+          <table className="w-full text-[13px] ">
             <thead>
-              <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                 <th className="px-3.5 py-2.5">Rule Fired</th>
                 <th className="px-3.5 py-2.5">Severity / Category</th>
                 <th className="px-3.5 py-2.5">Patient / Case</th>
@@ -274,7 +274,7 @@ export function CdssPage() {
             </thead>
             <tbody>
               {fireLog.map((l: any) => (
-                <tr key={l.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10">
+                <tr key={l.id} className="border-b border-slate-200 dark:border-slate-800">
                   <td className="px-3.5 py-2.5 font-medium">{l.ruleName}</td>
                   <td className="px-3.5 py-2.5"><Badge tone={SEV_TONE[l.severity] ?? 'neutral'}>{l.severity}</Badge> <span className="text-xs text-slate-500 ml-1">{l.category}</span></td>
                   <td className="px-3.5 py-2.5 text-xs">{l.patientLabel}</td>
@@ -292,9 +292,9 @@ export function CdssPage() {
 
       {tab === 'DRUGS' && (
         <Card className="overflow-x-auto">
-          <table className="w-full text-sm text-left border-collapse">
+          <table className="w-full text-[13px] ">
             <thead>
-              <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                 <th className="px-3.5 py-2.5">Medication</th>
                 <th className="px-3.5 py-2.5">Generic</th>
                 <th className="px-3.5 py-2.5">Known Interactions</th>
@@ -302,7 +302,7 @@ export function CdssPage() {
             </thead>
             <tbody>
               {drugs.map((m: any) => (
-                <tr key={m.code || m.name} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10">
+                <tr key={m.code || m.name} className="border-b border-slate-200 dark:border-slate-800">
                   <td className="px-3.5 py-2.5 font-medium">{m.name}</td>
                   <td className="px-3.5 py-2.5 text-xs text-slate-500">{m.genericName}</td>
                   <td className="px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-400">{m.interactions}</td>
@@ -367,7 +367,7 @@ export function CdssPage() {
               <div><label className="block text-[11px] text-slate-500">Fall Score</label><Input type="number" value={sim.fallScore} onChange={(e) => setSim({ ...sim, fallScore: e.target.value })} /></div>
             </div>
             {simResult && (
-              <div className="rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-3 space-y-1.5">
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/70 p-3 space-y-1.5">
                 <p className="text-xs font-semibold">Matched Alerts: {simResult.matchedCount}</p>
                 {simResult.matched.map((m) => (
                   <div key={m.id} className="flex items-start gap-2 text-xs">

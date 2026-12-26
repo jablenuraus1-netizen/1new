@@ -176,7 +176,7 @@ export function ShiftsPage() {
             size="sm"
           />
           <div className="min-w-0 leading-tight">
-            <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">
+            <div className="font-medium text-slate-900 dark:text-slate-100">
               {r.employee?.firstName} {r.employee?.lastName}
             </div>
             <div className="text-[11px] text-slate-500">{r.employee?.designation ?? '—'}</div>
@@ -273,18 +273,18 @@ export function ShiftsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Shift Roster</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Shift Roster</h1>
           <p className="text-sm text-slate-500">
             Schedule clinical and support shifts with standardized hours and automatic leave conflict detection.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-[#FFFFFF] dark:bg-[#1D2334] p-0.5">
+          <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
             <button
               type="button"
               onClick={() => setView('list')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                view === 'list' ? 'bg-[#232A3F] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]'
+                view === 'list' ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
               }`}
             >
               <List className="h-3.5 w-3.5" /> List
@@ -293,7 +293,7 @@ export function ShiftsPage() {
               type="button"
               onClick={() => setView('weekly')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                view === 'weekly' ? 'bg-[#232A3F] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]'
+                view === 'weekly' ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
               }`}
             >
               <CalendarDays className="h-3.5 w-3.5" /> Weekly Grid
@@ -391,26 +391,26 @@ export function ShiftsPage() {
           emptyDescription="Assign a shift or adjust your filters."
         />
       ) : (
-        <Card className="p-4 rounded-[20px] overflow-hidden">
+        <Card className="p-4 rounded-xl overflow-hidden">
           {weeklyDates.length === 0 ? (
             <p className="text-sm text-slate-500">No shifts scheduled yet.</p>
           ) : (
             <div className="w-full overflow-x-auto hms-scroll">
-              <table className="w-full text-xs text-left border-collapse">
+              <table className="w-full text-[13px] ">
                 <thead>
-                  <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
-                    <th className="px-3 py-2.5 text-left font-bold uppercase tracking-wider text-[11px] text-[#232A3F]/65 dark:text-[#EEF0F6]/65">Shift Block</th>
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                    <th className="px-3.5 py-2.5 text-left font-semibold text-[11.5px] text-slate-500 dark:text-slate-400">Shift Block</th>
                     {weeklyDates.map((d) => (
-                      <th key={d} className="px-2.5 py-2.5 text-left font-bold uppercase tracking-wider text-[11px] text-[#232A3F]/65 dark:text-[#EEF0F6]/65 whitespace-nowrap">
+                      <th key={d} className="px-3.5 py-2.5 text-left font-semibold text-[11.5px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
                         {fmtDateOnly(d)}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {(['MORNING', 'EVENING', 'NIGHT', 'ON_CALL'] as const).map((type) => (
-                    <tr key={type} className="align-top hover:bg-[#F6F3EC]/30 dark:hover:bg-[#252D42]/30">
-                      <td className="px-3 py-2.5 whitespace-nowrap">
+                    <tr key={type} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/30">
+                      <td className="px-3.5 py-2.5 whitespace-nowrap">
                         <Badge tone={shiftTone(type)}>{fmtEnum(type)}</Badge>
                         <div className="text-[10px] font-mono text-slate-500 mt-1">{SHIFT_HOURS[type].label}</div>
                       </td>
@@ -419,7 +419,7 @@ export function ShiftsPage() {
                         (s) => s.shiftType === type && new Date(s.date).toISOString().slice(0, 10) === d,
                       );
                       return (
-                        <td key={d} className="px-2 py-2 min-w-[140px]">
+                        <td className="px-3.5 py-2.5 min-w-[140px]">
                           {matches.length === 0 ? (
                             <span className="text-[11px] text-slate-400">Open</span>
                           ) : (
@@ -432,7 +432,7 @@ export function ShiftsPage() {
                                   className={`w-full text-left rounded-lg border px-2 py-1 transition ${
                                     m.hasLeaveConflict
                                       ? 'border-orange-300 bg-orange-50 text-orange-800'
-                                      : 'border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-[#FFFFFF] dark:bg-[#1D2334] hover:border-emerald-400'
+                                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-emerald-400'
                                   }`}
                                 >
                                   <div className="flex items-center gap-1.5 min-w-0">

@@ -128,11 +128,12 @@ export function handleFirestoreError(
 // Startup Firestore connectivity check per Firebase integration requirements
 async function testConnection() {
   try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
+    await Promise.race([
+      getDocFromServer(doc(db, 'test', 'connection')),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000)),
+    ]);
+  } catch {
+    // Graceful offline/unprovisioned fallback
   }
 }
 void testConnection();

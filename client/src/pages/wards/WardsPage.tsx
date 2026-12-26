@@ -200,7 +200,7 @@ export function WardsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Wards &amp; Beds</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Wards &amp; Beds</h1>
           <p className="text-sm text-slate-500">
             Manage wards, beds, patient occupancy, real-time status updates, and bed transfers.
           </p>
@@ -318,7 +318,7 @@ export function WardsPage() {
             <Card key={w.id} className="p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-lg font-semibold text-[#232A3F] dark:text-[#EEF0F6] flex items-center gap-2">
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
                     <BedDouble className="h-5 w-5 text-emerald-600" />
                     {w.name}
                   </h2>
@@ -364,7 +364,7 @@ export function WardsPage() {
                   return (
                     <div key={b.id} className={`border rounded-lg p-2.5 space-y-2 ${cfg.card}`}>
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-mono text-xs font-bold text-[#232A3F] dark:text-[#EEF0F6]">{b.bedNumber}</span>
+                        <span className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">{b.bedNumber}</span>
                         <Badge tone={cfg.tone}>{fmtEnum(b.status)}</Badge>
                       </div>
 
@@ -373,7 +373,7 @@ export function WardsPage() {
                           <button
                             type="button"
                             onClick={() => navigate(`/admissions?admissionId=${adm.id}`)}
-                            className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] hover:text-emerald-700 hover:underline text-left block truncate w-full"
+                            className="font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-700 hover:underline text-left block truncate w-full"
                           >
                             {pt.firstName} {pt.lastName}
                           </button>
@@ -395,7 +395,7 @@ export function WardsPage() {
                         <select
                           value={b.status}
                           onChange={(e) => bedMut.mutate({ id: b.id, status: e.target.value })}
-                          className="flex-1 text-xs border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 rounded px-1.5 py-1 bg-[#FFFFFF] dark:bg-[#1D2334]"
+                          className="flex-1 text-xs border border-slate-200 dark:border-slate-800 rounded px-1.5 py-1 bg-white dark:bg-[#111827]"
                         >
                           {sortByNameAsc(Object.keys(BED_STATUS_STYLE), fmtEnum).map((st) => (
                             <option key={st} value={st}>{fmtEnum(st)}</option>

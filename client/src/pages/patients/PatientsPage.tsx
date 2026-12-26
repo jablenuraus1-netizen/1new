@@ -95,7 +95,7 @@ function PatientDetailDrawer({
   return (
     <div className="space-y-5">
       {/* Header Profile */}
-      <div className="flex items-start gap-4 rounded-[20px] bg-[#F6F3EC] dark:bg-[#141824] p-4">
+      <div className="flex items-start gap-4 rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4">
         <Avatar
           src={patient.photoUrl}
           name={`${patient.firstName} ${patient.lastName}`}
@@ -103,20 +103,20 @@ function PatientDetailDrawer({
         />
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-bold text-[#232A3F] dark:text-[#EEF0F6]">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               {patient.firstName} {patient.lastName}
             </h3>
             <Badge tone={archived ? 'neutral' : patient.isAdmitted ? 'indigo' : 'emerald'}>
               {archived ? 'Archived' : patient.isAdmitted ? 'Admitted' : 'Active'}
             </Badge>
           </div>
-          <p className="font-mono text-xs text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
             {patient.patientCode}
             {patient.bloodGroup ? ` · Blood ${patient.bloodGroup}` : ''}
             {patient.ageYears != null ? ` · ${patient.ageYears} yrs` : ''}
             {` · ${fmtEnum(patient.gender)}`}
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-[#232A3F]/75 dark:text-[#EEF0F6]/75">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-slate-600 dark:text-slate-400">
             <span className="inline-flex items-center gap-1">
               <Phone className="h-3.5 w-3.5" />
               {patient.phone}
@@ -175,40 +175,40 @@ function PatientDetailDrawer({
 
       {/* Snapshot KPI Tiles */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-[20px] bg-[#CFE5F8] text-[#232A3F] p-3.5">
+        <div className="rounded-xl bg-sky-50 text-sky-800 dark:bg-sky-950/60 dark:text-sky-200 p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-wider opacity-75">Due Balance</p>
           <p className="text-xl font-bold tabular-nums mt-0.5">{fmtCurrency(patient.dueAmount ?? 0)}</p>
         </div>
-        <div className="rounded-[20px] bg-[#CDEFE8] text-[#232A3F] p-3.5">
+        <div className="rounded-xl bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-200 p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-wider opacity-75">Last Visit</p>
           <p className="text-sm font-bold mt-1">{patient.lastVisitAt ? fmtDateOnly(patient.lastVisitAt) : 'No visits yet'}</p>
         </div>
       </div>
 
       {/* Demographics & Care Team */}
-      <div className="rounded-[20px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-4 space-y-2.5 text-xs">
-        <h4 className="font-bold uppercase tracking-wider text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5 text-xs">
+        <h4 className="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           Care Team &amp; Identity
         </h4>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <span className="text-[#232A3F]/55 dark:text-[#EEF0F6]/55 block">Department</span>
+            <span className="text-slate-500 dark:text-slate-400 block">Department</span>
             <span className="font-semibold">{patient.department || '—'}</span>
           </div>
           <div>
-            <span className="text-[#232A3F]/55 dark:text-[#EEF0F6]/55 block">Attending Doctor</span>
+            <span className="text-slate-500 dark:text-slate-400 block">Attending Doctor</span>
             <span className="font-semibold">{patient.doctorName || '—'}</span>
           </div>
           <div>
-            <span className="text-[#232A3F]/55 dark:text-[#EEF0F6]/55 block">Date of Birth</span>
+            <span className="text-slate-500 dark:text-slate-400 block">Date of Birth</span>
             <span className="font-semibold">{patient.dateOfBirth ? fmtDateOnly(patient.dateOfBirth) : '—'}</span>
           </div>
           <div>
-            <span className="text-[#232A3F]/55 dark:text-[#EEF0F6]/55 block">National ID</span>
+            <span className="text-slate-500 dark:text-slate-400 block">National ID</span>
             <span className="font-mono font-semibold">{patient.nationalId || '—'}</span>
           </div>
           <div className="col-span-2">
-            <span className="text-[#232A3F]/55 dark:text-[#EEF0F6]/55 block">Address</span>
+            <span className="text-slate-500 dark:text-slate-400 block">Address</span>
             <span className="font-semibold">{patient.address || patient.city || '—'}</span>
           </div>
         </div>
@@ -216,17 +216,17 @@ function PatientDetailDrawer({
 
       {/* Guardian Details */}
       {patient.guardianName && (
-        <div className="rounded-[20px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-4 flex items-center gap-3 text-xs">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex items-center gap-3 text-xs">
           <Avatar src={patient.guardianPhotoUrl} name={patient.guardianName} size="md" />
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Guardian / Next of Kin
             </p>
-            <p className="font-bold text-sm text-[#232A3F] dark:text-[#EEF0F6]">
+            <p className="font-bold text-sm text-slate-900 dark:text-slate-100">
               {patient.guardianName}
               {patient.guardianRelation ? ` (${patient.guardianRelation})` : ''}
             </p>
-            <p className="text-[#232A3F]/70 dark:text-[#EEF0F6]/70 tabular-nums">
+            <p className="text-slate-600 dark:text-slate-400 tabular-nums">
               {patient.guardianPhone || '—'}
               {patient.guardianNid ? ` · NID ${patient.guardianNid}` : ''}
             </p>
@@ -245,7 +245,7 @@ function PatientDetailDrawer({
           ) : (
             <>
               {allergies.length > 0 && (
-                <div className="rounded-[20px] bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 p-3.5 space-y-1.5">
+                <div className="rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 p-3.5 space-y-1.5">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-rose-700 dark:text-rose-300">
                     <AlertTriangle className="h-4 w-4" />
                     Allergies ({allergies.length})
@@ -261,8 +261,8 @@ function PatientDetailDrawer({
               )}
 
               {latestVital && (
-                <div className="rounded-[20px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-4 space-y-2 text-xs">
-                  <h4 className="font-bold uppercase tracking-wider text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2 text-xs">
+                  <h4 className="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Latest Vitals
                   </h4>
                   <div className="grid grid-cols-3 gap-2 tabular-nums">
@@ -284,16 +284,16 @@ function PatientDetailDrawer({
                 </div>
               )}
 
-              <div className="rounded-[20px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-4 space-y-2 text-xs">
-                <h4 className="font-bold uppercase tracking-wider text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2 text-xs">
+                <h4 className="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Recent Appointments ({appointments.length})
                 </h4>
                 {appointments.length === 0 ? (
-                  <p className="text-[#232A3F]/50 dark:text-[#EEF0F6]/50">No appointments recorded yet.</p>
+                  <p className="text-slate-400 dark:text-slate-500">No appointments recorded yet.</p>
                 ) : (
                   <div className="space-y-2">
                     {appointments.slice(0, 4).map((a) => (
-                      <div key={a.id} className="flex items-center justify-between gap-2 border-b border-[#232A3F]/6 dark:border-[#EEF0F6]/6 last:border-0 pb-1.5 last:pb-0">
+                      <div key={a.id} className="flex items-center justify-between gap-2 border-b border-slate-200/6 dark:border-slate-700/6 last:border-0 pb-1.5 last:pb-0">
                         <div className="min-w-0">
                           <p className="font-semibold truncate">
                             Dr. {a.doctor?.firstName} {a.doctor?.lastName}
@@ -307,16 +307,16 @@ function PatientDetailDrawer({
                 )}
               </div>
 
-              <div className="rounded-[20px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-4 space-y-2 text-xs">
-                <h4 className="font-bold uppercase tracking-wider text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2 text-xs">
+                <h4 className="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Recent Invoices ({invoices.length})
                 </h4>
                 {invoices.length === 0 ? (
-                  <p className="text-[#232A3F]/50 dark:text-[#EEF0F6]/50">No invoices billed yet.</p>
+                  <p className="text-slate-400 dark:text-slate-500">No invoices billed yet.</p>
                 ) : (
                   <div className="space-y-2">
                     {invoices.slice(0, 4).map((inv) => (
-                      <div key={inv.id} className="flex items-center justify-between gap-2 border-b border-[#232A3F]/6 dark:border-[#EEF0F6]/6 last:border-0 pb-1.5 last:pb-0">
+                      <div key={inv.id} className="flex items-center justify-between gap-2 border-b border-slate-200/6 dark:border-slate-700/6 last:border-0 pb-1.5 last:pb-0">
                         <div className="min-w-0">
                           <p className="font-mono font-semibold">{inv.invoiceCode}</p>
                           <p className="opacity-60">{fmtDateOnly(inv.createdAt)}</p>
@@ -540,111 +540,136 @@ export function PatientsPage() {
     onError: (e: any) => toast.error(e?.message || 'Failed to restore patient'),
   });
 
-  // MasterTable Columns matching spec:
-  // ID, Name, Age, Gender, Phone, Blood Group, Department, Doctor, Status, Last Visit, Due Amount, Actions
+  // Clean, scannable default columns sized for desktop viewports without horizontal overflow.
+  // Split fields remain available in the Filters drawer, Columns menu, and CSV/Excel/PDF exports.
   const columns = useMemo<MasterColumn<PatientRow>[]>(
     () => [
       {
-        id: 'patientCode',
-        label: 'ID',
-        accessor: (r) => r.patientCode,
-        render: (r) => (
-          <span className="font-mono text-xs font-semibold text-[#232A3F] dark:text-[#7FD1C3]">
-            {r.patientCode}
-          </span>
-        ),
-        filterType: 'text',
-        filterPlaceholder: 'e.g. PAT-0001',
-        minWidth: 112,
-        mobileSecondary: true,
-      },
-      {
         id: 'name',
-        label: 'Name',
+        label: 'Patient',
         accessor: (r) => `${r.firstName} ${r.lastName}`.trim(),
-        render: (r) => (
-          <div className="flex items-center gap-2.5">
-            <Avatar src={r.photoUrl} name={`${r.firstName} ${r.lastName}`} size="sm" />
-            <div className="min-w-0">
-              <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">
-                {r.firstName} {r.lastName}
-              </p>
-              {r.guardianName && (
-                <p className="text-[11px] text-[#232A3F]/55 dark:text-[#EEF0F6]/55 truncate">
-                  {r.guardianName}
-                  {r.guardianRelation ? ` (${r.guardianRelation})` : ''}
+        render: (r) => {
+          const fullName = `${r.firstName} ${r.lastName}`.trim();
+          const guardianLabel = r.guardianName
+            ? `${r.guardianName}${r.guardianRelation ? ` (${r.guardianRelation})` : ''}`
+            : null;
+          return (
+            <div className="flex items-center gap-2.5 max-w-[260px]">
+              <Avatar src={r.photoUrl} name={fullName} size="sm" />
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-[13px] leading-snug text-slate-900 dark:text-slate-100 truncate" title={fullName}>
+                  {fullName}
                 </p>
-              )}
+                <div className="flex items-center gap-1.5 min-w-0 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                  <span className="font-mono font-semibold text-slate-600 dark:text-teal-400 shrink-0">
+                    {r.patientCode}
+                  </span>
+                  {guardianLabel && (
+                    <span className="truncate" title={`Guardian: ${guardianLabel}`}>
+                      · {guardianLabel}
+                    </span>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        ),
+          );
+        },
         filterType: 'text',
-        minWidth: 210,
+        minWidth: 230,
+        wrap: true,
+        alwaysExport: true,
+        exportLabel: 'Name',
         mobilePrimary: true,
       },
       {
-        id: 'age',
-        label: 'Age',
-        accessor: (r) => r.ageYears ?? '',
-        render: (r) => (
-          <span className="tabular-nums text-xs">
-            {r.ageYears != null ? `${r.ageYears} yrs` : '—'}
-          </span>
-        ),
-        sortValue: (r) => r.ageYears ?? -1,
-        filterType: 'numberRange',
-        minWidth: 88,
-        align: 'right',
-      },
-      {
-        id: 'gender',
-        label: 'Gender',
-        accessor: (r) => r.gender,
-        render: (r) => <span className="text-xs">{fmtEnum(r.gender)}</span>,
-        exportValue: (r) => fmtEnum(r.gender),
-        filterType: 'select',
-        filterOptions: [
-          { value: 'MALE', label: 'Male' },
-          { value: 'FEMALE', label: 'Female' },
-          { value: 'OTHER', label: 'Other' },
-        ],
-        minWidth: 96,
-      },
-      {
         id: 'phone',
-        label: 'Phone',
+        label: 'Contact',
         accessor: (r) => r.phone,
-        render: (r) => <span className="font-mono text-xs tabular-nums">{r.phone}</span>,
+        render: (r) => {
+          const demo = [
+            r.ageYears != null ? `${r.ageYears} yrs` : null,
+            r.gender ? fmtEnum(r.gender) : null,
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          return (
+            <div className="leading-snug">
+              <p className="font-mono text-xs font-medium tabular-nums text-slate-900 dark:text-slate-100">
+                {r.phone}
+              </p>
+              {demo && (
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  {demo}
+                </p>
+              )}
+            </div>
+          );
+        },
         filterType: 'text',
         minWidth: 140,
+        alwaysExport: true,
+        exportLabel: 'Phone',
+        mobileSecondary: true,
       },
       {
         id: 'bloodGroup',
-        label: 'Blood Group',
+        label: 'Blood',
         accessor: (r) => r.bloodGroup ?? '',
-        render: (r) => <Badge tone="blue">{r.bloodGroup || '—'}</Badge>,
+        render: (r) =>
+          r.bloodGroup ? (
+            <Badge tone="blue" className="font-mono font-semibold px-2">
+              {r.bloodGroup}
+            </Badge>
+          ) : (
+            <span className="text-xs text-slate-400 dark:text-slate-500">—</span>
+          ),
         filterType: 'select',
         filterOptions: sortByNameAsc([...BLOOD_GROUPS]).map((bg) => ({ value: bg, label: bg })),
-        minWidth: 112,
+        minWidth: 74,
         align: 'center',
+        alwaysExport: true,
+        exportLabel: 'Blood Group',
       },
       {
         id: 'department',
-        label: 'Department',
+        label: 'Care Team',
         accessor: (r) => r.department ?? '',
-        render: (r) => <span className="text-xs">{r.department || '—'}</span>,
+        render: (r) => {
+          const hasAny = Boolean(r.department || r.doctorName || r.lastVisitAt);
+          if (!hasAny) {
+            return <span className="text-xs text-slate-900/35 dark:text-slate-100/35">—</span>;
+          }
+          const sub = [
+            r.doctorName || null,
+            r.lastVisitAt ? fmtDateOnly(r.lastVisitAt) : null,
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          return (
+            <div className="leading-snug max-w-[220px]">
+              <p
+                className="text-xs font-medium text-slate-900 dark:text-slate-100 truncate"
+                title={r.department || r.doctorName || undefined}
+              >
+                {r.department || 'General'}
+              </p>
+              {sub && (
+                <p
+                  className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5 tabular-nums"
+                  title={sub}
+                >
+                  {sub}
+                </p>
+              )}
+            </div>
+          );
+        },
         filterType: 'select',
         filterOptions: filterOptions.depts.map((d) => ({ value: d, label: d })),
-        minWidth: 145,
-      },
-      {
-        id: 'doctor',
-        label: 'Doctor',
-        accessor: (r) => r.doctorName ?? '',
-        render: (r) => <span className="text-xs font-medium">{r.doctorName || '—'}</span>,
-        filterType: 'select',
-        filterOptions: filterOptions.docs.map((d) => ({ value: d, label: d })),
-        minWidth: 165,
+        minWidth: 185,
+        wrap: true,
+        alwaysExport: true,
+        exportLabel: 'Department',
       },
       {
         id: 'status',
@@ -662,7 +687,92 @@ export function PatientsPage() {
           { value: 'ADMITTED', label: 'Admitted' },
           ...(includeArchived ? [{ value: 'ARCHIVED', label: 'Archived' }] : []),
         ],
-        minWidth: 110,
+        minWidth: 96,
+        align: 'center',
+        alwaysExport: true,
+      },
+      {
+        id: 'dueAmount',
+        label: 'Due',
+        accessor: (r) => Number(r.dueAmount ?? 0),
+        render: (r) => {
+          const due = Number(r.dueAmount ?? 0);
+          return (
+            <span
+              className={`font-mono text-xs font-semibold tabular-nums ${
+                due > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 dark:text-slate-500'
+              }`}
+            >
+              {fmtCurrency(due)}
+            </span>
+          );
+        },
+        exportValue: (r) => Number(r.dueAmount ?? 0).toFixed(2),
+        filterType: 'numberRange',
+        minWidth: 94,
+        align: 'right',
+        alwaysExport: true,
+        exportLabel: 'Due Amount',
+      },
+      // Individual split columns remain hidden by default so the table fits cleanly,
+      // but stay available in Filters, Columns picker, and Exports.
+      {
+        id: 'patientCode',
+        label: 'ID',
+        accessor: (r) => r.patientCode,
+        render: (r) => (
+          <span className="font-mono text-xs font-semibold text-slate-900 dark:text-teal-400">
+            {r.patientCode}
+          </span>
+        ),
+        filterType: 'text',
+        filterPlaceholder: 'e.g. PAT-0001',
+        minWidth: 105,
+        defaultHidden: true,
+        alwaysExport: true,
+      },
+      {
+        id: 'age',
+        label: 'Age',
+        accessor: (r) => r.ageYears ?? '',
+        render: (r) => (
+          <span className="tabular-nums text-xs">
+            {r.ageYears != null ? `${r.ageYears} yrs` : '—'}
+          </span>
+        ),
+        sortValue: (r) => r.ageYears ?? -1,
+        filterType: 'numberRange',
+        minWidth: 80,
+        align: 'right',
+        defaultHidden: true,
+        alwaysExport: true,
+      },
+      {
+        id: 'gender',
+        label: 'Gender',
+        accessor: (r) => r.gender,
+        render: (r) => <span className="text-xs">{fmtEnum(r.gender)}</span>,
+        exportValue: (r) => fmtEnum(r.gender),
+        filterType: 'select',
+        filterOptions: [
+          { value: 'MALE', label: 'Male' },
+          { value: 'FEMALE', label: 'Female' },
+          { value: 'OTHER', label: 'Other' },
+        ],
+        minWidth: 88,
+        defaultHidden: true,
+        alwaysExport: true,
+      },
+      {
+        id: 'doctor',
+        label: 'Doctor',
+        accessor: (r) => r.doctorName ?? '',
+        render: (r) => <span className="text-xs font-medium">{r.doctorName || '—'}</span>,
+        filterType: 'select',
+        filterOptions: filterOptions.docs.map((d) => ({ value: d, label: d })),
+        minWidth: 160,
+        defaultHidden: true,
+        alwaysExport: true,
       },
       {
         id: 'lastVisit',
@@ -675,28 +785,9 @@ export function PatientsPage() {
         ),
         sortValue: (r) => (r.lastVisitAt ? new Date(r.lastVisitAt).getTime() : 0),
         filterType: 'dateRange',
-        minWidth: 125,
-      },
-      {
-        id: 'dueAmount',
-        label: 'Due Amount',
-        accessor: (r) => Number(r.dueAmount ?? 0),
-        render: (r) => {
-          const due = Number(r.dueAmount ?? 0);
-          return (
-            <span
-              className={`font-mono text-xs font-semibold tabular-nums ${
-                due > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-[#232A3F]/60 dark:text-[#EEF0F6]/60'
-              }`}
-            >
-              {fmtCurrency(due)}
-            </span>
-          );
-        },
-        exportValue: (r) => Number(r.dueAmount ?? 0).toFixed(2),
-        filterType: 'numberRange',
-        minWidth: 125,
-        align: 'right',
+        minWidth: 120,
+        defaultHidden: true,
+        alwaysExport: true,
       },
       {
         id: 'city',
@@ -837,7 +928,7 @@ export function PatientsPage() {
       <MasterTable<PatientRow>
         tableId="patients"
         title="Patients"
-        subtitle="Master directory with multi-column sorting, filters, saved views, exports, and quick clinical drawers."
+        subtitle="Click any patient row to open their clinical summary, appointments, and billing."
         data={rows}
         columns={columns}
         loading={isLoading}
@@ -849,6 +940,8 @@ export function PatientsPage() {
         }
         rowActions={rowActions}
         bulkActions={bulkActions}
+        stickyActions
+        compactActions
         drawerTitle={(p) => `${p.firstName} ${p.lastName}`}
         renderDrawer={(p, close) => (
           <PatientDetailDrawer patient={p} onEdit={openEdit} onClose={close} />
@@ -860,12 +953,12 @@ export function PatientsPage() {
         itemLabel={['patient', 'patients']}
         headerActions={
           <>
-            <label className="inline-flex items-center gap-2 rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] px-3.5 min-h-[40px] text-xs font-semibold text-[#232A3F] dark:text-[#EEF0F6] cursor-pointer">
+            <label className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3.5 min-h-[40px] text-xs font-semibold text-slate-900 dark:text-slate-100 cursor-pointer">
               <input
                 type="checkbox"
                 checked={includeArchived}
                 onChange={(e) => setIncludeArchived(e.target.checked)}
-                className="rounded accent-[#232A3F] dark:accent-[#7FD1C3]"
+                className="rounded accent-teal-600 dark:accent-teal-500"
               />
               Show Archived
             </label>
@@ -895,7 +988,7 @@ export function PatientsPage() {
             )}
 
             {dupMatches.length > 0 && !err && (
-              <div className="rounded-2xl border border-amber-300 bg-[#FBEBB5] p-3 text-xs text-[#232A3F] space-y-1.5">
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs text-slate-900 space-y-1.5">
                 <div className="flex items-center gap-1.5 font-bold">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   Possible duplicate patient record found
@@ -923,7 +1016,7 @@ export function PatientsPage() {
             )}
 
             <div className="space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Patient Information
               </h4>
               <PhotoUploader
@@ -1001,10 +1094,10 @@ export function PatientsPage() {
               </div>
             </div>
 
-            <div className="border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 pt-3 space-y-3">
+            <div className="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-3">
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#232A3F]/70 dark:text-[#EEF0F6]/70">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                   Guardian / Next of Kin Details
                 </h4>
               </div>
@@ -1069,7 +1162,7 @@ export function PatientsPage() {
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
                 Cancel
               </Button>

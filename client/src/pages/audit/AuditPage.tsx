@@ -97,7 +97,7 @@ export function AuditPage() {
       mobilePrimary: true,
       render: (r) => (
         <div className="leading-tight whitespace-nowrap">
-          <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{r.actorName}</p>
+          <p className="font-semibold text-slate-900 dark:text-slate-100">{r.actorName}</p>
           <p className="text-[11px] text-slate-500">{r.actorRole}</p>
         </div>
       ),
@@ -144,7 +144,7 @@ export function AuditPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Audit Logs &amp; Security Trail
           </h1>
           <p className="text-sm text-slate-500">
@@ -272,25 +272,25 @@ export function AuditPage() {
                 <p className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-emerald-600" /> Field Changes (Before vs. After)
                 </p>
-                <div className="w-full overflow-x-auto hms-scroll rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
-                  <table className="w-full text-xs text-left border-collapse">
-                    <thead className="bg-[#F6F3EC]/80 dark:bg-[#141824]/80 text-[#232A3F]/65 dark:text-[#EEF0F6]/65 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+                <div className="w-full overflow-x-auto hms-scroll rounded-xl border border-slate-200 dark:border-slate-800">
+                  <table className="w-full text-[13px] ">
+                    <thead className="bg-slate-50/90 dark:bg-slate-900/80/80 text-slate-500 dark:text-slate-400 text-[11.5px] font-semibold whitespace-nowrap border-b border-slate-200 dark:border-slate-800">
                       <tr>
-                        <th className="px-3 py-2 text-left">Field</th>
-                        <th className="px-3 py-2 text-left">Before</th>
-                        <th className="px-3 py-2 text-left">After</th>
+                        <th className="px-3.5 py-2.5 text-left">Field</th>
+                        <th className="px-3.5 py-2.5 text-left">Before</th>
+                        <th className="px-3.5 py-2.5 text-left">After</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                       {computeDiffKeys(l.beforeObj, l.afterObj).map((k) => {
                         const b = fmtVal(l.beforeObj?.[k]);
                         const a = fmtVal(l.afterObj?.[k]);
                         const changed = b !== a;
                         return (
                           <tr key={k} className={changed ? 'bg-amber-50/40 dark:bg-amber-950/15' : ''}>
-                            <td className="px-3 py-2 font-mono font-medium text-slate-700 dark:text-slate-300">{k}</td>
-                            <td className="px-3 py-2 text-rose-700 dark:text-rose-300 break-all">{b}</td>
-                            <td className="px-3 py-2 text-emerald-700 dark:text-emerald-300 font-medium break-all">{a}</td>
+                            <td className="px-3.5 py-2.5 font-mono font-medium text-slate-700 dark:text-slate-300">{k}</td>
+                            <td className="px-3.5 py-2.5 text-rose-700 dark:text-rose-300 break-all">{b}</td>
+                            <td className="px-3.5 py-2.5 text-emerald-700 dark:text-emerald-300 font-medium break-all">{a}</td>
                           </tr>
                         );
                       })}
@@ -299,7 +299,7 @@ export function AuditPage() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/60 dark:bg-[#141824]/60 p-4 text-slate-600 dark:text-slate-300">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/60 p-4 text-slate-600 dark:text-slate-300">
                 Session event recorded without field mutations ({fmtDateTime(l.createdAt)}).
               </div>
             )}

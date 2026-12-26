@@ -123,7 +123,7 @@ export function PaymentsPage() {
       minWidth: 130,
       mobileSecondary: true,
       render: (r) => (
-        <span className="font-mono text-xs font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+        <span className="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
           {r.paymentCode}
         </span>
       ),
@@ -137,7 +137,7 @@ export function PaymentsPage() {
       mobilePrimary: true,
       render: (r) => (
         <div className="leading-tight">
-          <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">
+          <div className="font-medium text-slate-900 dark:text-slate-100">
             {r.patient ? `${r.patient.firstName} ${r.patient.lastName}` : '—'}
           </div>
           {r.invoice?.invoiceCode && (
@@ -147,8 +147,10 @@ export function PaymentsPage() {
       ),
     },
     {
-      id: 'reference',
-      label: 'Reference',
+        id: 'reference',
+        label: 'Reference',
+        defaultHidden: true,
+        alwaysExport: true,
       accessor: (r) => r.reference || r.notes || 'Counter Payment',
       minWidth: 160,
       render: (r) => (
@@ -243,7 +245,7 @@ export function PaymentsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Payments &amp; Cash</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Payments &amp; Cash</h1>
           <p className="text-sm text-slate-500">
             Record collections, issue refunds, print receipts, and reconcile daily cash drawers.
           </p>
@@ -310,7 +312,7 @@ export function PaymentsPage() {
       </div>
 
       {/* End-of-Day Reconciliation Summary */}
-      <Card className="p-4 rounded-[20px] space-y-3 text-xs">
+      <Card className="p-4 rounded-xl space-y-3 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-semibold uppercase tracking-wide text-slate-500">End-of-Day Reconciliation Summary</p>
@@ -324,7 +326,7 @@ export function PaymentsPage() {
             <div><span className="text-slate-500 font-sans">Today Net Drawer:</span> <strong className="ml-1 text-emerald-600">{fmtCurrency(kpis.todayNet)}</strong></div>
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
           <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">All-Time Cumulative Totals</span>
           <div className="flex flex-wrap gap-5 font-mono tabular-nums">
             <div><span className="text-slate-500 font-sans">All-Time Gross:</span> <strong className="ml-1">{fmtCurrency(kpis.gross)}</strong></div>
@@ -362,7 +364,7 @@ export function PaymentsPage() {
             <div className="space-y-4 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">
                     {p.patient ? `${p.patient.firstName} ${p.patient.lastName}` : '—'}
                   </p>
                   <p className="text-xs font-mono text-slate-500">{p.invoice?.invoiceCode ?? 'No linked invoice'}</p>
@@ -388,7 +390,7 @@ export function PaymentsPage() {
               <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5 text-xs space-y-1.5">
                 <div className="flex justify-between"><span>Gross Amount</span><span className="font-mono tabular-nums">{fmtCurrency(Number(p.amount ?? 0))}</span></div>
                 <div className="flex justify-between text-rose-600"><span>Refunded</span><span className="font-mono tabular-nums">-{fmtCurrency(refunded)}</span></div>
-                <div className="flex justify-between font-bold text-sm pt-1.5 border-t border-[#232A3F]/12 dark:border-[#EEF0F6]/12">
+                <div className="flex justify-between font-bold text-sm pt-1.5 border-t border-slate-200 dark:border-slate-800">
                   <span>Net Retained</span><span className="font-mono tabular-nums text-emerald-700 dark:text-emerald-400">{fmtCurrency(refundable)}</span>
                 </div>
               </div>

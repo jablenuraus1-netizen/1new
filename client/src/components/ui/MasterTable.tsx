@@ -56,6 +56,9 @@ export interface MasterColumn<T> {
   mobilePrimary?: boolean;
   mobileSecondary?: boolean;
   sticky?: boolean;
+  wrap?: boolean;
+  alwaysExport?: boolean;
+  exportLabel?: string;
 }
 
 export interface MasterSortRule {
@@ -125,6 +128,8 @@ export interface MasterTableProps<T extends { id: string }> {
   itemLabel?: [string, string];
   renderMobileCard?: (row: T, onOpen: () => void) => React.ReactNode;
   persistInUrl?: boolean;
+  stickyActions?: boolean;
+  compactActions?: boolean;
 }
 
 function getViewsKey(tableId: string) {
@@ -193,6 +198,8 @@ export function MasterTable<T extends { id: string }>({
   itemLabel = ['record', 'records'],
   renderMobileCard,
   persistInUrl = true,
+  stickyActions = true,
+  compactActions = true,
 }: MasterTableProps<T>) {
   const { hasRole } = usePermission();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -264,6 +271,8 @@ export function MasterTable<T extends { id: string }>({
   const [dragOverColId, setDragOverColId] = useState<string | null>(null);
   const resizingRef = useRef<{ id: string; startX: number; startW: number } | null>(null);
   const toolbarRef = useRef<HTMLDivElement | null>(null);
+  const tableScrollRef = useRef<HTMLDivElement | null>(null);
+  const [scrollEdges, setScrollEdges] = useState({ left: false, right: false });
   const initialUrlSearch = persistInUrl ? searchParams.get('search') ?? '' : '';
   const prevUrlSearchRef = useRef<string>(initialUrlSearch);
   const lastSyncedSearchRef = useRef<string>(initialUrlSearch);
@@ -395,6 +404,28 @@ export function MasterTable<T extends { id: string }>({
         .map((id) => colMap.get(id)!),
     [columnOrder, visibleIds, colMap],
   );
+
+  // Track horizontal overflow so sticky left/right seams only show while scrolled
+  useEffect(() => {
+    const el = tableScrollRef.current;
+    if (!el) return;
+    const updateEdges = () => {
+      const hasLeft = el.scrollLeft > 2;
+      const hasRight = el.scrollWidth - el.clientWidth - el.scrollLeft > 2;
+      setScrollEdges((prev) =>
+        prev.left === hasLeft && prev.right === hasRight ? prev : { left: hasLeft, right: hasRight },
+      );
+    };
+    updateEdges();
+    el.addEventListener('scroll', updateEdges, { passive: true });
+    const ro = new ResizeObserver(updateEdges);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => {
+      el.removeEventListener('scroll', updateEdges);
+      ro.disconnect();
+    };
+  }, [activeColumns, data.length, page, pageSize, density, loading]);
 
   const filterableColumns = useMemo(() => columns.filter((c) => c.filterType), [columns]);
 
@@ -668,8 +699,12 @@ export function MasterTable<T extends { id: string }>({
 
   // Exports (CSV, Excel, PDF of filtered rows)
   const getExportMatrix = () => {
-    const cols = activeColumns.filter((c) => c.id !== 'actions');
-    const headers = cols.map((c) => c.label);
+    const activeIds = new Set(activeColumns.map((c) => c.id));
+    const hasAlwaysExport = columns.some((c) => c.alwaysExport);
+    const cols = hasAlwaysExport
+      ? columns.filter((c) => c.id !== 'actions' && (c.alwaysExport || activeIds.has(c.id)))
+      : activeColumns.filter((c) => c.id !== 'actions');
+    const headers = cols.map((c) => c.exportLabel ?? c.label);
     const rows = sortedData.map((row) =>
       cols.map((c) => {
         if (c.exportValue) return c.exportValue(row);
@@ -763,20 +798,20 @@ export function MasterTable<T extends { id: string }>({
   // RBAC No-Permission state
   if (requiredRoles && !hasRole(...requiredRoles)) {
     return (
-      <div className="rounded-[20px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#FFFFFF] dark:bg-[#1D2334] p-10 text-center space-y-2">
-        <span className="h-12 w-12 rounded-full bg-[#FBEBB5] text-[#232A3F] inline-flex items-center justify-center mx-auto">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-10 text-center space-y-2">
+        <span className="h-12 w-12 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 inline-flex items-center justify-center mx-auto">
           <Lock className="h-5 w-5" />
         </span>
-        <h3 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">Permission Required</h3>
-        <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 max-w-md mx-auto">
+        <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Permission Required</h3>
+        <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
           Your active role does not have permission to view this data table.
         </p>
       </div>
     );
   }
 
-  const cellPad = density === 'compact' ? 'px-3 py-1.5 text-xs' : 'px-3.5 py-2.5 text-sm';
-  const headerPad = density === 'compact' ? 'px-3 py-2' : 'px-3.5 py-3';
+  const cellPad = density === 'compact' ? 'px-3 py-2 text-xs' : 'px-4 py-3 text-[13px]';
+  const headerPad = density === 'compact' ? 'px-3 py-2' : 'px-4 py-2.5';
   const hasSelectionCol = visibleBulkActions.length > 0;
   const stickyFirstLeft = hasSelectionCol ? 'left-[44px]' : 'left-0';
 
@@ -796,12 +831,12 @@ export function MasterTable<T extends { id: string }>({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             {title && (
-              <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 {title}
               </h1>
             )}
             {subtitle && (
-              <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">{subtitle}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">{subtitle}</p>
             )}
           </div>
           {headerActions && <div className="flex flex-wrap items-center gap-2 shrink-0">{headerActions}</div>}
@@ -809,16 +844,16 @@ export function MasterTable<T extends { id: string }>({
       )}
 
       {/* Main Card Shell */}
-      <div className="rounded-[20px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#FFFFFF] dark:bg-[#1D2334] shadow-[0_4px_24px_rgba(35,42,63,0.04)] overflow-visible min-w-0">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-visible min-w-0">
         {/* Toolbar */}
         <div
           ref={toolbarRef}
-          className="rounded-t-[20px] p-3 sm:p-4 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 space-y-3"
+          className="rounded-t-xl px-4 py-3 border-b border-slate-200/80 dark:border-slate-800 space-y-2.5"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Search Input */}
-            <div className="relative flex-1 min-w-[200px] max-w-md">
-              <Search className="h-4 w-4 text-[#232A3F]/50 dark:text-[#EEF0F6]/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <div className="relative flex-1 min-w-[200px] max-w-sm">
+              <Search className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={search}
@@ -828,7 +863,7 @@ export function MasterTable<T extends { id: string }>({
                 }}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
-                className="w-full min-h-[42px] rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC]/60 dark:bg-[#141824] text-[#232A3F] dark:text-[#EEF0F6] placeholder:text-[#232A3F]/45 dark:placeholder:text-[#EEF0F6]/45 pl-10 pr-8 text-sm outline-none focus:border-[#7FD1C3] focus:ring-2 focus:ring-[#7FD1C3]/35 transition"
+                className="w-full h-9 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-900/70 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 pl-9 pr-8 text-[13px] outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 transition"
               />
               {search && (
                 <button
@@ -838,7 +873,7 @@ export function MasterTable<T extends { id: string }>({
                     setPage(1);
                   }}
                   aria-label="Clear table search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 h-6 w-6 rounded-full flex items-center justify-center text-[#232A3F]/50 hover:text-[#232A3F] dark:hover:text-[#EEF0F6]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 dark:hover:text-slate-200 dark:hover:bg-slate-800"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -846,22 +881,22 @@ export function MasterTable<T extends { id: string }>({
             </div>
 
             {/* Right Controls */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {filterableColumns.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setFiltersOpen(true)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full border px-3.5 min-h-[40px] text-xs font-semibold transition-colors whitespace-nowrap',
+                    'inline-flex items-center gap-1.5 rounded-lg border px-2.5 h-9 text-xs font-medium transition-colors whitespace-nowrap',
                     activeChips.length > 0
-                      ? 'bg-[#232A3F] text-[#FFFFFF] border-[#232A3F] dark:bg-[#7FD1C3] dark:text-[#232A3F] dark:border-[#7FD1C3]'
-                      : 'border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#141824] text-[#232A3F] dark:text-[#EEF0F6] hover:border-[#7FD1C3]',
+                      ? 'bg-teal-50 text-teal-800 border-teal-300/80 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-700'
+                      : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100',
                   )}
                 >
                   <SlidersHorizontal className="h-4 w-4" />
                   <span>Filters</span>
                   {activeChips.length > 0 && (
-                    <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#7FD1C3] text-[#232A3F] dark:bg-[#232A3F] dark:text-[#7FD1C3] text-[10px] font-bold tabular-nums flex items-center justify-center">
+                    <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-teal-600 text-white dark:bg-teal-400 dark:text-slate-950 text-[10px] font-bold tabular-nums flex items-center justify-center">
                       {activeChips.length}
                     </span>
                   )}
@@ -877,14 +912,14 @@ export function MasterTable<T extends { id: string }>({
                     setColsMenuOpen(false);
                     setExportMenuOpen(false);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#141824] px-3.5 min-h-[40px] text-xs font-semibold text-[#232A3F] dark:text-[#EEF0F6] hover:border-[#7FD1C3] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/70 px-2.5 h-9 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap"
                 >
-                  <Bookmark className="h-4 w-4" />
+                  <Bookmark className="h-3.5 w-3.5" />
                   <span>Views</span>
                 </button>
                 {viewsMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-72 rounded-[20px] border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] shadow-xl p-3 z-40 space-y-3">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+                  <div className="absolute right-0 mt-1.5 w-72 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] shadow-xl p-3 z-40 space-y-3">
+                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                       Saved Views
                     </p>
                     <div className="flex gap-1.5">
@@ -894,12 +929,12 @@ export function MasterTable<T extends { id: string }>({
                         onChange={(e) => setNewViewName(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSaveView()}
                         placeholder="Name current view…"
-                        className="flex-1 min-w-0 rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC] dark:bg-[#141824] px-3 py-1.5 text-xs outline-none focus:border-[#7FD1C3]"
+                        className="flex-1 min-w-0 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 text-xs outline-none focus:border-teal-500"
                       />
                       <button
                         type="button"
                         onClick={handleSaveView}
-                        className="h-8 w-8 rounded-full bg-[#7FD1C3] text-[#232A3F] flex items-center justify-center shrink-0 hover:bg-[#6BC4B5]"
+                        className="h-8 w-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0 hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
                         aria-label="Save view"
                       >
                         <BookmarkPlus className="h-4 w-4" />
@@ -907,16 +942,16 @@ export function MasterTable<T extends { id: string }>({
                     </div>
                     <div className="max-h-48 overflow-y-auto hms-scroll space-y-1">
                       {savedViews.length === 0 ? (
-                        <p className="text-xs text-[#232A3F]/50 dark:text-[#EEF0F6]/50 py-2 text-center">
+                        <p className="text-xs text-slate-400 dark:text-slate-500 py-2 text-center">
                           No saved views yet.
                         </p>
                       ) : (
                         savedViews.map((v) => (
-                          <div key={v.id} className="flex items-center justify-between gap-2 rounded-xl px-2 py-1.5 hover:bg-[#F6F3EC] dark:hover:bg-[#141824]">
+                          <div key={v.id} className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-100/80 dark:hover:bg-slate-800/70">
                             <button
                               type="button"
                               onClick={() => applyView(v)}
-                              className="flex-1 min-w-0 text-left text-xs font-semibold truncate text-[#232A3F] dark:text-[#EEF0F6]"
+                              className="flex-1 min-w-0 text-left text-xs font-medium truncate text-slate-900 dark:text-slate-100"
                             >
                               {v.name}
                             </button>
@@ -924,7 +959,7 @@ export function MasterTable<T extends { id: string }>({
                               type="button"
                               onClick={() => deleteView(v.id)}
                               aria-label={`Delete view ${v.name}`}
-                              className="text-[#232A3F]/45 hover:text-rose-600 p-1"
+                              className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -945,15 +980,15 @@ export function MasterTable<T extends { id: string }>({
                     setViewsMenuOpen(false);
                     setExportMenuOpen(false);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#141824] px-3.5 min-h-[40px] text-xs font-semibold text-[#232A3F] dark:text-[#EEF0F6] hover:border-[#7FD1C3] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/70 px-2.5 h-9 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap"
                 >
-                  <Columns3 className="h-4 w-4" />
+                  <Columns3 className="h-3.5 w-3.5" />
                   <span>Columns</span>
                 </button>
                 {colsMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-60 rounded-[20px] border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] shadow-xl p-3 z-40 space-y-2">
+                  <div className="absolute right-0 mt-1.5 w-60 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] shadow-xl p-3 z-40 space-y-2">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Visible Columns
                       </p>
                       <button
@@ -962,12 +997,12 @@ export function MasterTable<T extends { id: string }>({
                           setColumnOrder(columns.map((c) => c.id));
                           setVisibleIds(columns.filter((c) => !c.defaultHidden).map((c) => c.id));
                         }}
-                        className="text-[11px] font-semibold text-[#232A3F]/70 dark:text-[#7FD1C3] hover:underline"
+                        className="text-[11px] font-semibold text-teal-700 dark:text-teal-400 hover:underline"
                       >
                         Reset
                       </button>
                     </div>
-                    <div className="max-h-60 overflow-y-auto hms-scroll space-y-1">
+                    <div className="max-h-60 overflow-y-auto hms-scroll space-y-0.5">
                       {columnOrder.map((id) => {
                         const col = colMap.get(id);
                         if (!col) return null;
@@ -975,7 +1010,7 @@ export function MasterTable<T extends { id: string }>({
                         return (
                           <label
                             key={id}
-                            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-xs font-medium hover:bg-[#F6F3EC] dark:hover:bg-[#141824] cursor-pointer"
+                            className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-medium hover:bg-slate-100/80 dark:hover:bg-slate-800/70 cursor-pointer"
                           >
                             <input
                               type="checkbox"
@@ -986,7 +1021,7 @@ export function MasterTable<T extends { id: string }>({
                                   prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
                                 );
                               }}
-                              className="rounded accent-[#232A3F] dark:accent-[#7FD1C3]"
+                              className="rounded accent-teal-600 dark:accent-teal-400"
                             />
                             <span className="truncate">{col.label}</span>
                           </label>
@@ -1002,10 +1037,10 @@ export function MasterTable<T extends { id: string }>({
                 type="button"
                 onClick={() => setDensity((d) => (d === 'comfortable' ? 'compact' : 'comfortable'))}
                 aria-label={`Switch to ${density === 'comfortable' ? 'compact' : 'comfortable'} density`}
-                title={`Density: ${density === 'comfortable' ? 'Comfortable' : 'Compact'}`}
-                className="hidden md:inline-flex items-center justify-center h-10 w-10 rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#141824] text-[#232A3F] dark:text-[#EEF0F6] hover:border-[#7FD1C3] transition-colors"
+                title={`Row density: ${density === 'comfortable' ? 'Comfortable' : 'Compact'}`}
+                className="hidden md:inline-flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
               >
-                {density === 'comfortable' ? <Rows3 className="h-4 w-4" /> : <Rows4 className="h-4 w-4" />}
+                {density === 'comfortable' ? <Rows3 className="h-3.5 w-3.5" /> : <Rows4 className="h-3.5 w-3.5" />}
               </button>
 
               {/* Export Menu */}
@@ -1018,25 +1053,25 @@ export function MasterTable<T extends { id: string }>({
                     setColsMenuOpen(false);
                     setViewsMenuOpen(false);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#141824] px-3.5 min-h-[40px] text-xs font-semibold text-[#232A3F] dark:text-[#EEF0F6] hover:border-[#7FD1C3] transition-colors whitespace-nowrap disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/70 px-2.5 h-9 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap disabled:opacity-50"
                 >
-                  <Download className="h-4 w-4" />
+                  <Download className="h-3.5 w-3.5" />
                   <span>{exporting ? `Exporting…` : 'Export'}</span>
                 </button>
                 {exportMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-48 rounded-[20px] border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] shadow-xl p-2 z-40 space-y-1">
+                  <div className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] shadow-xl p-2 z-40 space-y-1">
                     <button
                       type="button"
                       onClick={handleExportCsv}
-                      className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold hover:bg-[#F6F3EC] dark:hover:bg-[#141824] text-left"
+                      className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-left"
                     >
-                      <FileText className="h-4 w-4 text-[#232A3F]/65 dark:text-[#EEF0F6]/65" />
+                      <FileText className="h-4 w-4 text-slate-500 dark:text-slate-400" />
                       Export CSV
                     </button>
                     <button
                       type="button"
                       onClick={() => handleExportServer('excel')}
-                      className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold hover:bg-[#F6F3EC] dark:hover:bg-[#141824] text-left"
+                      className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-left"
                     >
                       <FileSpreadsheet className="h-4 w-4 text-emerald-600" />
                       Export Excel (.xlsx)
@@ -1044,7 +1079,7 @@ export function MasterTable<T extends { id: string }>({
                     <button
                       type="button"
                       onClick={() => handleExportServer('pdf')}
-                      className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold hover:bg-[#F6F3EC] dark:hover:bg-[#141824] text-left"
+                      className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-left"
                     >
                       <FileText className="h-4 w-4 text-rose-600" />
                       Export PDF
@@ -1061,14 +1096,14 @@ export function MasterTable<T extends { id: string }>({
               {activeChips.map((chip) => (
                 <span
                   key={chip.key}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#CFE5F8] text-[#232A3F] px-3 py-1 text-xs font-medium"
+                  className="inline-flex items-center gap-1 rounded-md bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-200 border border-teal-200/70 dark:border-teal-800/70 px-3 py-1 text-xs font-medium"
                 >
                   <span>{chip.label}</span>
                   <button
                     type="button"
                     onClick={chip.remove}
                     aria-label={`Remove filter ${chip.label}`}
-                    className="h-4 w-4 rounded-full hover:bg-[#232A3F]/15 flex items-center justify-center"
+                    className="h-4 w-4 rounded-full hover:bg-teal-600/15 dark:hover:bg-teal-400/20 flex items-center justify-center"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -1086,7 +1121,7 @@ export function MasterTable<T extends { id: string }>({
 
           {/* Bulk Action Bar */}
           {selectedRows.length > 0 && visibleBulkActions.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#232A3F] text-[#EEF0F6] px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-900 text-slate-50 dark:bg-slate-800 dark:text-slate-100 px-4 py-2.5">
               <span className="text-xs font-semibold">
                 {fmtPlural(selectedRows.length, itemLabel[0], itemLabel[1])} selected
               </span>
@@ -1111,10 +1146,10 @@ export function MasterTable<T extends { id: string }>({
                       }
                     }}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
+                      'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
                       act.variant === 'danger'
                         ? 'bg-rose-600 text-white hover:bg-rose-700'
-                        : 'bg-[#7FD1C3] text-[#232A3F] hover:bg-[#6BC4B5]',
+                        : 'bg-teal-600 text-white hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400',
                     )}
                   >
                     {act.icon}
@@ -1124,7 +1159,7 @@ export function MasterTable<T extends { id: string }>({
                 <button
                   type="button"
                   onClick={() => setSelectedIds(new Set())}
-                  className="text-xs text-[#EEF0F6]/75 hover:text-white px-2 py-1"
+                  className="text-xs text-slate-300 hover:text-white px-2 py-1"
                 >
                   Cancel
                 </button>
@@ -1151,7 +1186,7 @@ export function MasterTable<T extends { id: string }>({
             {/* Mobile Skeleton Cards */}
             <div className="md:hidden p-3 space-y-3" aria-label="Loading cards">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="rounded-[20px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-4 space-y-2.5">
+                <div key={i} className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
                   <Skeleton className="h-5 w-1/2" />
                   <Skeleton className="h-4 w-3/4" />
                   <Skeleton className="h-8 w-full" />
@@ -1165,8 +1200,8 @@ export function MasterTable<T extends { id: string }>({
             <span className="h-12 w-12 rounded-full bg-rose-100 text-rose-700 inline-flex items-center justify-center mx-auto">
               <AlertTriangle className="h-5 w-5" />
             </span>
-            <h3 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">Unable to load data</h3>
-            <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 max-w-md mx-auto">{error}</p>
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Unable to load data</h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">{error}</p>
             {onRetry && (
               <Button type="button" variant="secondary" onClick={onRetry}>
                 <RefreshCw className="h-4 w-4" />
@@ -1177,11 +1212,11 @@ export function MasterTable<T extends { id: string }>({
         ) : pageData.length === 0 ? (
           /* Empty State */
           <div className="p-12 text-center space-y-3">
-            <span className="h-12 w-12 rounded-full bg-[#F6F3EC] dark:bg-[#141824] text-[#232A3F]/50 dark:text-[#EEF0F6]/50 inline-flex items-center justify-center mx-auto">
+            <span className="h-12 w-12 rounded-full bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-500 inline-flex items-center justify-center mx-auto">
               <Filter className="h-5 w-5" />
             </span>
-            <h3 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">{emptyTitle}</h3>
-            <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 max-w-md mx-auto">
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{emptyTitle}</h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
               {emptyDescription}
             </p>
             {activeChips.length > 0 && (
@@ -1192,19 +1227,24 @@ export function MasterTable<T extends { id: string }>({
           </div>
         ) : (
           <>
-            {/* Desktop & Tablet Table View (sticky header + sticky first column + drag reorder + resize) */}
-            <div className="hidden md:block w-full overflow-x-auto max-h-[68vh] hms-scroll relative">
+            {/* Desktop & Tablet Table View — aligned headers, scroll-aware sticky seams, quiet ghost actions */}
+            <div ref={tableScrollRef} className="hidden md:block w-full overflow-x-auto hms-scroll relative">
               <table className="w-full text-left border-collapse">
-                <thead className="sticky top-0 z-20 bg-[#F6F3EC] dark:bg-[#141824] border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+                <thead className="bg-slate-50/95 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     {hasSelectionCol && (
-                      <th className="sticky left-0 z-30 w-[44px] min-w-[44px] max-w-[44px] bg-[#F6F3EC] dark:bg-[#141824] px-3 py-3 border-r border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+                      <th
+                        className={cn(
+                          'sticky left-0 z-30 w-[44px] min-w-[44px] max-w-[44px] bg-slate-50 dark:bg-slate-900 px-4 py-2.5 text-left',
+                          scrollEdges.left && 'border-r border-slate-200 dark:border-slate-800',
+                        )}
+                      >
                         <input
                           type="checkbox"
                           checked={allPageSelected}
                           onChange={toggleSelectAllPage}
                           aria-label="Select all rows on page"
-                          className="rounded accent-[#232A3F] dark:accent-[#7FD1C3]"
+                          className="rounded accent-teal-600 dark:accent-teal-400"
                         />
                       </th>
                     )}
@@ -1214,7 +1254,13 @@ export function MasterTable<T extends { id: string }>({
                       const sortRule = sortIdx >= 0 ? sorts[sortIdx] : null;
                       const isFirst = idx === 0;
                       const isDragOver = dragOverColId === col.id;
-                      const widthStyle = colWidths[col.id] ? { width: colWidths[col.id], minWidth: colWidths[col.id] } : { minWidth: col.minWidth ?? 100 };
+                      const widthStyle = colWidths[col.id]
+                        ? { width: colWidths[col.id], minWidth: colWidths[col.id] }
+                        : col.minWidth
+                          ? { minWidth: col.minWidth }
+                          : col.width
+                            ? { minWidth: Math.min(col.width, 130) }
+                            : undefined;
 
                       return (
                         <th
@@ -1235,13 +1281,22 @@ export function MasterTable<T extends { id: string }>({
                           style={widthStyle}
                           className={cn(
                             headerPad,
-                            'group relative select-none text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/70 dark:text-[#EEF0F6]/70 whitespace-nowrap bg-[#F6F3EC] dark:bg-[#141824]',
-                            isFirst && `sticky ${stickyFirstLeft} z-30 border-r border-[#232A3F]/10 dark:border-[#EEF0F6]/10 shadow-[2px_0_6px_-2px_rgba(35,42,63,0.08)] dark:shadow-[2px_0_8px_-2px_rgba(0,0,0,0.35)]`,
-                            isDragOver && 'ring-2 ring-inset ring-[#7FD1C3]',
+                            'group relative select-none text-[11.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-slate-400 whitespace-nowrap bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800',
+                            isFirst &&
+                              cn(
+                                `sticky ${stickyFirstLeft} z-20`,
+                                scrollEdges.left &&
+                                  'border-r border-slate-200 dark:border-slate-800 shadow-[4px_0_10px_-4px_rgba(15,23,42,0.08)] dark:shadow-[4px_0_12px_-4px_rgba(0,0,0,0.45)]',
+                              ),
+                            isDragOver && 'ring-2 ring-inset ring-teal-500',
                             col.align === 'right' && 'text-right',
                             col.align === 'center' && 'text-center',
                           )}
                         >
+                          <GripVertical
+                            className="h-3 w-3 absolute left-1 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-45 cursor-grab pointer-events-none"
+                            aria-hidden="true"
+                          />
                           <div
                             className={cn(
                               'flex items-center gap-1',
@@ -1249,31 +1304,27 @@ export function MasterTable<T extends { id: string }>({
                               col.align === 'center' && 'justify-center',
                             )}
                           >
-                            <GripVertical
-                              className="h-3 w-3 opacity-0 group-hover:opacity-45 cursor-grab shrink-0"
-                              aria-hidden="true"
-                            />
                             {col.sortable !== false ? (
                               <button
                                 type="button"
                                 onClick={(e) => handleSortClick(col.id, e.shiftKey)}
                                 title="Click to sort · Shift+Click for multi-column sort"
-                                className="inline-flex items-center gap-1 hover:text-[#232A3F] dark:hover:text-[#EEF0F6] transition-colors"
+                                className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
                               >
                                 <span>{col.label}</span>
                                 {sortRule ? (
-                                  <span className="inline-flex items-center gap-0.5 text-[#232A3F] dark:text-[#7FD1C3]">
+                                  <span className="inline-flex items-center gap-0.5 text-teal-700 dark:text-teal-400">
                                     {sortRule.dir === 'asc' ? (
-                                      <ArrowUp className="h-3.5 w-3.5" />
+                                      <ArrowUp className="h-3 w-3" />
                                     ) : (
-                                      <ArrowDown className="h-3.5 w-3.5" />
+                                      <ArrowDown className="h-3 w-3" />
                                     )}
                                     {sorts.length > 1 && (
                                       <span className="text-[9px] font-bold tabular-nums">{sortIdx + 1}</span>
                                     )}
                                   </span>
                                 ) : (
-                                  <ArrowUpDown className="h-3 w-3 opacity-35" />
+                                  <ArrowUpDown className="h-3 w-3 opacity-0 group-hover:opacity-45 transition-opacity" />
                                 )}
                               </button>
                             ) : (
@@ -1293,21 +1344,32 @@ export function MasterTable<T extends { id: string }>({
                               resizingRef.current = { id: col.id, startX: e.clientX, startW };
                               document.body.style.cursor = 'col-resize';
                             }}
-                            className="absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize hover:bg-[#7FD1C3]/60 transition-colors"
+                            className="absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize hover:bg-teal-500/40 transition-colors"
                           />
                         </th>
                       );
                     })}
 
                     {visibleRowActions.length > 0 && (
-                      <th className={cn(headerPad, 'text-right text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/70 dark:text-[#EEF0F6]/70 whitespace-nowrap bg-[#F6F3EC] dark:bg-[#141824]')}>
+                      <th
+                        className={cn(
+                          headerPad,
+                          'text-right text-[11.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-slate-400 whitespace-nowrap bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800',
+                          stickyActions &&
+                            cn(
+                              'sticky right-0 z-20',
+                              scrollEdges.right &&
+                                'border-l border-slate-200 dark:border-slate-800 shadow-[-4px_0_10px_-4px_rgba(15,23,42,0.08)] dark:shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.45)]',
+                            ),
+                        )}
+                      >
                         Actions
                       </th>
                     )}
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/75">
                   {pageData.map((row) => {
                     const isSelected = selectedIds.has(row.id);
                     return (
@@ -1318,18 +1380,19 @@ export function MasterTable<T extends { id: string }>({
                           'group transition-colors',
                           (renderDrawer || onRowClick) && 'cursor-pointer',
                           isSelected
-                            ? 'bg-[#CDEFE8]/50 dark:bg-[#7FD1C3]/10'
-                            : 'hover:bg-[#F6F3EC]/70 dark:hover:bg-[#141824]/60',
+                            ? 'bg-teal-50/70 dark:bg-teal-950/35'
+                            : 'hover:bg-slate-50/90 dark:hover:bg-slate-800/40',
                         )}
                       >
                         {hasSelectionCol && (
                           <td
                             onClick={(e) => e.stopPropagation()}
                             className={cn(
-                              'sticky left-0 z-10 w-[44px] min-w-[44px] max-w-[44px] px-3 align-middle border-r border-[#232A3F]/8 dark:border-[#EEF0F6]/8',
+                              'sticky left-0 z-10 w-[44px] min-w-[44px] max-w-[44px] px-4 align-middle border-b-0',
+                              scrollEdges.left && 'border-r border-slate-200 dark:border-slate-800',
                               isSelected
-                                ? 'bg-[#CDEFE8] dark:bg-[#1D2D34]'
-                                : 'bg-[#FFFFFF] dark:bg-[#1D2334] group-hover:bg-[#F6F3EC] dark:group-hover:bg-[#181E2D]',
+                                ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
+                                : 'bg-white dark:bg-[#111827] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
                             )}
                           >
                             <input
@@ -1337,7 +1400,7 @@ export function MasterTable<T extends { id: string }>({
                               checked={isSelected}
                               onChange={() => toggleSelectRow(row.id)}
                               aria-label="Select row"
-                              className="rounded accent-[#232A3F] dark:accent-[#7FD1C3]"
+                              className="rounded accent-teal-600 dark:accent-teal-400"
                             />
                           </td>
                         )}
@@ -1349,14 +1412,17 @@ export function MasterTable<T extends { id: string }>({
                               key={col.id}
                               className={cn(
                                 cellPad,
-                                'align-middle text-[#232A3F] dark:text-[#EEF0F6] whitespace-nowrap',
+                                'align-middle text-slate-800 dark:text-slate-200 border-b-0',
+                                col.wrap ? 'whitespace-normal' : 'whitespace-nowrap',
                                 isFirst &&
                                   cn(
-                                    'sticky z-10 border-r border-[#232A3F]/10 dark:border-[#EEF0F6]/10 font-medium shadow-[2px_0_6px_-2px_rgba(35,42,63,0.06)] dark:shadow-[2px_0_8px_-2px_rgba(0,0,0,0.3)]',
+                                    'sticky z-10 font-medium text-slate-900 dark:text-slate-100',
                                     stickyFirstLeft,
+                                    scrollEdges.left &&
+                                      'border-r border-slate-200 dark:border-slate-800 shadow-[4px_0_10px_-4px_rgba(15,23,42,0.06)] dark:shadow-[4px_0_12px_-4px_rgba(0,0,0,0.4)]',
                                     isSelected
-                                      ? 'bg-[#CDEFE8] dark:bg-[#1D2D34]'
-                                      : 'bg-[#FFFFFF] dark:bg-[#1D2334] group-hover:bg-[#F6F3EC] dark:group-hover:bg-[#181E2D]',
+                                      ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
+                                      : 'bg-white dark:bg-[#111827] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
                                   ),
                                 col.align === 'right' && 'text-right tabular-nums',
                                 col.align === 'center' && 'text-center',
@@ -1370,30 +1436,47 @@ export function MasterTable<T extends { id: string }>({
                         {visibleRowActions.length > 0 && (
                           <td
                             onClick={(e) => e.stopPropagation()}
-                            className={cn(cellPad, 'align-middle text-right whitespace-nowrap')}
+                            className={cn(
+                              cellPad,
+                              'align-middle text-right whitespace-nowrap border-b-0',
+                              stickyActions &&
+                                cn(
+                                  'sticky right-0 z-10',
+                                  scrollEdges.right &&
+                                    'border-l border-slate-200 dark:border-slate-800 shadow-[-4px_0_10px_-4px_rgba(15,23,42,0.06)] dark:shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.4)]',
+                                  isSelected
+                                    ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
+                                    : 'bg-white dark:bg-[#111827] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
+                                ),
+                            )}
                           >
-                            <div className="inline-flex items-center gap-1 justify-end">
+                            <div className="inline-flex items-center gap-0.5 justify-end">
                               {visibleRowActions
                                 .filter((a) => !a.hidden || !a.hidden(row))
-                                .map((action) => (
-                                  <button
-                                    key={action.id}
-                                    type="button"
-                                    onClick={() => handleRowAction(action, row)}
-                                    title={action.label}
-                                    className={cn(
-                                      'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap',
-                                      action.variant === 'danger'
-                                        ? 'border border-rose-200 text-rose-700 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950/40'
-                                        : action.variant === 'primary'
-                                          ? 'bg-[#7FD1C3] text-[#232A3F] hover:bg-[#6BC4B5]'
-                                          : 'border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#F6F3EC] dark:hover:bg-[#141824]',
-                                    )}
-                                  >
-                                    {action.icon}
-                                    <span>{action.label}</span>
-                                  </button>
-                                ))}
+                                .map((action) => {
+                                  const iconOnly = compactActions && Boolean(action.icon) && action.variant !== 'primary';
+                                  return (
+                                    <button
+                                      key={action.id}
+                                      type="button"
+                                      onClick={() => handleRowAction(action, row)}
+                                      title={action.label}
+                                      aria-label={action.label}
+                                      className={cn(
+                                        'inline-flex items-center justify-center gap-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500',
+                                        iconOnly ? 'h-7 w-7 p-0' : 'h-7 px-2.5 mr-0.5',
+                                        action.variant === 'danger'
+                                          ? 'text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-500 dark:hover:text-rose-400 dark:hover:bg-rose-950/40'
+                                          : action.variant === 'primary'
+                                            ? 'bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200/70 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/70 dark:hover:bg-teal-900/60'
+                                            : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800',
+                                      )}
+                                    >
+                                      {action.icon}
+                                      {!iconOnly && <span>{action.label}</span>}
+                                    </button>
+                                  );
+                                })}
                             </div>
                           </td>
                         )}
@@ -1405,7 +1488,7 @@ export function MasterTable<T extends { id: string }>({
             </div>
 
             {/* Mobile Card View (<768px) — zero horizontal page scroll at 375px */}
-            <div className="md:hidden divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+            <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800/80">
               {pageData.map((row) =>
                 renderMobileCard ? (
                   <div key={row.id} className="p-3">
@@ -1415,17 +1498,17 @@ export function MasterTable<T extends { id: string }>({
                   <div
                     key={row.id}
                     onClick={() => openRowDrawer(row)}
-                    className="p-4 space-y-2.5 active:bg-[#F6F3EC] dark:active:bg-[#141824] transition-colors"
+                    className="p-4 space-y-2.5 active:bg-slate-100 dark:active:bg-slate-800 transition-colors"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-sm font-bold text-[#232A3F] dark:text-[#EEF0F6]">
+                        <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
                           {mobilePrimaryCol?.render
                             ? mobilePrimaryCol.render(row)
                             : String(mobilePrimaryCol?.accessor(row) ?? '—')}
                         </div>
                         {mobileSecondaryCol && (
-                          <div className="text-xs text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+                          <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                             {mobileSecondaryCol.render
                               ? mobileSecondaryCol.render(row)
                               : String(mobileSecondaryCol.accessor(row) ?? '—')}
@@ -1439,7 +1522,7 @@ export function MasterTable<T extends { id: string }>({
                           onClick={(e) => e.stopPropagation()}
                           onChange={() => toggleSelectRow(row.id)}
                           aria-label="Select item"
-                          className="h-5 w-5 rounded accent-[#232A3F] dark:accent-[#7FD1C3]"
+                          className="h-5 w-5 rounded accent-teal-600 dark:accent-teal-400"
                         />
                       )}
                     </div>
@@ -1447,10 +1530,10 @@ export function MasterTable<T extends { id: string }>({
                     <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
                       {mobileDetailCols.slice(0, 6).map((col) => (
                         <div key={col.id} className="min-w-0">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#232A3F]/50 dark:text-[#EEF0F6]/50 block mb-0.5">
+                          <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 block mb-0.5">
                             {col.label}
                           </span>
-                          <div className="text-[#232A3F] dark:text-[#EEF0F6] min-w-0 break-words">
+                          <div className="text-slate-900 dark:text-slate-100 min-w-0 break-words">
                             {col.render ? col.render(row) : (String(col.accessor(row) ?? '—') || '—')}
                           </div>
                         </div>
@@ -1459,7 +1542,7 @@ export function MasterTable<T extends { id: string }>({
 
                     {visibleRowActions.length > 0 && (
                       <div
-                        className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8"
+                        className="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {visibleRowActions
@@ -1470,12 +1553,12 @@ export function MasterTable<T extends { id: string }>({
                               type="button"
                               onClick={() => handleRowAction(action, row)}
                               className={cn(
-                                'min-h-[40px] inline-flex items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors',
+                                'min-h-[40px] inline-flex items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors',
                                 action.variant === 'danger'
                                   ? 'border border-rose-200 text-rose-700 dark:border-rose-900 dark:text-rose-300'
                                   : action.variant === 'primary'
-                                    ? 'bg-[#7FD1C3] text-[#232A3F]'
-                                    : 'border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 text-[#232A3F] dark:text-[#EEF0F6]',
+                                    ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
+                                    : 'border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100',
                               )}
                             >
                               {action.icon}
@@ -1492,16 +1575,15 @@ export function MasterTable<T extends { id: string }>({
         )}
 
         {/* Pagination Footer */}
-        <div className="rounded-b-[20px] flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/45 dark:bg-[#141824]/45 text-xs text-[#232A3F]/70 dark:text-[#EEF0F6]/70">
+        <div className="rounded-b-xl flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#111827] text-xs text-slate-500 dark:text-slate-400">
           <div className="flex flex-wrap items-center gap-3">
             <span className="tabular-nums">
-              Showing{' '}
-              <strong className="text-[#232A3F] dark:text-[#EEF0F6]">
+              <strong className="font-semibold text-slate-900 dark:text-slate-100">
                 {sortedData.length === 0 ? 0 : (safePage - 1) * pageSize + 1}–
                 {Math.min(safePage * pageSize, sortedData.length)}
               </strong>{' '}
               of{' '}
-              <strong className="text-[#232A3F] dark:text-[#EEF0F6]">
+              <strong className="font-semibold text-slate-900 dark:text-slate-100">
                 {fmtPlural(sortedData.length, itemLabel[0], itemLabel[1])}
               </strong>
               {sortedData.length !== data.length && ` (filtered from ${data.length})`}
@@ -1516,7 +1598,7 @@ export function MasterTable<T extends { id: string }>({
                   setPage(1);
                 }}
                 aria-label="Rows per page"
-                className="rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] px-2.5 py-1 text-xs font-semibold text-[#232A3F] dark:text-[#EEF0F6] outline-none focus:border-[#7FD1C3]"
+                className="h-7 rounded-md border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 px-2 text-xs font-medium text-slate-700 dark:text-slate-200 outline-none focus:border-teal-500"
               >
                 {pageSizeOptions.map((n) => (
                   <option key={n} value={n}>
@@ -1527,27 +1609,27 @@ export function MasterTable<T extends { id: string }>({
             </label>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="min-h-[36px] inline-flex items-center gap-1 rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] px-3 font-semibold text-[#232A3F] dark:text-[#EEF0F6] disabled:opacity-40 hover:border-[#7FD1C3] transition-colors"
+              className="h-8 inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 px-2.5 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-3.5 w-3.5" />
               Prev
             </button>
-            <span className="font-semibold tabular-nums text-[#232A3F] dark:text-[#EEF0F6]">
-              Page {safePage} of {totalPages}
+            <span className="px-2 font-medium tabular-nums text-slate-700 dark:text-slate-300">
+              {safePage} / {totalPages}
             </span>
             <button
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="min-h-[36px] inline-flex items-center gap-1 rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] px-3 font-semibold text-[#232A3F] dark:text-[#EEF0F6] disabled:opacity-40 hover:border-[#7FD1C3] transition-colors"
+              className="h-8 inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 px-2.5 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             >
               Next
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
@@ -1556,7 +1638,7 @@ export function MasterTable<T extends { id: string }>({
       {/* Column Filters Slide-Over Drawer */}
       {filtersOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#141824]/55 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[2px]"
           onClick={() => setFiltersOpen(false)}
         >
           <div
@@ -1564,27 +1646,27 @@ export function MasterTable<T extends { id: string }>({
             aria-modal="true"
             aria-label="Column filters"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm h-full bg-[#FFFFFF] dark:bg-[#1D2334] border-l border-[#232A3F]/15 dark:border-[#EEF0F6]/15 shadow-2xl flex flex-col"
+            className="w-full max-w-sm h-full bg-white dark:bg-[#111827] border-l border-slate-200 dark:border-slate-700/80 shadow-2xl flex flex-col"
           >
-            <div className="px-5 py-4 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-center justify-between">
+            <div className="shrink-0 px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-5 w-5 text-[#232A3F] dark:text-[#7FD1C3]" />
-                <h2 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">Filters</h2>
+                <SlidersHorizontal className="h-5 w-5 text-teal-700 dark:text-teal-400" />
+                <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Filters</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setFiltersOpen(false)}
                 aria-label="Close filters"
-                className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-[#F6F3EC] dark:hover:bg-[#141824]"
+                className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-slate-100/80 dark:hover:bg-slate-800/70"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto hms-scroll p-5 space-y-4">
+            <div className="flex-1 min-h-0 overflow-y-auto hms-scroll overscroll-contain p-5 space-y-4">
               {filterableColumns.map((col) => (
                 <div key={col.id} className="space-y-1.5">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+                  <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400">
                     {col.label}
                   </label>
                   {col.filterType === 'text' && (
@@ -1596,7 +1678,7 @@ export function MasterTable<T extends { id: string }>({
                         setPage(1);
                       }}
                       placeholder={col.filterPlaceholder ?? `Filter by ${col.label.toLowerCase()}…`}
-                      className="w-full min-h-[42px] rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC]/60 dark:bg-[#141824] px-3.5 text-sm outline-none focus:border-[#7FD1C3]"
+                      className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-3.5 text-sm outline-none focus:border-teal-500"
                     />
                   )}
                   {col.filterType === 'select' && (
@@ -1606,7 +1688,7 @@ export function MasterTable<T extends { id: string }>({
                         setFilters((f) => ({ ...f, [col.id]: e.target.value }));
                         setPage(1);
                       }}
-                      className="w-full min-h-[42px] rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC]/60 dark:bg-[#141824] px-3.5 text-sm outline-none focus:border-[#7FD1C3]"
+                      className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-3.5 text-sm outline-none focus:border-teal-500"
                     >
                       <option value="">All {col.label}</option>
                       {(col.filterOptions ?? []).map((opt) => (
@@ -1626,7 +1708,7 @@ export function MasterTable<T extends { id: string }>({
                           setPage(1);
                         }}
                         placeholder="Min"
-                        className="w-full min-h-[42px] rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC]/60 dark:bg-[#141824] px-3 text-sm outline-none focus:border-[#7FD1C3]"
+                        className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-3 text-sm outline-none focus:border-teal-500"
                       />
                       <input
                         type="number"
@@ -1636,7 +1718,7 @@ export function MasterTable<T extends { id: string }>({
                           setPage(1);
                         }}
                         placeholder="Max"
-                        className="w-full min-h-[42px] rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC]/60 dark:bg-[#141824] px-3 text-sm outline-none focus:border-[#7FD1C3]"
+                        className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-3 text-sm outline-none focus:border-teal-500"
                       />
                     </div>
                   )}
@@ -1650,7 +1732,7 @@ export function MasterTable<T extends { id: string }>({
                           setPage(1);
                         }}
                         aria-label={`${col.label} from`}
-                        className="w-full min-h-[42px] rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC]/60 dark:bg-[#141824] px-2.5 text-xs outline-none focus:border-[#7FD1C3]"
+                        className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-2.5 text-xs outline-none focus:border-teal-500"
                       />
                       <input
                         type="date"
@@ -1660,7 +1742,7 @@ export function MasterTable<T extends { id: string }>({
                           setPage(1);
                         }}
                         aria-label={`${col.label} to`}
-                        className="w-full min-h-[42px] rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC]/60 dark:bg-[#141824] px-2.5 text-xs outline-none focus:border-[#7FD1C3]"
+                        className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-2.5 text-xs outline-none focus:border-teal-500"
                       />
                     </div>
                   )}
@@ -1668,7 +1750,7 @@ export function MasterTable<T extends { id: string }>({
               ))}
             </div>
 
-            <div className="p-4 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-center justify-between gap-2">
+            <div className="shrink-0 p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
               <Button type="button" variant="secondary" onClick={clearAllFilters}>
                 Clear All
               </Button>
@@ -1683,7 +1765,7 @@ export function MasterTable<T extends { id: string }>({
       {/* Row Detail Slide-Over Drawer */}
       {drawerRow && renderDrawer && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#141824]/55 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[2px]"
           onClick={() => setDrawerRow(null)}
         >
           <div
@@ -1691,22 +1773,22 @@ export function MasterTable<T extends { id: string }>({
             aria-modal="true"
             aria-label={drawerTitle ? drawerTitle(drawerRow) : 'Record details'}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl h-full bg-[#FFFFFF] dark:bg-[#1D2334] border-l border-[#232A3F]/15 dark:border-[#EEF0F6]/15 shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-xl h-full bg-white dark:bg-[#111827] border-l border-slate-200 dark:border-slate-700/80 shadow-2xl flex flex-col overflow-hidden"
           >
-            <div className="px-5 py-4 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-center justify-between gap-2 shrink-0">
-              <h2 className="text-lg font-bold text-[#232A3F] dark:text-[#EEF0F6] truncate">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 truncate">
                 {drawerTitle ? drawerTitle(drawerRow) : 'Record Details'}
               </h2>
               <button
                 type="button"
                 onClick={() => setDrawerRow(null)}
                 aria-label="Close drawer"
-                className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-[#F6F3EC] dark:hover:bg-[#141824] shrink-0"
+                className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-slate-100/80 dark:hover:bg-slate-800/70 shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto hms-scroll p-5">
+            <div className="flex-1 min-h-0 overflow-y-auto hms-scroll overscroll-contain p-5">
               {renderDrawer(drawerRow, () => setDrawerRow(null))}
             </div>
           </div>
@@ -1716,22 +1798,22 @@ export function MasterTable<T extends { id: string }>({
       {/* Confirmation Dialog */}
       {confirmState && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#141824]/60 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => setConfirmState(null)}
         >
           <div
             role="alertdialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-[20px] border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] p-6 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-6 shadow-2xl space-y-4"
           >
             <div className="flex items-start gap-3">
               <span className="h-10 w-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
                 <AlertTriangle className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">{confirmState.title}</h3>
-                <p className="text-sm text-[#232A3F]/70 dark:text-[#EEF0F6]/70 mt-1">{confirmState.message}</p>
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{confirmState.title}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{confirmState.message}</p>
               </div>
             </div>
             <div className="flex justify-end gap-2 pt-2">

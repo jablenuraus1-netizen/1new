@@ -109,7 +109,7 @@ export function InventoryPage() {
         minWidth: 200,
         render: (m) => (
           <div>
-            <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{m.name}</p>
+            <p className="font-semibold text-slate-900 dark:text-slate-100">{m.name}</p>
             <p className="text-[11px] opacity-60">{m.category}</p>
           </div>
         ),
@@ -127,6 +127,8 @@ export function InventoryPage() {
       {
         id: 'reorderLevel',
         label: 'Reorder Lvl',
+        defaultHidden: true,
+        alwaysExport: true,
         accessor: (m) => m.reorderLevel,
         sortValue: (m) => Number(m.reorderLevel),
         sortable: true,
@@ -224,7 +226,7 @@ export function InventoryPage() {
         minWidth: 200,
         render: (b) => (
           <div>
-            <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{b.medicine?.name}</p>
+            <p className="font-semibold text-slate-900 dark:text-slate-100">{b.medicine?.name}</p>
             <p className="text-[11px] opacity-60">{b.medicine?.category} · Batch {b.batchNumber}</p>
           </div>
         ),
@@ -291,8 +293,8 @@ export function InventoryPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Inventory Alerts</h1>
-        <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Inventory Alerts</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
           Monitor low/out-of-stock deficits, near-expiry FEFO batches, and create reorder POs in one click.
         </p>
       </div>
@@ -361,12 +363,12 @@ export function InventoryPage() {
         />
       </div>
 
-      <div className="inline-flex rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-white dark:bg-[#1D2334] p-1">
+      <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-1">
         <button
           type="button"
           onClick={() => setTab('low')}
           className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'low' ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]' : 'opacity-70'
+            tab === 'low' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
           }`}
         >
           Low &amp; Out-of-Stock ({lowStock.length})
@@ -375,7 +377,7 @@ export function InventoryPage() {
           type="button"
           onClick={() => setTab('expiring')}
           className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'expiring' ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]' : 'opacity-70'
+            tab === 'expiring' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
           }`}
         >
           Expiring Batches ({expiring.length})
@@ -433,7 +435,7 @@ export function InventoryPage() {
               <div><label className="block text-xs font-medium opacity-75 mb-1">Quantity *</label><Input required type="number" min={1} value={poForm.quantity} onChange={(e) => setPoForm({ ...poForm, quantity: e.target.value })} /></div>
               <div><label className="block text-xs font-medium opacity-75 mb-1">Unit Cost (৳) *</label><Input required type="number" step="0.01" min={0} value={poForm.unitCost} onChange={(e) => setPoForm({ ...poForm, unitCost: e.target.value })} /></div>
             </div>
-            <div className="rounded-xl bg-[#F6F3EC] dark:bg-[#141824] p-2.5 text-xs flex justify-between">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-2.5 text-xs flex justify-between">
               <span>Estimated PO Total</span>
               <strong className="font-mono">{fmtCurrency(Number(poForm.quantity || 0) * Number(poForm.unitCost || 0))}</strong>
             </div>

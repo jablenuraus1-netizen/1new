@@ -92,11 +92,11 @@ export function HospitalProfilePage() {
     <div className="space-y-6 max-w-4xl mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6] flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <Building2 className="h-6 w-6 text-emerald-600" />
             {isBn ? 'হাসপাতালের প্রোফাইল ও ব্র্যান্ডিং' : 'Hospital Profile & Branding'}
           </h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             {isBn
               ? 'প্রেসক্রিপশন, ইনভয়েস, ল্যাব রিপোর্ট এবং হেডার ব্র্যান্ডিংয়ে ব্যবহৃত প্রাতিষ্ঠানিক তথ্য কনফিগার করুন।'
               : 'Configure official institution details displayed on prescriptions, invoices, lab reports, and header branding.'}
@@ -149,7 +149,7 @@ export function HospitalProfilePage() {
       <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
         {/* Branding & Logo */}
         <Card className="p-5 space-y-4">
-          <h2 className="font-semibold text-base text-[#232A3F] dark:text-[#EEF0F6] flex items-center gap-2">
+          <h2 className="font-semibold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <Globe className="h-4 w-4 text-indigo-600" /> {t('Logo & Identity')}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
@@ -182,7 +182,7 @@ export function HospitalProfilePage() {
 
         {/* Address & Contact */}
         <Card className="p-5 space-y-4">
-          <h2 className="font-semibold text-base text-[#232A3F] dark:text-[#EEF0F6] flex items-center gap-2">
+          <h2 className="font-semibold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <Phone className="h-4 w-4 text-emerald-600" /> {t('Address & Contact Hotlines')}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -237,7 +237,7 @@ export function HospitalProfilePage() {
         <Card className="p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-semibold text-base text-[#232A3F] dark:text-[#EEF0F6] flex items-center gap-2">
+              <h2 className="font-semibold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-teal-600" /> Hospital Location &amp; Campus Map
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -299,7 +299,7 @@ export function HospitalProfilePage() {
 
         {/* Licenses & Operating Hours */}
         <Card className="p-5 space-y-4">
-          <h2 className="font-semibold text-base text-[#232A3F] dark:text-[#EEF0F6] flex items-center gap-2">
+          <h2 className="font-semibold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <ShieldAlert className="h-4 w-4 text-amber-600" /> {t('Licenses, VAT & Operating Hours')}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -329,7 +329,7 @@ export function HospitalProfilePage() {
                 rows={3}
                 value={form.footerDisclaimer}
                 onChange={(e) => setForm({ ...form, footerDisclaimer: e.target.value })}
-                className="w-full rounded-lg border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
           </div>

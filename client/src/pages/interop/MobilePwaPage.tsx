@@ -117,8 +117,8 @@ export function MobilePwaPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Mobile Apps &amp; PWA</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Mobile Apps &amp; PWA</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Patient &amp; clinician portal health, release channels, offline-cache readiness, push notification delivery, and feature flags.
           </p>
         </div>
@@ -198,11 +198,11 @@ export function MobilePwaPage() {
                 <Card key={app.id} className="p-5 flex flex-col gap-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="p-2 rounded-lg bg-[#F6F3EC] dark:bg-[#141824] text-slate-700 dark:text-slate-200 shrink-0">
+                      <div className="p-2 rounded-lg bg-slate-50 dark:bg-[#0F172A] text-slate-700 dark:text-slate-200 shrink-0">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
-                        <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">{app.name}</h2>
+                        <h2 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{app.name}</h2>
                         <p className="text-xs text-slate-500 truncate">{app.audience}</p>
                         <p className="text-[11px] text-slate-400 mt-0.5 truncate">{app.platform}</p>
                       </div>
@@ -211,7 +211,7 @@ export function MobilePwaPage() {
                   </div>
 
                   {/* Version & Channel Row */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
                     <div className="flex items-center gap-1.5">
                       <Badge tone="neutral">{app.version}</Badge>
                       <span className="text-slate-500 tabular-nums">Build {app.buildNumber}</span>
@@ -223,9 +223,9 @@ export function MobilePwaPage() {
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-600 dark:text-slate-300 font-medium">Offline Cache Readiness</span>
-                      <span className="font-semibold tabular-nums text-[#232A3F] dark:text-[#EEF0F6]">{app.offlineCachePct}%</span>
+                      <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">{app.offlineCachePct}%</span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-[#F6F3EC] dark:bg-[#141824] overflow-hidden">
+                    <div className="h-2 w-full rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
                       <div
                         className="h-full rounded-full bg-indigo-600 transition-all"
                         style={{ width: `${Math.min(100, Math.max(0, app.offlineCachePct))}%` }}
@@ -237,10 +237,10 @@ export function MobilePwaPage() {
                   </div>
 
                   {/* Push Delivery & Device Stats */}
-                  <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8 text-xs">
+                  <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
                     <div>
                       <p className="text-slate-500">Active Devices</p>
-                      <p className="text-base font-bold tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">
+                      <p className="text-base font-bold tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
                         {app.activeDevices.toLocaleString()}
                       </p>
                     </div>
@@ -256,7 +256,7 @@ export function MobilePwaPage() {
                   </div>
 
                   {/* Release Channel & Status Controls */}
-                  <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+                  <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                     <div>
                       <label className="block text-[11px] text-slate-500 mb-1">Release Channel</label>
                       <Select
@@ -295,9 +295,9 @@ export function MobilePwaPage() {
 
           {/* Release & Feature Flags */}
           <Card className="overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Release &amp; Feature Flags</h2>
+                <h2 className="font-semibold text-slate-900 dark:text-slate-100">Release &amp; Feature Flags</h2>
                 <p className="text-xs text-slate-500">Toggle client capabilities immediately without redeploying mobile builds.</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -318,25 +318,25 @@ export function MobilePwaPage() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-sm table-auto text-left border-collapse">
-                <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+              <table className="w-full text-[13px] ">
+                <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                   <tr>
                     <th className="px-4 py-2.5 text-left font-medium">Capability</th>
-                    <th className="px-3 py-2.5 text-left font-medium">Portal Scope</th>
-                    <th className="px-3 py-2.5 text-left font-medium">Updated</th>
-                    <th className="px-3 py-2.5 text-left font-medium">State</th>
+                    <th className="px-3.5 py-2.5 text-left font-medium">Portal Scope</th>
+                    <th className="px-3.5 py-2.5 text-left font-medium">Updated</th>
+                    <th className="px-3.5 py-2.5 text-left font-medium">State</th>
                     <th className="px-4 py-2.5 text-right font-medium">Toggle</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {filteredFlags.length === 0 ? (
                     <tr>
                       <td colSpan={5} className="px-4 py-8 text-center text-slate-500">No feature flags match your filter.</td>
                     </tr>
                   ) : filteredFlags.map((flag) => (
-                    <tr key={flag.key} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
+                    <tr key={flag.key} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                       <td className="px-4 py-3">
-                        <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{flag.label}</p>
+                        <p className="font-medium text-slate-900 dark:text-slate-100">{flag.label}</p>
                         <p className="text-xs text-slate-500">{flag.description}</p>
                       </td>
                       <td className="px-3 py-3 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">

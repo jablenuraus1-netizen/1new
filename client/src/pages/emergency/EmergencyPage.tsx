@@ -170,7 +170,7 @@ export function EmergencyPage() {
         minWidth: 185,
         render: (c) => (
           <div>
-            <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{c.patientName}</p>
+            <p className="font-semibold text-slate-900 dark:text-slate-100">{c.patientName}</p>
             {c.patient?.guardianName && (
               <p className="text-[11px] opacity-60">
                 Guardian: {c.patient.guardianName}
@@ -200,7 +200,7 @@ export function EmergencyPage() {
               value={c.assignedDocId ?? ''}
               onClick={(e) => e.stopPropagation()}
               onChange={(e) => updateFieldMut.mutate({ id: c.id, body: { assignedDocId: e.target.value || null } })}
-              className="text-[11px] border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 rounded-lg px-2 py-1 bg-white dark:bg-[#141824] max-w-[175px]"
+              className="text-[11px] border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1 bg-white dark:bg-[#0F172A] max-w-[175px]"
             >
               <option value="">Assign doctor...</option>
               {sortedDoctorsOrEmployees.map((d: any) => (
@@ -225,7 +225,7 @@ export function EmergencyPage() {
             <div className="text-xs space-y-1 whitespace-nowrap">
               <p>{fmtDateTime(c.arrivedAt)}</p>
               {!waitDone && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#FBEBB5] text-[#232A3F] px-2 py-0.5 font-mono text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 px-2 py-0.5 font-mono text-[11px] font-semibold">
                   <Clock className="h-3 w-3 text-amber-700" />
                   {formatWaitTime(c.arrivedAt, nowMs)}
                 </span>
@@ -284,8 +284,8 @@ export function EmergencyPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Emergency Board (ER)</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Emergency Board (ER)</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Live triage board sorted by acuity (RED first) with wait timers, bays, and rapid disposition.
           </p>
         </div>
@@ -371,13 +371,13 @@ export function EmergencyPage() {
               <Badge tone={triageTone(c.triageLevel)}>{c.triageLevel}</Badge>
               <Badge tone={statusTone(c.status)}>{fmtEnum(c.status)}</Badge>
             </div>
-            <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 space-y-2">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 space-y-2">
               <div className="flex justify-between"><span className="opacity-60">ER Bay</span><span className="font-mono font-semibold">{c.bedRef || 'Unassigned'}</span></div>
               <div className="flex justify-between"><span className="opacity-60">Arrived</span><span>{fmtDateTime(c.arrivedAt)}</span></div>
               <div className="flex justify-between"><span className="opacity-60">Wait Time</span><span className="font-mono font-semibold">{formatWaitTime(c.arrivedAt, nowMs)}</span></div>
               <div className="flex justify-between"><span className="opacity-60">Assigned</span><span>{c.assignedDoctor ? fmtDoctorName(c.assignedDoctor) : 'Unassigned'}</span></div>
             </div>
-            <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
               <p className="text-[10px] font-semibold uppercase opacity-55 mb-1">Chief Complaint</p>
               <p>{c.chiefComplaint}</p>
             </div>
@@ -389,7 +389,7 @@ export function EmergencyPage() {
                 ))}
               </Select>
             </div>
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
               <Button
                 type="button"
                 variant="secondary"
@@ -489,7 +489,7 @@ export function EmergencyPage() {
                 rows={3}
                 value={form.chiefComplaint}
                 onChange={(e) => setForm({ ...form, chiefComplaint: e.target.value })}
-                className="w-full rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-white dark:bg-[#141824] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#7FD1C3]"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">

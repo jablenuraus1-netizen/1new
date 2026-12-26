@@ -93,8 +93,8 @@ export function OphthalmologyPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Ophthalmology / Refraction</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Ophthalmology / Refraction</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Visual acuity (UCVA/BCVA), tonometry with &gt;21 mmHg elevated-IOP alerts, structured OD/OS refraction Rx, slit-lamp &amp; fundus notes, and printable prescriptions.
           </p>
         </div>
@@ -165,9 +165,9 @@ export function OphthalmologyPage() {
           <TableSkeleton rows={5} cols={6} />
         ) : (
           <div className="w-full overflow-x-auto hms-scroll">
-            <table className="w-full text-xs text-left border-collapse">
+            <table className="w-full text-[13px] ">
               <thead>
-                <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                   <th className="px-3.5 py-2.5">Patient / Date</th>
                   <th className="px-3.5 py-2.5">UCVA / BCVA</th>
                   <th className="px-3.5 py-2.5">IOP (mmHg)</th>
@@ -176,11 +176,11 @@ export function OphthalmologyPage() {
                   <th className="px-3.5 py-2.5 text-right">Rx</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filtered.map((r: any) => (
-                  <tr key={r.id} className="align-top hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
+                  <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight whitespace-nowrap">
-                      <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{r.patientName}</div>
+                      <div className="font-medium text-slate-900 dark:text-slate-100">{r.patientName}</div>
                       <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">{fmtDateOnly(r.recordedAt)}</div>
                     </td>
                     <td className="px-3.5 py-2.5 text-[11px] font-mono leading-tight whitespace-nowrap tabular-nums">
@@ -253,7 +253,7 @@ export function OphthalmologyPage() {
                 <AlertTriangle className="h-3.5 w-3.5" /> Elevated IOP (&gt;21 mmHg) alert will be flagged on save.
               </p>
             )}
-            <div className="rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 p-2.5 space-y-2">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 space-y-2">
               <div className="text-xs font-semibold">Refraction Rx</div>
               <div className="grid grid-cols-5 gap-1.5 items-center text-[11px]">
                 <span className="font-bold">OD</span>
@@ -282,7 +282,7 @@ export function OphthalmologyPage() {
       {printTarget && (
         <QuickModal title="Optical Prescription" onClose={() => setPrintTarget(null)}>
           <div className="space-y-4 text-sm">
-            <div className="flex items-start justify-between border-b border-[#232A3F]/12 dark:border-[#EEF0F6]/12 pb-3">
+            <div className="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <div>
                 <div className="flex items-center gap-2 font-bold text-lg text-emerald-700 dark:text-emerald-400">
                   <Eye className="h-5 w-5" /> Evercare Eye Care
@@ -298,33 +298,33 @@ export function OphthalmologyPage() {
               <strong>Patient:</strong> {printTarget.patientName}
             </div>
             <div className="w-full overflow-x-auto hms-scroll">
-              <table className="w-full text-xs border-collapse border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 text-center">
-                <thead className="bg-[#F6F3EC] dark:bg-[#141824] whitespace-nowrap">
+              <table className="w-full text-xs border-collapse border border-slate-200 dark:border-slate-800 text-center">
+                <thead className="bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                   <tr>
-                    <th className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">Eye</th>
-                    <th className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">Sphere</th>
-                    <th className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">Cylinder</th>
-                    <th className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">Axis</th>
-                    <th className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">Add</th>
-                    <th className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">BCVA</th>
+                    <th className="border border-slate-200 dark:border-slate-800 p-2">Eye</th>
+                    <th className="border border-slate-200 dark:border-slate-800 p-2">Sphere</th>
+                    <th className="border border-slate-200 dark:border-slate-800 p-2">Cylinder</th>
+                    <th className="border border-slate-200 dark:border-slate-800 p-2">Axis</th>
+                    <th className="border border-slate-200 dark:border-slate-800 p-2">Add</th>
+                    <th className="border border-slate-200 dark:border-slate-800 p-2">BCVA</th>
                   </tr>
                 </thead>
                 <tbody className="font-mono tabular-nums">
                   <tr>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2 font-bold whitespace-nowrap">OD (Right)</td>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">{printTarget.odSphere || 'Plano'}</td>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">{printTarget.odCyl || '—'}</td>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">{printTarget.odAxis ? `${printTarget.odAxis}°` : '—'}</td>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">{printTarget.odAdd || '—'}</td>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">{printTarget.bcvaRight || printTarget.vaRight || '—'}</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2 font-bold whitespace-nowrap">OD (Right)</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2">{printTarget.odSphere || 'Plano'}</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2">{printTarget.odCyl || '—'}</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2">{printTarget.odAxis ? `${printTarget.odAxis}°` : '—'}</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2">{printTarget.odAdd || '—'}</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2">{printTarget.bcvaRight || printTarget.vaRight || '—'}</td>
                   </tr>
                   <tr>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2 font-bold whitespace-nowrap">OS (Left)</td>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">{printTarget.osSphere || 'Plano'}</td>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">{printTarget.osCyl || '—'}</td>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">{printTarget.osAxis ? `${printTarget.osAxis}°` : '—'}</td>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">{printTarget.osAdd || '—'}</td>
-                    <td className="border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 p-2">{printTarget.bcvaLeft || printTarget.vaLeft || '—'}</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2 font-bold whitespace-nowrap">OS (Left)</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2">{printTarget.osSphere || 'Plano'}</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2">{printTarget.osCyl || '—'}</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2">{printTarget.osAxis ? `${printTarget.osAxis}°` : '—'}</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2">{printTarget.osAdd || '—'}</td>
+                    <td className="border border-slate-200 dark:border-slate-800 p-2">{printTarget.bcvaLeft || printTarget.vaLeft || '—'}</td>
                   </tr>
                 </tbody>
               </table>
@@ -333,7 +333,7 @@ export function OphthalmologyPage() {
               <span><strong>PD:</strong> {printTarget.pdMm ? `${printTarget.pdMm} mm` : '—'}</span>
               <span><strong>IOP:</strong> OD {printTarget.iopRight ?? '—'} mmHg · OS {printTarget.iopLeft ?? '—'} mmHg</span>
             </div>
-            <div className="text-xs space-y-1 border-t border-[#232A3F]/12 dark:border-[#EEF0F6]/12 pt-2">
+            <div className="text-xs space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
               <p><strong>Slit-Lamp:</strong> {printTarget.slitLampNotes || 'Clear media OU.'}</p>
               <p><strong>Fundus:</strong> {printTarget.fundusNotes || 'Normal disc and macula OU.'}</p>
             </div>

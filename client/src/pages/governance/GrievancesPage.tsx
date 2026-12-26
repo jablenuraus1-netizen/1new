@@ -177,8 +177,8 @@ export function GrievancesPage() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Grievances &amp; Feedback</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Grievances &amp; Feedback</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Patient &amp; family complaint intake, SLA escalation tracking, resolution notes, and Net Promoter Score (NPS) analytics.
           </p>
         </div>
@@ -264,14 +264,14 @@ export function GrievancesPage() {
         <Card className="p-5">
           <div className="flex items-start justify-between gap-2 mb-3">
             <div>
-              <h2 className="text-base font-semibold text-[#232A3F] dark:text-[#EEF0F6]">NPS &amp; Patient Satisfaction Trend</h2>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">NPS &amp; Patient Satisfaction Trend</h2>
               <p className="text-xs text-slate-500">6-month rolling score with promoter breakdown</p>
             </div>
             <div className="text-right text-xs text-slate-500 tabular-nums shrink-0">
               <span className="text-emerald-600 font-medium">{nps.promoterPct}% Promoters</span> · {nps.passivePct}% Passives · <span className="text-rose-600 font-medium">{nps.detractorPct}% Detractors</span>
             </div>
           </div>
-          <div className="h-2 w-full rounded-full overflow-hidden flex mb-4 bg-[#F6F3EC] dark:bg-[#141824]">
+          <div className="h-2 w-full rounded-full overflow-hidden flex mb-4 bg-slate-50 dark:bg-[#0F172A]">
             <div className="bg-emerald-500" style={{ width: `${nps.promoterPct}%` }} title={`Promoters ${nps.promoterPct}%`} />
             <div className="bg-amber-400" style={{ width: `${nps.passivePct}%` }} title={`Passives ${nps.passivePct}%`} />
             <div className="bg-rose-500" style={{ width: `${nps.detractorPct}%` }} title={`Detractors ${nps.detractorPct}%`} />
@@ -294,7 +294,7 @@ export function GrievancesPage() {
 
         <Card className="p-5">
           <div className="mb-3">
-            <h2 className="text-base font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Complaints by Category</h2>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Complaints by Category</h2>
             <p className="text-xs text-slate-500">Active vs resolved case volume across service lines</p>
           </div>
           <div className="h-[248px]">
@@ -315,12 +315,12 @@ export function GrievancesPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('queue')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'queue' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'queue' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Grievance Queue ({grievances.length})
@@ -329,7 +329,7 @@ export function GrievancesPage() {
             type="button"
             onClick={() => setTab('feedback')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'feedback' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'feedback' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Patient Feedback ({feedback.length})
@@ -369,31 +369,31 @@ export function GrievancesPage() {
       ) : tab === 'queue' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-[10px] text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
-                  <th className="text-left px-2.5 py-2.5 font-medium">Case &amp; Reporter</th>
-                  <th className="text-left px-2.5 py-2.5 font-medium">Category &amp; Severity</th>
-                  <th className="text-left px-2.5 py-2.5 font-medium">Summary &amp; Resolution</th>
-                  <th className="text-left px-2.5 py-2.5 font-medium">Assigned Owner</th>
-                  <th className="text-left px-2.5 py-2.5 font-medium">SLA Countdown</th>
-                  <th className="text-left px-2.5 py-2.5 font-medium">Status</th>
-                  <th className="text-right px-2.5 py-2.5 font-medium">Action</th>
+                  <th className="text-left px-3.5 py-2.5 font-medium">Case &amp; Reporter</th>
+                  <th className="text-left px-3.5 py-2.5 font-medium">Category &amp; Severity</th>
+                  <th className="text-left px-3.5 py-2.5 font-medium">Summary &amp; Resolution</th>
+                  <th className="text-left px-3.5 py-2.5 font-medium">Assigned Owner</th>
+                  <th className="text-left px-3.5 py-2.5 font-medium">SLA Countdown</th>
+                  <th className="text-left px-3.5 py-2.5 font-medium">Status</th>
+                  <th className="text-right px-3.5 py-2.5 font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filtered.map((g) => (
-                  <tr key={g.id} className="hover:bg-[#F6F3EC]/60 dark:hover:bg-[#252D42]/60">
-                    <td className="px-2.5 py-2.5 align-top whitespace-nowrap">
-                      <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{g.reporterName}</p>
+                  <tr key={g.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                    <td className="px-3.5 py-2.5 align-top whitespace-nowrap">
+                      <p className="font-medium text-slate-900 dark:text-slate-100">{g.reporterName}</p>
                       <p className="text-[11px] text-slate-500">{fmtEnum(g.reporterType)} · Via {fmtEnum(g.source)}</p>
                     </td>
-                    <td className="px-2.5 py-2.5 align-top whitespace-nowrap space-y-1">
+                    <td className="px-3.5 py-2.5 align-top whitespace-nowrap space-y-1">
                       <div><Badge tone={CATEGORY_TONE[g.category] ?? 'blue'}>{g.category}</Badge></div>
                       <div><Badge tone={SEVERITY_TONE[g.severity] ?? 'neutral'}>{fmtEnum(g.severity)}</Badge></div>
                     </td>
-                    <td className="px-2.5 py-2.5 align-top min-w-[175px]">
-                      <p className="text-[#232A3F] dark:text-[#EEF0F6]">{g.summary}</p>
+                    <td className="px-3.5 py-2.5 align-top min-w-[175px]">
+                      <p className="text-slate-900 dark:text-slate-100">{g.summary}</p>
                       {g.resolution && (
                         <p className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-1">Resolution: {g.resolution}</p>
                       )}
@@ -401,21 +401,21 @@ export function GrievancesPage() {
                         <p className="text-[11px] text-rose-600 mt-1">Escalation: {g.escalatedReason}</p>
                       )}
                     </td>
-                    <td className="px-2.5 py-2.5 align-top whitespace-nowrap text-[11px]">
+                    <td className="px-3.5 py-2.5 align-top whitespace-nowrap text-[11px]">
                       <p className="font-medium text-slate-800 dark:text-slate-200">{g.assignedOwner}</p>
                       <p className="text-slate-500">{g.department}</p>
                     </td>
-                    <td className="px-2.5 py-2.5 align-top whitespace-nowrap text-[11px] tabular-nums">
+                    <td className="px-3.5 py-2.5 align-top whitespace-nowrap text-[11px] tabular-nums">
                       <span className={`inline-flex items-center gap-1 font-medium ${g.slaBreached ? 'text-rose-600' : g.status === 'RESOLVED' ? 'text-emerald-600' : 'text-slate-700 dark:text-slate-300'}`}>
                         {g.slaBreached ? <AlertTriangle className="h-3 w-3" /> : <Clock className="h-3 w-3" />}
                         {formatSlaText(g)}
                       </span>
                       <p className="text-[10px] text-slate-500 mt-0.5">{g.slaTargetHours}h target SLA</p>
                     </td>
-                    <td className="px-2.5 py-2.5 align-top whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 align-top whitespace-nowrap">
                       <Badge tone={STATUS_TONE[g.status] ?? 'blue'}>{fmtEnum(g.status)}</Badge>
                     </td>
-                    <td className="px-2.5 py-2.5 align-top whitespace-nowrap text-right">
+                    <td className="px-3.5 py-2.5 align-top whitespace-nowrap text-right">
                       <Button variant="secondary" onClick={() => openManage(g)} className="text-[11px] py-1 px-2 whitespace-nowrap shrink-0">
                         Manage
                       </Button>
@@ -436,7 +436,7 @@ export function GrievancesPage() {
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-medium text-sm text-[#232A3F] dark:text-[#EEF0F6]">{f.patientName}</p>
+                    <p className="font-medium text-sm text-slate-900 dark:text-slate-100">{f.patientName}</p>
                     <p className="text-xs text-slate-500">{f.department} · {f.channel}</p>
                   </div>
                   <Badge tone={f.npsSegment === 'PROMOTER' ? 'emerald' : f.npsSegment === 'PASSIVE' ? 'amber' : 'rose'}>
@@ -451,7 +451,7 @@ export function GrievancesPage() {
                 </div>
                 <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">{f.comment || 'No additional comment left.'}</p>
               </div>
-              <p className="text-[11px] text-slate-400 tabular-nums pt-2 border-t border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+              <p className="text-[11px] text-slate-400 tabular-nums pt-2 border-t border-slate-200 dark:border-slate-800">
                 Submitted {fmtDateOnly(f.createdAt)}
               </p>
             </Card>
@@ -537,13 +537,13 @@ export function GrievancesPage() {
       {selected && (
         <QuickModal title={`Manage Grievance · ${selected.caseCode}`} size="lg" onClose={() => setSelected(null)}>
           <div className="space-y-4">
-            <div className="rounded-2xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 text-xs space-y-1">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone={CATEGORY_TONE[selected.category] ?? 'blue'}>{selected.category}</Badge>
                 <Badge tone={SEVERITY_TONE[selected.severity] ?? 'neutral'}>{fmtEnum(selected.severity)}</Badge>
                 <span className="text-slate-500">Logged {fmtDateTime(selected.createdAt)} · SLA: {formatSlaText(selected)}</span>
               </div>
-              <p className="text-sm text-[#232A3F] dark:text-[#EEF0F6] pt-1">{selected.summary}</p>
+              <p className="text-sm text-slate-900 dark:text-slate-100 pt-1">{selected.summary}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>

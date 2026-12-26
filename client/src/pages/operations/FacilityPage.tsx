@@ -141,8 +141,8 @@ export function FacilityPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Facility Maintenance</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Facility Maintenance</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Hospital plant work orders, medical gas &amp; HVAC SLAs, technician dispatch, and preventive maintenance schedules.
           </p>
         </div>
@@ -227,12 +227,12 @@ export function FacilityPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('orders')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'orders' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'orders' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Work Orders ({workOrders.length})
@@ -241,7 +241,7 @@ export function FacilityPage() {
             type="button"
             onClick={() => setTab('pm')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'pm' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'pm' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             PM Schedule ({pmSchedule.length})
@@ -282,8 +282,8 @@ export function FacilityPage() {
       ) : tab === 'orders' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-3 font-medium">Order</th>
                   <th className="text-left px-3.5 py-3 font-medium">System</th>
@@ -294,9 +294,9 @@ export function FacilityPage() {
                   <th className="text-right px-3.5 py-3 font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredOrders.map((w) => (
-                  <tr key={w.id} className="hover:bg-[#F6F3EC]/60 dark:hover:bg-[#252D42]/60">
+                  <tr key={w.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-3 align-top">
                       <div className="flex items-start gap-2.5">
                         {w.photoUrl ? (
@@ -310,7 +310,7 @@ export function FacilityPage() {
                           </button>
                         ) : null}
                         <div>
-                          <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{w.title}</p>
+                          <p className="font-medium text-slate-900 dark:text-slate-100">{w.title}</p>
                           <p className="text-xs text-slate-500 mt-0.5">{w.location}</p>
                         </div>
                       </div>
@@ -351,8 +351,8 @@ export function FacilityPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-3 font-medium">Plant Asset</th>
                   <th className="text-left px-3.5 py-3 font-medium">System &amp; Cadence</th>
@@ -362,11 +362,11 @@ export function FacilityPage() {
                   <th className="text-right px-3.5 py-3 font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredPm.map((p) => (
-                  <tr key={p.id} className="hover:bg-[#F6F3EC]/60 dark:hover:bg-[#252D42]/60">
+                  <tr key={p.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-3">
-                      <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{p.asset}</p>
+                      <p className="font-medium text-slate-900 dark:text-slate-100">{p.asset}</p>
                       <p className="text-xs text-slate-500">{p.location} · Last: {fmtDateOnly(p.lastDone)}</p>
                     </td>
                     <td className="px-3.5 py-3 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">
@@ -454,7 +454,7 @@ export function FacilityPage() {
       {editing && (
         <QuickModal title={`Manage Work Order · ${editing.category}`} onClose={() => setEditing(null)}>
           <div className="space-y-3">
-            <p className="text-sm font-medium text-[#232A3F] dark:text-[#EEF0F6]">{editing.title}</p>
+            <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{editing.title}</p>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Status</label>
@@ -509,19 +509,19 @@ export function FacilityPage() {
 
       {photoPreview && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => setPhotoPreview(null)}
         >
           <div
-            className="relative max-w-2xl w-full bg-[#FFFFFF] dark:bg-[#1D2334] rounded-xl border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 p-4 shadow-2xl"
+            className="relative max-w-2xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
-              <h3 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">{photoPreview.title}</h3>
+            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{photoPreview.title}</h3>
               <button
                 type="button"
                 onClick={() => setPhotoPreview(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]"
+                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800"
               >
                 <X className="w-4 h-4" />
               </button>

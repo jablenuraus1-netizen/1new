@@ -7,17 +7,20 @@ export const Button = React.forwardRef<
   React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' | 'danger' }
 >(({ className, variant = 'primary', ...props }, ref) => {
   const styles = {
-    primary: 'bg-[#7FD1C3] text-[#232A3F] hover:bg-[#6BC4B5] font-semibold shadow-sm',
+    primary:
+      'bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 font-medium shadow-xs',
     secondary:
-      'border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]',
-    ghost: 'text-[#232A3F] dark:text-[#EEF0F6] hover:bg-[#232A3F]/8 dark:hover:bg-[#EEF0F6]/10',
-    danger: 'bg-rose-600 text-white hover:bg-rose-700 font-semibold shadow-sm',
+      'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600',
+    ghost:
+      'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100',
+    danger:
+      'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 font-medium shadow-xs',
   };
   return (
     <button
       ref={ref}
       className={cn(
-        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1C3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F3EC] dark:focus-visible:ring-offset-[#141824] disabled:opacity-50 disabled:pointer-events-none',
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F6F9] dark:focus-visible:ring-offset-[#0B1120] disabled:opacity-50 disabled:pointer-events-none',
         styles[variant],
         className,
       )}
@@ -31,7 +34,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'min-w-0 rounded-[20px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6]',
+        'min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100',
         className,
       )}
       {...props}
@@ -44,7 +47,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       ref={ref}
       className={cn(
-        'w-full rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#141824] text-[#232A3F] dark:text-[#EEF0F6] placeholder:text-[#232A3F]/45 dark:placeholder:text-[#EEF0F6]/40 px-3.5 py-2 text-sm outline-none transition focus:border-[#7FD1C3] focus:ring-2 focus:ring-[#7FD1C3]/40',
+        'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 py-2 text-sm outline-none transition-colors focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 disabled:opacity-60 disabled:bg-slate-50 dark:disabled:bg-slate-900/50',
         className,
       )}
       {...props}
@@ -58,7 +61,7 @@ export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttrib
     <select
       ref={ref}
       className={cn(
-        'w-full rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#FFFFFF] dark:bg-[#141824] text-[#232A3F] dark:text-[#EEF0F6] px-3.5 py-2 text-sm outline-none transition focus:border-[#7FD1C3] focus:ring-2 focus:ring-[#7FD1C3]/40',
+        'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm outline-none transition-colors focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 disabled:opacity-60',
         className,
       )}
       {...props}
@@ -78,14 +81,14 @@ export function Badge({
 }) {
   const { tn } = useLanguage();
   const map = {
-    emerald: 'bg-[#CDEFE8] text-[#232A3F] border-[#7FD1C3]/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
-    teal: 'bg-[#7FD1C3]/25 text-[#232A3F] border-[#7FD1C3]/60 dark:bg-[#7FD1C3]/20 dark:text-[#7FD1C3] dark:border-[#7FD1C3]/40',
-    amber: 'bg-[#FBEBB5] text-[#232A3F] border-amber-300/70 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
-    orange: 'bg-orange-100 text-[#232A3F] border-orange-300 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800',
-    indigo: 'bg-[#CFE5F8] text-[#232A3F] border-sky-300/70 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800',
-    rose: 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
-    blue: 'bg-[#CFE5F8] text-[#232A3F] border-sky-300/70 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
-    neutral: 'bg-[#F6F3EC] text-[#232A3F] border-[#232A3F]/15 dark:bg-[#141824] dark:text-[#EEF0F6] dark:border-[#EEF0F6]/15',
+    emerald: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300',
+    teal: 'bg-teal-50 text-teal-700 dark:bg-teal-950/50 dark:text-teal-300',
+    amber: 'bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300',
+    orange: 'bg-orange-50 text-orange-800 dark:bg-orange-950/50 dark:text-orange-300',
+    indigo: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300',
+    rose: 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300',
+    blue: 'bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300',
+    neutral: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
   };
   const content =
     typeof children === 'string'
@@ -94,14 +97,20 @@ export function Badge({
         ? tn(children)
         : children;
   return (
-    <span className={cn('inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium', map[tone], className)}>
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-md px-2 py-0.5 text-[11px] font-medium',
+        map[tone],
+        className,
+      )}
+    >
       {content}
     </span>
   );
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse rounded-xl bg-[#232A3F]/10 dark:bg-[#EEF0F6]/10', className)} />;
+  return <div className={cn('animate-pulse rounded-lg bg-slate-200/70 dark:bg-slate-800/80', className)} />;
 }
 
 export function TableSkeleton({
@@ -115,9 +124,12 @@ export function TableSkeleton({
 }) {
   return (
     <div className={cn('p-4 space-y-3', className)} aria-busy="true" aria-label="Loading records">
-      <div className="grid gap-3 pb-2 border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+      <div
+        className="grid gap-3 pb-2 border-b border-slate-100 dark:border-slate-800"
+        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+      >
         {Array.from({ length: cols }).map((_, c) => (
-          <Skeleton key={`h-${c}`} className="h-3.5 w-3/4 rounded-md" />
+          <Skeleton key={`h-${c}`} className="h-3.5 w-3/4 rounded" />
         ))}
       </div>
       {Array.from({ length: rows }).map((_, r) => (
@@ -130,8 +142,8 @@ export function TableSkeleton({
             <Skeleton
               key={`c-${r}-${c}`}
               className={cn(
-                'h-4 rounded-md',
-                c === 0 ? 'w-11/12' : c === cols - 1 ? 'w-16 ml-auto rounded-full' : 'w-4/5',
+                'h-4 rounded',
+                c === 0 ? 'w-11/12' : c === cols - 1 ? 'w-16 ml-auto rounded-md' : 'w-4/5',
               )}
             />
           ))}
@@ -147,14 +159,14 @@ export function ListSkeleton({ rows = 4, className }: { rows?: number; className
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={`l-${i}`}
-          className="flex items-center gap-3 rounded-2xl border border-[#232A3F]/8 dark:border-[#EEF0F6]/8 p-3"
+          className="flex items-center gap-3 rounded-lg border border-slate-100 dark:border-slate-800 p-3"
         >
-          <Skeleton className="h-9 w-9 rounded-full shrink-0" />
+          <Skeleton className="h-9 w-9 rounded-lg shrink-0" />
           <div className="flex-1 min-w-0 space-y-2">
-            <Skeleton className="h-3.5 w-2/5 rounded-md" />
-            <Skeleton className="h-3 w-3/4 rounded-md" />
+            <Skeleton className="h-3.5 w-2/5 rounded" />
+            <Skeleton className="h-3 w-3/4 rounded" />
           </div>
-          <Skeleton className="h-6 w-16 rounded-full shrink-0" />
+          <Skeleton className="h-6 w-16 rounded-md shrink-0" />
         </div>
       ))}
     </div>
@@ -164,22 +176,22 @@ export function ListSkeleton({ rows = 4, className }: { rows?: number; className
 export function CardGridSkeleton({ count = 4, className }: { count?: number; className?: string }) {
   return (
     <div
-      className={cn('grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5', className)}
+      className={cn('grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4', className)}
       aria-busy="true"
       aria-label="Loading cards"
     >
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={`g-${i}`}
-          className="rounded-[20px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#FFFFFF] dark:bg-[#1D2334] p-4 space-y-3"
+          className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 space-y-3"
         >
           <div className="flex items-center justify-between gap-2">
-            <Skeleton className="h-4 w-1/2 rounded-md" />
-            <Skeleton className="h-8 w-8 rounded-full shrink-0" />
+            <Skeleton className="h-4 w-1/2 rounded" />
+            <Skeleton className="h-8 w-8 rounded-lg shrink-0" />
           </div>
-          <Skeleton className="h-7 w-1/3 rounded-md" />
-          <Skeleton className="h-2.5 w-full rounded-full" />
-          <Skeleton className="h-3 w-2/3 rounded-md" />
+          <Skeleton className="h-7 w-1/3 rounded" />
+          <Skeleton className="h-2 w-full rounded-full" />
+          <Skeleton className="h-3 w-2/3 rounded" />
         </div>
       ))}
     </div>
@@ -188,13 +200,17 @@ export function CardGridSkeleton({ count = 4, className }: { count?: number; cla
 
 export class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { hasError: boolean }> {
   state = { hasError: false };
-  static getDerivedStateFromError() { return { hasError: true }; }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
   render() {
     if (this.state.hasError) {
       return (
         <div className="p-8 text-center">
           <p className="text-base font-semibold text-rose-600">Something went wrong loading this page.</p>
-          <Button className="mt-4" onClick={() => window.location.reload()}>Reload Page</Button>
+          <Button className="mt-4" onClick={() => window.location.reload()}>
+            Reload Page
+          </Button>
         </div>
       );
     }

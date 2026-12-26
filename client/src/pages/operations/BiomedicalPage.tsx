@@ -391,8 +391,8 @@ export function BiomedicalPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Biomedical Assets</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Biomedical Assets</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Clinical equipment inventory, calibration &amp; PM compliance schedules, warranty tracking, repair work orders, downtime KPIs, and QR asset labels.
           </p>
         </div>
@@ -490,32 +490,32 @@ export function BiomedicalPage() {
           <TableSkeleton rows={5} cols={5} />
         ) : (
           <>
-            <table className="w-full text-xs text-left border-collapse">
+            <table className="w-full text-[13px] ">
               <thead>
-                <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[10px] uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
-                  <th className="px-2 py-2 cursor-pointer select-none" onClick={() => toggleSort('name')}>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                  <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('name')}>
                     <span className="inline-flex items-center gap-1">Equipment <ArrowUpDown className="h-3 w-3" /></span>
                   </th>
-                  <th className="px-2 py-2">Dept / Loc</th>
-                  <th className="px-2 py-2 cursor-pointer select-none" onClick={() => toggleSort('riskClass')}>
+                  <th className="px-3.5 py-2.5">Dept / Loc</th>
+                  <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('riskClass')}>
                     <span className="inline-flex items-center gap-1">Status <ArrowUpDown className="h-3 w-3" /></span>
                   </th>
-                  <th className="px-2 py-2 cursor-pointer select-none" onClick={() => toggleSort('nextCalibration')}>
+                  <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('nextCalibration')}>
                     <span className="inline-flex items-center gap-1">Cal / PM <ArrowUpDown className="h-3 w-3" /></span>
                   </th>
-                  <th className="px-2 py-2">Warranty</th>
-                  <th className="px-2 py-2 cursor-pointer select-none" onClick={() => toggleSort('downtimeHours')}>
+                  <th className="px-3.5 py-2.5">Warranty</th>
+                  <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('downtimeHours')}>
                     <span className="inline-flex items-center gap-1">Downtime <ArrowUpDown className="h-3 w-3" /></span>
                   </th>
-                  <th className="px-2 py-2 text-right">Actions</th>
+                  <th className="px-3.5 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {paged.map((a) => {
                   const woCount = (a.workOrders ?? []).length;
                   return (
-                  <tr key={a.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-2 py-2 max-w-[175px]">
+                  <tr key={a.id} className="border-b border-slate-200 dark:border-slate-800 align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 max-w-[175px]">
                       <div className="flex items-start gap-2">
                         {a.photoUrl ? (
                           <button
@@ -530,20 +530,20 @@ export function BiomedicalPage() {
                           <Avatar src={null} name={a.name} size="sm" shape="rounded" />
                         )}
                         <div className="min-w-0">
-                          <div className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] leading-snug line-clamp-2">{a.name}</div>
+                          <div className="font-semibold text-slate-900 dark:text-slate-100 leading-snug line-clamp-2">{a.name}</div>
                           <div className="text-[11px] text-slate-500 truncate">{a.manufacturer} · {a.model}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-2 py-2 max-w-[110px]">
+                    <td className="px-3.5 py-2.5 max-w-[110px]">
                       <div className="font-medium text-slate-800 dark:text-slate-200 truncate">{a.department}</div>
                       <div className="text-[11px] text-slate-500 truncate">{a.location}</div>
                     </td>
-                    <td className="px-2 py-2 space-y-1">
+                    <td className="px-3.5 py-2.5 space-y-1">
                       <div><Badge tone={STATUS_TONE[a.status] ?? 'neutral'}>{fmtEnum(a.status)}</Badge></div>
                       <div><Badge tone={RISK_TONE[a.riskClass] ?? 'blue'}>{fmtEnum(a.riskClass)}</Badge></div>
                     </td>
-                    <td className="px-2 py-2 space-y-1 text-[11px]">
+                    <td className="px-3.5 py-2.5 space-y-1 text-[11px]">
                       <div className="flex flex-wrap items-center gap-1">
                         <span className="text-slate-500">Cal:</span>
                         <span className="font-medium tabular-nums">{fmtDateOnly(a.nextCalibration)}</span>
@@ -555,11 +555,11 @@ export function BiomedicalPage() {
                         <Badge tone={DUE_TONE[a.pmStatus] ?? 'neutral'}>{fmtEnum(a.pmStatus)}</Badge>
                       </div>
                     </td>
-                    <td className="px-2 py-2 space-y-1">
+                    <td className="px-3.5 py-2.5 space-y-1">
                       <Badge tone={WARRANTY_TONE[a.warrantyStatus] ?? 'neutral'}>{fmtEnum(a.warrantyStatus)}</Badge>
                       <div className="text-[11px] text-slate-500 tabular-nums whitespace-nowrap">{a.warrantyUntil ? fmtDateOnly(a.warrantyUntil) : 'None'}</div>
                     </td>
-                    <td className="px-2 py-2 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <div className={`font-semibold tabular-nums ${a.downtimeHours > 8 ? 'text-rose-600' : 'text-slate-700 dark:text-slate-300'}`}>
                         {a.downtimeHours}h
                       </div>
@@ -567,7 +567,7 @@ export function BiomedicalPage() {
                         {woCount} {woCount === 1 ? 'WO' : 'WOs'} · {a.openWorkOrders} open
                       </div>
                     </td>
-                    <td className="px-2 py-2 text-right whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                       <div className="inline-flex gap-1">
                         <Button variant="secondary" className="px-1.5 py-1 text-[11px] whitespace-nowrap shrink-0" title="Repair / PM Work Orders" onClick={() => { setWoAsset(a); setWoForm({ ...woForm, technicianId: techOptions[0]?.value ?? '' }); }}>
                           <Wrench className="h-3 w-3" /> {woCount === 1 ? 'WO' : 'WOs'}
@@ -594,7 +594,7 @@ export function BiomedicalPage() {
             </table>
 
             {/* Pagination */}
-            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
               <span>
                 Showing {filtered.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length} assets
               </span>
@@ -709,7 +709,7 @@ export function BiomedicalPage() {
               onChange={(url) => setForm((f) => ({ ...f, photoUrl: url ?? '' }))}
             />
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
               <Button type="button" variant="secondary" onClick={() => setAssetModalOpen(false)}>Cancel</Button>
               <Button type="submit" disabled={saveAssetMut.isPending}>
                 {saveAssetMut.isPending ? 'Saving...' : editingAsset ? 'Save Asset Changes' : 'Create Biomedical Asset'}
@@ -727,9 +727,9 @@ export function BiomedicalPage() {
           size="lg"
         >
           <div className="space-y-4">
-            <div className="rounded-lg bg-[#F6F3EC]/70 dark:bg-[#141824]/70 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="rounded-lg bg-slate-50 dark:bg-[#0F172A]/70 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div>
-                <div className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{woAsset.name}</div>
+                <div className="font-semibold text-slate-900 dark:text-slate-100">{woAsset.name}</div>
                 <div className="text-slate-500">{woAsset.department} · {woAsset.location} · SN: {woAsset.serialNumber}</div>
               </div>
               <div className="flex items-center gap-2">
@@ -744,7 +744,7 @@ export function BiomedicalPage() {
                 <p className="text-xs text-slate-500 py-3 text-center">No repair or PM work orders logged yet for this asset.</p>
               ) : (
                 (woAsset.workOrders ?? []).map((w: any) => (
-                  <div key={w.id} className="rounded-2xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 text-xs space-y-1.5">
+                  <div key={w.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">{w.woNumber}</span>
@@ -777,7 +777,7 @@ export function BiomedicalPage() {
 
             {/* Log New Work Order */}
             <form
-              className="border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 pt-3 space-y-2.5"
+              className="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-2.5"
               onSubmit={(e) => { e.preventDefault(); createWoMut.mutate(); }}
             >
               <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Log New Work Order</div>
@@ -871,19 +871,19 @@ export function BiomedicalPage() {
 
       {photoPreview && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => setPhotoPreview(null)}
         >
           <div
-            className="relative max-w-2xl w-full bg-[#FFFFFF] dark:bg-[#1D2334] rounded-xl border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 p-4 shadow-2xl"
+            className="relative max-w-2xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
-              <h3 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">{photoPreview.title}</h3>
+            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{photoPreview.title}</h3>
               <button
                 type="button"
                 onClick={() => setPhotoPreview(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]"
+                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800"
               >
                 <X className="w-4 h-4" />
               </button>

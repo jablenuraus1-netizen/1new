@@ -163,12 +163,12 @@ export function MaternityPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Maternity / Antenatal Care</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Maternity / Antenatal Care</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Auto-calculated EDD from LMP (+280 days), high-risk flags, linked antenatal visits, ultrasound logs, and delivery APGAR records.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="secondary"
             disabled={pregnancies.length === 0}
@@ -250,14 +250,14 @@ export function MaternityPage() {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Master: Pregnancy Records */}
         <Card className="xl:col-span-5 overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-center gap-2 bg-[#F6F3EC]/70 dark:bg-[#141824]/70">
+          <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 bg-slate-50 dark:bg-[#0F172A]/70">
             <Baby className="h-4 w-4 text-emerald-600" />
             <h2 className="text-sm font-semibold">Pregnancy Registry ({filteredPreg.length})</h2>
           </div>
           {isLoading ? (
             <TableSkeleton rows={5} cols={5} />
           ) : (
-            <div className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10 max-h-[540px] overflow-y-auto">
+            <div className="divide-y divide-slate-200 dark:divide-slate-800 max-h-[540px] overflow-y-auto hms-scroll overscroll-contain">
               {filteredPreg.map((p: any) => {
                 const active = selectedPregId === p.id;
                 const visitCount = visits.filter((v) => v.pregnancyRecordId === p.id).length;
@@ -265,11 +265,11 @@ export function MaternityPage() {
                   <div
                     key={p.id}
                     onClick={() => setSelectedPregId(active ? 'ALL' : p.id)}
-                    className={`p-4 cursor-pointer transition ${active ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-l-4 border-emerald-600' : 'hover:bg-[#F6F3EC]/60 dark:hover:bg-[#252D42]/60'}`}
+                    className={`p-4 cursor-pointer transition ${active ? 'bg-teal-50/70 dark:bg-teal-950/35 border-l-2 border-teal-600 dark:border-teal-400' : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/60'}`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{p.patientName}</div>
+                        <div className="font-semibold text-slate-900 dark:text-slate-100">{p.patientName}</div>
                         <div className="text-xs text-slate-500">G{p.gravida}P{p.para} · {visitCount} visit{visitCount === 1 ? '' : 's'}</div>
                       </div>
                       <div className="flex flex-col items-end gap-1">
@@ -277,7 +277,7 @@ export function MaternityPage() {
                         {p.highRisk && <Badge tone="rose"><AlertTriangle className="h-3 w-3 mr-1" /> High Risk</Badge>}
                       </div>
                     </div>
-                    <div className="grid grid-cols-3 gap-2 mt-2.5 text-xs bg-[#F6F3EC]/60 dark:bg-[#141824]/60 rounded-lg p-2">
+                    <div className="grid grid-cols-3 gap-2 mt-2.5 text-xs bg-slate-50 dark:bg-[#0F172A]/60 rounded-lg p-2">
                       <div><span className="text-slate-500 block text-[10px] uppercase">LMP</span><span className="font-medium">{fmtDateOnly(p.lmpDate)}</span></div>
                       <div><span className="text-slate-500 block text-[10px] uppercase">EDD</span><span className="font-medium text-emerald-700 dark:text-emerald-400">{fmtDateOnly(p.eddDate)}</span></div>
                       <div><span className="text-slate-500 block text-[10px] uppercase">Gestation</span><span className="font-semibold">{p.gestationWeeksNow} wks</span></div>
@@ -309,7 +309,7 @@ export function MaternityPage() {
 
         {/* Detail: Antenatal Visits */}
         <Card className="xl:col-span-7 overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-center justify-between bg-[#F6F3EC]/70 dark:bg-[#141824]/70">
+          <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-[#0F172A]/70">
             <div className="flex items-center gap-2">
               <Stethoscope className="h-4 w-4 text-emerald-600" />
               <h2 className="text-sm font-semibold">Antenatal Visits ({filteredVisits.length})</h2>
@@ -319,7 +319,7 @@ export function MaternityPage() {
           <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full min-w-[640px] text-xs text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                   <th className="px-3.5 py-2.5">Patient</th>
                   <th className="px-3.5 py-2.5">Date / GA</th>
                   <th className="px-3.5 py-2.5">Vitals / FHR</th>
@@ -327,11 +327,11 @@ export function MaternityPage() {
                   <th className="px-3.5 py-2.5">Notes</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredVisits.map((v: any) => (
-                  <tr key={v.id} className="align-top hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
+                  <tr key={v.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight whitespace-nowrap">
-                      <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{v.patientName}</div>
+                      <div className="font-medium text-slate-900 dark:text-slate-100">{v.patientName}</div>
                     </td>
                     <td className="px-3.5 py-2.5 text-[11px] leading-tight whitespace-nowrap tabular-nums">
                       <div className="font-medium">{fmtDateOnly(v.visitDate)}</div>

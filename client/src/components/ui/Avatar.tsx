@@ -66,7 +66,7 @@ export function Avatar({
   if (showImage) {
     return (
       <div
-        className={`relative inline-flex shrink-0 overflow-hidden border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-[#F6F3EC] dark:bg-[#141824] select-none ${SIZE_CLASSES[size]} ${shapeClass} ${className}`}
+        className={`relative inline-flex shrink-0 overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A] select-none ${SIZE_CLASSES[size]} ${shapeClass} ${className}`}
         title={name ?? undefined}
       >
         <img

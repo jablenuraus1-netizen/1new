@@ -130,11 +130,11 @@ function SmartMasterSection({ title, rows }: { title: string; rows: Record<strin
           {Object.entries(row)
             .filter(([k]) => k !== 'id')
             .map(([k, v]) => (
-              <div key={k} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8 pb-2">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+              <div key={k} className="border-b border-slate-200 dark:border-slate-800 pb-2">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {t(humanize(k))}
                 </p>
-                <p className="text-sm font-medium text-[#232A3F] dark:text-[#EEF0F6] mt-0.5 break-words tabular-nums">
+                <p className="text-sm font-medium text-slate-900 dark:text-slate-100 mt-0.5 break-words tabular-nums">
                   {formatScalar(v, k)}
                 </p>
               </div>
@@ -196,22 +196,14 @@ export function SmartDataView({
     return { scalars, tables, nestedObjects, stringLists };
   }, [data, title]);
 
-  const PASTELS = [
-    'bg-[#FBEBB5] text-[#232A3F]',
-    'bg-[#CFE5F8] text-[#232A3F]',
-    'bg-[#CDEFE8] text-[#232A3F]',
-    'bg-[#E3F1BC] text-[#232A3F]',
-  ];
-
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">{t(title)}</h1>
-            <Badge tone="teal">{badgeLabel}</Badge>
-          </div>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">{t(subtitle)}</p>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{t(title)}</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            {t(subtitle)}{badgeLabel ? ` · ${badgeLabel}` : ''}
+          </p>
         </div>
         {onRefresh && (
           <Button type="button" variant="secondary" onClick={onRefresh}>
@@ -223,12 +215,12 @@ export function SmartDataView({
 
       {isLoading && (
         <div className="space-y-3">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-24 rounded-[20px]" />
+              <Skeleton key={i} className="h-24 rounded-xl" />
             ))}
           </div>
-          <Skeleton className="h-64 rounded-[20px]" />
+          <Skeleton className="h-64 rounded-xl" />
         </div>
       )}
 
@@ -244,37 +236,39 @@ export function SmartDataView({
       )}
 
       {!isLoading && !isError && scalars.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {scalars.map(([k, v], idx) => {
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {scalars.map(([k, v]) => {
             const text = formatScalar(v, k);
             return (
-              <div key={k} className={`rounded-[20px] p-4 ${PASTELS[idx % PASTELS.length]}`}>
-                <p className="text-[11px] font-bold uppercase tracking-wider opacity-75">{t(humanize(k))}</p>
+              <Card key={k} className="p-4">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{t(humanize(k))}</p>
                 <div className="mt-1.5">
                   {isStatusKey(k) && text !== '—' ? (
                     <Badge tone={statusTone(String(v ?? text))}>{fmtEnum(text)}</Badge>
                   ) : (
-                    <p className="text-xl font-bold break-words tabular-nums">{t(text)}</p>
+                    <p className="text-xl font-bold text-slate-900 dark:text-slate-100 break-words tabular-nums">
+                      {t(text)}
+                    </p>
                   )}
                 </div>
-              </div>
+              </Card>
             );
           })}
         </div>
       )}
 
       {!isLoading && !isError && nestedObjects.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {nestedObjects.map(([k, obj]) => (
-            <Card key={k} className="p-4 space-y-2">
-              <h2 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">{t(humanize(k))}</h2>
+            <Card key={k} className="p-4 space-y-2.5">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t(humanize(k))}</h2>
               <div className="grid grid-cols-2 gap-2 text-sm">
                 {Object.entries(obj).map(([subK, subV]) => {
                   const text = formatScalar(subV, subK);
                   return (
-                    <div key={subK} className="bg-[#F6F3EC] dark:bg-[#141824] rounded-xl px-3 py-2">
-                      <p className="text-[11px] text-[#232A3F]/60 dark:text-[#EEF0F6]/60">{t(humanize(subK))}</p>
-                      <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate tabular-nums" title={text}>{t(text)}</p>
+                    <div key={subK} className="bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 rounded-lg px-3 py-2">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{t(humanize(subK))}</p>
+                      <p className="font-semibold text-slate-900 dark:text-slate-100 truncate tabular-nums" title={text}>{t(text)}</p>
                     </div>
                   );
                 })}
@@ -285,14 +279,14 @@ export function SmartDataView({
       )}
 
       {!isLoading && !isError && stringLists.map(([k, items]) => (
-        <Card key={k} className="p-4 space-y-2">
+        <Card key={k} className="p-4 space-y-2.5">
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-[#232A3F] dark:text-[#EEF0F6]">{t(humanize(k))}</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t(humanize(k))}</h2>
             <Badge tone="neutral">{items.length}</Badge>
           </div>
           <ul className="flex flex-wrap gap-2">
             {items.map((item, i) => (
-              <li key={i} className="px-3 py-1 text-xs rounded-full bg-[#F6F3EC] dark:bg-[#141824] text-[#232A3F] dark:text-[#EEF0F6] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+              <li key={i} className="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
                 {t(item)}
               </li>
             ))}
@@ -305,7 +299,7 @@ export function SmartDataView({
       ))}
 
       {!isLoading && !isError && scalars.length === 0 && tables.length === 0 && nestedObjects.length === 0 && stringLists.length === 0 && (
-        <Card className="p-8 text-sm text-[#232A3F]/50 dark:text-[#EEF0F6]/50 text-center">
+        <Card className="p-8 text-sm text-slate-500 dark:text-slate-400 text-center">
           {t('No data available for this module yet.')}
         </Card>
       )}

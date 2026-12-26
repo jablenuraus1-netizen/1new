@@ -119,9 +119,42 @@ app.use('/api/search', searchRoutes);
 app.use('/api', (_req, res) => res.status(404).json({ success: false, data: null, error: 'API endpoint not found' }));
 
 const clientDist = path.resolve(__dirname, '../../client/dist');
+const clientIndex = path.join(clientDist, 'index.html');
 if (fs.existsSync(clientDist)) {
-  app.use(express.static(clientDist));
-  app.get('*', (_req, res) => res.sendFile(path.join(clientDist, 'index.html')));
+  app.use(
+    express.static(clientDist, {
+      index: false,
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.html')) {
+          res.setHeader('Cache-Control', 'no-store');
+        } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        }
+      },
+    }),
+  );
+  app.get('/assets/*', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(404).type('text/plain').send('Asset not found');
+  });
+  app.get('*', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    if (!fs.existsSync(clientIndex)) {
+      res.setHeader('Retry-After', '2');
+      res.status(503).type('text/plain').send('Frontend build in progress, please retry shortly.');
+      return;
+    }
+    res.sendFile(clientIndex, (err) => {
+      if (err && !res.headersSent) {
+        if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+          res.setHeader('Retry-After', '2');
+          res.status(503).type('text/plain').send('Frontend build in progress, please retry shortly.');
+        } else {
+          res.status(500).type('text/plain').send('Failed to load application.');
+        }
+      }
+    });
+  });
 }
 
 app.use(errorHandler);

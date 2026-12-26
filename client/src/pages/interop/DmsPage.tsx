@@ -237,8 +237,8 @@ export function DmsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Document Management (DMS)</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Document Management (DMS)</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Version-controlled clinical and administrative repository covering Discharge Summaries, Lab PDFs, Consent Scans, Insurance Policies, and SOPs.
           </p>
         </div>
@@ -349,32 +349,32 @@ export function DmsPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Document</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Category</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Version</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Patient / Scope</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Access</th>
-                  <th className="px-2.5 py-2.5 text-left font-medium">Retention / Expiry</th>
-                  <th className="px-2.5 py-2.5 text-right font-medium">Action</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Document</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Category</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Version</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Patient / Scope</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Access</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Retention / Expiry</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filtered.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No documents match your search or filters.</td>
                   </tr>
                 ) : filtered.map((d) => (
-                  <tr key={d.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-2.5 py-2.5 max-w-[230px]">
+                  <tr key={d.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 max-w-[230px]">
                       <div className="flex items-start gap-2">
                         {Boolean(d.fileUrl) && (String(d.mimeType ?? '').startsWith('image/') || String(d.fileUrl).includes('/uploads/') || /\.(jpe?g|png|webp)$/i.test(String(d.fileUrl))) ? (
                           <button
                             type="button"
                             onClick={() => setDocPreview({ title: `${d.docCode} — ${d.title}`, url: d.fileUrl })}
-                            className="w-8 h-8 rounded overflow-hidden border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 shrink-0 bg-slate-100 hover:ring-2 hover:ring-teal-500 transition"
+                            className="w-8 h-8 rounded overflow-hidden border border-slate-200 dark:border-slate-800 shrink-0 bg-slate-100 hover:ring-2 hover:ring-teal-500 transition"
                             title="Preview document image"
                           >
                             <img src={d.fileUrl} alt={d.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
@@ -383,35 +383,35 @@ export function DmsPage() {
                           <FileText className="h-4 w-4 text-slate-400 mt-0.5 shrink-0" />
                         )}
                         <div className="min-w-0">
-                          <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] line-clamp-1">{d.title}</p>
+                          <p className="font-medium text-slate-900 dark:text-slate-100 line-clamp-1">{d.title}</p>
                           <p className="text-xs text-slate-500 tabular-nums truncate">{fmtSize(d.fileSizeKb)}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">{d.category}</td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">{d.category}</td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone="neutral">{d.versionLabel}</Badge>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap text-xs">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-xs">
                       <p className="font-medium text-slate-800 dark:text-slate-200">{d.patientName}</p>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone={ACCESS_TONE[d.accessLevel] ?? 'neutral'}>{ACCESS_LABEL[d.accessLevel] ?? d.accessLevel}</Badge>
                     </td>
-                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <div className="flex flex-col gap-0.5">
                         <Badge tone={RETENTION_TONE[d.retentionTag] ?? 'emerald'}>{RETENTION_LABEL[d.retentionTag] ?? fmtEnum(d.retentionTag)}</Badge>
                         <span className="text-[11px] text-slate-500 tabular-nums">Exp. {fmtDateOnly(d.expiresAt)}</span>
                       </div>
                     </td>
-                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                       <div className="inline-flex items-center gap-1.5">
                         {Boolean(d.fileUrl) && /^https?:\/\//i.test(String(d.fileUrl)) && (
                           <a
                             href={d.fileUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 rounded-lg text-teal-700 dark:text-[#7FD1C3] hover:bg-[#F6F3EC] dark:hover:bg-[#141824]"
+                            className="p-1.5 rounded-lg text-teal-700 dark:text-teal-400 hover:bg-slate-100/80 dark:hover:bg-slate-800"
                             title="Open linked external file"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
@@ -439,17 +439,17 @@ export function DmsPage() {
         <QuickModal title={`${selected.docCode} — Version ${selected.versionLabel}`} onClose={() => setSelected(null)} size="md">
           <div className="space-y-4 text-sm">
             <div>
-              <h3 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{selected.title}</h3>
+              <h3 className="font-semibold text-slate-900 dark:text-slate-100">{selected.title}</h3>
               <p className="text-xs text-slate-500 mt-1">{selected.summary}</p>
             </div>
-            <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-200 dark:border-slate-800">
               <div>
                 <p className="text-slate-500">Category</p>
-                <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{selected.category}</p>
+                <p className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">{selected.category}</p>
               </div>
               <div>
                 <p className="text-slate-500">Patient / Scope</p>
-                <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{selected.patientName}</p>
+                <p className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">{selected.patientName}</p>
               </div>
               <div>
                 <p className="text-slate-500">Access Level</p>
@@ -457,23 +457,23 @@ export function DmsPage() {
               </div>
               <div>
                 <p className="text-slate-500">Retention / Expiry</p>
-                <p className="font-medium tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">
+                <p className="font-medium tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
                   {selected.retentionYears} yrs · Exp. {fmtDateOnly(selected.expiresAt)}
                 </p>
               </div>
               <div>
                 <p className="text-slate-500">Uploaded By</p>
-                <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">{selected.uploadedBy}</p>
+                <p className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">{selected.uploadedBy}</p>
               </div>
               <div>
                 <p className="text-slate-500">File Info</p>
-                <p className="font-medium tabular-nums text-[#232A3F] dark:text-[#EEF0F6] mt-0.5">
+                <p className="font-medium tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
                   {fmtSize(selected.fileSizeKb)} · {String(selected.mimeType ?? '').startsWith('image/') ? 'Image Scan' : 'PDF'}
                 </p>
               </div>
             </div>
             {Boolean(selected.fileUrl) && (String(selected.mimeType ?? '').startsWith('image/') || String(selected.fileUrl).includes('/uploads/') || /\.(jpe?g|png|webp)$/i.test(String(selected.fileUrl))) && (
-              <div className="rounded-2xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-slate-50 dark:bg-slate-950 p-2 space-y-2">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2 space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500 px-1">
                   <span>Attached Document Image</span>
                   <button
@@ -506,15 +506,15 @@ export function DmsPage() {
                 patchMut.mutate({ id: selected.id, payload: { fileUrl: url || null, mimeType: nextMime } });
               }}
             />
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/55 dark:bg-[#141824]/60 px-3 py-2 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/60 px-3 py-2 text-xs">
               <div className="min-w-0">
-                <span className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">Google Drive Link: </span>
+                <span className="font-medium text-slate-900 dark:text-slate-100">Google Drive Link: </span>
                 {selected.fileUrl && /^https?:\/\//i.test(String(selected.fileUrl)) ? (
                   <a
                     href={selected.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-teal-700 dark:text-[#7FD1C3] hover:underline"
+                    className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-400 hover:underline"
                   >
                     Open Drive File <ExternalLink className="h-3 w-3" />
                   </a>
@@ -535,7 +535,7 @@ export function DmsPage() {
                 </Button>
               )}
             </div>
-            <div className="flex flex-wrap justify-between items-center gap-2 pt-3 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="flex flex-wrap justify-between items-center gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <Button
                   variant="secondary"
@@ -620,8 +620,8 @@ export function DmsPage() {
                 }))
               }
             />
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-[#F6F3EC]/55 dark:bg-[#141824]/60 px-3 py-2 text-xs">
-              <span className="text-[#232A3F]/75 dark:text-[#EEF0F6]/75 truncate">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/60 px-3 py-2 text-xs">
+              <span className="text-slate-600 dark:text-slate-400 truncate">
                 {form.fileUrl && /^https?:\/\//i.test(form.fileUrl)
                   ? `Drive file linked (${form.mimeType})`
                   : 'Or attach an existing file directly from Google Drive'}
@@ -653,19 +653,19 @@ export function DmsPage() {
 
       {docPreview && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => setDocPreview(null)}
         >
           <div
-            className="relative max-w-3xl w-full bg-[#FFFFFF] dark:bg-[#1D2334] rounded-xl border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 p-4 shadow-2xl"
+            className="relative max-w-3xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
-              <h3 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">{docPreview.title}</h3>
+            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{docPreview.title}</h3>
               <button
                 type="button"
                 onClick={() => setDocPreview(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]"
+                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800"
               >
                 <X className="w-4 h-4" />
               </button>

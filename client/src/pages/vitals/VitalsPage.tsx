@@ -159,13 +159,13 @@ function StatusChip({ status }: { status: VitalSampleRecord['status'] }) {
   }
   if (status === 'WARNING') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FBEBB5] text-[#232A3F] px-2.5 py-1 text-xs font-semibold">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 px-2.5 py-1 text-xs font-semibold">
         <AlertTriangle className="h-3.5 w-3.5 text-amber-700" /> Warning
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CDEFE8] text-[#232A3F] px-2.5 py-1 text-xs font-semibold">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-200 px-2.5 py-1 text-xs font-semibold">
       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" /> Normal
     </span>
   );
@@ -244,7 +244,7 @@ export function VitalsPage() {
         minWidth: 170,
         render: (r) => (
           <div>
-            <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{r.patientName}</p>
+            <p className="font-semibold text-slate-900 dark:text-slate-100">{r.patientName}</p>
             <p className="text-[11px] font-mono opacity-60">{r.patientCode}</p>
           </div>
         ),
@@ -298,6 +298,8 @@ export function VitalsPage() {
       {
         id: 'temperatureC',
         label: 'Temp',
+        defaultHidden: true,
+        alwaysExport: true,
         accessor: (r) => r.temperatureC,
         sortValue: (r) => r.temperatureC,
         sortable: true,
@@ -313,6 +315,8 @@ export function VitalsPage() {
       {
         id: 'respRate',
         label: 'RR',
+        defaultHidden: true,
+        alwaysExport: true,
         accessor: (r) => r.respRate,
         sortValue: (r) => r.respRate,
         sortable: true,
@@ -348,6 +352,8 @@ export function VitalsPage() {
       {
         id: 'recordedAt',
         label: 'Recorded',
+        defaultHidden: true,
+        alwaysExport: true,
         accessor: (r) => `${r.recordedAt} · ${r.recordedBy}`,
         minWidth: 160,
         render: (r) => (
@@ -365,10 +371,10 @@ export function VitalsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Clinical Vitals Monitor
           </h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Real-time bedside observations, NEWS2 early-warning triage, and nursing shift checks (sample telemetry).
           </p>
         </div>
@@ -437,7 +443,7 @@ export function VitalsPage() {
               <StatusChip status={r.status} />
               <span className="font-mono text-xs opacity-65">{r.patientCode}</span>
             </div>
-            <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 grid grid-cols-2 gap-3 text-sm tabular-nums">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 grid grid-cols-2 gap-3 text-sm tabular-nums">
               <div>
                 <p className="text-[11px] uppercase opacity-60">Blood Pressure</p>
                 <p className="font-mono font-bold text-lg">{r.bpSystolic}/{r.bpDiastolic}</p>
@@ -463,7 +469,7 @@ export function VitalsPage() {
                 <p className="font-mono font-bold text-lg">{r.news2}</p>
               </div>
             </div>
-            <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 text-xs space-y-1">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1">
               <div className="flex justify-between">
                 <span className="opacity-60">Location</span>
                 <span className="font-semibold">{r.wardBed}</span>

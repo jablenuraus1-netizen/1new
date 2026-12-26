@@ -101,8 +101,8 @@ export function MpiPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Master Patient Index (MPI)</h1>
-        <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Master Patient Index (MPI)</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           Duplicate identity candidate matching, side-by-side demographic comparison, safe non-destructive merge workflow, and merge audit trail.
         </p>
       </div>
@@ -154,12 +154,12 @@ export function MpiPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F6F3EC] dark:bg-[#141824] border border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('candidates')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'candidates' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'candidates' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Duplicate Candidates ({candidates.length})
@@ -168,7 +168,7 @@ export function MpiPage() {
             type="button"
             onClick={() => setTab('audit')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'audit' ? 'bg-[#FFFFFF] dark:bg-[#1D2334] text-[#232A3F] dark:text-[#EEF0F6] shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              tab === 'audit' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Merge Audit Trail ({auditTrail.length})
@@ -206,8 +206,8 @@ export function MpiPage() {
       ) : tab === 'candidates' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-3 text-left font-medium">Case</th>
                   <th className="px-3 py-3 text-left font-medium">Record A</th>
@@ -218,22 +218,22 @@ export function MpiPage() {
                   <th className="px-4 py-3 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredCandidates.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No duplicate patient candidates match your filters.</td>
                   </tr>
                 ) : filteredCandidates.map((c) => (
-                  <tr key={c.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
-                    <td className="px-4 py-3 whitespace-nowrap font-semibold tabular-nums text-[#232A3F] dark:text-[#EEF0F6]">
+                  <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-4 py-3 whitespace-nowrap font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                       {c.caseCode}
                     </td>
                     <td className="px-3 py-3">
-                      <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{c.patientA.fullName}</p>
+                      <p className="font-medium text-slate-900 dark:text-slate-100">{c.patientA.fullName}</p>
                       <p className="text-xs text-slate-500 tabular-nums">DOB {c.patientA.dateOfBirth}</p>
                     </td>
                     <td className="px-3 py-3">
-                      <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{c.patientB.fullName}</p>
+                      <p className="font-medium text-slate-900 dark:text-slate-100">{c.patientB.fullName}</p>
                       <p className="text-xs text-slate-500 tabular-nums">DOB {c.patientB.dateOfBirth}</p>
                     </td>
                     <td className="px-3 py-3 min-w-[130px]">
@@ -243,7 +243,7 @@ export function MpiPage() {
                         </span>
                         <span className="text-slate-400">{c.confidencePct >= 80 ? 'High' : c.confidencePct >= 65 ? 'Medium' : 'Low'}</span>
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-[#F6F3EC] dark:bg-[#141824] overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
                         <div
                           className={c.confidencePct >= 80 ? 'bg-rose-500 h-full' : c.confidencePct >= 65 ? 'bg-amber-500 h-full' : 'bg-slate-400 h-full'}
                           style={{ width: `${Math.min(100, c.confidencePct)}%` }}
@@ -274,8 +274,8 @@ export function MpiPage() {
       ) : (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm table-auto text-left border-collapse">
-              <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-xs text-slate-500 uppercase whitespace-nowrap">
+            <table className="w-full text-[13px] ">
+              <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-3 text-left font-medium">Case &amp; Action</th>
                   <th className="px-3 py-3 text-left font-medium">Master / Record A</th>
@@ -284,7 +284,7 @@ export function MpiPage() {
                   <th className="px-4 py-3 text-left font-medium">Decision Note</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {auditTrail.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
@@ -292,19 +292,19 @@ export function MpiPage() {
                     </td>
                   </tr>
                 ) : auditTrail.map((entry) => (
-                  <tr key={entry.id} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/50">
+                  <tr key={entry.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <History className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                        <span className="font-semibold tabular-nums text-[#232A3F] dark:text-[#EEF0F6]">{entry.caseCode}</span>
+                        <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">{entry.caseCode}</span>
                         <Badge tone={entry.action === 'MERGED' ? 'emerald' : 'neutral'}>{fmtEnum(entry.action)}</Badge>
                       </div>
                     </td>
                     <td className="px-3 py-3">
-                      <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{entry.survivorName}</p>
+                      <p className="font-medium text-slate-900 dark:text-slate-100">{entry.survivorName}</p>
                     </td>
                     <td className="px-3 py-3">
-                      <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">{entry.duplicateName}</p>
+                      <p className="font-medium text-slate-900 dark:text-slate-100">{entry.duplicateName}</p>
                     </td>
                     <td className="px-3 py-3 whitespace-nowrap text-xs">
                       <p className="text-slate-800 dark:text-slate-200">{entry.performedBy}</p>
@@ -329,13 +329,13 @@ export function MpiPage() {
               </div>
             )}
 
-            <div className="overflow-x-auto border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 rounded-lg">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead className="bg-[#F6F3EC]/70 dark:bg-[#141824]/70 text-slate-500 whitespace-nowrap">
+            <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
+              <table className="w-full text-[13px] ">
+                <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-slate-500 whitespace-nowrap">
                   <tr>
-                    <th className="px-3 py-2 text-left font-medium w-32">Field</th>
-                    <th className="px-3 py-2 text-left font-medium">
-                      <label className="inline-flex items-center gap-1.5 cursor-pointer text-[#232A3F] dark:text-[#EEF0F6]">
+                    <th className="px-3.5 py-2.5 text-left font-medium w-32">Field</th>
+                    <th className="px-3.5 py-2.5 text-left font-medium">
+                      <label className="inline-flex items-center gap-1.5 cursor-pointer text-slate-900 dark:text-slate-100">
                         {selected.status === 'PENDING' && (
                           <input
                             type="radio"
@@ -347,8 +347,8 @@ export function MpiPage() {
                         <span>{selected.patientA.fullName} (Master A)</span>
                       </label>
                     </th>
-                    <th className="px-3 py-2 text-left font-medium">
-                      <label className="inline-flex items-center gap-1.5 cursor-pointer text-[#232A3F] dark:text-[#EEF0F6]">
+                    <th className="px-3.5 py-2.5 text-left font-medium">
+                      <label className="inline-flex items-center gap-1.5 cursor-pointer text-slate-900 dark:text-slate-100">
                         {selected.status === 'PENDING' && (
                           <input
                             type="radio"
@@ -360,16 +360,16 @@ export function MpiPage() {
                         <span>{selected.patientB.fullName} (Candidate B)</span>
                       </label>
                     </th>
-                    <th className="px-3 py-2 text-left font-medium w-24">Status</th>
+                    <th className="px-3.5 py-2.5 text-left font-medium w-24">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/8">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {(selected.fieldComparisons ?? []).map((row: any) => (
                     <tr key={row.field}>
-                      <td className="px-3 py-2 font-medium text-slate-500">{row.field}</td>
-                      <td className="px-3 py-2 text-[#232A3F] dark:text-[#EEF0F6] tabular-nums">{row.valueA}</td>
-                      <td className="px-3 py-2 text-[#232A3F] dark:text-[#EEF0F6] tabular-nums">{row.valueB}</td>
-                      <td className="px-3 py-2">
+                      <td className="px-3.5 py-2.5 font-medium text-slate-500">{row.field}</td>
+                      <td className="px-3.5 py-2.5 text-slate-900 dark:text-slate-100 tabular-nums">{row.valueA}</td>
+                      <td className="px-3.5 py-2.5 text-slate-900 dark:text-slate-100 tabular-nums">{row.valueB}</td>
+                      <td className="px-3.5 py-2.5">
                         <Badge tone={MATCH_TONE[row.match] ?? 'neutral'}>{fmtEnum(row.match)}</Badge>
                       </td>
                     </tr>

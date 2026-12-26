@@ -164,7 +164,7 @@ export function AmbulancesPage() {
                   e.stopPropagation();
                   setPhotoPreview({ title: `${a.plateNumber} (${a.vehicleType})`, url: a.photoUrl });
                 }}
-                className="shrink-0 rounded-lg overflow-hidden hover:ring-2 hover:ring-[#7FD1C3] transition"
+                className="shrink-0 rounded-lg overflow-hidden hover:ring-2 hover:ring-teal-500 transition"
                 title="Preview vehicle photo"
               >
                 <Avatar src={a.photoUrl} name={a.plateNumber} size="sm" shape="rounded" />
@@ -220,7 +220,7 @@ export function AmbulancesPage() {
         minWidth: 230,
         render: (a) =>
           a.status === 'DISPATCHED' && a.activeTrip ? (
-            <div className="rounded-xl bg-[#FBEBB5]/75 text-[#232A3F] px-3 py-2 text-xs space-y-0.5">
+            <div className="rounded-xl bg-amber-50/ text-slate-900 px-3 py-2 text-xs space-y-0.5">
               <p className="font-semibold">Patient: {a.activeTrip.patientName || 'Emergency Pickup'}</p>
               <p className="inline-flex items-center gap-1 opacity-85">
                 <MapPin className="h-3 w-3 shrink-0" />
@@ -318,10 +318,10 @@ export function AmbulancesPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Ambulances &amp; Fleet
           </h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Manage emergency vehicles, active dispatches, crew contacts, and service logs.
           </p>
         </div>
@@ -401,23 +401,23 @@ export function AmbulancesPage() {
                 src={a.photoUrl}
                 alt={a.plateNumber}
                 referrerPolicy="no-referrer"
-                className="w-full h-44 object-cover rounded-[16px] border border-[#232A3F]/10"
+                className="w-full h-44 object-cover rounded-xl border border-slate-200"
               />
             )}
-            <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 space-y-2">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 space-y-2">
               <div className="flex justify-between"><span className="opacity-60">Driver</span><span className="font-semibold">{a.driverName || 'Unassigned'}</span></div>
               <div className="flex justify-between"><span className="opacity-60">Phone</span><span className="font-mono">{a.driverPhone || '—'}</span></div>
               <div className="flex justify-between"><span className="opacity-60">Paramedic</span><span>{a.paramedicName || '—'}</span></div>
               <div className="flex justify-between"><span className="opacity-60">Last Service</span><span>{fmtDateOnly(a.lastService)}</span></div>
             </div>
             {a.status === 'DISPATCHED' && a.activeTrip && (
-              <div className="rounded-[14px] bg-[#FBEBB5]/75 text-[#232A3F] p-3.5 space-y-1">
+              <div className="rounded-xl bg-amber-50/ text-slate-900 p-3.5 space-y-1">
                 <p className="font-semibold">Active Trip — {a.activeTrip.patientName}</p>
                 <p>{a.activeTrip.pickup} → {a.activeTrip.destination}</p>
                 <p className="opacity-75">Dispatched: {a.activeTrip.dispatchTime ? fmtDateTime(a.activeTrip.dispatchTime) : 'Active'} · ETA: {a.activeTrip.eta}</p>
               </div>
             )}
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
               {a.status === 'AVAILABLE' && (
                 <Button
                   type="button"
@@ -516,7 +516,7 @@ export function AmbulancesPage() {
                 <p className="text-xs opacity-55">No service entries logged yet.</p>
               ) : (
                 maintTarget.maintenanceLog.map((entry: any, idx: number) => (
-                  <div key={idx} className="rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 text-xs flex justify-between gap-2">
+                  <div key={idx} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs flex justify-between gap-2">
                     <div>
                       <p className="font-semibold">{entry.type}</p>
                       <p className="opacity-70">{entry.notes}</p>
@@ -529,7 +529,7 @@ export function AmbulancesPage() {
                 ))
               )}
             </div>
-            <form className="space-y-3 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 pt-3" onSubmit={(e) => { e.preventDefault(); maintMut.mutate(); }}>
+            <form className="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-3" onSubmit={(e) => { e.preventDefault(); maintMut.mutate(); }}>
               <p className="text-xs font-semibold uppercase opacity-60">Add Service Entry</p>
               <div className="grid grid-cols-3 gap-2">
                 <Input type="date" value={maintForm.date} onChange={(e) => setMaintForm({ ...maintForm, date: e.target.value })} />
@@ -552,20 +552,20 @@ export function AmbulancesPage() {
 
       {photoPreview && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => setPhotoPreview(null)}
         >
           <div
-            className="relative max-w-2xl w-full bg-white dark:bg-[#1D2334] rounded-[20px] border border-[#232A3F]/15 p-4 shadow-2xl"
+            className="relative max-w-2xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#232A3F]/10">
+            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200">
               <h3 className="font-semibold truncate">{photoPreview.title}</h3>
-              <button type="button" onClick={() => setPhotoPreview(null)} className="p-1 rounded-full hover:bg-[#F6F3EC] dark:hover:bg-[#141824]">
+              <button type="button" onClick={() => setPhotoPreview(null)} className="p-1 rounded-full hover:bg-slate-100/80 dark:hover:bg-slate-800">
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-[#F6F3EC] dark:bg-[#141824] rounded-xl p-2">
+            <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-50 dark:bg-[#0F172A] rounded-xl p-2">
               <img src={photoPreview.url} alt={photoPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
             </div>
           </div>

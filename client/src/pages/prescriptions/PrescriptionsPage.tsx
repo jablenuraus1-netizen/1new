@@ -286,7 +286,7 @@ export function PrescriptionsPage() {
         minWidth: 175,
         render: (rx) => (
           <div>
-            <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+            <p className="font-semibold text-slate-900 dark:text-slate-100">
               {rx.patient ? `${rx.patient.firstName} ${rx.patient.lastName}` : 'Patient'}
             </p>
             {rx.patient?.patientCode && (
@@ -316,7 +316,7 @@ export function PrescriptionsPage() {
               {(rx.items ?? []).slice(0, 3).map((it: any) => (
                 <div
                   key={it.id ?? `${it.medicineName}-${it.dosage}`}
-                  className="text-xs rounded-lg bg-[#F6F3EC] dark:bg-[#141824] px-2.5 py-1"
+                  className="text-xs rounded-lg bg-slate-50 dark:bg-[#0F172A] px-2.5 py-1"
                 >
                   <span className="font-semibold">{it.medicineName}</span>
                   <span className="opacity-70">
@@ -417,8 +417,8 @@ export function PrescriptionsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Prescriptions (Rx)</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Prescriptions (Rx)</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Write e-prescriptions, inspect drug-interaction alerts, edit, refill, cancel, dispense, and export PDF.
           </p>
         </div>
@@ -499,7 +499,7 @@ export function PrescriptionsPage() {
                 <span className="text-xs opacity-65">{fmtDateOnly(rx.createdAt)}</span>
               </div>
 
-              <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 space-y-2 text-xs">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 space-y-2 text-xs">
                 <div className="flex justify-between">
                   <span className="opacity-60">Patient</span>
                   <span className="font-semibold">
@@ -513,7 +513,7 @@ export function PrescriptionsPage() {
               </div>
 
               {rxWarnings.length > 0 && (
-                <div className="rounded-[14px] border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 p-3 space-y-1 text-xs text-rose-800 dark:text-rose-200">
+                <div className="rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 p-3 space-y-1 text-xs text-rose-800 dark:text-rose-200">
                   <p className="font-semibold flex items-center gap-1.5">
                     <AlertTriangle className="h-4 w-4" />
                     Drug Interaction Warnings
@@ -531,7 +531,7 @@ export function PrescriptionsPage() {
                 {(rx.items ?? []).map((it: any) => (
                   <div
                     key={it.id ?? `${it.medicineName}-${it.dosage}`}
-                    className="rounded-[12px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 text-xs"
+                    className="rounded-[12px] border border-slate-200 dark:border-slate-800 p-3 text-xs"
                   >
                     <p className="font-semibold">{it.medicineName}</p>
                     <p className="opacity-70 mt-0.5">
@@ -542,13 +542,13 @@ export function PrescriptionsPage() {
               </div>
 
               {rx.notes && (
-                <div className="rounded-[12px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 text-xs">
+                <div className="rounded-[12px] border border-slate-200 dark:border-slate-800 p-3 text-xs">
                   <p className="text-[10px] font-semibold uppercase opacity-55 mb-1">Clinical Notes</p>
                   <p>{rx.notes}</p>
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 {rx.status === 'ACTIVE' && (
                   <Button
                     type="button"
@@ -784,7 +784,7 @@ export function PrescriptionsPage() {
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-white dark:bg-[#141824] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#7FD1C3]"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
 

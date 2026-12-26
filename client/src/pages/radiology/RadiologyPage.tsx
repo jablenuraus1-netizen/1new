@@ -179,7 +179,7 @@ export function RadiologyPage() {
         minWidth: 160,
         render: (r) => (
           <div>
-            <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+            <p className="font-semibold text-slate-900 dark:text-slate-100">
               {r.patient ? `${r.patient.firstName} ${r.patient.lastName}` : '—'}
             </p>
             <p className="text-[11px] opacity-60">{fmtEnum(r.patient?.gender)}</p>
@@ -293,8 +293,8 @@ export function RadiologyPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Radiology (RIS)</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Radiology (RIS)</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Imaging orders, clinical gender validation, report viewer, and PDF export.
           </p>
         </div>
@@ -382,18 +382,18 @@ export function RadiologyPage() {
               <Badge tone={priorityTone(r.priority)}>{fmtEnum(r.priority)}</Badge>
               <Badge tone={statusTone(r.status)}>{fmtEnum(r.status)}</Badge>
             </div>
-            <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 space-y-2">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 space-y-2">
               <div className="flex justify-between"><span className="opacity-60">Patient</span><span className="font-semibold">{r.patient ? `${r.patient.firstName} ${r.patient.lastName}` : '—'}</span></div>
               <div className="flex justify-between"><span className="opacity-60">Study</span><span className="font-semibold text-right">{r.studyName}</span></div>
               <div className="flex justify-between"><span className="opacity-60">Fee</span><span className="font-mono">{fmtCurrency(Number(r.price ?? 0))}</span></div>
               <div className="flex justify-between"><span className="opacity-60">Ordering</span><span>{r.orderingDoctor ?? '—'}</span></div>
               <div className="flex justify-between"><span className="opacity-60">Radiologist</span><span>{r.radiologist ?? 'Pending'}</span></div>
             </div>
-            <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
               <p className="text-[10px] font-semibold uppercase opacity-55 mb-1">Findings &amp; Impression</p>
               <p className="whitespace-pre-wrap">{r.reportText || 'Report has not been finalized yet.'}</p>
             </div>
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
               <Button type="button" onClick={() => { close(); setReportOrder(r); setReportText(r.reportText ?? ''); setRadiologist(r.radiologist ?? ''); }}>
                 <FileEdit className="h-3.5 w-3.5" /> {r.status === 'REPORTED' ? 'Edit Report' : 'Write Report'}
               </Button>
@@ -494,32 +494,32 @@ export function RadiologyPage() {
       {viewerOrder && (
         <QuickModal title={`Imaging Viewer — ${viewerOrder.orderCode}`} size="lg" onClose={() => setViewerOrder(null)}>
           <div className="space-y-4">
-            <div className="rounded-[18px] bg-[#232A3F] text-[#EEF0F6] p-6 flex flex-col items-center justify-center min-h-[180px]">
-              <Scan className="h-12 w-12 text-[#7FD1C3] mb-2" />
+            <div className="rounded-[18px] bg-slate-900 text-slate-50 dark:bg-slate-100 dark:text-slate-900 p-6 flex flex-col items-center justify-center min-h-[180px]">
+              <Scan className="h-12 w-12 text-teal-600 mb-2" />
               <p className="font-semibold text-sm">{fmtEnum(viewerOrder.modality)} — {viewerOrder.studyName}</p>
               <p className="text-xs opacity-65 mt-1">
                 {viewerOrder.studies?.length ? `${viewerOrder.studies.length} DICOM series archived` : 'Diagnostic study preview placeholder'}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-xl bg-[#F6F3EC] dark:bg-[#141824] p-3">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3">
                 <p className="opacity-60">Patient</p>
                 <p className="font-semibold">{viewerOrder.patient?.firstName} {viewerOrder.patient?.lastName} ({viewerOrder.patient?.patientCode})</p>
               </div>
-              <div className="rounded-xl bg-[#F6F3EC] dark:bg-[#141824] p-3">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3">
                 <p className="opacity-60">Order / Priority</p>
                 <p className="font-semibold">{viewerOrder.orderCode} • {fmtEnum(viewerOrder.priority)}</p>
               </div>
-              <div className="rounded-xl bg-[#F6F3EC] dark:bg-[#141824] p-3">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3">
                 <p className="opacity-60">Ordering Physician</p>
                 <p className="font-semibold">{viewerOrder.orderingDoctor ?? '—'}</p>
               </div>
-              <div className="rounded-xl bg-[#F6F3EC] dark:bg-[#141824] p-3">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3">
                 <p className="opacity-60">Reporting Radiologist</p>
                 <p className="font-semibold">{viewerOrder.radiologist ?? 'Pending'}</p>
               </div>
             </div>
-            <div className="rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
               <p className="text-xs font-semibold uppercase opacity-55 mb-1">Findings &amp; Impression</p>
               <p className="text-sm whitespace-pre-wrap">{viewerOrder.reportText || 'Report has not been finalized yet.'}</p>
             </div>
@@ -550,7 +550,7 @@ export function RadiologyPage() {
                 rows={5}
                 value={reportText}
                 onChange={(e) => setReportText(e.target.value)}
-                className="w-full rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-white dark:bg-[#141824] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#7FD1C3]"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
                 placeholder="Enter structured findings and clinical impression..."
               />
             </div>

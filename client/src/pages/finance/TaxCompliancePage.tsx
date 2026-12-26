@@ -137,10 +137,10 @@ export function TaxCompliancePage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">e-Invoicing &amp; Tax</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">e-Invoicing &amp; Tax</h1>
           <p className="text-sm text-slate-500">Dynamic quarterly VAT from Billing &amp; Invoices, IRN/UUID generation, QR previews, and XML/JSON exports.</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={handleExportCsv}><FileDown className="h-4 w-4" /> Export CSV</Button>
           <Button onClick={() => {
             const latestQ = summary[0];
@@ -201,7 +201,7 @@ export function TaxCompliancePage() {
           <h2 className="text-sm font-semibold">Live Quarterly VAT Calculated from Billing &amp; Invoices</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             {summary.map((q) => (
-              <div key={q.period} className="rounded-lg bg-slate-50 dark:bg-slate-900 border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
+              <div key={q.period} className="rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
                 <p className="font-mono font-semibold text-slate-700 dark:text-slate-300">{q.period}</p>
                 <p className="text-base font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">{fmtCurrency(Number(q.collectedTax))}</p>
                 <p className="text-[11px] text-slate-500">{q.invoiceCount} inv • Sales {fmtCurrency(Number(q.taxableSales))}</p>
@@ -213,37 +213,37 @@ export function TaxCompliancePage() {
 
       <Card className="p-4 overflow-x-auto">
         {isLoading ? <TableSkeleton rows={5} cols={5} /> : (
-          <table className="w-full text-sm text-left border-collapse">
+          <table className="w-full text-[13px] ">
             <thead>
-              <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
-                <th className="px-3 py-2.5">Tax Period</th>
-                <th className="px-3 py-2.5">Tax Type</th>
-                <th className="px-3 py-2.5 text-right">Amount / Live VAT</th>
-                <th className="px-3 py-2.5">Due / Filed Date</th>
-                <th className="px-3 py-2.5">Status</th>
-                <th className="px-3 py-2.5 text-right">Actions</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                <th className="px-3.5 py-2.5">Tax Period</th>
+                <th className="px-3.5 py-2.5">Tax Type</th>
+                <th className="px-3.5 py-2.5 text-right">Amount / Live VAT</th>
+                <th className="px-3.5 py-2.5">Due / Filed Date</th>
+                <th className="px-3.5 py-2.5">Status</th>
+                <th className="px-3.5 py-2.5 text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
               {filings.map((f) => (
-                <tr key={f.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top">
-                  <td className="px-3 py-2.5 font-medium text-xs whitespace-nowrap">{f.period}</td>
-                  <td className="px-3 py-2.5"><Badge tone="indigo">{fmtEnum(f.taxType)}</Badge></td>
-                  <td className="px-3 py-2.5 text-right whitespace-nowrap">
+                <tr key={f.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+                  <td className="px-3.5 py-2.5 font-medium text-xs whitespace-nowrap">{f.period}</td>
+                  <td className="px-3.5 py-2.5"><Badge tone="indigo">{fmtEnum(f.taxType)}</Badge></td>
+                  <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                     <div className="font-semibold">{fmtCurrency(Number(f.amount))}</div>
                     {f.computedVat != null && <div className="text-[11px] text-emerald-600">Live: {fmtCurrency(Number(f.computedVat))}</div>}
                   </td>
-                  <td className="px-3 py-2.5 text-xs whitespace-nowrap">
+                  <td className="px-3.5 py-2.5 text-xs whitespace-nowrap">
                     <div>Due: {fmtDateOnly(f.dueDate)}</div>
                     <div className="text-slate-500">Filed: {f.filedAt ? fmtDateOnly(f.filedAt) : '—'}</div>
                   </td>
-                  <td className="px-3 py-2.5">
+                  <td className="px-3.5 py-2.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Badge tone={statusTone(f.status)}>{fmtEnum(f.status)}</Badge>
                       {f.irn && <Badge tone="teal">IRN Ready</Badge>}
                     </div>
                   </td>
-                  <td className="px-3 py-2.5 whitespace-nowrap text-right">
+                  <td className="px-3.5 py-2.5 whitespace-nowrap text-right">
                     <div className="inline-flex items-center gap-1">
                       {!f.irn ? (
                         <Button className="py-1 px-2 text-xs" onClick={() => irnMut.mutate(f.id)}><KeyRound className="h-3.5 w-3.5" /> Gen IRN</Button>

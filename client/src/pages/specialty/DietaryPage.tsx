@@ -137,8 +137,8 @@ export function DietaryPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Dietary &amp; Nutrition</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Dietary &amp; Nutrition</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Food allergy alerts, NPO hold toggles, real BMI &amp; MUST/SGA/MNA risk-tier scoring, macro/fluid targets, meal tray status, and dietitian sign-off.
           </p>
         </div>
@@ -214,9 +214,9 @@ export function DietaryPage() {
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-sm text-left border-collapse">
+          <table className="w-full text-[13px] ">
             <thead>
-              <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                 <th className="px-3.5 py-2.5">Patient</th>
                 <th className="px-3.5 py-2.5">Diet / Allergy Alerts</th>
                 <th className="px-3.5 py-2.5">BMI &amp; Screening Risk</th>
@@ -227,13 +227,13 @@ export function DietaryPage() {
             </thead>
             <tbody>
               {filtered.map((r: any) => (
-                <tr key={r.id} className={`border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top ${r.npo ? 'bg-rose-50/40 dark:bg-rose-950/10' : ''}`}>
+                <tr key={r.id} className={`border-b border-slate-200 dark:border-slate-800 align-top ${r.npo ? 'bg-rose-50/40 dark:bg-rose-950/10' : ''}`}>
                   <td className="px-3.5 py-3">
                     <div className="font-medium">{r.patientName}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5">{fmtDateOnly(r.createdAt)}</div>
                   </td>
                   <td className="px-3.5 py-3 space-y-1.5 max-w-[230px]">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+                    <div className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-slate-100">
                       <Utensils className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                       <span>{r.npo ? 'NPO (Nil By Mouth)' : r.dietType}</span>
                     </div>
@@ -338,7 +338,7 @@ export function DietaryPage() {
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Food Allergies (alert)</label><Input value={form.allergies} onChange={(e) => setForm({ ...form, allergies: e.target.value })} placeholder="e.g. Peanuts, Shellfish" /></div>
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Intolerances</label><Input value={form.intolerances} onChange={(e) => setForm({ ...form, intolerances: e.target.value })} placeholder="e.g. Lactose, Gluten" /></div>
             </div>
-            <div className="rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-[#F6F3EC]/60 dark:bg-[#141824]/60 p-3 space-y-2">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/60 p-3 space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold">BMI &amp; Screening Calculator</span>
                 <span className="font-mono">BMI <strong>{bmiPreview.toFixed(1)}</strong> · <Badge tone={RISK_TONE[riskPreview]}>{riskPreview} Risk</Badge></span>

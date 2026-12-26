@@ -122,7 +122,7 @@ export function InsurancePage() {
       minWidth: 125,
       mobileSecondary: true,
       render: (r) => (
-        <span className="font-mono text-xs font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+        <span className="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
           {r.claimNumber}
         </span>
       ),
@@ -136,7 +136,7 @@ export function InsurancePage() {
       mobilePrimary: true,
       render: (r) => (
         <div className="leading-tight">
-          <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">
+          <div className="font-medium text-slate-900 dark:text-slate-100">
             {r.invoice?.patient ? `${r.invoice.patient.firstName} ${r.invoice.patient.lastName}` : '—'}
           </div>
           <div className="text-xs text-slate-500">{r.provider?.name ?? '—'}</div>
@@ -164,8 +164,10 @@ export function InsurancePage() {
       ),
     },
     {
-      id: 'coding',
-      label: 'ICD-10 / CPT',
+        id: 'coding',
+        label: 'ICD-10 / CPT',
+        defaultHidden: true,
+        alwaysExport: true,
       accessor: (r) => `${r.icd10Code ?? ''} ${r.cptCode ?? ''}`.trim(),
       minWidth: 120,
       render: (r) => (
@@ -278,7 +280,7 @@ export function InsurancePage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Insurance Claims</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Insurance Claims</h1>
           <p className="text-sm text-slate-500">
             Submit payer claims with ICD-10/CPT coding, pre-auth numbers, partial approvals, and denial tracking.
           </p>
@@ -376,7 +378,7 @@ export function InsurancePage() {
             <div className="space-y-4 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">
                     {c.invoice?.patient ? `${c.invoice.patient.firstName} ${c.invoice.patient.lastName}` : '—'}
                   </p>
                   <p className="text-xs text-slate-500">{c.provider?.name ?? '—'}</p>

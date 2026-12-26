@@ -57,9 +57,9 @@ function MapMarkerPin({
       </AdvancedMarker>
       {selected && marker && (
         <InfoWindow anchor={marker} maxWidth={260} onCloseClick={() => onSelect(null)}>
-          <div className="p-0.5 text-[#232A3F] space-y-1">
+          <div className="p-0.5 text-slate-900 space-y-1">
             {item.badge && (
-              <span className="inline-block rounded-full bg-[#CDEFE8] px-2 py-0.5 text-[10px] font-semibold text-[#115E59]">
+              <span className="inline-block rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-teal-800">
                 {item.badge}
               </span>
             )}
@@ -90,9 +90,9 @@ function MapsStatusOverlay() {
   const status = useApiLoadingStatus();
   if (status === APILoadingStatus.FAILED || status === APILoadingStatus.AUTH_FAILURE) {
     return (
-      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#F6F3EC]/95 dark:bg-[#141824]/95 p-6 text-center">
+      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-50 dark:bg-[#0F172A]/95 p-6 text-center">
         <MapPin className="h-7 w-7 text-amber-600 mb-2" />
-        <p className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
           Unable to load interactive map
         </p>
         <p className="text-xs text-slate-500 mt-1 max-w-sm">
@@ -152,10 +152,10 @@ export function HospitalCampusMap({
   if (!GOOGLE_MAPS_API_KEY) {
     return (
       <div
-        className={`w-full ${heightClassName} rounded-2xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC] dark:bg-[#141824] flex flex-col items-center justify-center p-6 text-center`}
+        className={`w-full ${heightClassName} rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A] flex flex-col items-center justify-center p-6 text-center`}
       >
         <MapPin className="h-7 w-7 text-slate-400 mb-2" />
-        <p className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
           Google Maps API key not configured
         </p>
         <p className="text-xs text-slate-500 mt-1 max-w-md">
@@ -167,7 +167,7 @@ export function HospitalCampusMap({
 
   return (
     <div
-      className={`relative w-full ${heightClassName} rounded-2xl overflow-hidden border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-[#F6F3EC] dark:bg-[#141824]`}
+      className={`relative w-full ${heightClassName} rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]`}
     >
       <MapsStatusOverlay />
       <GoogleMap

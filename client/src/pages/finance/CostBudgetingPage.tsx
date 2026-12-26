@@ -77,10 +77,10 @@ export function CostBudgetingPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Cost &amp; Budgeting</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Cost &amp; Budgeting</h1>
           <p className="text-sm text-slate-500">Department fiscal budgets, actual spend tracking, utilization, and variance analysis.</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>
           <Button onClick={() => { setEditing(null); setForm({ departmentId: departments[0]?.id ?? '', fiscalYear: '2026', allocated: '50000', spent: '0' }); setModalOpen(true); }}>
             <Plus className="h-4 w-4" /> Add Budget
@@ -144,24 +144,24 @@ export function CostBudgetingPage() {
 
         <div className="overflow-x-auto">
           {isLoading ? <TableSkeleton rows={5} cols={5} /> : (
-            <table className="w-full text-sm text-left border-collapse">
-              <thead><tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap"><th className="px-3 py-2.5">Department</th><th className="px-3 py-2.5">Fiscal Year</th><th className="px-3 py-2.5 text-right">Allocated</th><th className="px-3 py-2.5 text-right">Spent</th><th className="px-3 py-2.5 text-right">Remaining / Variance</th><th className="px-3 py-2.5 w-44">% Utilized</th><th className="px-3 py-2.5 text-right">Actions</th></tr></thead>
+            <table className="w-full text-[13px] ">
+              <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Department</th><th className="px-3.5 py-2.5">Fiscal Year</th><th className="px-3.5 py-2.5 text-right">Allocated</th><th className="px-3.5 py-2.5 text-right">Spent</th><th className="px-3.5 py-2.5 text-right">Remaining / Variance</th><th className="px-3.5 py-2.5 w-44">% Utilized</th><th className="px-3.5 py-2.5 text-right">Actions</th></tr></thead>
               <tbody>
                 {filtered.map((b) => {
                   const pct = Math.min(100, Math.max(0, Number(b.utilizationPct ?? 0)));
                   const over = Number(b.remaining) < 0;
                   return (
-                    <tr key={b.id} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10">
-                      <td className="px-3 py-2.5">
+                    <tr key={b.id} className="border-b border-slate-200 dark:border-slate-800">
+                      <td className="px-3.5 py-2.5">
                         <div className="font-medium">{b.department?.name ?? b.departmentName ?? '—'}</div>
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-xs">FY {b.fiscalYear}</td>
-                      <td className="px-3 py-2.5 text-right">{fmtCurrency(Number(b.allocated))}</td>
-                      <td className="px-3 py-2.5 text-right">{fmtCurrency(Number(b.spent))}</td>
+                      <td className="px-3.5 py-2.5 font-mono text-xs">FY {b.fiscalYear}</td>
+                      <td className="px-3.5 py-2.5 text-right">{fmtCurrency(Number(b.allocated))}</td>
+                      <td className="px-3.5 py-2.5 text-right">{fmtCurrency(Number(b.spent))}</td>
                       <td className={`px-3 py-2.5 text-right font-semibold ${over ? 'text-rose-600' : 'text-emerald-600'}`}>
                         {fmtCurrency(Number(b.remaining))}
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td className="px-3.5 py-2.5">
                         <div className="flex items-center gap-2">
                           <div className="flex-1 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                             <div className={`h-full rounded-full ${over ? 'bg-rose-600' : pct > 80 ? 'bg-amber-500' : 'bg-emerald-600'}`} style={{ width: `${pct}%` }} />
@@ -169,7 +169,7 @@ export function CostBudgetingPage() {
                           <Badge tone={over ? 'rose' : pct > 80 ? 'amber' : 'emerald'}>{b.utilizationPct}%</Badge>
                         </div>
                       </td>
-                      <td className="px-3 py-2.5 text-right whitespace-nowrap space-x-1">
+                      <td className="px-3.5 py-2.5 text-right whitespace-nowrap space-x-1">
                         <Button variant="ghost" className="py-1 px-1.5" onClick={() => { setEditing(b); setForm({ departmentId: b.departmentId, fiscalYear: String(b.fiscalYear), allocated: String(b.allocated), spent: String(b.spent) }); setModalOpen(true); }}><Pencil className="h-3.5 w-3.5" /></Button>
                         <Button variant="ghost" className="py-1 px-1.5 text-rose-600" onClick={() => setDelTarget(b)}><Trash2 className="h-3.5 w-3.5" /></Button>
                       </td>

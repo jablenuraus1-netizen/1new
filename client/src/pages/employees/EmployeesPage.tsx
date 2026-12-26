@@ -163,7 +163,7 @@ export function EmployeesPage() {
         <div className="flex items-center gap-2.5">
           <Avatar src={r.avatarUrl} name={`${r.firstName} ${r.lastName}`} size="sm" />
           <div className="min-w-0 leading-tight">
-            <div className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+            <div className="font-semibold text-slate-900 dark:text-slate-100">
               {r.firstName} {r.lastName}
             </div>
             <div className="text-xs text-slate-500">
@@ -263,7 +263,7 @@ export function EmployeesPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Employees</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Employees</h1>
           <p className="text-sm text-slate-500">
             Staff directory, clickable employee profiles, credentials, leave, and payroll history.
           </p>
@@ -352,7 +352,7 @@ export function EmployeesPage() {
             <div className="flex items-center gap-3">
               <Avatar src={e.avatarUrl} name={`${e.firstName} ${e.lastName}`} size="lg" />
               <div>
-                <p className="font-bold text-[#232A3F] dark:text-[#EEF0F6]">{e.firstName} {e.lastName}</p>
+                <p className="font-bold text-slate-900 dark:text-slate-100">{e.firstName} {e.lastName}</p>
                 <p className="text-xs text-slate-500">{e.designation} · {e.department?.name ?? 'Unassigned'}</p>
                 <div className="mt-1"><Badge tone={statusTone(e.status)}>{fmtEnum(e.status)}</Badge></div>
               </div>
@@ -473,10 +473,10 @@ export function EmployeesPage() {
             </div>
           ) : (
             <div className="space-y-4 text-xs">
-              <div className="flex items-center gap-3.5 pb-3 border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8">
+              <div className="flex items-center gap-3.5 pb-3 border-b border-slate-200 dark:border-slate-800">
                 <Avatar src={profile.avatarUrl} name={`${profile.firstName} ${profile.lastName}`} size="lg" />
                 <div>
-                  <h3 className="text-base font-bold text-[#232A3F] dark:text-white">{profile.firstName} {profile.lastName}</h3>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">{profile.firstName} {profile.lastName}</h3>
                   <p className="text-xs text-slate-500">{profile.designation} · {profile.department?.name ?? 'General'}</p>
                 </div>
               </div>
@@ -487,14 +487,14 @@ export function EmployeesPage() {
                 <div className="bg-slate-50 dark:bg-slate-900 rounded-xl p-3"><p className="text-slate-500">Status</p><Badge tone={statusTone(profile.status)}>{fmtEnum(profile.status)}</Badge></div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 rounded-xl p-3 space-y-1">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl p-3 space-y-1">
                   <p className="font-semibold uppercase text-slate-500">Contact &amp; Emergency</p>
                   <p>Email: <strong>{profile.email}</strong></p>
                   <p>Phone: <strong className="font-mono">{profile.phone}</strong></p>
                   <p>Emergency: <strong>{profile.emergencyContact ?? 'On file at HR desk'}</strong></p>
                   <p>License: <strong className="font-mono">{profile.licenseNumber ?? 'N/A'}</strong></p>
                 </div>
-                <div className="border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 rounded-xl p-3 space-y-1">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl p-3 space-y-1">
                   <p className="font-semibold uppercase text-slate-500">Credentials &amp; Training</p>
                   <p>
                     Credentials: <strong>{fmtPlural((profile.credentials ?? []).length, 'record')}</strong> ({(profile.credentials ?? []).filter((c: any) => c.verified).length} verified)
@@ -504,19 +504,19 @@ export function EmployeesPage() {
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 rounded-xl p-3">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl p-3">
                   <p className="font-semibold uppercase text-slate-500 mb-1.5">Recent Leave Requests</p>
                   {(profile.leaveRequests ?? []).length === 0 ? <p className="text-slate-400">No leave requests.</p> : (profile.leaveRequests ?? []).slice(0, 4).map((l: any) => (
-                    <div key={l.id} className="flex justify-between py-1 border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8 last:border-0">
+                    <div key={l.id} className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-800 last:border-0">
                       <span>{fmtEnum(l.leaveType)} ({fmtDateOnly(l.startDate)})</span>
                       <Badge tone={l.status === 'APPROVED' ? 'emerald' : l.status === 'REJECTED' ? 'rose' : 'amber'}>{fmtEnum(l.status)}</Badge>
                     </div>
                   ))}
                 </div>
-                <div className="border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 rounded-xl p-3">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl p-3">
                   <p className="font-semibold uppercase text-slate-500 mb-1.5">Recent Payroll</p>
                   {(profile.payrolls ?? []).length === 0 ? <p className="text-slate-400">No payroll records.</p> : (profile.payrolls ?? []).slice(0, 4).map((p: any) => (
-                    <div key={p.id} className="flex justify-between py-1 border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/8 last:border-0">
+                    <div key={p.id} className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-800 last:border-0">
                       <span>{p.month}/{p.year}</span>
                       <span className="font-mono font-semibold">{fmtCurrency(Number(p.netSalary))} ({fmtEnum(p.status)})</span>
                     </div>

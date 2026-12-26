@@ -190,7 +190,7 @@ export function SurgeryPage() {
         minWidth: 220,
         render: (s) => (
           <div>
-            <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">{s.procedureName}</p>
+            <p className="font-semibold text-slate-900 dark:text-slate-100">{s.procedureName}</p>
             <p className="text-[11px] opacity-60">{s.theater?.name ?? s.theaterId}{s.theater?.specialty ? ` · ${s.theater.specialty}` : ''}</p>
           </div>
         ),
@@ -297,20 +297,20 @@ export function SurgeryPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Surgery &amp; Operating Theater
           </h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Specialty-matched OT scheduling, surgical teams, pre-op/post-op checklists, and timeline view.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 overflow-hidden bg-white dark:bg-[#1D2334] p-0.5">
+          <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111827] p-0.5">
             <button
               type="button"
               onClick={() => setView('list')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                view === 'list' ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]' : 'opacity-70'
+                view === 'list' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -320,7 +320,7 @@ export function SurgeryPage() {
               type="button"
               onClick={() => setView('timeline')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                view === 'timeline' ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]' : 'opacity-70'
+                view === 'timeline' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
               }`}
             >
               <CalendarIcon className="h-3.5 w-3.5" />
@@ -401,7 +401,7 @@ export function SurgeryPage() {
                 <Badge tone={tone(s.status)}>{fmtEnum(s.status)}</Badge>
                 <span className="font-mono opacity-65">{s.theater?.name}</span>
               </div>
-              <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 space-y-2">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 space-y-2">
                 <div className="flex justify-between"><span className="opacity-60">Patient</span><span className="font-semibold">{s.patient ? `${s.patient.firstName} ${s.patient.lastName}` : '—'}</span></div>
                 <div className="flex justify-between"><span className="opacity-60">Lead Surgeon</span><span className="font-medium">{fmtDoctorName(s.surgeon)}</span></div>
                 <div className="flex justify-between"><span className="opacity-60">Anesthesiologist</span><span className="font-medium">{fmtDoctorName(s.anesthetist)}</span></div>
@@ -416,18 +416,18 @@ export function SurgeryPage() {
                 </Select>
               </div>
               {s.preOpNotes && (
-                <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
                   <p className="text-[10px] font-semibold uppercase opacity-55 mb-1">Pre-Op Notes</p>
                   <p>{s.preOpNotes}</p>
                 </div>
               )}
               {s.postOpNotes && (
-                <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
                   <p className="text-[10px] font-semibold uppercase opacity-55 mb-1">Post-Op Notes</p>
                   <p>{s.postOpNotes}</p>
                 </div>
               )}
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <Button
                   type="button"
                   onClick={() => {
@@ -448,22 +448,22 @@ export function SurgeryPage() {
           )}
         />
       ) : (
-        <Card className="p-5 rounded-[20px]">
+        <Card className="p-5 rounded-xl">
           {isLoading ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-[16px]" />)}
+              {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-xl" />)}
             </div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {timelineGroups.map(([dateKey, rows]) => (
-                <div key={dateKey} className="rounded-[18px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 overflow-hidden bg-[#F6F3EC]/55 dark:bg-[#141824]/55">
-                  <div className="flex items-center justify-between px-4 py-3 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-white dark:bg-[#1D2334]">
+                <div key={dateKey} className="rounded-[18px] border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-[#0F172A]/55">
+                  <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
                     <span className="text-sm font-semibold">{fmtDateOnly(`${dateKey}T12:00:00`)}</span>
                     <Badge tone="neutral">{fmtPlural(rows.length, 'case', 'cases')}</Badge>
                   </div>
                   <div className="p-3 space-y-2">
                     {rows.map((s: any) => (
-                      <div key={s.id} className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-white dark:bg-[#1D2334] p-3 text-xs space-y-1">
+                      <div key={s.id} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-3 text-xs space-y-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono font-semibold opacity-65">
                             {new Date(s.scheduledAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} ({s.durationMin}m)
@@ -578,7 +578,7 @@ export function SurgeryPage() {
                 rows={3}
                 value={notesForm.preOpNotes}
                 onChange={(e) => setNotesForm({ ...notesForm, preOpNotes: e.target.value })}
-                className="w-full rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-white dark:bg-[#141824] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#7FD1C3]"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
             <div>
@@ -587,7 +587,7 @@ export function SurgeryPage() {
                 rows={3}
                 value={notesForm.postOpNotes}
                 onChange={(e) => setNotesForm({ ...notesForm, postOpNotes: e.target.value })}
-                className="w-full rounded-xl border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-white dark:bg-[#141824] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#7FD1C3]"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
             <div>

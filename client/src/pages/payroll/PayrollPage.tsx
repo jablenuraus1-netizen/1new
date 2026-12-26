@@ -92,7 +92,7 @@ export function PayrollPage() {
       mobilePrimary: true,
       render: (r) => (
         <div className="leading-tight">
-          <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">
+          <div className="font-medium text-slate-900 dark:text-slate-100">
             {r.employee?.firstName} {r.employee?.lastName}
           </div>
           <div className="text-[11px] font-mono text-slate-500">{r.employee?.employeeCode ?? '—'}</div>
@@ -148,8 +148,10 @@ export function PayrollPage() {
       render: (r) => <span className="font-mono text-xs tabular-nums whitespace-nowrap">{fmtCurrency(r.allowances)}</span>,
     },
     {
-      id: 'overtimePay',
-      label: 'OT',
+        id: 'overtimePay',
+        label: 'OT',
+        defaultHidden: true,
+        alwaysExport: true,
       align: 'right',
       accessor: (r) => Number(r.overtimePay ?? 0),
       sortable: true,
@@ -157,8 +159,10 @@ export function PayrollPage() {
       render: (r) => <span className="font-mono text-xs tabular-nums whitespace-nowrap text-blue-600">{fmtCurrency(r.overtimePay)}</span>,
     },
     {
-      id: 'deductions',
-      label: 'Tax+PF',
+        id: 'deductions',
+        label: 'Tax+PF',
+        defaultHidden: true,
+        alwaysExport: true,
       align: 'right',
       accessor: (r) => Number(r.taxDeduction ?? 0) + Number(r.pfDeduction ?? 0),
       sortable: true,
@@ -176,8 +180,10 @@ export function PayrollPage() {
       },
     },
     {
-      id: 'grossSalary',
-      label: 'Gross',
+        id: 'grossSalary',
+        label: 'Gross',
+        defaultHidden: true,
+        alwaysExport: true,
       align: 'right',
       accessor: (r) => Number(r.grossSalary ?? 0),
       sortable: true,
@@ -249,7 +255,7 @@ export function PayrollPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Payroll</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Payroll</h1>
           <p className="text-sm text-slate-500">
             Generate monthly payroll runs with overtime &amp; deductions, approve payouts, download payslips, and export bank CSV.
           </p>
@@ -337,7 +343,7 @@ export function PayrollPage() {
             <div className="space-y-4 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">
                     {p.employee?.firstName} {p.employee?.lastName}
                   </p>
                   <p className="text-xs text-slate-500">{p.employee?.designation ?? '—'} · {p.employee?.department?.name ?? '—'}</p>
@@ -351,7 +357,7 @@ export function PayrollPage() {
                 <div className="flex justify-between"><span>Base Salary</span><span className="font-mono tabular-nums">{fmtCurrency(p.baseSalary)}</span></div>
                 <div className="flex justify-between"><span>Allowances</span><span className="font-mono tabular-nums">{fmtCurrency(p.allowances)}</span></div>
                 <div className="flex justify-between text-blue-600"><span>Overtime Pay</span><span className="font-mono tabular-nums">{fmtCurrency(p.overtimePay)}</span></div>
-                <div className="flex justify-between font-semibold pt-1 border-t border-[#232A3F]/12 dark:border-[#EEF0F6]/12">
+                <div className="flex justify-between font-semibold pt-1 border-t border-slate-200 dark:border-slate-800">
                   <span>Gross Salary</span><span className="font-mono tabular-nums">{fmtCurrency(p.grossSalary)}</span>
                 </div>
               </div>
@@ -359,7 +365,7 @@ export function PayrollPage() {
                 <p className="font-semibold uppercase text-slate-500 mb-1">Deductions</p>
                 <div className="flex justify-between text-rose-600"><span>Tax Deduction</span><span className="font-mono tabular-nums">-{fmtCurrency(p.taxDeduction)}</span></div>
                 <div className="flex justify-between text-rose-600"><span>Provident Fund (PF)</span><span className="font-mono tabular-nums">-{fmtCurrency(p.pfDeduction)}</span></div>
-                <div className="flex justify-between font-bold text-sm pt-1.5 border-t border-[#232A3F]/12 dark:border-[#EEF0F6]/12">
+                <div className="flex justify-between font-bold text-sm pt-1.5 border-t border-slate-200 dark:border-slate-800">
                   <span>Net Payable (Total -{fmtCurrency(ded)})</span>
                   <span className="font-mono tabular-nums text-emerald-700 dark:text-emerald-400">{fmtCurrency(p.netSalary)}</span>
                 </div>

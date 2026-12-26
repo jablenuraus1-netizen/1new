@@ -215,7 +215,7 @@ export function PharmacyPage() {
         minWidth: 230,
         render: (m) => (
           <div>
-            <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+            <p className="font-semibold text-slate-900 dark:text-slate-100">
               {m.name} <span className="text-xs font-normal opacity-60">({m.strength})</span>
             </p>
             <p className="text-[11px] opacity-60">{m.genericName} • {m.dosageForm}</p>
@@ -445,8 +445,8 @@ export function PharmacyPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Pharmacy (FEFO)</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Pharmacy (FEFO)</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             First-Expired, First-Out batch inventory, dispensing, and stock movement ledger. Click any row to inspect FEFO batches.
           </p>
         </div>
@@ -513,12 +513,12 @@ export function PharmacyPage() {
         />
       </div>
 
-      <div className="inline-flex rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 bg-white dark:bg-[#1D2334] p-1">
+      <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-1">
         <button
           type="button"
           onClick={() => setTab('medicines')}
           className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'medicines' ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]' : 'opacity-70'
+            tab === 'medicines' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
           }`}
         >
           Medicines &amp; FEFO Batches ({enriched.length})
@@ -527,7 +527,7 @@ export function PharmacyPage() {
           type="button"
           onClick={() => setTab('movements')}
           className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'movements' ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]' : 'opacity-70'
+            tab === 'movements' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
           }`}
         >
           Stock Movements ({movements.length})
@@ -557,7 +557,7 @@ export function PharmacyPage() {
                 </Badge>
                 <span className="font-mono opacity-65">{m.code}</span>
               </div>
-              <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 space-y-2">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 space-y-2">
                 <div className="flex justify-between"><span className="opacity-60">Generic</span><span className="font-semibold">{m.genericName}</span></div>
                 <div className="flex justify-between"><span className="opacity-60">Category</span><span>{m.category}</span></div>
                 <div className="flex justify-between"><span className="opacity-60">Form / Strength</span><span>{m.dosageForm} · {m.strength}</span></div>
@@ -572,7 +572,7 @@ export function PharmacyPage() {
                   <p className="opacity-55">No batches received yet.</p>
                 ) : (
                   m.batches.map((b: any, idx: number) => (
-                    <div key={b.id} className="rounded-[12px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 flex items-center justify-between gap-2">
+                    <div key={b.id} className="rounded-[12px] border border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between gap-2">
                       <div>
                         <p className="font-mono font-semibold">#{idx + 1} · {b.batchNumber}</p>
                         <p className="opacity-60">Exp: {fmtDateOnly(b.expiryDate)} · Cost {fmtCurrency(Number(b.costPrice))}</p>
@@ -585,7 +585,7 @@ export function PharmacyPage() {
                   ))
                 )}
               </div>
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 {m.totalQty > 0 && (
                   <Button type="button" onClick={() => { close(); setDispenseMed(m); setDispenseForm({ quantity: '1', reference: '', notes: '' }); }}>
                     Dispense FEFO

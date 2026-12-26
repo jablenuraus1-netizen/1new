@@ -230,7 +230,7 @@ export function LeavesPage() {
       mobilePrimary: true,
       render: (r) => (
         <div className="leading-tight">
-          <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">
+          <div className="font-medium text-slate-900 dark:text-slate-100">
             {r.employee?.firstName} {r.employee?.lastName}
           </div>
           {r.employee?.designation && (
@@ -283,8 +283,10 @@ export function LeavesPage() {
       render: (r) => <span className="font-mono font-medium tabular-nums">{r.days}</span>,
     },
     {
-      id: 'reason',
-      label: 'Reason',
+        id: 'reason',
+        label: 'Reason',
+        defaultHidden: true,
+        alwaysExport: true,
       accessor: (r) => r.reason ?? '',
       minWidth: 165,
       render: (r) => (
@@ -301,8 +303,10 @@ export function LeavesPage() {
       ),
     },
     {
-      id: 'roster',
-      label: 'Roster',
+        id: 'roster',
+        label: 'Roster',
+        defaultHidden: true,
+        alwaysExport: true,
       accessor: (r) => (r.shiftConflictCount > 0 ? 'Conflict' : 'Clear'),
       sortable: true,
       render: (r) =>
@@ -364,18 +368,18 @@ export function LeavesPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Leave Requests</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Leave Requests</h1>
           <p className="text-sm text-slate-500">
             Manage staff leave requests, check shift roster conflicts, inspect balances, and view the team calendar.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-[#FFFFFF] dark:bg-[#1D2334] p-0.5">
+          <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
             <button
               type="button"
               onClick={() => setView('list')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                view === 'list' ? 'bg-[#232A3F] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]'
+                view === 'list' ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
               }`}
             >
               <List className="h-3.5 w-3.5" /> List
@@ -384,7 +388,7 @@ export function LeavesPage() {
               type="button"
               onClick={() => setView('calendar')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                view === 'calendar' ? 'bg-[#232A3F] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]'
+                view === 'calendar' ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
               }`}
             >
               <CalendarIcon className="h-3.5 w-3.5" /> Team Calendar
@@ -484,7 +488,7 @@ export function LeavesPage() {
             <div className="space-y-4 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">
                     {l.employee?.firstName} {l.employee?.lastName}
                   </p>
                   <p className="text-xs text-slate-500">{l.employee?.designation ?? 'Staff'} · {l.employee?.department?.name ?? 'General'}</p>
@@ -547,10 +551,10 @@ export function LeavesPage() {
           )}
         />
       ) : (
-        <Card className="p-4 rounded-[20px] space-y-4">
+        <Card className="p-4 rounded-xl space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Team Leave Calendar</h2>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Team Leave Calendar</h2>
               <p className="text-xs text-slate-500">Approved and pending leave overlays across the selected month.</p>
             </div>
             <Input
@@ -560,7 +564,7 @@ export function LeavesPage() {
               className="w-44"
             />
           </div>
-          <div className="grid grid-cols-7 gap-px rounded-xl overflow-hidden border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-slate-200 dark:bg-slate-800 text-xs">
+          <div className="grid grid-cols-7 gap-px rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-800 text-xs">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
               <div key={d} className="bg-slate-50 dark:bg-slate-900 px-2 py-1.5 font-semibold text-slate-500 text-center">
                 {d}
@@ -653,7 +657,7 @@ export function LeavesPage() {
                 rows={2}
                 value={form.reason}
                 onChange={(e) => setForm({ ...form, reason: e.target.value })}
-                className="w-full rounded-xl border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
                 placeholder="Provide reason for leave..."
               />
             </div>
@@ -703,7 +707,7 @@ export function LeavesPage() {
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
                 placeholder="e.g., Insufficient staffing coverage in Emergency Medicine on requested dates."
-                className="w-full rounded-xl border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-rose-500"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-rose-500"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
@@ -726,14 +730,14 @@ export function LeavesPage() {
                   const remaining = Math.max(0, b.total - b.used);
                   const pct = b.total > 0 ? Math.min(100, Math.round((b.used / b.total) * 100)) : 0;
                   return (
-                    <div key={b.id} className="rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
+                    <div key={b.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
                       <div className="flex items-center justify-between text-sm mb-1.5">
                         <span className="font-medium">{fmtEnum(b.leaveType)} Leave</span>
                         <span className="text-xs text-slate-500">
                           <strong className="text-emerald-600">{remaining}</strong> remaining · {b.used} used / {b.total} total
                         </span>
                       </div>
-                      <div className="h-2 rounded-full bg-[#F6F3EC] dark:bg-[#141824] overflow-hidden">
+                      <div className="h-2 rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
                         <div className="h-full bg-emerald-500" style={{ width: `${pct}%` }} />
                       </div>
                     </div>

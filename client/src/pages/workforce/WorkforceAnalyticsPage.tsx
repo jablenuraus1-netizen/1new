@@ -49,8 +49,8 @@ export function WorkforceAnalyticsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Workforce Analytics</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Workforce Analytics</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Executive view of headcount distribution, attendance &amp; overtime trends, payroll structure, and compliance readiness.
           </p>
         </div>
@@ -124,7 +124,7 @@ export function WorkforceAnalyticsPage() {
             <Card className="p-4">
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <h2 className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Headcount by Department</h2>
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Headcount by Department</h2>
                   <p className="text-xs text-slate-500">Active staff distribution across hospital units</p>
                 </div>
                 <Link to="/departments" className="text-xs text-emerald-600 hover:underline">Manage →</Link>
@@ -148,7 +148,7 @@ export function WorkforceAnalyticsPage() {
             <Card className="p-4">
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <h2 className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Payroll Cost Breakdown</h2>
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Payroll Cost Breakdown</h2>
                   <p className="text-xs text-slate-500">Base salary, allowances, overtime, and deductions</p>
                 </div>
                 <Link to="/payroll" className="text-xs text-emerald-600 hover:underline">Details →</Link>
@@ -182,7 +182,7 @@ export function WorkforceAnalyticsPage() {
           <Card className="p-4">
             <div className="flex items-center justify-between mb-3">
               <div>
-                <h2 className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6]">Attendance &amp; Overtime Trend ({days} days)</h2>
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Attendance &amp; Overtime Trend ({days} days)</h2>
                 <p className="text-xs text-slate-500">Daily present, late, and leave counts overlaid with total overtime hours</p>
               </div>
               <Link to="/attendance" className="text-xs text-emerald-600 hover:underline">Attendance →</Link>

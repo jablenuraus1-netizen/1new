@@ -146,8 +146,8 @@ export function CpoePage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">CPOE Orders</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">CPOE Orders</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Unified Computerized Physician Order Entry across Lab, Radiology, Medication, Nursing &amp; Diet with order sets and safety alerts.
           </p>
         </div>
@@ -228,10 +228,10 @@ export function CpoePage() {
                 });
                 setOpen(true);
               }}
-              className="text-left rounded-lg border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 p-3 hover:border-emerald-500 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition"
+              className="text-left rounded-lg border border-slate-200 dark:border-slate-800 p-3 hover:border-emerald-500 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-xs text-[#232A3F] dark:text-[#EEF0F6]">{os.name}</span>
+                <span className="font-semibold text-xs text-slate-900 dark:text-slate-100">{os.name}</span>
                 <Badge tone={PRIO_TONE[os.priority] ?? 'blue'}>{os.priority}</Badge>
               </div>
               <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{os.summary}</p>
@@ -249,7 +249,7 @@ export function CpoePage() {
               key={t}
               type="button"
               onClick={() => { setTypeFilter(t); setPage(1); }}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${typeFilter === t ? 'bg-[#7FD1C3] text-[#232A3F] border-[#7FD1C3]' : 'bg-[#FFFFFF] dark:bg-[#1D2334] border-[#232A3F]/12 dark:border-[#EEF0F6]/12 text-[#232A3F]/75 dark:text-[#EEF0F6]/75 hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]'}`}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${typeFilter === t ? 'bg-teal-600 text-white border-teal-600 dark:bg-teal-500 dark:text-slate-950 dark:border-teal-500' : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800'}`}
             >
               {t === 'ALL' ? 'All Orders' : t} ({count})
             </button>
@@ -289,9 +289,9 @@ export function CpoePage() {
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-sm text-left border-collapse">
+          <table className="w-full text-[13px] ">
             <thead>
-              <tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-xs uppercase text-slate-500 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
                 <th className="px-3.5 py-2.5">Order Type</th>
                 <th className="px-3.5 py-2.5">Patient / Bed</th>
                 <th className="px-3.5 py-2.5">Order Summary &amp; Alerts</th>
@@ -302,7 +302,7 @@ export function CpoePage() {
             </thead>
             <tbody>
               {paged.map((o: any) => (
-                <tr key={`${o.sourceType}-${o.id}`} className="border-b border-[#232A3F]/8 dark:border-[#EEF0F6]/10 align-top">
+                <tr key={`${o.sourceType}-${o.id}`} className="border-b border-slate-200 dark:border-slate-800 align-top">
                   <td className="px-3.5 py-3 whitespace-nowrap">
                     <Badge tone="neutral"><ClipboardList className="h-3 w-3 mr-1" /> {o.orderType}</Badge>
                   </td>
@@ -376,9 +376,9 @@ export function CpoePage() {
             </tbody>
           </table>
         )}
-        <div className="px-4 py-2.5 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10 flex items-center justify-between text-xs text-slate-500">
+        <div className="px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
           <span>Showing {paged.length} of {filtered.length} orders</span>
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             <Button variant="secondary" className="px-2.5 py-1 text-xs" disabled={page <= 1} onClick={() => setPage(page - 1)}>Prev</Button>
             <span className="px-2 py-1">Page {page} / {totalPages}</span>
             <Button variant="secondary" className="px-2.5 py-1 text-xs" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</Button>

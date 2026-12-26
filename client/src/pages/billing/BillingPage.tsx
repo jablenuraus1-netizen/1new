@@ -262,7 +262,7 @@ export function BillingPage() {
       minWidth: 130,
       mobileSecondary: true,
       render: (r) => (
-        <span className="font-mono text-xs font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+        <span className="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
           {r.invoiceCode}
         </span>
       ),
@@ -276,7 +276,7 @@ export function BillingPage() {
       mobilePrimary: true,
       render: (r) => (
         <div className="leading-tight">
-          <div className="font-medium text-[#232A3F] dark:text-[#EEF0F6]">
+          <div className="font-medium text-slate-900 dark:text-slate-100">
             {r.patient ? `${r.patient.firstName} ${r.patient.lastName}` : '—'}
           </div>
           <div className="text-xs text-slate-500">{r.payerName ?? 'Self-Pay'}</div>
@@ -295,8 +295,10 @@ export function BillingPage() {
       ],
     },
     {
-      id: 'issueDate',
-      label: 'Issue Date',
+        id: 'issueDate',
+        label: 'Issue Date',
+        defaultHidden: true,
+        alwaysExport: true,
       accessor: (r) => (r.issueDate ?? r.createdAt ?? '').slice(0, 10),
       sortable: true,
       filterType: 'dateRange',
@@ -323,8 +325,10 @@ export function BillingPage() {
       exportValue: (r) => Number(r.totalAmount ?? 0).toFixed(2),
     },
     {
-      id: 'paidAmount',
-      label: 'Net Paid',
+        id: 'paidAmount',
+        label: 'Net Paid',
+        defaultHidden: true,
+        alwaysExport: true,
       align: 'right',
       accessor: (r) => Number(r.paidAmount ?? 0),
       sortable: true,
@@ -413,7 +417,7 @@ export function BillingPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Billing &amp; Invoices</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Billing &amp; Invoices</h1>
           <p className="text-sm text-slate-500">
             Create itemized invoices with configurable tax, discounts, payer linkage, and PDF exports.
           </p>
@@ -512,7 +516,7 @@ export function BillingPage() {
             <div className="space-y-4 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">
                     {inv.patient ? `${inv.patient.firstName} ${inv.patient.lastName}` : '—'}
                   </p>
                   <p className="text-xs text-slate-500">{inv.payerName ?? 'Self-Pay'}</p>
@@ -531,27 +535,27 @@ export function BillingPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 overflow-hidden">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
                 <div className="w-full overflow-x-auto hms-scroll">
-                  <table className="w-full text-xs text-left border-collapse">
-                    <thead className="bg-[#F6F3EC]/80 dark:bg-[#141824]/80 text-[#232A3F]/65 dark:text-[#EEF0F6]/65 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+                  <table className="w-full text-[13px] ">
+                    <thead className="bg-slate-50/90 dark:bg-slate-900/80/80 text-slate-500 dark:text-slate-400 text-[11.5px] font-semibold whitespace-nowrap border-b border-slate-200 dark:border-slate-800">
                       <tr>
-                        <th className="px-3 py-2 text-left">Description</th>
-                        <th className="px-3 py-2 text-right">Qty</th>
-                        <th className="px-3 py-2 text-right">Price</th>
-                        <th className="px-3 py-2 text-right">Total</th>
+                        <th className="px-3.5 py-2.5 text-left">Description</th>
+                        <th className="px-3.5 py-2.5 text-right">Qty</th>
+                        <th className="px-3.5 py-2.5 text-right">Price</th>
+                        <th className="px-3.5 py-2.5 text-right">Total</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                       {(inv.items ?? []).map((it: any) => (
                         <tr key={it.id}>
-                          <td className="px-3 py-2">
+                          <td className="px-3.5 py-2.5">
                             <div className="font-medium">{it.description}</div>
                             <div className="text-[11px] text-slate-500">{fmtEnum(it.category)}</div>
                           </td>
-                          <td className="px-3 py-2 text-right tabular-nums whitespace-nowrap">{it.quantity}</td>
-                          <td className="px-3 py-2 text-right font-mono tabular-nums whitespace-nowrap">{fmtCurrency(Number(it.unitPrice))}</td>
-                          <td className="px-3 py-2 text-right font-mono font-semibold tabular-nums whitespace-nowrap">{fmtCurrency(Number(it.totalPrice))}</td>
+                          <td className="px-3.5 py-2.5 text-right tabular-nums whitespace-nowrap">{it.quantity}</td>
+                          <td className="px-3.5 py-2.5 text-right font-mono tabular-nums whitespace-nowrap">{fmtCurrency(Number(it.unitPrice))}</td>
+                          <td className="px-3.5 py-2.5 text-right font-mono font-semibold tabular-nums whitespace-nowrap">{fmtCurrency(Number(it.totalPrice))}</td>
                         </tr>
                       ))}
                       {(inv.items ?? []).length === 0 && (
@@ -566,7 +570,7 @@ export function BillingPage() {
                 <div className="flex justify-between"><span>Subtotal</span><span className="font-mono tabular-nums">{fmtCurrency(Number(inv.subtotal ?? 0))}</span></div>
                 <div className="flex justify-between text-rose-600"><span>Discount</span><span className="font-mono tabular-nums">-{fmtCurrency(Number(inv.discount ?? 0))}</span></div>
                 <div className="flex justify-between"><span>Tax ({inv.taxExempt ? 'Exempt' : `${inv.taxRate ?? 0}%`})</span><span className="font-mono tabular-nums">{fmtCurrency(Number(inv.taxAmount ?? 0))}</span></div>
-                <div className="flex justify-between font-bold text-sm pt-1.5 border-t border-[#232A3F]/12 dark:border-[#EEF0F6]/12">
+                <div className="flex justify-between font-bold text-sm pt-1.5 border-t border-slate-200 dark:border-slate-800">
                   <span>Total</span><span className="font-mono tabular-nums">{fmtCurrency(Number(inv.totalAmount ?? 0))}</span>
                 </div>
                 <div className="flex justify-between text-emerald-700 dark:text-emerald-400">
@@ -732,7 +736,7 @@ export function BillingPage() {
                 <Input type="number" min={0} max={50} step="0.5" disabled={taxExempt} value={taxExempt ? 0 : taxRate} onChange={(e) => setTaxRate(Number(e.target.value))} />
               </div>
               <label className="flex items-center gap-2 text-xs font-medium pb-2.5 cursor-pointer">
-                <input type="checkbox" checked={taxExempt} onChange={(e) => setTaxExempt(e.target.checked)} className="accent-[#232A3F]" />
+                <input type="checkbox" checked={taxExempt} onChange={(e) => setTaxExempt(e.target.checked)} className="accent-teal-600" />
                 Tax-Exempt Invoice
               </label>
             </div>
@@ -742,7 +746,7 @@ export function BillingPage() {
               <Input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Optional invoice notes..." />
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-900 rounded-xl p-3.5 text-xs space-y-1 border border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+            <div className="bg-slate-50 dark:bg-slate-900 rounded-xl p-3.5 text-xs space-y-1 border border-slate-200 dark:border-slate-800">
               <div className="flex justify-between"><span>Subtotal</span><span className="font-mono tabular-nums">{fmtCurrency(subtotal)}</span></div>
               <div className="flex justify-between text-rose-600">
                 <span>Discount ({discountType === 'PERCENT' ? `${discountValue}%` : 'Fixed'})</span>
@@ -752,7 +756,7 @@ export function BillingPage() {
                 <span>Tax ({taxExempt ? 'Exempt' : `${taxRate}%`})</span>
                 <span className="font-mono tabular-nums">{fmtCurrency(tax)}</span>
               </div>
-              <div className="flex justify-between font-bold text-sm pt-1.5 border-t border-[#232A3F]/12 dark:border-[#EEF0F6]/12">
+              <div className="flex justify-between font-bold text-sm pt-1.5 border-t border-slate-200 dark:border-slate-800">
                 <span>Total Invoice Amount</span>
                 <span className="font-mono tabular-nums">{fmtCurrency(total)}</span>
               </div>

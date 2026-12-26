@@ -12,6 +12,7 @@ import {
   List,
   Plus,
   Stethoscope,
+  UserX,
   XCircle,
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
@@ -321,17 +322,10 @@ export function AppointmentsPage() {
     onError: (e: any) => toast.error(e?.message || 'Status transition failed'),
   });
 
+  // Clean, scannable default columns sized for desktop viewports without horizontal overflow.
+  // Split fields (Token, Visit Fee, Reason) remain available in Filters, Columns picker, and Exports.
   const columns: MasterColumn<any>[] = useMemo(
     () => [
-      {
-        id: 'queueNumber',
-        label: 'Token',
-        accessor: (a) => a.queueNumber ?? '—',
-        sortValue: (a) => Number(a.queueNumber ?? 0),
-        sortable: true,
-        width: 90,
-        render: (a) => <span className="font-mono text-xs font-semibold">#{a.queueNumber ?? '—'}</span>,
-      },
       {
         id: 'patient',
         label: 'Patient',
@@ -339,17 +333,27 @@ export function AppointmentsPage() {
         accessor: (a) => (a.patient ? `${a.patient.firstName} ${a.patient.lastName}` : 'Patient'),
         sortable: true,
         filterType: 'text',
-        minWidth: 200,
+        minWidth: 210,
+        wrap: true,
+        alwaysExport: true,
         render: (a) => {
           const name = a.patient ? `${a.patient.firstName} ${a.patient.lastName}` : 'Patient';
+          const meta = [
+            a.queueNumber != null ? `#${a.queueNumber}` : null,
+            a.patient?.patientCode || null,
+          ]
+            .filter(Boolean)
+            .join(' · ');
           return (
-            <div className="flex items-center gap-2.5 min-w-0">
-              <Avatar src={a.patient?.photoUrl} name={name} size="xs" />
-              <div className="min-w-0">
-                <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">{name}</p>
-                {a.patient?.patientCode && (
-                  <p className="text-[11px] font-mono text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
-                    {a.patient.patientCode}
+            <div className="flex items-center gap-2.5 max-w-[240px]">
+              <Avatar src={a.patient?.photoUrl} name={name} size="sm" />
+              <div className="min-w-0 flex-1 leading-snug">
+                <p className="font-semibold text-[13px] text-slate-900 dark:text-slate-100 truncate" title={name}>
+                  {name}
+                </p>
+                {meta && (
+                  <p className="text-[11px] font-mono text-slate-500 dark:text-teal-400 truncate">
+                    {meta}
                   </p>
                 )}
               </div>
@@ -365,51 +369,24 @@ export function AppointmentsPage() {
         sortable: true,
         filterType: 'select',
         filterOptions: doctors.map((d: any) => ({ value: fmtDoctorName(d), label: fmtDoctorName(d) })),
-        minWidth: 210,
+        minWidth: 200,
+        wrap: true,
+        alwaysExport: true,
         render: (a) => {
           const name = a.doctor ? fmtDoctorName(a.doctor) : 'Doctor';
+          const dept = a.doctor?.specialization || a.doctor?.department?.name || 'Consultation';
           return (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 max-w-[230px]">
               <Avatar src={a.doctor?.avatarUrl} name={name} size="xs" />
-              <div className="min-w-0">
-                <p className="font-medium text-[#232A3F] dark:text-[#EEF0F6] truncate">{name}</p>
-                <p className="text-[11px] text-[#232A3F]/55 dark:text-[#EEF0F6]/55 truncate">
-                  {a.doctor?.specialization || a.doctor?.department?.name || 'Consultation'}
+              <div className="min-w-0 flex-1 leading-snug">
+                <p className="text-[13px] font-medium text-slate-900 dark:text-slate-100 truncate" title={name}>
+                  {name}
+                </p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate" title={dept}>
+                  {dept}
                 </p>
               </div>
             </div>
-          );
-        },
-      },
-      {
-        id: 'visitType',
-        label: 'Visit Type',
-        accessor: (a) => fmtEnum(a.visitType ?? 'OPD'),
-        sortable: true,
-        filterType: 'select',
-        filterOptions: ['OPD', 'FOLLOW_UP', 'EMERGENCY', 'PROCEDURE', 'TELEHEALTH'].map((v) => ({
-          value: fmtEnum(v),
-          label: fmtEnum(v),
-        })),
-        width: 120,
-      },
-      {
-        id: 'visitFee',
-        label: 'Visit Fee',
-        accessor: (a) => getDoctorVisitFee(a.doctor, a.visitType),
-        sortValue: (a) => getDoctorVisitFee(a.doctor, a.visitType),
-        sortable: true,
-        filterType: 'numberRange',
-        align: 'right',
-        width: 120,
-        render: (a) => {
-          const fee = getDoctorVisitFee(a.doctor, a.visitType);
-          return fee > 0 ? (
-            <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-              {fmtCurrency(fee, 0)}
-            </span>
-          ) : (
-            <span className="text-[#232A3F]/40 dark:text-[#EEF0F6]/40">—</span>
           );
         },
       },
@@ -420,15 +397,52 @@ export function AppointmentsPage() {
         sortValue: (a) => new Date(a.scheduledAt).getTime(),
         sortable: true,
         filterType: 'dateRange',
-        minWidth: 165,
+        minWidth: 152,
+        alwaysExport: true,
+        exportValue: (a) => fmtDateTime(a.scheduledAt),
         render: (a) => (
-          <div>
-            <p className="text-xs font-medium whitespace-nowrap">{fmtDateTime(a.scheduledAt)}</p>
-            <p className="text-[11px] text-[#232A3F]/55 dark:text-[#EEF0F6]/55">
+          <div className="leading-snug">
+            <p className="text-xs font-medium whitespace-nowrap tabular-nums text-slate-900 dark:text-slate-100">
+              {fmtDateTime(a.scheduledAt)}
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
               {fmtPlural(a.durationMin ?? 30, 'min', 'mins')}
             </p>
           </div>
         ),
+      },
+      {
+        id: 'visitType',
+        label: 'Type & Fee',
+        accessor: (a) => fmtEnum(a.visitType ?? 'OPD'),
+        sortable: true,
+        filterType: 'select',
+        filterOptions: ['OPD', 'FOLLOW_UP', 'EMERGENCY', 'PROCEDURE', 'TELEHEALTH'].map((v) => ({
+          value: fmtEnum(v),
+          label: fmtEnum(v),
+        })),
+        minWidth: 112,
+        alwaysExport: true,
+        exportLabel: 'Visit Type',
+        render: (a) => {
+          const fee = getDoctorVisitFee(a.doctor, a.visitType);
+          return (
+            <div className="leading-snug">
+              <p className="text-xs font-medium text-slate-900 dark:text-slate-100">
+                {fmtEnum(a.visitType ?? 'OPD')}
+              </p>
+              <p
+                className={`text-[11px] font-mono tabular-nums mt-0.5 ${
+                  fee > 0
+                    ? 'font-semibold text-emerald-700 dark:text-emerald-400'
+                    : 'text-slate-400 dark:text-slate-500'
+                }`}
+              >
+                {fee > 0 ? fmtCurrency(fee, 0) : '—'}
+              </p>
+            </div>
+          );
+        },
       },
       {
         id: 'status',
@@ -437,8 +451,44 @@ export function AppointmentsPage() {
         sortable: true,
         filterType: 'select',
         filterOptions: sortedStatusOptions.map((st) => ({ value: fmtEnum(st), label: fmtEnum(st) })),
-        width: 135,
+        minWidth: 110,
+        align: 'center',
+        alwaysExport: true,
         render: (a) => <Badge tone={appointmentStatusTone(a.status)}>{fmtEnum(a.status)}</Badge>,
+      },
+      // Individual split columns remain available in Filters, Columns picker, and Exports.
+      {
+        id: 'queueNumber',
+        label: 'Token',
+        accessor: (a) => a.queueNumber ?? '—',
+        sortValue: (a) => Number(a.queueNumber ?? 0),
+        sortable: true,
+        minWidth: 80,
+        defaultHidden: true,
+        alwaysExport: true,
+        render: (a) => <span className="font-mono text-xs font-semibold">#{a.queueNumber ?? '—'}</span>,
+      },
+      {
+        id: 'visitFee',
+        label: 'Visit Fee',
+        accessor: (a) => getDoctorVisitFee(a.doctor, a.visitType),
+        sortValue: (a) => getDoctorVisitFee(a.doctor, a.visitType),
+        sortable: true,
+        filterType: 'numberRange',
+        align: 'right',
+        minWidth: 105,
+        defaultHidden: true,
+        alwaysExport: true,
+        render: (a) => {
+          const fee = getDoctorVisitFee(a.doctor, a.visitType);
+          return fee > 0 ? (
+            <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+              {fmtCurrency(fee, 0)}
+            </span>
+          ) : (
+            <span className="text-slate-400 dark:text-slate-500">—</span>
+          );
+        },
       },
       {
         id: 'reason',
@@ -455,22 +505,9 @@ export function AppointmentsPage() {
   const rowActions: MasterRowAction<any>[] = useMemo(
     () => [
       {
-        id: 'reschedule',
-        label: 'Reschedule',
-        icon: <Edit2 className="h-3.5 w-3.5" />,
-        hidden: (a) => ['COMPLETED', 'CANCELLED', 'NO_SHOW'].includes(a.status),
-        onClick: (a) => openEdit(a),
-      },
-      {
-        id: 'confirm',
-        label: 'Confirm',
-        icon: <CheckCircle2 className="h-3.5 w-3.5" />,
-        hidden: (a) => !(NEXT_STATUS[a.status] ?? []).includes('CONFIRMED'),
-        onClick: (a) => statusMut.mutate({ id: a.id, status: 'CONFIRMED' }),
-      },
-      {
         id: 'checkin',
         label: 'Check In',
+        variant: 'primary',
         icon: <Clock className="h-3.5 w-3.5" />,
         hidden: (a) => !(NEXT_STATUS[a.status] ?? []).includes('CHECKED_IN'),
         onClick: (a) => statusMut.mutate({ id: a.id, status: 'CHECKED_IN' }),
@@ -478,6 +515,7 @@ export function AppointmentsPage() {
       {
         id: 'start',
         label: 'Start Visit',
+        variant: 'primary',
         icon: <Stethoscope className="h-3.5 w-3.5" />,
         hidden: (a) => !(NEXT_STATUS[a.status] ?? []).includes('IN_PROGRESS'),
         onClick: (a) => statusMut.mutate({ id: a.id, status: 'IN_PROGRESS' }),
@@ -491,9 +529,24 @@ export function AppointmentsPage() {
         onClick: (a) => statusMut.mutate({ id: a.id, status: 'COMPLETED' }),
       },
       {
+        id: 'confirm',
+        label: 'Confirm',
+        icon: <CheckCircle2 className="h-3.5 w-3.5" />,
+        hidden: (a) => !(NEXT_STATUS[a.status] ?? []).includes('CONFIRMED'),
+        onClick: (a) => statusMut.mutate({ id: a.id, status: 'CONFIRMED' }),
+      },
+      {
+        id: 'reschedule',
+        label: 'Reschedule',
+        icon: <Edit2 className="h-3.5 w-3.5" />,
+        hidden: (a) => ['COMPLETED', 'CANCELLED', 'NO_SHOW'].includes(a.status),
+        onClick: (a) => openEdit(a),
+      },
+      {
         id: 'noshow',
         label: 'No Show',
         variant: 'danger',
+        icon: <UserX className="h-3.5 w-3.5" />,
         hidden: (a) => !(NEXT_STATUS[a.status] ?? []).includes('NO_SHOW'),
         onClick: (a) => statusMut.mutate({ id: a.id, status: 'NO_SHOW' }),
       },
@@ -515,14 +568,14 @@ export function AppointmentsPage() {
   );
 
   const viewSwitcher = (
-    <div className="inline-flex rounded-full border border-[#232A3F]/15 dark:border-[#EEF0F6]/15 overflow-hidden bg-white dark:bg-[#1D2334] p-0.5">
+    <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111827] p-0.5">
       <button
         type="button"
         onClick={() => setView('list')}
         className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
           view === 'list'
-            ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]'
-            : 'text-[#232A3F]/70 dark:text-[#EEF0F6]/70 hover:bg-[#F6F3EC] dark:hover:bg-[#141824]'
+            ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
+            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800'
         }`}
       >
         <List className="h-3.5 w-3.5" />
@@ -533,8 +586,8 @@ export function AppointmentsPage() {
         onClick={() => setView('calendar')}
         className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
           view === 'calendar'
-            ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]'
-            : 'text-[#232A3F]/70 dark:text-[#EEF0F6]/70 hover:bg-[#F6F3EC] dark:hover:bg-[#141824]'
+            ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
+            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800'
         }`}
       >
         <CalendarIcon className="h-3.5 w-3.5" />
@@ -545,8 +598,8 @@ export function AppointmentsPage() {
         onClick={() => setView('google')}
         className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
           view === 'google'
-            ? 'bg-[#232A3F] text-white dark:bg-[#7FD1C3] dark:text-[#232A3F]'
-            : 'text-[#232A3F]/70 dark:text-[#EEF0F6]/70 hover:bg-[#F6F3EC] dark:hover:bg-[#141824]'
+            ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
+            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800'
         }`}
       >
         <CalendarIcon className="h-3.5 w-3.5" />
@@ -557,10 +610,10 @@ export function AppointmentsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight text-[#232A3F] dark:text-[#EEF0F6]">Appointments</h1>
-          <p className="text-sm text-[#232A3F]/65 dark:text-[#EEF0F6]/65 mt-0.5">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Appointments</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Schedule OPD visits, switch list and calendar views, reschedule slots, and manage queue transitions.
           </p>
         </div>
@@ -642,6 +695,8 @@ export function AppointmentsPage() {
             `${a.queueNumber ?? ''} ${a.patient?.firstName ?? ''} ${a.patient?.lastName ?? ''} ${a.patient?.patientCode ?? ''} ${a.doctor ? fmtDoctorName(a.doctor) : ''} ${a.reason ?? ''} ${a.visitType ?? ''} ${a.status ?? ''}`
           }
           rowActions={rowActions}
+          stickyActions
+          compactActions
           pageSizeOptions={[15, 25, 50, 100]}
           defaultPageSize={15}
           initialSort={[{ id: 'scheduledAt', dir: 'desc' }]}
@@ -657,12 +712,12 @@ export function AppointmentsPage() {
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2">
                   <Badge tone={appointmentStatusTone(a.status)}>{fmtEnum(a.status)}</Badge>
-                  <span className="font-mono text-xs text-[#232A3F]/60 dark:text-[#EEF0F6]/60">
+                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                     Token #{a.queueNumber ?? '—'}
                   </span>
                 </div>
 
-                <div className="rounded-[16px] bg-[#F6F3EC] dark:bg-[#141824] p-4 space-y-3 text-sm">
+                <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-4 space-y-3 text-sm">
                   <div className="flex items-center gap-3">
                     <Avatar
                       src={a.patient?.photoUrl}
@@ -670,14 +725,14 @@ export function AppointmentsPage() {
                       size="md"
                     />
                     <div>
-                      <p className="text-[11px] uppercase tracking-wide text-[#232A3F]/55 dark:text-[#EEF0F6]/55">Patient</p>
+                      <p className="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Patient</p>
                       <p className="font-semibold">
                         {a.patient ? `${a.patient.firstName} ${a.patient.lastName}` : 'Patient'}
                       </p>
                       <p className="text-xs font-mono opacity-65">{a.patient?.patientCode || a.patient?.phone || '—'}</p>
                     </div>
                   </div>
-                  <div className="h-px bg-[#232A3F]/10 dark:bg-[#EEF0F6]/10" />
+                  <div className="h-px bg-slate-100 dark:bg-slate-800/70" />
                   <div className="flex items-center gap-3">
                     <Avatar
                       src={a.doctor?.avatarUrl}
@@ -685,7 +740,7 @@ export function AppointmentsPage() {
                       size="md"
                     />
                     <div>
-                      <p className="text-[11px] uppercase tracking-wide text-[#232A3F]/55 dark:text-[#EEF0F6]/55">Doctor</p>
+                      <p className="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Doctor</p>
                       <p className="font-semibold">{a.doctor ? fmtDoctorName(a.doctor) : 'Doctor'}</p>
                       <p className="text-xs opacity-65">{a.doctor?.specialization || a.doctor?.designation || '—'}</p>
                     </div>
@@ -693,20 +748,20 @@ export function AppointmentsPage() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 text-sm">
-                  <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
-                    <p className="text-[11px] uppercase text-[#232A3F]/55 dark:text-[#EEF0F6]/55">Scheduled</p>
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+                    <p className="text-[11px] uppercase text-slate-500 dark:text-slate-400">Scheduled</p>
                     <p className="font-medium mt-0.5 text-xs">{fmtDateTime(a.scheduledAt)}</p>
                   </div>
-                  <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
-                    <p className="text-[11px] uppercase text-[#232A3F]/55 dark:text-[#EEF0F6]/55">Duration</p>
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+                    <p className="text-[11px] uppercase text-slate-500 dark:text-slate-400">Duration</p>
                     <p className="font-medium mt-0.5 text-xs">{fmtPlural(a.durationMin ?? 30, 'minute', 'minutes')}</p>
                   </div>
-                  <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
-                    <p className="text-[11px] uppercase text-[#232A3F]/55 dark:text-[#EEF0F6]/55">Visit Type</p>
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+                    <p className="text-[11px] uppercase text-slate-500 dark:text-slate-400">Visit Type</p>
                     <p className="font-medium mt-0.5 text-xs">{fmtEnum(a.visitType ?? 'OPD')}</p>
                   </div>
-                  <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3">
-                    <p className="text-[11px] uppercase text-[#232A3F]/55 dark:text-[#EEF0F6]/55">Visit Fee</p>
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+                    <p className="text-[11px] uppercase text-slate-500 dark:text-slate-400">Visit Fee</p>
                     <p className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 text-xs">
                       {fee > 0 ? fmtCurrency(fee, 0) : '—'}
                     </p>
@@ -714,13 +769,13 @@ export function AppointmentsPage() {
                 </div>
 
                 {a.reason && (
-                  <div className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 p-3 text-sm">
-                    <p className="text-[11px] uppercase text-[#232A3F]/55 dark:text-[#EEF0F6]/55 mb-1">Reason for Visit</p>
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-sm">
+                    <p className="text-[11px] uppercase text-slate-500 dark:text-slate-400 mb-1">Reason for Visit</p>
                     <p className="text-xs leading-relaxed">{a.reason}</p>
                   </div>
                 )}
 
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                   {!['COMPLETED', 'CANCELLED', 'NO_SHOW'].includes(a.status) && (
                     <Button
                       type="button"
@@ -755,7 +810,7 @@ export function AppointmentsPage() {
       ) : view === 'google' ? (
         <GoogleCalendarWorkspace appointments={items} />
       ) : (
-        <Card className="p-5 space-y-4 rounded-[20px]">
+        <Card className="p-5 space-y-4 rounded-xl">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-center">
             <Input
               value={calSearch}
@@ -794,7 +849,7 @@ export function AppointmentsPage() {
                     setCalDoctor('');
                     setCalDate('');
                   }}
-                  className="text-xs font-semibold text-teal-700 dark:text-[#7FD1C3] hover:underline whitespace-nowrap"
+                  className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline whitespace-nowrap"
                 >
                   Clear
                 </button>
@@ -805,11 +860,11 @@ export function AppointmentsPage() {
           {isLoading ? (
             <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
               {Array.from({ length: 6 }).map((_, i) => (
-                <Skeleton key={i} className="h-48 rounded-[16px]" />
+                <Skeleton key={i} className="h-48 rounded-xl" />
               ))}
             </div>
           ) : groupedByDate.length === 0 ? (
-            <p className="text-sm text-[#232A3F]/50 dark:text-[#EEF0F6]/50 py-10 text-center">
+            <p className="text-sm text-slate-400 dark:text-slate-500 py-10 text-center">
               No appointments match your current calendar filters.
             </p>
           ) : (
@@ -817,19 +872,19 @@ export function AppointmentsPage() {
               {groupedByDate.map(([dateKey, dayItems]) => (
                 <div
                   key={dateKey}
-                  className="rounded-[18px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 overflow-hidden bg-[#F6F3EC]/55 dark:bg-[#141824]/55"
+                  className="rounded-[18px] border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-[#0F172A]/55"
                 >
-                  <div className="flex items-center justify-between px-4 py-3 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-white dark:bg-[#1D2334]">
-                    <span className="text-sm font-semibold text-[#232A3F] dark:text-[#EEF0F6]">
+                  <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       {fmtDateOnly(`${dateKey}T12:00:00`)}
                     </span>
                     <Badge tone="neutral">{fmtPlural(dayItems.length, 'visit', 'visits')}</Badge>
                   </div>
-                  <div className="p-3 space-y-2 max-h-80 overflow-y-auto">
+                  <div className="p-3 space-y-2 max-h-80 overflow-y-auto hms-scroll overscroll-contain">
                     {dayItems.map((a: any) => (
                       <div
                         key={a.id}
-                        className="rounded-[14px] border border-[#232A3F]/10 dark:border-[#EEF0F6]/10 bg-white dark:bg-[#1D2334] p-3 text-xs space-y-1.5"
+                        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-3 text-xs space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono font-semibold opacity-65">
@@ -843,7 +898,7 @@ export function AppointmentsPage() {
                             name={a.patient ? `${a.patient.firstName} ${a.patient.lastName}` : 'Patient'}
                             size="xs"
                           />
-                          <p className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">
+                          <p className="font-semibold text-slate-900 dark:text-slate-100 truncate">
                             {a.patient ? `${a.patient.firstName} ${a.patient.lastName}` : a.patientId}
                           </p>
                         </div>
@@ -860,7 +915,7 @@ export function AppointmentsPage() {
                             <button
                               type="button"
                               onClick={() => openEdit(a)}
-                              className="text-teal-700 dark:text-[#7FD1C3] hover:underline font-semibold"
+                              className="text-teal-700 dark:text-teal-400 hover:underline font-semibold"
                             >
                               Reschedule
                             </button>
@@ -919,7 +974,7 @@ export function AppointmentsPage() {
               </div>
             )}
             <div>
-              <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                 Patient *
               </label>
               <SearchableSelect
@@ -937,7 +992,7 @@ export function AppointmentsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                 Doctor *
               </label>
               <SearchableSelect
@@ -954,10 +1009,10 @@ export function AppointmentsPage() {
               />
             </div>
             {selectedDoctor && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 dark:border-teal-800/60 bg-[#CDEFE8]/60 dark:bg-teal-950/30 px-3 py-2 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 dark:border-teal-800/60 bg-teal-50/ dark:bg-teal-950/30 px-3 py-2 text-xs">
                 <div>
                   <span className="opacity-75">Visit Fee ({fmtEnum(form.visitType)}): </span>
-                  <strong className="text-[#232A3F] dark:text-[#7FD1C3] tabular-nums">
+                  <strong className="text-slate-900 dark:text-teal-400 tabular-nums">
                     {fmtCurrency(activeVisitFee, 0)}
                   </strong>
                 </div>
@@ -971,7 +1026,7 @@ export function AppointmentsPage() {
             )}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   Date &amp; Time
                 </label>
                 <Input
@@ -982,7 +1037,7 @@ export function AppointmentsPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   Duration
                 </label>
                 <Select value={form.durationMin} onChange={(e) => setForm({ ...form, durationMin: e.target.value })}>
@@ -994,7 +1049,7 @@ export function AppointmentsPage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   Visit Type
                 </label>
                 <Select value={form.visitType} onChange={(e) => setForm({ ...form, visitType: e.target.value })}>
@@ -1007,7 +1062,7 @@ export function AppointmentsPage() {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#232A3F]/75 dark:text-[#EEF0F6]/75 mb-1">
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                 Reason (optional)
               </label>
               <Input

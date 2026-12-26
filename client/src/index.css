@@ -3,38 +3,61 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #F6F3EC;
+  --bg-canvas: #F4F6F9;
   --bg-card: #FFFFFF;
-  --text-primary: #232A3F;
-  --text-muted: rgba(35, 42, 63, 0.65);
-  --chart-grid: rgba(35, 42, 63, 0.10);
-  --brand-navy: #232A3F;
-  --brand-teal: #7FD1C3;
+  --bg-subtle: #F8FAFC;
+  --border-hairline: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --chart-grid: rgba(15, 23, 42, 0.08);
+  --brand-ink: #0F172A;
+  --brand-accent: #0D9488;
+  --brand-accent-hover: #0F766E;
 }
 
 .dark {
-  --bg-canvas: #141824;
-  --bg-card: #1D2334;
-  --text-primary: #EEF0F6;
-  --text-muted: rgba(238, 240, 246, 0.68);
-  --chart-grid: rgba(238, 240, 246, 0.12);
+  --bg-canvas: #0B1120;
+  --bg-card: #111827;
+  --bg-subtle: #172033;
+  --border-hairline: #1E293B;
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --chart-grid: rgba(241, 245, 249, 0.1);
+  --brand-ink: #F1F5F9;
+  --brand-accent: #14B8A6;
+  --brand-accent-hover: #0D9488;
 }
 
 html,
 body {
+  min-height: 100%;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  letter-spacing: 0.005em;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+/* Balanced headline wrapping */
+h1, h2 {
+  text-wrap: balance;
+}
+
 /* Theme-aware Recharts styling across all analytics modules */
 .recharts-cartesian-axis-tick-value {
   fill: var(--text-muted) !important;
+  font-size: 11px;
 }
 
 .recharts-cartesian-grid line {
@@ -43,10 +66,10 @@ body {
 
 .recharts-default-tooltip {
   background-color: var(--bg-card) !important;
-  border: 1px solid var(--chart-grid) !important;
-  border-radius: 14px !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 10px !important;
   color: var(--text-primary) !important;
-  box-shadow: 0 10px 30px rgba(20, 24, 36, 0.12) !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12) !important;
 }
 
 .recharts-tooltip-label {
@@ -55,25 +78,83 @@ body {
   margin-bottom: 4px;
 }
 
-/* Custom subtle scrollbars for dark navy flyout and content pane */
+/* Quiet refined scrollbars */
+.hms-scroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.28) transparent;
+}
+
+.dark .hms-scroll {
+  scrollbar-color: rgba(148, 163, 184, 0.24) transparent;
+}
+
 .hms-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
+.hms-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 .hms-scroll::-webkit-scrollbar-thumb {
-  background: rgba(35, 42, 63, 0.22);
+  background: rgba(100, 116, 139, 0.28);
   border-radius: 9999px;
 }
 
+.hms-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.42);
+}
+
 .dark .hms-scroll::-webkit-scrollbar-thumb {
-  background: rgba(238, 240, 246, 0.18);
+  background: rgba(148, 163, 184, 0.24);
 }
 
 @layer base {
-  table th,
-  table td {
+  table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table thead th {
+    padding: 0.625rem 0.875rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-muted);
+    background-color: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-hairline);
     vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  table tbody td {
+    padding: 0.6875rem 0.875rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+  }
+
+  .dark table tbody td {
+    border-bottom-color: rgba(30, 41, 59, 0.8);
+  }
+
+  table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  table tbody tr {
+    transition: background-color 120ms ease;
+  }
+
+  table tbody tr:hover {
+    background-color: rgba(241, 245, 249, 0.7);
+  }
+
+  .dark table tbody tr:hover {
+    background-color: rgba(30, 41, 59, 0.42);
   }
 }
 
@@ -82,3 +163,12 @@ body {
   max-width: 100%;
 }
 
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

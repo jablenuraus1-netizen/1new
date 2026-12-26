@@ -109,10 +109,10 @@ export function FixedAssetsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#232A3F] dark:text-[#EEF0F6]">Fixed Assets</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Fixed Assets</h1>
           <p className="text-sm text-slate-500">Capital asset register, Net Book Value, depreciation schedules, transfers, and disposals.</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>
           <Button onClick={() => { setEditing(null); setForm(EMPTY); setModalOpen(true); }}><Plus className="h-4 w-4" /> Add Asset</Button>
         </div>
@@ -176,12 +176,12 @@ export function FixedAssetsPage() {
 
         <div className="w-full overflow-x-auto hms-scroll">
           {isLoading ? <TableSkeleton rows={5} cols={7} /> : (
-            <table className="w-full text-sm text-left border-collapse">
-              <thead><tr className="border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65 bg-[#F6F3EC]/70 dark:bg-[#141824]/70 whitespace-nowrap"><th className="px-3.5 py-2.5">Asset</th><th className="px-3.5 py-2.5">Dept / Location</th><th className="px-3.5 py-2.5">Serial / Warranty</th><th className="px-3.5 py-2.5 text-right">Cost / NBV</th><th className="px-3.5 py-2.5">Depreciation Terms</th><th className="px-3.5 py-2.5">Status</th><th className="px-3.5 py-2.5 text-right">Actions</th></tr></thead>
-              <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10">
+            <table className="w-full text-[13px] ">
+              <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Asset</th><th className="px-3.5 py-2.5">Dept / Location</th><th className="px-3.5 py-2.5">Serial / Warranty</th><th className="px-3.5 py-2.5 text-right">Cost / NBV</th><th className="px-3.5 py-2.5">Depreciation Terms</th><th className="px-3.5 py-2.5">Status</th><th className="px-3.5 py-2.5 text-right">Actions</th></tr></thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filtered.map((a) => (
-                  <tr key={a.id} className="align-top hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
-                    <td className="px-3 py-2.5">
+                  <tr key={a.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                    <td className="px-3.5 py-2.5">
                       <div className="flex items-start gap-2.5">
                         {a.photoUrl ? (
                           <button
@@ -201,24 +201,24 @@ export function FixedAssetsPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-xs">
+                    <td className="px-3.5 py-2.5 text-xs">
                       <div className="font-medium">{a.department ?? '—'}</div>
                       <div className="text-slate-500">{a.location ?? '—'}</div>
                     </td>
-                    <td className="px-3 py-2.5 text-xs">
+                    <td className="px-3.5 py-2.5 text-xs">
                       <div className="font-mono">{a.serialNumber ?? '—'}</div>
                       <div className="text-slate-500">War: {a.warrantyExpiry ? fmtDateOnly(a.warrantyExpiry) : 'N/A'}</div>
                     </td>
-                    <td className="px-3 py-2.5 text-right whitespace-nowrap">
+                    <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
                       <div className="text-xs text-slate-500">{fmtCurrency(Number(a.purchaseCost))}</div>
                       <div className="font-bold text-emerald-700 dark:text-emerald-400">NBV {fmtCurrency(Number(a.netBookValue))}</div>
                     </td>
-                    <td className="px-3 py-2.5 text-xs">
+                    <td className="px-3.5 py-2.5 text-xs">
                       <div>{fmtEnum(a.method)} • {a.usefulLifeYears} yrs</div>
                       <div className="text-slate-500">Salvage: {fmtCurrency(Number(a.salvageValue))}</div>
                     </td>
-                    <td className="px-3 py-2.5"><Badge tone={statusTone(a.status)}>{fmtEnum(a.status)}</Badge></td>
-                    <td className="px-3 py-2.5 whitespace-nowrap text-right">
+                    <td className="px-3.5 py-2.5"><Badge tone={statusTone(a.status)}>{fmtEnum(a.status)}</Badge></td>
+                    <td className="px-3.5 py-2.5 whitespace-nowrap text-right">
                       <div className="inline-flex items-center gap-1">
                         <Button variant="secondary" className="py-1 px-2 text-xs" onClick={() => setSchedAsset(a)} title="Depreciation schedule"><Calendar className="h-3.5 w-3.5" /> Schedule</Button>
                         <Button variant="ghost" className="py-1 px-1.5" onClick={() => { setTransferAsset(a); setTransferForm({ department: a.department ?? '', location: a.location ?? '', status: a.status }); }} title="Transfer / Dispose"><ArrowRightLeft className="h-3.5 w-3.5" /></Button>
@@ -291,16 +291,16 @@ export function FixedAssetsPage() {
               <div><span className="text-slate-500">Salvage:</span> <strong>{fmtCurrency(Number(schedAsset.salvageValue))}</strong></div>
             </div>
             <div className="max-h-72 overflow-y-auto overflow-x-auto hms-scroll">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead className="sticky top-0 bg-[#F6F3EC] dark:bg-[#141824] whitespace-nowrap"><tr className="border-b border-[#232A3F]/12 dark:border-[#EEF0F6]/12 text-[11px] font-bold uppercase tracking-wider text-[#232A3F]/65 dark:text-[#EEF0F6]/65"><th className="px-3 py-2 text-left">Year</th><th className="px-3 py-2 text-right">Opening NBV</th><th className="px-3 py-2 text-right">Annual Dep.</th><th className="px-3 py-2 text-right">Accumulated</th><th className="px-3 py-2 text-right">Closing NBV</th></tr></thead>
-                <tbody className="divide-y divide-[#232A3F]/8 dark:divide-[#EEF0F6]/10 tabular-nums">
+              <table className="w-full text-[13px] ">
+                <thead className="sticky top-0 z-10 bg-slate-50 dark:bg-slate-900 whitespace-nowrap"><tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400"><th className="px-3.5 py-2.5 text-left">Year</th><th className="px-3.5 py-2.5 text-right">Opening NBV</th><th className="px-3.5 py-2.5 text-right">Annual Dep.</th><th className="px-3.5 py-2.5 text-right">Accumulated</th><th className="px-3.5 py-2.5 text-right">Closing NBV</th></tr></thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
                   {(schedAsset.schedule ?? []).map((row: any) => (
-                    <tr key={row.year} className="hover:bg-[#F6F3EC]/50 dark:hover:bg-[#252D42]/40">
-                      <td className="px-3 py-2 font-mono font-semibold whitespace-nowrap">{row.year}</td>
-                      <td className="px-3 py-2 text-right whitespace-nowrap">{fmtCurrency(Number(row.openingNbv))}</td>
-                      <td className="px-3 py-2 text-right text-amber-600 whitespace-nowrap">{fmtCurrency(Number(row.depreciation))}</td>
-                      <td className="px-3 py-2 text-right whitespace-nowrap">{fmtCurrency(Number(row.accumulated))}</td>
-                      <td className="px-3 py-2 text-right font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">{fmtCurrency(Number(row.closingNbv))}</td>
+                    <tr key={row.year} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                      <td className="px-3.5 py-2.5 font-mono font-semibold whitespace-nowrap">{row.year}</td>
+                      <td className="px-3.5 py-2.5 text-right whitespace-nowrap">{fmtCurrency(Number(row.openingNbv))}</td>
+                      <td className="px-3.5 py-2.5 text-right text-amber-600 whitespace-nowrap">{fmtCurrency(Number(row.depreciation))}</td>
+                      <td className="px-3.5 py-2.5 text-right whitespace-nowrap">{fmtCurrency(Number(row.accumulated))}</td>
+                      <td className="px-3.5 py-2.5 text-right font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">{fmtCurrency(Number(row.closingNbv))}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -343,19 +343,19 @@ export function FixedAssetsPage() {
 
       {photoPreview && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => setPhotoPreview(null)}
         >
           <div
-            className="relative max-w-2xl w-full bg-[#FFFFFF] dark:bg-[#1D2334] rounded-xl border border-[#232A3F]/12 dark:border-[#EEF0F6]/12 p-4 shadow-2xl"
+            className="relative max-w-2xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#232A3F]/10 dark:border-[#EEF0F6]/10">
-              <h3 className="font-semibold text-[#232A3F] dark:text-[#EEF0F6] truncate">{photoPreview.title}</h3>
+            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{photoPreview.title}</h3>
               <button
                 type="button"
                 onClick={() => setPhotoPreview(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-[#F6F3EC] dark:hover:bg-[#252D42]"
+                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800"
               >
                 <X className="w-4 h-4" />
               </button>
