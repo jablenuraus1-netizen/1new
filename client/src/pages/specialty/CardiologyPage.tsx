@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, CheckCircle2, FileText, HeartPulse, Plus, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -210,17 +210,16 @@ export function CardiologyPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Cardiology Diagnostics</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Structured ECG, Echo, Stress Test, Holter &amp; Cath Lab parameters with cardiologist attribution, PDF/waveform attachments, and critical-result alerts.
-          </p>
-        </div>
-        <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '', cardiologistId: staff[0]?.id ?? '' }); setOpen(true); }}>
-          <Plus className="h-4 w-4" /> New Cardiology Study
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Specialty Care"
+        title="Cardiology Diagnostics"
+        subtitle="Structured ECG, Echo, Stress Test, Holter & Cath Lab parameters with cardiologist attribution, PDF/waveform attachments, and critical-result alerts."
+        actions={
+          <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '', cardiologistId: staff[0]?.id ?? '' }); setOpen(true); }} className="whitespace-nowrap shrink-0">
+            <Plus className="h-4 w-4" /> New Cardiology Study
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -270,11 +269,11 @@ export function CardiologyPage() {
 
       {/* Filters */}
       <Card className="p-3 flex flex-wrap gap-2.5">
-        <div className="relative flex-1 min-w-[220px] max-w-sm">
+        <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, study type, findings, doctor..." className="pl-9" />
         </div>
-        <Select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="w-48">
+        <Select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="w-full sm:w-48">
           <option value="ALL">All Studies</option>
           <option value="CATH">Cath Lab</option>
           <option value="CRITICAL">Critical Alerts Only</option>
@@ -286,23 +285,24 @@ export function CardiologyPage() {
       </Card>
 
       {/* Table */}
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+          <table className="w-full text-[13px] text-left">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Patient / Date</th>
-                <th className="px-3.5 py-2.5">Study &amp; Cardiologist</th>
-                <th className="px-3.5 py-2.5">Structured Parameters</th>
-                <th className="px-3.5 py-2.5">Clinical Findings</th>
-                <th className="px-3.5 py-2.5">Attachments / Alerts</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                <th className="px-3.5 py-2.5 text-left font-medium">Patient / Date</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Study &amp; Cardiologist</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Structured Parameters</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Clinical Findings</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Attachments / Alerts</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filtered.map((r: any) => (
-                <tr key={r.id} className={`border-b border-slate-200 dark:border-slate-800 align-top ${r.criticalResult ? 'bg-rose-50/30 dark:bg-rose-950/10' : ''}`}>
+                <tr key={r.id} className={`align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40 ${r.criticalResult ? 'bg-rose-50/30 dark:bg-rose-950/10' : ''}`}>
                   <td className="px-3.5 py-3">
                     <div className="font-medium">{r.patientName}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5 whitespace-nowrap">{fmtDateTime(r.performedAt)}</div>
@@ -348,6 +348,7 @@ export function CardiologyPage() {
               )}
             </tbody>
           </table>
+          </div>
         )}
       </Card>
 
@@ -355,9 +356,9 @@ export function CardiologyPage() {
       {open && (
         <QuickModal title="New Cardiology Diagnostic Study" onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
                 <SearchableSelect
                   required
                   value={form.patientId}
@@ -368,7 +369,7 @@ export function CardiologyPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Cardiologist</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Cardiologist</label>
                 <SearchableSelect
                   value={form.cardiologistId}
                   onChange={(val) => setForm({ ...form, cardiologistId: val })}
@@ -378,9 +379,9 @@ export function CardiologyPage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Study Type</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Study Type</label>
                 <Select value={form.studyType} onChange={(e) => setForm({ ...form, studyType: e.target.value })}>
                   <option value="CATH">Cardiac Cath Lab</option>
                   <option value="ECG">ECG (12-Lead)</option>
@@ -389,14 +390,14 @@ export function CardiologyPage() {
                   <option value="STRESS">Stress Test (TMT)</option>
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Performed At</label><Input type="datetime-local" value={form.performedAt} onChange={(e) => setForm({ ...form, performedAt: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Performed At</label><Input type="datetime-local" value={form.performedAt} onChange={(e) => setForm({ ...form, performedAt: e.target.value })} /></div>
             </div>
 
             {/* Dynamic Structured Parameters */}
             <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/60 p-3 space-y-2">
               <div className="text-xs font-semibold">{form.studyType} Structured Parameters</div>
               {form.studyType === 'ECG' && (
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div><label className="block text-[11px] text-slate-500">HR (bpm)</label><Input value={form.hrBpm} onChange={(e) => setForm({ ...form, hrBpm: e.target.value })} /></div>
                   <div><label className="block text-[11px] text-slate-500">PR (ms)</label><Input value={form.prMs} onChange={(e) => setForm({ ...form, prMs: e.target.value })} /></div>
                   <div><label className="block text-[11px] text-slate-500">QRS (ms)</label><Input value={form.qrsMs} onChange={(e) => setForm({ ...form, qrsMs: e.target.value })} /></div>
@@ -406,7 +407,7 @@ export function CardiologyPage() {
                 </div>
               )}
               {form.studyType === 'ECHO' && (
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div><label className="block text-[11px] text-slate-500">LVEF (%)</label><Input type="number" value={form.lvefPct} onChange={(e) => setForm({ ...form, lvefPct: e.target.value })} /></div>
                   <div><label className="block text-[11px] text-slate-500">RV Function</label><Input value={form.rvFunction} onChange={(e) => setForm({ ...form, rvFunction: e.target.value })} /></div>
                   <div><label className="block text-[11px] text-slate-500">Valve Findings</label><Input value={form.valveFindings} onChange={(e) => setForm({ ...form, valveFindings: e.target.value })} /></div>
@@ -414,7 +415,7 @@ export function CardiologyPage() {
                 </div>
               )}
               {form.studyType === 'STRESS' && (
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div><label className="block text-[11px] text-slate-500">METs</label><Input type="number" step="0.1" value={form.mets} onChange={(e) => setForm({ ...form, mets: e.target.value })} /></div>
                   <div><label className="block text-[11px] text-slate-500">Peak HR</label><Input type="number" value={form.peakHrBpm} onChange={(e) => setForm({ ...form, peakHrBpm: e.target.value })} /></div>
                   <div><label className="block text-[11px] text-slate-500">% Max HR</label><Input type="number" value={form.targetHrPct} onChange={(e) => setForm({ ...form, targetHrPct: e.target.value })} /></div>
@@ -422,14 +423,14 @@ export function CardiologyPage() {
                 </div>
               )}
               {form.studyType === 'HOLTER' && (
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div><label className="block text-[11px] text-slate-500">AF Burden %</label><Input type="number" step="0.1" value={form.afBurdenPct} onChange={(e) => setForm({ ...form, afBurdenPct: e.target.value })} /></div>
                   <div><label className="block text-[11px] text-slate-500">PVC Burden %</label><Input type="number" step="0.1" value={form.pvcBurdenPct} onChange={(e) => setForm({ ...form, pvcBurdenPct: e.target.value })} /></div>
                   <div><label className="block text-[11px] text-slate-500">Pauses</label><Input value={form.pauses} onChange={(e) => setForm({ ...form, pauses: e.target.value })} /></div>
                 </div>
               )}
               {form.studyType === 'CATH' && (
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div><label className="block text-[11px] text-slate-500">Access Site</label><Input value={form.accessSite} onChange={(e) => setForm({ ...form, accessSite: e.target.value })} /></div>
                   <div><label className="block text-[11px] text-slate-500">TIMI Flow</label><Input value={form.timiFlow} onChange={(e) => setForm({ ...form, timiFlow: e.target.value })} /></div>
                   <div className="col-span-2"><label className="block text-[11px] text-slate-500">Stenosis Summary</label><Input value={form.stenosisSummary} onChange={(e) => setForm({ ...form, stenosisSummary: e.target.value })} /></div>
@@ -442,14 +443,14 @@ export function CardiologyPage() {
               )}
             </div>
 
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Findings / Interpretation</label><Input value={form.findings} onChange={(e) => setForm({ ...form, findings: e.target.value })} /></div>
-            <div className="grid grid-cols-2 gap-2">
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Findings / Interpretation</label><Input value={form.findings} onChange={(e) => setForm({ ...form, findings: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Report PDF Upload</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Report PDF Upload</label>
                 <Input type="file" accept=".pdf" onChange={(e) => setForm({ ...form, reportFile: e.target.files?.[0]?.name || form.reportFile })} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Waveform File</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Waveform File</label>
                 <Input type="file" accept=".xml,.csv,.ecg,.dcm,.png,.jpg" onChange={(e) => setForm({ ...form, waveformFile: e.target.files?.[0]?.name || form.waveformFile })} />
               </div>
             </div>
@@ -458,7 +459,7 @@ export function CardiologyPage() {
               Flag as Critical Result Alert
             </label>
             {form.criticalResult && (
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Critical Reason</label><Input value={form.criticalReason} onChange={(e) => setForm({ ...form, criticalReason: e.target.value })} placeholder="e.g. Anterior ST elevation, LVEF < 30%" /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Critical Reason</label><Input value={form.criticalReason} onChange={(e) => setForm({ ...form, criticalReason: e.target.value })} placeholder="e.g. Anterior ST elevation, LVEF < 30%" /></div>
             )}
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>

@@ -4,10 +4,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Building2, Eye, FileDown, Pencil, Plus, Trash2, UserCheck, UserMinus, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch, downloadAuthedFile } from '../../lib/api';
-import { Badge, Button, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select, Skeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
-import { QuickModal } from '../../components/ui/QuickModal';
+import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { fmtCurrency, fmtDateOnly, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
@@ -260,23 +260,22 @@ export function EmployeesPage() {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Employees</h1>
-          <p className="text-sm text-slate-500">
-            Staff directory, clickable employee profiles, credentials, leave, and payroll history.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => downloadAuthedFile('/employees/export/csv', 'employees-export.csv')}>
-            <FileDown className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => { setEditing(null); setForm({ ...EMPTY, departmentId: departments[0]?.id ?? '' }); setModalOpen(true); }}>
-            <Plus className="h-4 w-4" /> Add Employee
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Human Resources"
+        title="Employees"
+        subtitle="Staff directory, clickable employee profiles, credentials, leave, and payroll history."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => downloadAuthedFile('/employees/export/csv', 'employees-export.csv')}>
+              <FileDown className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => { setEditing(null); setForm({ ...EMPTY, departmentId: departments[0]?.id ?? '' }); setModalOpen(true); }}>
+              <Plus className="h-4 w-4" /> Add Employee
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -409,12 +408,12 @@ export function EmployeesPage() {
               onChange={(url) => setForm((f) => ({ ...f, avatarUrl: url ?? '' }))}
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">First Name *</label><Input required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Last Name *</label><Input required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Email *</label><Input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Phone *</label><Input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">First Name *</label><Input required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Last Name *</label><Input required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Email *</label><Input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Phone *</label><Input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Gender</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Gender</label>
                 <Select value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })}>
                   <option value="FEMALE">Female</option>
                   <option value="MALE">Male</option>
@@ -422,14 +421,14 @@ export function EmployeesPage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Department</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Department</label>
                 <Select value={form.departmentId} onChange={(e) => setForm({ ...form, departmentId: e.target.value })}>
                   <option value="">Unassigned</option>
                   {sortedDepartments.map((d: any) => <option key={d.id} value={d.id}>{d.name}</option>)}
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Designation *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Designation *</label>
                 <Select required value={form.designation} onChange={(e) => setForm({ ...form, designation: e.target.value })}>
                   <option value="">Select designation...</option>
                   {sortByNameAsc(
@@ -439,16 +438,16 @@ export function EmployeesPage() {
                   ))}
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Base Salary (৳)</label><Input type="number" min={0} step="0.01" value={form.baseSalary} onChange={(e) => setForm({ ...form, baseSalary: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Base Salary (৳)</label><Input type="number" min={0} step="0.01" value={form.baseSalary} onChange={(e) => setForm({ ...form, baseSalary: e.target.value })} /></div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Employment Type</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Employment Type</label>
                 <Select value={form.employmentType} onChange={(e) => setForm({ ...form, employmentType: e.target.value })}>
                   <option value="CONTRACT">Contract</option>
                   <option value="FULL_TIME">Full Time</option>
                   <option value="PART_TIME">Part Time</option>
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">License #</label><Input value={form.licenseNumber} onChange={(e) => setForm({ ...form, licenseNumber: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">License #</label><Input value={form.licenseNumber} onChange={(e) => setForm({ ...form, licenseNumber: e.target.value })} /></div>
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>Cancel</Button>
@@ -528,17 +527,15 @@ export function EmployeesPage() {
         </QuickModal>
       )}
 
-      {delTarget && (
-        <QuickModal title="Delete Employee" onClose={() => setDelTarget(null)}>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            Delete employee <strong>{delTarget.firstName} {delTarget.lastName}</strong> ({delTarget.employeeCode})?
-          </p>
-          <div className="flex justify-end gap-2 pt-4">
-            <Button variant="secondary" onClick={() => setDelTarget(null)}>Cancel</Button>
-            <Button variant="danger" onClick={() => delMut.mutate(delTarget.id)}>Delete</Button>
-          </div>
-        </QuickModal>
-      )}
+      <ConfirmDialog
+        open={Boolean(delTarget)}
+        title="Delete Employee"
+        message={delTarget ? `Delete employee ${delTarget.firstName} ${delTarget.lastName} (${delTarget.employeeCode})?` : ''}
+        confirmLabel="Delete"
+        loading={delMut.isPending}
+        onCancel={() => setDelTarget(null)}
+        onConfirm={() => delTarget && delMut.mutate(delTarget.id)}
+      />
     </div>
   );
 }

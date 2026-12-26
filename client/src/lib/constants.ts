@@ -618,6 +618,16 @@ export const NAV_ITEMS: NavItem[] = [
     roles: ['ADMIN'],
   },
   {
+    label: 'Super Admin & Users',
+    description: 'Manage system accounts, super admins, credentials, and access roles.',
+    to: '/super-admin-users',
+    groupId: 'admin',
+    group: 'Reports, Admin & Security',
+    icon: 'UserCog',
+    important: true,
+    roles: ['SUPER_ADMIN', 'ADMIN'],
+  },
+  {
     label: 'Audit Logs',
     description: 'Immutable security trail of user actions and system changes.',
     to: '/audit',

@@ -11,11 +11,10 @@ import {
   Send,
   Trash2,
   Wrench,
-  X,
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { fmtCurrency, fmtDateOnly, fmtDateTime, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
-import { Badge, Button, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
@@ -220,7 +219,7 @@ export function AmbulancesPage() {
         minWidth: 230,
         render: (a) =>
           a.status === 'DISPATCHED' && a.activeTrip ? (
-            <div className="rounded-xl bg-amber-50/ text-slate-900 px-3 py-2 text-xs space-y-0.5">
+            <div className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/40 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs space-y-0.5">
               <p className="font-semibold">Patient: {a.activeTrip.patientName || 'Emergency Pickup'}</p>
               <p className="inline-flex items-center gap-1 opacity-85">
                 <MapPin className="h-3 w-3 shrink-0" />
@@ -316,22 +315,18 @@ export function AmbulancesPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            Ambulances &amp; Fleet
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Manage emergency vehicles, active dispatches, crew contacts, and service logs.
-          </p>
-        </div>
-        <Button type="button" onClick={openAdd}>
-          <Plus className="h-4 w-4" />
-          Add Ambulance
-        </Button>
-      </div>
+      <PageHeader
+        title="Ambulances & Fleet"
+        description="Manage emergency vehicles, active dispatches, crew contacts, and service logs."
+        actions={
+          <Button type="button" onClick={openAdd}>
+            <Plus className="h-4 w-4" />
+            Add Ambulance
+          </Button>
+        }
+      />
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
           title="Total Fleet"
           value={kpis.total}
@@ -411,7 +406,7 @@ export function AmbulancesPage() {
               <div className="flex justify-between"><span className="opacity-60">Last Service</span><span>{fmtDateOnly(a.lastService)}</span></div>
             </div>
             {a.status === 'DISPATCHED' && a.activeTrip && (
-              <div className="rounded-xl bg-amber-50/ text-slate-900 p-3.5 space-y-1">
+              <div className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/40 text-slate-900 dark:text-slate-100 p-3.5 space-y-1">
                 <p className="font-semibold">Active Trip — {a.activeTrip.patientName}</p>
                 <p>{a.activeTrip.pickup} → {a.activeTrip.destination}</p>
                 <p className="opacity-75">Dispatched: {a.activeTrip.dispatchTime ? fmtDateTime(a.activeTrip.dispatchTime) : 'Active'} · ETA: {a.activeTrip.eta}</p>
@@ -444,7 +439,7 @@ export function AmbulancesPage() {
       {open && (
         <QuickModal title={editing ? `Edit Ambulance — ${editing.plateNumber}` : 'Add Ambulance'} onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium mb-1">Plate Number</label><Input required value={form.plateNumber} onChange={(e) => setForm({ ...form, plateNumber: e.target.value })} placeholder="DHA-AMB-105" /></div>
               <div>
                 <label className="block text-xs font-medium mb-1">Vehicle Type</label>
@@ -456,7 +451,7 @@ export function AmbulancesPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium mb-1">Driver Name</label><Input value={form.driverName} onChange={(e) => setForm({ ...form, driverName: e.target.value })} /></div>
               <div><label className="block text-xs font-medium mb-1">Driver Phone</label><Input value={form.driverPhone} onChange={(e) => setForm({ ...form, driverPhone: e.target.value })} placeholder="+8801711-000000" /></div>
             </div>
@@ -492,11 +487,11 @@ export function AmbulancesPage() {
             }}
           >
             <div><label className="block text-xs font-medium mb-1">Patient Name</label><Input required value={tripForm.patientName} onChange={(e) => setTripForm({ ...tripForm, patientName: e.target.value })} /></div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium mb-1">Pickup Location</label><Input required value={tripForm.pickup} onChange={(e) => setTripForm({ ...tripForm, pickup: e.target.value })} placeholder="Road / Sector" /></div>
               <div><label className="block text-xs font-medium mb-1">Destination</label><Input required value={tripForm.destination} onChange={(e) => setTripForm({ ...tripForm, destination: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium mb-1">ETA</label><Input value={tripForm.eta} onChange={(e) => setTripForm({ ...tripForm, eta: e.target.value })} placeholder="12 mins" /></div>
               <div><label className="block text-xs font-medium mb-1">Paramedic Onboard</label><Input value={tripForm.paramedic} onChange={(e) => setTripForm({ ...tripForm, paramedic: e.target.value })} /></div>
             </div>
@@ -531,7 +526,7 @@ export function AmbulancesPage() {
             </div>
             <form className="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-3" onSubmit={(e) => { e.preventDefault(); maintMut.mutate(); }}>
               <p className="text-xs font-semibold uppercase opacity-60">Add Service Entry</p>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <Input type="date" value={maintForm.date} onChange={(e) => setMaintForm({ ...maintForm, date: e.target.value })} />
                 <Select required value={maintForm.type} onChange={(e) => setMaintForm({ ...maintForm, type: e.target.value })}>
                   {sortByNameAsc(['Breakdown Repair', 'Diagnostic Check', 'Equipment Calibration', 'Oxygen Refill', 'Routine Service', 'Tire & Brake Service']).map((t) => (
@@ -551,25 +546,11 @@ export function AmbulancesPage() {
       )}
 
       {photoPreview && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
-          onClick={() => setPhotoPreview(null)}
-        >
-          <div
-            className="relative max-w-2xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200">
-              <h3 className="font-semibold truncate">{photoPreview.title}</h3>
-              <button type="button" onClick={() => setPhotoPreview(null)} className="p-1 rounded-full hover:bg-slate-100/80 dark:hover:bg-slate-800">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-50 dark:bg-[#0F172A] rounded-xl p-2">
-              <img src={photoPreview.url} alt={photoPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
-            </div>
+        <QuickModal title={photoPreview.title} size="lg" onClose={() => setPhotoPreview(null)}>
+          <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-50 dark:bg-[#0F172A] rounded-xl p-2">
+            <img src={photoPreview.url} alt={photoPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
           </div>
-        </div>
+        </QuickModal>
       )}
     </div>
   );

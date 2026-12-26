@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtDateTime, fmtEnum } from '../../lib/utils';
@@ -100,12 +100,11 @@ export function MpiPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Master Patient Index (MPI)</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Duplicate identity candidate matching, side-by-side demographic comparison, safe non-destructive merge workflow, and merge audit trail.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Identity Governance"
+        title="Master Patient Index (MPI)"
+        subtitle="Duplicate identity candidate matching, side-by-side demographic comparison, safe non-destructive merge workflow, and merge audit trail."
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -154,12 +153,12 @@ export function MpiPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('candidates')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'candidates' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'candidates' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Duplicate Candidates ({candidates.length})
@@ -167,8 +166,8 @@ export function MpiPage() {
           <button
             type="button"
             onClick={() => setTab('audit')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'audit' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'audit' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Merge Audit Trail ({auditTrail.length})
@@ -176,8 +175,8 @@ export function MpiPage() {
         </div>
 
         {tab === 'candidates' && (
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative w-52">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="relative w-full sm:w-52">
               <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <Input
                 value={search}
@@ -186,7 +185,7 @@ export function MpiPage() {
                 className="pl-8 py-1.5 text-xs"
               />
             </div>
-            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
               <option value="ALL">All Statuses</option>
               <option value="DISMISSED">Dismissed</option>
               <option value="MERGED">Merged</option>
@@ -197,15 +196,16 @@ export function MpiPage() {
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load MPI candidates.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState
+          title="Unable to load MPI candidates"
+          message="The identity matching queue could not be retrieved."
+          onRetry={() => refetch()}
+        />
       ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'candidates' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full text-[13px] ">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
@@ -221,7 +221,13 @@ export function MpiPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredCandidates.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No duplicate patient candidates match your filters.</td>
+                    <td colSpan={7} className="p-0">
+                      <EmptyState
+                        icon={UserCheck}
+                        title="No duplicate patient candidates match your filters"
+                        description="Adjust the status filter or search terms to review historical or pending identity pairs."
+                      />
+                    </td>
                   </tr>
                 ) : filteredCandidates.map((c) => (
                   <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -273,7 +279,7 @@ export function MpiPage() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full text-[13px] ">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
@@ -287,8 +293,12 @@ export function MpiPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {auditTrail.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
-                      No merge or dismissal decisions recorded yet.
+                    <td colSpan={5} className="p-0">
+                      <EmptyState
+                        icon={History}
+                        title="No merge or dismissal decisions recorded yet"
+                        description="Completed non-destructive patient merges and dismissals will appear here for compliance auditing."
+                      />
                     </td>
                   </tr>
                 ) : auditTrail.map((entry) => (
@@ -329,7 +339,7 @@ export function MpiPage() {
               </div>
             )}
 
-            <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
+            <div className="w-full overflow-x-auto hms-scroll border border-slate-200 dark:border-slate-800 rounded-lg">
               <table className="w-full text-[13px] ">
                 <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-slate-500 whitespace-nowrap">
                   <tr>

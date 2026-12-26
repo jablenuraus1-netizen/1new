@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Banknote, CheckCircle2, CreditCard, FileDown, Landmark, Plus, Printer, RotateCcw } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
@@ -242,23 +242,21 @@ export function PaymentsPage() {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Payments &amp; Cash</h1>
-          <p className="text-sm text-slate-500">
-            Record collections, issue refunds, print receipts, and reconcile daily cash drawers.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => downloadAuthFile('/api/payments/export/csv', 'payments-export.csv')}>
-            <FileDown className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => setPayOpen(true)}>
-            <Plus className="h-4 w-4" /> Record Payment
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Payments &amp; Cash"
+        description="Record collections, issue refunds, print receipts, and reconcile daily cash drawers."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => downloadAuthFile('/api/payments/export/csv', 'payments-export.csv')}>
+              <FileDown className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => setPayOpen(true)}>
+              <Plus className="h-4 w-4" /> Record Payment
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -455,11 +453,11 @@ export function PaymentsPage() {
                 </strong>
               </div>
             )}
-            <div className="grid grid-cols-2 gap-3">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Amount (৳) *</label><Input required type="number" step="0.01" min={0.01} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Payment Date *</label><Input required type="date" value={form.paidAt} onChange={(e) => setForm({ ...form, paidAt: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Amount (৳) *</label><Input required type="number" step="0.01" min={0.01} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Payment Date *</label><Input required type="date" value={form.paidAt} onChange={(e) => setForm({ ...form, paidAt: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">Method</label>
                 <Select value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })}>

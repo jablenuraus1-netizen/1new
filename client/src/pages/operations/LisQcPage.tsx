@@ -13,7 +13,7 @@ import {
 } from 'recharts';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtDateOnly, fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
@@ -107,17 +107,15 @@ export function LisQcPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">LIS Analyzer QC</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Levey-Jennings QC control charts (Mean, ±1SD, ±2SD, ±3SD), Westgard rules (1-2s, 1-3s, 2-2s), calibration status, and corrective action log.
-          </p>
-        </div>
-        <Button onClick={() => setOpen(true)}>
-          <Plus className="h-4 w-4" /> Log QC Run
-        </Button>
-      </div>
+      <PageHeader
+        title="LIS Analyzer QC"
+        description="Levey-Jennings QC control charts (Mean, ±1SD, ±2SD, ±3SD), Westgard rules (1-2s, 1-3s, 2-2s), calibration status, and corrective action log."
+        actions={
+          <Button onClick={() => setOpen(true)}>
+            <Plus className="h-4 w-4" /> Log QC Run
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       {(() => {
@@ -174,11 +172,11 @@ export function LisQcPage() {
 
       {/* Filters */}
       <Card className="p-3 flex flex-wrap gap-2.5">
-        <Select value={analyzerFilter} onChange={(e) => setAnalyzerFilter(e.target.value)} className="w-56">
+        <Select value={analyzerFilter} onChange={(e) => setAnalyzerFilter(e.target.value)} className="w-full sm:w-56">
           <option value="ALL">All Analyzers ({analyzers.length})</option>
           {analyzers.map((a) => <option key={a} value={a}>{a}</option>)}
         </Select>
-        <Select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="w-40">
+        <Select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="w-full sm:w-40">
           <option value="ALL">All Levels</option>
           <option value="L1">Level 1 (Low)</option>
           <option value="L2">Level 2 (Normal)</option>
@@ -205,10 +203,10 @@ export function LisQcPage() {
               <span className="text-rose-600">-- ±3SD</span>
             </div>
           </div>
-          <div className="h-60">
+          <div className="h-60 min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 10, right: 20, left: -12, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.25)" />
                 <XAxis dataKey="run" tick={{ fontSize: 10 }} />
                 <YAxis domain={[-4, 4]} ticks={[-3, -2, -1, 0, 1, 2, 3]} tick={{ fontSize: 11 }} />
                 <Tooltip />
@@ -238,23 +236,24 @@ export function LisQcPage() {
       )}
 
       {/* Table */}
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-[13px] ">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Analyzer / Analyte</th>
-                <th className="px-3.5 py-2.5">Lot # / Level</th>
-                <th className="px-3.5 py-2.5">Result / Mean / SD</th>
-                <th className="px-3.5 py-2.5">Westgard Status</th>
-                <th className="px-3.5 py-2.5">Calibration</th>
-                <th className="px-3.5 py-2.5">Corrective Action</th>
-                <th className="px-3.5 py-2.5">Tested At</th>
-              </tr>
-            </thead>
-            <tbody>
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px] text-left">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                  <th className="px-3.5 py-2.5">Analyzer / Analyte</th>
+                  <th className="px-3.5 py-2.5">Lot # / Level</th>
+                  <th className="px-3.5 py-2.5">Result / Mean / SD</th>
+                  <th className="px-3.5 py-2.5">Westgard Status</th>
+                  <th className="px-3.5 py-2.5">Calibration</th>
+                  <th className="px-3.5 py-2.5">Corrective Action</th>
+                  <th className="px-3.5 py-2.5">Tested At</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filtered.map((r: any) => (
                 <tr key={r.id} className={`border-b border-slate-200 dark:border-slate-800 align-top ${r.outOfControl ? 'bg-rose-50/30 dark:bg-rose-950/10' : ''}`}>
                   <td className="px-3.5 py-3">
@@ -309,7 +308,8 @@ export function LisQcPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+            </table>
+          </div>
         )}
       </Card>
 
@@ -317,36 +317,36 @@ export function LisQcPage() {
       {open && (
         <QuickModal title="Log QC Control Run" onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Analyzer *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Analyzer *</label>
                 <Select value={form.analyzer} onChange={(e) => setForm({ ...form, analyzer: e.target.value })}>
                   {analyzerOptions.map((a) => <option key={a} value={a}>{a}</option>)}
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Analyte</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Analyte</label>
                 <Select value={form.analyte} onChange={(e) => setForm({ ...form, analyte: e.target.value })}>
                   {analyteOptions.map((a) => <option key={a} value={a}>{a}</option>)}
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Control Lot *</label><Input required value={form.controlLot} onChange={(e) => setForm({ ...form, controlLot: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Control Lot *</label><Input required value={form.controlLot} onChange={(e) => setForm({ ...form, controlLot: e.target.value })} /></div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Level</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Level</label>
                 <Select value={form.controlLevel} onChange={(e) => setForm({ ...form, controlLevel: e.target.value })}>
                   <option value="L1">L1 (Low)</option><option value="L2">L2 (Normal)</option><option value="L3">L3 (High)</option>
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Unit</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Unit</label>
                 <Select value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })}>
                   {unitOptions.map((u) => <option key={u} value={u}>{u}</option>)}
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Target Mean</label><Input type="number" step="0.01" required value={form.expected} onChange={(e) => setForm({ ...form, expected: e.target.value })} /></div>
               <div><label className="block text-xs font-medium text-slate-600 mb-1">SD</label><Input type="number" step="0.01" required value={form.sd} onChange={(e) => setForm({ ...form, sd: e.target.value })} /></div>
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Measured Result</label><Input type="number" step="0.01" required value={form.result} onChange={(e) => setForm({ ...form, result: e.target.value })} /></div>

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtCurrency, fmtDateTime, fmtEnum } from '../../lib/utils';
@@ -57,7 +57,7 @@ export function ParkingPage() {
     feeDue: '0',
   });
 
-  const { data, isLoading } = useQuery<any>({
+  const { data, isLoading, isError, refetch } = useQuery<any>({
     queryKey: ['ops', 'parking'],
     queryFn: () => apiFetch('/ops/parking'),
   });
@@ -121,22 +121,29 @@ export function ParkingPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Parking &amp; Gate Management</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Live gate and zone capacity across Staff, Visitors, Emergency, and Ambulance bays with permits, fees, and reserved slot control.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Add Slot
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Campus Access Control"
+        title="Parking & Gate Management"
+        subtitle="Live gate and zone capacity across Staff, Visitors, Emergency, and Ambulance bays with permits, fees, and reserved slot control."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> Add Slot
+            </Button>
+          </div>
+        }
+      />
+
+      {isError && (
+        <ErrorState
+          title="Failed to load parking & gate capacity"
+          message="Could not retrieve campus gate occupancy and slot assignments."
+          onRetry={() => refetch()}
+        />
+      )}
 
       {/* KPI Strip */}
       {(() => {
@@ -256,8 +263,8 @@ export function ParkingPage() {
 
       {/* Search & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-56">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-56">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -266,11 +273,11 @@ export function ParkingPage() {
               className="pl-8 py-1.5 text-xs"
             />
           </div>
-          <Select value={zoneFilter} onChange={(e) => setZoneFilter(e.target.value)} className="w-44 py-1.5 text-xs">
+          <Select value={zoneFilter} onChange={(e) => setZoneFilter(e.target.value)} className="w-full sm:w-44 py-1.5 text-xs">
             <option value="ALL">All Zones</option>
             {ZONES.map((z) => <option key={z} value={z}>{z}</option>)}
           </Select>
-          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
             <option value="ALL">All Statuses</option>
             <option value="FREE">Free</option>
             <option value="OCCUPIED">Occupied</option>
@@ -293,8 +300,8 @@ export function ParkingPage() {
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-3 text-left font-medium">Slot</th>
@@ -310,7 +317,7 @@ export function ParkingPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredSlots.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-8 text-center text-slate-500">No parking slots match your filters.</td>
+                    <td colSpan={8}><EmptyState title="No parking slots match your filters" description="Adjust the zone, status filter, or search term." /></td>
                   </tr>
                 ) : filteredSlots.map((slot) => {
                   const zMeta = ZONE_META[slot.zone] ?? ZONE_META.Staff;
@@ -416,7 +423,7 @@ export function ParkingPage() {
               createMut.mutate();
             }}
           >
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Slot Code</label>
                 <Input
@@ -433,7 +440,7 @@ export function ParkingPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Initial Status</label>
                 <Select value={newForm.status} onChange={(e) => setNewForm((f) => ({ ...f, status: e.target.value }))}>
@@ -502,7 +509,7 @@ export function ParkingPage() {
                 placeholder={actionTarget.mode === 'OCCUPIED' ? 'e.g., DHA-METRO-18-2409' : 'e.g., On-Call Surgeon'}
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Pass Type</label>
                 <Select value={actionForm.passType} onChange={(e) => setActionForm((f) => ({ ...f, passType: e.target.value }))}>

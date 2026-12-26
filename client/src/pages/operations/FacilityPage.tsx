@@ -9,11 +9,10 @@ import {
   Search,
   ShieldAlert,
   Wrench,
-  X,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
@@ -61,7 +60,7 @@ export function FacilityPage() {
     status: 'OPEN', priority: 'MEDIUM', assignedTech: '', downtimeHours: '0', notes: '', photoUrl: '',
   });
 
-  const { data, isLoading } = useQuery<any>({
+  const { data, isLoading, isError, refetch } = useQuery<any>({
     queryKey: ['ops', 'facility'],
     queryFn: () => apiFetch('/ops/facility'),
   });
@@ -139,22 +138,29 @@ export function FacilityPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Facility Maintenance</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Hospital plant work orders, medical gas &amp; HVAC SLAs, technician dispatch, and preventive maintenance schedules.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> New Work Order
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Hospital Engineering"
+        title="Facility Maintenance"
+        subtitle="Hospital plant work orders, medical gas & HVAC SLAs, technician dispatch, and preventive maintenance schedules."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> New Work Order
+            </Button>
+          </div>
+        }
+      />
+
+      {isError && (
+        <ErrorState
+          title="Failed to load facility work orders"
+          message="Could not retrieve plant maintenance records."
+          onRetry={() => refetch()}
+        />
+      )}
 
       {/* KPI Strip */}
       {(() => {
@@ -227,12 +233,12 @@ export function FacilityPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('orders')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'orders' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'orders' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Work Orders ({workOrders.length})
@@ -240,33 +246,33 @@ export function FacilityPage() {
           <button
             type="button"
             onClick={() => setTab('pm')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'pm' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'pm' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             PM Schedule ({pmSchedule.length})
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-48">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-48">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search asset, tech..." className="pl-8 py-1.5 text-xs" />
           </div>
-          <Select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+          <Select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
             <option value="ALL">All Systems</option>
             {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </Select>
           {tab === 'orders' && (
             <>
-              <Select value={prioFilter} onChange={(e) => setPrioFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+              <Select value={prioFilter} onChange={(e) => setPrioFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
                 <option value="ALL">All Priorities</option>
                 <option value="CRITICAL">Critical</option>
                 <option value="HIGH">High</option>
                 <option value="LOW">Low</option>
                 <option value="MEDIUM">Medium</option>
               </Select>
-              <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+              <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
                 <option value="ALL">All Statuses</option>
                 <option value="IN_PROGRESS">In Progress</option>
                 <option value="OPEN">Open</option>
@@ -281,8 +287,8 @@ export function FacilityPage() {
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'orders' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-3 font-medium">Order</th>
@@ -342,7 +348,7 @@ export function FacilityPage() {
                   </tr>
                 ))}
                 {filteredOrders.length === 0 && (
-                  <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-slate-500">No work orders match your filters.</td></tr>
+                  <tr><td colSpan={7}><EmptyState title="No work orders match your filters" description="Try adjusting the system, priority, or status filter." /></td></tr>
                 )}
               </tbody>
             </table>
@@ -350,8 +356,8 @@ export function FacilityPage() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-3 font-medium">Plant Asset</th>
@@ -401,7 +407,7 @@ export function FacilityPage() {
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Work Order Title</label>
               <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. OT HVAC Humidity Sensor Calibration" className="mt-1" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">System Category</label>
                 <Select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="mt-1">
@@ -418,7 +424,7 @@ export function FacilityPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Location / Floor</label>
                 <Input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="e.g. Floor 4 · ICU Wing" className="mt-1" />
@@ -455,7 +461,7 @@ export function FacilityPage() {
         <QuickModal title={`Manage Work Order · ${editing.category}`} onClose={() => setEditing(null)}>
           <div className="space-y-3">
             <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{editing.title}</p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Status</label>
                 <Select value={editForm.status} onChange={(e) => setEditForm({ ...editForm, status: e.target.value })} className="mt-1">
@@ -474,7 +480,7 @@ export function FacilityPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Assigned Technician</label>
                 <Input value={editForm.assignedTech} onChange={(e) => setEditForm({ ...editForm, assignedTech: e.target.value })} className="mt-1" />
@@ -508,29 +514,11 @@ export function FacilityPage() {
       )}
 
       {photoPreview && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
-          onClick={() => setPhotoPreview(null)}
-        >
-          <div
-            className="relative max-w-2xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{photoPreview.title}</h3>
-              <button
-                type="button"
-                onClick={() => setPhotoPreview(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
-              <img src={photoPreview.url} alt={photoPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
-            </div>
+        <QuickModal title={photoPreview.title} onClose={() => setPhotoPreview(null)} size="lg">
+          <div className="max-h-[70vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
+            <img src={photoPreview.url} alt={photoPreview.title} referrerPolicy="no-referrer" className="max-h-[65vh] w-auto object-contain rounded" />
           </div>
-        </div>
+        </QuickModal>
       )}
     </div>
   );

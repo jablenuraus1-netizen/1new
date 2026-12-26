@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { FileText, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { FileText, Pencil, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch, downloadAuthedFile } from '../../lib/api';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { fmtCurrency, fmtDateOnly, fmtEnum, fmtNumber, isEnumLikeString, isRawCuid } from '../../lib/utils';
-import { Badge, Button, Card, Input, Select } from './Primitives';
+import { Badge, Button, Input, PageHeader, Select, Textarea } from './Primitives';
+import { QuickModal } from './QuickModal';
 import { Avatar } from './Avatar';
 import { PhotoUploader, UploadCategory } from './PhotoUploader';
 import { MasterColumn, MasterRowAction, MasterTable } from './MasterTable';
@@ -379,140 +380,137 @@ function CrudSection({ config }: { config: CrudResourceConfig }) {
 
       {/* Create / Edit Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-4 overflow-y-auto">
-          <Card role="dialog" aria-modal="true" aria-labelledby="crud-dialog-title" className="w-full max-w-3xl max-h-[90dvh] flex flex-col overflow-hidden p-0 shadow-2xl">
-            <div className="shrink-0 z-10 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-5 sm:px-6 py-4">
-              <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#278F82]">{editing ? t("Update record") : t("Create record")}</p><h3 id="crud-dialog-title" className="text-lg font-bold">{editing ? t(`Edit ${singularLabel}`) : t(`New ${singularLabel}`)}</h3></div>
-              <Button type="button" variant="ghost" className="p-1" aria-label="Close form" onClick={() => setModalOpen(false)}>
-                <X className="h-4 w-4" />
+        <QuickModal
+          size="xl"
+          title={editing ? `Edit ${singularLabel}` : `New ${singularLabel}`}
+          subtitle={editing ? 'Update clinical or operational record' : 'Create a new hospital record'}
+          onClose={() => setModalOpen(false)}
+          footer={
+            <>
+              <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>
+                {t('Cancel')}
               </Button>
-            </div>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                saveMut.mutate();
-              }}
-              className="flex flex-col flex-1 min-h-0 overflow-hidden"
-            >
-              <div className="flex-1 min-h-0 overflow-y-auto hms-scroll overscroll-contain px-5 sm:px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start">
-              {config.fields.map((f) => (
-                <div key={f.name} className={f.type === 'textarea' || f.type === 'photo' || f.name === 'patientId' ? 'sm:col-span-2 min-w-0' : 'min-w-0'}>
-                  {f.type === 'checkbox' ? (
-                    <label className="flex items-center gap-2 text-sm font-medium pt-1">
-                      <input
-                        type="checkbox"
-                        checked={Boolean(form[f.name])}
-                        onChange={(e) => setForm({ ...form, [f.name]: e.target.checked })}
-                        className="accent-teal-600 dark:accent-teal-500"
-                      />
-                      {f.label}
-                    </label>
-                  ) : f.name === 'patientId' ? (
-                    <div className="space-y-1">
-                      <label className="block text-xs font-semibold">
-                        Patient {f.required && <span className="text-rose-500">*</span>}
-                      </label>
-                      <Input
-                        placeholder="Filter patients by name or code…"
-                        value={patientFilter}
-                        onChange={(e) => setPatientFilter(e.target.value)}
-                        className="text-xs py-1.5"
-                      />
-                      <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
-                        <option value="">Select patient…</option>
-                        {filteredPatients.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.firstName} {p.lastName} ({p.patientCode}) — {p.gender}
-                          </option>
-                        ))}
-                      </Select>
-                    </div>
-                  ) : f.name === 'pregnancyRecordId' ? (
-                    <>
-                      <label className="block text-xs font-semibold mb-1">
-                        Pregnancy Record {f.required && <span className="text-rose-500">*</span>}
-                      </label>
-                      <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
-                        <option value="">Select patient pregnancy…</option>
-                        {pregRows.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.patientName ?? 'Linked Patient'} — EDD {fmtDateOnly(p.eddDate)}
-                          </option>
-                        ))}
-                      </Select>
-                    </>
-                  ) : f.name === 'unitId' ? (
-                    <>
-                      <label className="block text-xs font-semibold mb-1">
-                        Blood Unit {f.required && <span className="text-rose-500">*</span>}
-                      </label>
-                      <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
-                        <option value="">Select blood unit…</option>
-                        {unitRows.map((u) => (
-                          <option key={u.id} value={u.id}>
-                            {u.bagCode} — {u.bloodGroup} {u.component} ({fmtEnum(u.status)})
-                          </option>
-                        ))}
-                      </Select>
-                    </>
-                  ) : f.type === 'photo' ? (
-                    <PhotoUploader
-                      category={f.category ?? 'visitors'}
-                      label={`${f.label} (optional)`}
-                      shape="rounded"
-                      compact
-                      enableCamera
-                      fallbackName={String(form.visitorName ?? form.name ?? 'Visitor')}
-                      value={String(form[f.name] ?? '')}
-                      onChange={(url) => setForm({ ...form, [f.name]: url ?? '' })}
+              <Button type="submit" form="crud-module-form" disabled={saveMut.isPending}>
+                {saveMut.isPending ? t('Saving...') : editing ? t('Save Changes') : t(`Create ${singularLabel}`)}
+              </Button>
+            </>
+          }
+        >
+          <form
+            id="crud-module-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              saveMut.mutate();
+            }}
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4 content-start"
+          >
+            {config.fields.map((f) => (
+              <div key={f.name} className={f.type === 'textarea' || f.type === 'photo' || f.name === 'patientId' ? 'sm:col-span-2 min-w-0' : 'min-w-0'}>
+                {f.type === 'checkbox' ? (
+                  <label className="flex items-center gap-2 text-sm font-medium pt-1">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(form[f.name])}
+                      onChange={(e) => setForm({ ...form, [f.name]: e.target.checked })}
+                      className="rounded accent-teal-600 dark:accent-teal-500"
                     />
-                  ) : (
-                    <>
-                      <label className="block text-xs font-semibold mb-1">
-                        {f.label} {f.required && <span className="text-rose-500">*</span>}
-                      </label>
-                      {f.type === 'select' ? (
-                        <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
-                          <option value="">Select {f.label}…</option>
-                          {(f.options ?? []).map((opt) => (
-                            <option key={opt} value={opt}>
-                              {fmtEnum(opt)}
-                            </option>
-                          ))}
-                        </Select>
-                      ) : f.type === 'textarea' ? (
-                        <textarea
-                          required={f.required}
-                          rows={3}
-                          value={String(form[f.name] ?? '')}
-                          onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}
-                          className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
-                        />
-                      ) : (
-                        <Input
-                          type={f.type ?? 'text'}
-                          step={f.type === 'number' ? 'any' : undefined}
-                          required={f.required}
-                          value={String(form[f.name] ?? '')}
-                          onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}
-                        />
-                      )}
-                    </>
-                  )}
-                </div>
-              ))}
+                    {f.label}
+                  </label>
+                ) : f.name === 'patientId' ? (
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Patient {f.required && <span className="text-rose-500">*</span>}
+                    </label>
+                    <Input
+                      placeholder="Filter patients by name or code…"
+                      value={patientFilter}
+                      onChange={(e) => setPatientFilter(e.target.value)}
+                      className="text-xs py-1.5"
+                    />
+                    <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
+                      <option value="">Select patient…</option>
+                      {filteredPatients.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.firstName} {p.lastName} ({p.patientCode}) — {p.gender}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+                ) : f.name === 'pregnancyRecordId' ? (
+                  <>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                      Pregnancy Record {f.required && <span className="text-rose-500">*</span>}
+                    </label>
+                    <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
+                      <option value="">Select patient pregnancy…</option>
+                      {pregRows.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.patientName ?? 'Linked Patient'} — EDD {fmtDateOnly(p.eddDate)}
+                        </option>
+                      ))}
+                    </Select>
+                  </>
+                ) : f.name === 'unitId' ? (
+                  <>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                      Blood Unit {f.required && <span className="text-rose-500">*</span>}
+                    </label>
+                    <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
+                      <option value="">Select blood unit…</option>
+                      {unitRows.map((u) => (
+                        <option key={u.id} value={u.id}>
+                          {u.bagCode} — {u.bloodGroup} {u.component} ({fmtEnum(u.status)})
+                        </option>
+                      ))}
+                    </Select>
+                  </>
+                ) : f.type === 'photo' ? (
+                  <PhotoUploader
+                    category={f.category ?? 'visitors'}
+                    label={`${f.label} (optional)`}
+                    shape="rounded"
+                    compact
+                    enableCamera
+                    fallbackName={String(form.visitorName ?? form.name ?? 'Visitor')}
+                    value={String(form[f.name] ?? '')}
+                    onChange={(url) => setForm({ ...form, [f.name]: url ?? '' })}
+                  />
+                ) : (
+                  <>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                      {f.label} {f.required && <span className="text-rose-500">*</span>}
+                    </label>
+                    {f.type === 'select' ? (
+                      <Select required={f.required} value={String(form[f.name] ?? '')} onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
+                        <option value="">Select {f.label}…</option>
+                        {(f.options ?? []).map((opt) => (
+                          <option key={opt} value={opt}>
+                            {fmtEnum(opt)}
+                          </option>
+                        ))}
+                      </Select>
+                    ) : f.type === 'textarea' ? (
+                      <Textarea
+                        required={f.required}
+                        rows={3}
+                        value={String(form[f.name] ?? '')}
+                        onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}
+                      />
+                    ) : (
+                      <Input
+                        type={f.type ?? 'text'}
+                        step={f.type === 'number' ? 'any' : undefined}
+                        required={f.required}
+                        value={String(form[f.name] ?? '')}
+                        onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}
+                      />
+                    )}
+                  </>
+                )}
               </div>
-              <div className="shrink-0 flex justify-end gap-2 px-5 sm:px-6 py-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
-                <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>
-                  Cancel
-                </Button>
-                <Button type="submit" disabled={saveMut.isPending}>
-                  {saveMut.isPending ? 'Saving...' : editing ? 'Save Changes' : `Create ${singularLabel}`}
-                </Button>
-              </div>
-            </form>
-          </Card>
-        </div>
+            ))}
+          </form>
+        </QuickModal>
       )}
     </div>
   );
@@ -530,10 +528,7 @@ export function CrudModulePage({
   const { t } = useLanguage();
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{t(title)}</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{t(subtitle)}</p>
-      </div>
+      <PageHeader title={t(title)} subtitle={t(subtitle)} />
       {resources.map((r) => (
         <CrudSection key={r.key} config={r} />
       ))}

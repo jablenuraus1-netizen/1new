@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { fmtCurrency, fmtDateOnly, fmtDoctorName, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
-import { Badge, Button, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select, Textarea } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
@@ -330,23 +330,19 @@ export function AdmissionsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            Admissions &amp; Discharges
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Track inpatient stays, attending physicians, length of stay, accrued bed charges, transfers, and discharges.
-          </p>
-        </div>
-        <Button type="button" onClick={() => { setErr(''); setAdmitOpen(true); }}>
-          <Plus className="h-4 w-4" />
-          Admit Patient
-        </Button>
-      </div>
+      <PageHeader
+        title="Admissions & Discharges"
+        description="Track inpatient stays, attending physicians, length of stay, accrued bed charges, transfers, and discharges."
+        actions={
+          <Button type="button" onClick={() => { setErr(''); setAdmitOpen(true); }}>
+            <Plus className="h-4 w-4" />
+            Admit Patient
+          </Button>
+        }
+      />
 
       {/* Pastel KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
           title="Active Inpatients"
           value={kpis.active}
@@ -498,7 +494,7 @@ export function AdmissionsPage() {
                 const sp = patients.find((p: any) => p.id === form.patientId);
                 if (!sp?.guardianName) return null;
                 return (
-                  <div className="mt-1.5 rounded-lg border border-teal-200 bg-teal-50/ dark:border-teal-900/50 dark:bg-teal-950/30 px-2.5 py-1.5 text-[11px] text-slate-900 dark:text-teal-200">
+                  <div className="mt-1.5 rounded-lg border border-teal-200 bg-teal-50/70 dark:border-teal-900/50 dark:bg-teal-950/30 px-2.5 py-1.5 text-[11px] text-slate-900 dark:text-teal-200">
                     <span className="font-semibold">Guardian:</span> {sp.guardianName}
                     {sp.guardianRelation ? ` (${sp.guardianRelation})` : ''}
                     {sp.guardianPhone ? ` · ${sp.guardianPhone}` : ''}
@@ -603,12 +599,11 @@ export function AdmissionsPage() {
             </p>
             <div>
               <label className="block text-xs font-medium mb-1">Discharge Summary &amp; Instructions</label>
-              <textarea
+              <Textarea
                 required
                 rows={4}
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">

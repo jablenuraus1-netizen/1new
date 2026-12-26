@@ -3,9 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, Clock, FileDown, FileText, Handshake, Pencil, Plus, Search, Trash2, Upload, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
-import { QuickModal } from '../../components/ui/QuickModal';
+import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { downloadCsvFile, fmtCurrency, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
 
@@ -97,17 +97,17 @@ export function PayerContractsPage() {
   const statusTone = (s: string) => (s === 'ACTIVE' ? 'emerald' : s === 'EXPIRING' ? 'amber' : 'rose');
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Payer / TPA Contracts</h1>
-          <p className="text-sm text-slate-500">Insurance agreements, SLA turnaround terms, co-pay/discount schedules, and structured rate cards.</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>
-          <Button onClick={() => { setEditing(null); setForm({ ...EMPTY, providerId: providers[0]?.id ?? '' }); setModalOpen(true); }}><Plus className="h-4 w-4" /> Add Contract</Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Payer / TPA Contracts"
+        description="Insurance agreements, SLA turnaround terms, co-pay/discount schedules, and structured rate cards."
+        actions={
+          <>
+            <Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>
+            <Button onClick={() => { setEditing(null); setForm({ ...EMPTY, providerId: providers[0]?.id ?? '' }); setModalOpen(true); }}><Plus className="h-4 w-4" /> Add Contract</Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <KpiCard
@@ -161,7 +161,7 @@ export function PayerContractsPage() {
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
             <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search provider, contract name..." className="pl-8" />
           </div>
-          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-40">
+          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-40">
             <option value="">All Statuses</option>
             {sortByNameAsc(['ACTIVE', 'EXPIRED', 'EXPIRING'], fmtEnum).map((st) => (
               <option key={st} value={st}>{fmtEnum(st)}</option>
@@ -228,7 +228,7 @@ export function PayerContractsPage() {
               </div>
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Contract Name *</label><Input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Fee Schedule Tier</label><Input value={form.feeSchedule} onChange={(e) => setForm({ ...form, feeSchedule: e.target.value })} /></div>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div><label className="block text-xs font-medium text-slate-600 mb-1">Co-Pay %</label><Input type="number" min={0} max={100} value={form.copayPct} onChange={(e) => setForm({ ...form, copayPct: e.target.value })} /></div>
                 <div><label className="block text-xs font-medium text-slate-600 mb-1">Discount %</label><Input type="number" min={0} max={100} value={form.discountPct} onChange={(e) => setForm({ ...form, discountPct: e.target.value })} /></div>
               </div>
@@ -299,12 +299,18 @@ export function PayerContractsPage() {
         </QuickModal>
       )}
 
-      {delTarget && (
-        <QuickModal title="Delete Payer Contract" onClose={() => setDelTarget(null)}>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Delete contract <strong>{delTarget.name}</strong>?</p>
-          <div className="flex justify-end gap-2 pt-4"><Button variant="secondary" onClick={() => setDelTarget(null)}>Cancel</Button><Button variant="danger" onClick={() => delMut.mutate(delTarget.id)}>Delete</Button></div>
-        </QuickModal>
-      )}
+      <ConfirmDialog
+        open={Boolean(delTarget)}
+        title="Delete Payer Contract"
+        message={delTarget ? `Delete contract ${delTarget.name}?` : ''}
+        confirmLabel="Delete"
+        variant="danger"
+        loading={delMut.isPending}
+        onCancel={() => setDelTarget(null)}
+        onConfirm={() => {
+          if (delTarget) delMut.mutate(delTarget.id);
+        }}
+      />
     </div>
   );
 }

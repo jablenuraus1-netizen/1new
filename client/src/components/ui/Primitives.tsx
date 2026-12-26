@@ -1,11 +1,15 @@
 import React from 'react';
+import { AlertTriangle, Inbox, RefreshCw } from 'lucide-react';
 import { cn, humanizeBadgeText } from '../../lib/utils';
 import { useLanguage } from '../../i18n/LanguageContext';
 
 export const Button = React.forwardRef<
   HTMLButtonElement,
-  React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' | 'danger' }
->(({ className, variant = 'primary', ...props }, ref) => {
+  React.ButtonHTMLAttributes<HTMLButtonElement> & {
+    variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+    size?: 'sm' | 'md' | 'lg';
+  }
+>(({ className, variant = 'primary', size = 'md', ...props }, ref) => {
   const styles = {
     primary:
       'bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 font-medium shadow-xs',
@@ -16,11 +20,17 @@ export const Button = React.forwardRef<
     danger:
       'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 font-medium shadow-xs',
   };
+  const sizes = {
+    sm: 'px-3 py-1.5 text-xs',
+    md: 'px-4 py-2 text-sm',
+    lg: 'px-5 py-2.5 text-sm',
+  };
   return (
     <button
       ref={ref}
       className={cn(
-        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F6F9] dark:focus-visible:ring-offset-[#0B1120] disabled:opacity-50 disabled:pointer-events-none',
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F6F9] dark:focus-visible:ring-offset-[#0B1120] disabled:opacity-50 disabled:pointer-events-none',
+        sizes[size],
         styles[variant],
         className,
       )}
@@ -34,7 +44,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100',
+        'min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.03)]',
         className,
       )}
       {...props}
@@ -61,7 +71,7 @@ export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttrib
     <select
       ref={ref}
       className={cn(
-        'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm outline-none transition-colors focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 disabled:opacity-60',
+        'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm outline-none transition-colors focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 disabled:opacity-60 disabled:bg-slate-50 dark:disabled:bg-slate-900/50',
         className,
       )}
       {...props}
@@ -69,6 +79,20 @@ export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttrib
   ),
 );
 Select.displayName = 'Select';
+
+export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(
+  ({ className, ...props }, ref) => (
+    <textarea
+      ref={ref}
+      className={cn(
+        'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 py-2 text-sm outline-none transition-colors focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 disabled:opacity-60 disabled:bg-slate-50 dark:disabled:bg-slate-900/50',
+        className,
+      )}
+      {...props}
+    />
+  ),
+);
+Textarea.displayName = 'Textarea';
 
 export function Badge({
   children,
@@ -106,6 +130,204 @@ export function Badge({
     >
       {content}
     </span>
+  );
+}
+
+export function PageHeader({
+  title,
+  subtitle,
+  description,
+  eyebrow,
+  badge,
+  actions,
+  className,
+}: {
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  description?: React.ReactNode;
+  eyebrow?: React.ReactNode;
+  badge?: React.ReactNode;
+  actions?: React.ReactNode;
+  className?: string;
+}) {
+  const resolvedSubtitle = subtitle ?? description;
+  return (
+    <div className={cn('flex flex-wrap items-start justify-between gap-3 sm:gap-4', className)}>
+      <div className="min-w-0 space-y-1">
+        {eyebrow && (
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-700 dark:text-teal-400">
+            {eyebrow}
+          </p>
+        )}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            {title}
+          </h1>
+          {badge}
+        </div>
+        {resolvedSubtitle && (
+          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-3xl leading-relaxed">
+            {resolvedSubtitle}
+          </p>
+        )}
+      </div>
+      {actions && (
+        <div className="flex flex-wrap items-center gap-2 shrink-0 no-print">
+          {actions}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function SectionCard({
+  title,
+  subtitle,
+  action,
+  children,
+  className,
+  bodyClassName,
+  noPadding = false,
+}: {
+  title?: React.ReactNode;
+  subtitle?: React.ReactNode;
+  action?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+  bodyClassName?: string;
+  noPadding?: boolean;
+}) {
+  return (
+    <Card className={cn('overflow-hidden', className)}>
+      {(title || subtitle || action) && (
+        <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="min-w-0">
+            {title && (
+              <h2 className="text-sm sm:text-[15px] font-semibold text-slate-900 dark:text-slate-100 truncate">
+                {title}
+              </h2>
+            )}
+            {subtitle && (
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                {subtitle}
+              </p>
+            )}
+          </div>
+          {action && <div className="flex flex-wrap items-center gap-2 shrink-0">{action}</div>}
+        </div>
+      )}
+      <div className={cn(noPadding ? '' : 'p-4 sm:p-5', bodyClassName)}>{children}</div>
+    </Card>
+  );
+}
+
+export function FormField({
+  label,
+  required,
+  hint,
+  error,
+  htmlFor,
+  children,
+  className,
+}: {
+  label: React.ReactNode;
+  required?: boolean;
+  hint?: React.ReactNode;
+  error?: React.ReactNode;
+  htmlFor?: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn('min-w-0 space-y-1.5', className)}>
+      <label
+        htmlFor={htmlFor}
+        className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+      >
+        {label}
+        {required && <span className="text-rose-500 ml-0.5" aria-hidden="true">*</span>}
+      </label>
+      {children}
+      {error ? (
+        <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">{error}</p>
+      ) : hint ? (
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">{hint}</p>
+      ) : null}
+    </div>
+  );
+}
+
+export function EmptyState({
+  icon,
+  title,
+  description,
+  action,
+  className,
+}: {
+  icon?: React.ReactNode | React.ElementType;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  action?: React.ReactNode;
+  className?: string;
+}) {
+  const renderedIcon = icon
+    ? React.isValidElement(icon)
+      ? icon
+      : React.createElement(icon as React.ComponentType<{ className?: string }>, { className: 'h-5 w-5' })
+    : <Inbox className="h-5 w-5" />;
+
+  return (
+    <div className={cn('py-10 px-4 text-center space-y-2.5', className)}>
+      <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-slate-500">
+        {renderedIcon}
+      </span>
+      <div className="space-y-1">
+        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</p>
+        {description && (
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+            {description}
+          </p>
+        )}
+      </div>
+      {action && <div className="pt-1 flex justify-center">{action}</div>}
+    </div>
+  );
+}
+
+export function ErrorState({
+  title = 'Unable to load data',
+  message = 'A temporary error occurred while retrieving records.',
+  onRetry,
+  className,
+}: {
+  title?: React.ReactNode;
+  message?: React.ReactNode;
+  onRetry?: () => void;
+  className?: string;
+}) {
+  return (
+    <Card
+      className={cn(
+        'p-6 sm:p-8 text-center space-y-3 border-rose-200 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/20',
+        className,
+      )}
+    >
+      <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400">
+        <AlertTriangle className="h-5 w-5" />
+      </span>
+      <div className="space-y-1">
+        <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
+        <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto">{message}</p>
+      </div>
+      {onRetry && (
+        <div className="pt-1">
+          <Button type="button" variant="secondary" size="sm" onClick={onRetry}>
+            <RefreshCw className="h-3.5 w-3.5" />
+            Retry
+          </Button>
+        </div>
+      )}
+    </Card>
   );
 }
 

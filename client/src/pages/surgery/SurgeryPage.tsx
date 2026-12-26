@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { fmtDateOnly, fmtDateTime, fmtDoctorName, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
-import { Badge, Button, Card, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, Skeleton, Textarea } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
@@ -295,46 +295,46 @@ export function SurgeryPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            Surgery &amp; Operating Theater
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Specialty-matched OT scheduling, surgical teams, pre-op/post-op checklists, and timeline view.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111827] p-0.5">
-            <button
-              type="button"
-              onClick={() => setView('list')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                view === 'list' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
-              }`}
-            >
-              <List className="h-3.5 w-3.5" />
-              List
-            </button>
-            <button
-              type="button"
-              onClick={() => setView('timeline')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                view === 'timeline' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
-              }`}
-            >
-              <CalendarIcon className="h-3.5 w-3.5" />
-              Timeline
-            </button>
-          </div>
-          <Button type="button" onClick={openSchedule}>
-            <Plus className="h-4 w-4" />
-            Schedule Surgery
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Surgery & Operating Theater"
+        description="Specialty-matched OT scheduling, surgical teams, pre-op/post-op checklists, and timeline view."
+        actions={
+          <>
+            <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-100/80 dark:bg-[#0F172A] p-0.5">
+              <button
+                type="button"
+                onClick={() => setView('list')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap shrink-0 ${
+                  view === 'list'
+                    ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-slate-100 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                <List className="h-3.5 w-3.5" />
+                List
+              </button>
+              <button
+                type="button"
+                onClick={() => setView('timeline')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap shrink-0 ${
+                  view === 'timeline'
+                    ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-slate-100 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                <CalendarIcon className="h-3.5 w-3.5" />
+                Timeline
+              </button>
+            </div>
+            <Button type="button" onClick={openSchedule}>
+              <Plus className="h-4 w-4" />
+              Schedule Surgery
+            </Button>
+          </>
+        }
+      />
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
           title="Total OT Cases"
           value={kpis.total}
@@ -456,7 +456,7 @@ export function SurgeryPage() {
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {timelineGroups.map(([dateKey, rows]) => (
-                <div key={dateKey} className="rounded-[18px] border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-[#0F172A]/55">
+                <div key={dateKey} className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-[#0F172A]/55">
                   <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
                     <span className="text-sm font-semibold">{fmtDateOnly(`${dateKey}T12:00:00`)}</span>
                     <Badge tone="neutral">{fmtPlural(rows.length, 'case', 'cases')}</Badge>
@@ -547,7 +547,7 @@ export function SurgeryPage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium mb-1">Date &amp; Time</label>
                 <Input required type="datetime-local" value={form.scheduledAt} onChange={(e) => setForm({ ...form, scheduledAt: e.target.value })} />
@@ -574,20 +574,18 @@ export function SurgeryPage() {
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); notesMut.mutate(); }}>
             <div>
               <label className="block text-xs font-medium mb-1">Pre-Op Checklist &amp; Clearance</label>
-              <textarea
+              <Textarea
                 rows={3}
                 value={notesForm.preOpNotes}
                 onChange={(e) => setNotesForm({ ...notesForm, preOpNotes: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
             <div>
               <label className="block text-xs font-medium mb-1">Post-Op Summary &amp; Recovery Notes</label>
-              <textarea
+              <Textarea
                 rows={3}
                 value={notesForm.postOpNotes}
                 onChange={(e) => setNotesForm({ ...notesForm, postOpNotes: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
             <div>

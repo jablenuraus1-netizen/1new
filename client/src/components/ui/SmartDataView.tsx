@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { RefreshCw } from 'lucide-react';
-import { Badge, Button, Card, Skeleton } from './Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, Skeleton } from './Primitives';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { fmtCurrency, fmtDateOnly, fmtEnum, fmtNumber, isEnumLikeString, isRawCuid } from '../../lib/utils';
 import { MasterColumn, MasterTable } from './MasterTable';
@@ -198,20 +198,18 @@ export function SmartDataView({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{t(title)}</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            {t(subtitle)}{badgeLabel ? ` · ${badgeLabel}` : ''}
-          </p>
-        </div>
-        {onRefresh && (
-          <Button type="button" variant="secondary" onClick={onRefresh}>
-            <RefreshCw className="h-4 w-4" />
-            {t('Refresh')}
-          </Button>
-        )}
-      </div>
+      <PageHeader
+        title={t(title)}
+        subtitle={`${t(subtitle)}${badgeLabel ? ` · ${badgeLabel}` : ''}`}
+        actions={
+          onRefresh ? (
+            <Button type="button" variant="secondary" onClick={onRefresh}>
+              <RefreshCw className="h-4 w-4" />
+              {t('Refresh')}
+            </Button>
+          ) : undefined
+        }
+      />
 
       {isLoading && (
         <div className="space-y-3">
@@ -225,14 +223,11 @@ export function SmartDataView({
       )}
 
       {isError && (
-        <Card className="p-6 flex flex-wrap items-center justify-between gap-3 text-sm text-rose-700 bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900">
-          <span>{t('Failed to load module data. Please try refreshing.')}</span>
-          {onRefresh && (
-            <Button type="button" variant="secondary" onClick={onRefresh}>
-              {t('Retry')}
-            </Button>
-          )}
-        </Card>
+        <ErrorState
+          title={t('Unable to load data')}
+          message={t('Failed to load module data. Please try refreshing.')}
+          onRetry={onRefresh}
+        />
       )}
 
       {!isLoading && !isError && scalars.length > 0 && (
@@ -299,8 +294,11 @@ export function SmartDataView({
       ))}
 
       {!isLoading && !isError && scalars.length === 0 && tables.length === 0 && nestedObjects.length === 0 && stringLists.length === 0 && (
-        <Card className="p-8 text-sm text-slate-500 dark:text-slate-400 text-center">
-          {t('No data available for this module yet.')}
+        <Card>
+          <EmptyState
+            title={t('No records available')}
+            description={t('No data available for this module yet.')}
+          />
         </Card>
       )}
     </div>

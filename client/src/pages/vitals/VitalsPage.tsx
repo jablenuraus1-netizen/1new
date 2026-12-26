@@ -9,7 +9,7 @@ import {
   Wind,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { Button, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
@@ -152,22 +152,22 @@ function computeNewsStatus(
 function StatusChip({ status }: { status: VitalSampleRecord['status'] }) {
   if (status === 'CRITICAL') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 px-2.5 py-1 text-xs font-semibold">
-        <AlertTriangle className="h-3.5 w-3.5" /> Critical
-      </span>
+      <Badge tone="rose" className="gap-1">
+        <AlertTriangle className="h-3 w-3" /> Critical
+      </Badge>
     );
   }
   if (status === 'WARNING') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 px-2.5 py-1 text-xs font-semibold">
-        <AlertTriangle className="h-3.5 w-3.5 text-amber-700" /> Warning
-      </span>
+      <Badge tone="amber" className="gap-1">
+        <AlertTriangle className="h-3 w-3" /> Warning
+      </Badge>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-200 px-2.5 py-1 text-xs font-semibold">
-      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" /> Normal
-    </span>
+    <Badge tone="teal" className="gap-1">
+      <CheckCircle2 className="h-3 w-3" /> Normal
+    </Badge>
   );
 }
 
@@ -369,22 +369,18 @@ export function VitalsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            Clinical Vitals Monitor
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Real-time bedside observations, NEWS2 early-warning triage, and nursing shift checks (sample telemetry).
-          </p>
-        </div>
-        <Button onClick={() => setModalOpen(true)}>
-          <Plus className="h-4 w-4" /> Record Vitals
-        </Button>
-      </div>
+      <PageHeader
+        title="Clinical Vitals Monitor"
+        description="Real-time bedside observations, NEWS2 early-warning triage, and nursing shift checks (sample telemetry)."
+        actions={
+          <Button onClick={() => setModalOpen(true)}>
+            <Plus className="h-4 w-4" /> Record Vitals
+          </Button>
+        }
+      />
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
           title="Total Readings"
           value={counts.total}

@@ -17,10 +17,10 @@ import {
 import { apiFetch } from '../../lib/api';
 import { fmtCurrency, fmtDoctorName, fmtEnum, sortByNameAsc } from '../../lib/utils';
 import { DOCTOR_DESIGNATIONS, DOCTOR_SPECIALTIES } from '../../lib/options';
-import { Badge, Button, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
-import { QuickModal } from '../../components/ui/QuickModal';
+import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 
@@ -265,7 +265,7 @@ export function DoctorsPage() {
                   {qualifications.slice(0, 2).map((q: string) => (
                     <span
                       key={q}
-                      className="inline-flex items-center gap-1 rounded-full bg-slate-50 dark:bg-[#0F172A] px-2 py-0.5 text-[10px]"
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200/80 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0F172A] px-2 py-0.5 text-[10px]"
                     >
                       <Award className="h-2.5 w-2.5 text-teal-600" />
                       {q}
@@ -397,24 +397,22 @@ export function DoctorsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Doctors Management</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Manage clinical physicians, specialties, licenses, qualifications, shift availability, and consultation fees.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" variant="secondary" onClick={() => navigate('/appointments')}>
-            <Calendar className="h-4 w-4" />
-            Appointments
-          </Button>
-          <Button type="button" onClick={openAdd}>
-            <Plus className="h-4 w-4" />
-            Add Doctor
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Doctors Management"
+        description="Manage clinical physicians, specialties, licenses, qualifications, shift availability, and consultation fees."
+        actions={
+          <>
+            <Button type="button" variant="secondary" onClick={() => navigate('/appointments')}>
+              <Calendar className="h-4 w-4" />
+              Appointments
+            </Button>
+            <Button type="button" onClick={openAdd}>
+              <Plus className="h-4 w-4" />
+              Add Doctor
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -468,7 +466,7 @@ export function DoctorsPage() {
         itemLabel={onlyDoctors ? ['doctor', 'doctors'] : ['staff member', 'staff members']}
         exportFilename="evercare-doctors"
         headerActions={
-          <label className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A] px-3.5 py-2 text-xs font-medium cursor-pointer select-none whitespace-nowrap">
+          <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A] px-3 py-1.5 text-xs font-medium cursor-pointer select-none whitespace-nowrap">
             <input
               type="checkbox"
               checked={onlyDoctors}
@@ -497,13 +495,13 @@ export function DoctorsPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="rounded-xl bg-teal-50/ text-slate-900 p-3">
+                <div className="rounded-xl border border-teal-200/80 dark:border-teal-800/60 bg-teal-50/70 dark:bg-teal-950/40 text-slate-900 dark:text-slate-100 p-3">
                   <p className="uppercase opacity-70 font-semibold text-[10px]">Consultation Fee</p>
-                  <p className="text-lg font-bold font-mono mt-0.5">{fmtCurrency(Number(d.consultationFee ?? 0), 0)}</p>
+                  <p className="text-lg font-bold font-mono tabular-nums mt-0.5">{fmtCurrency(Number(d.consultationFee ?? 0), 0)}</p>
                 </div>
-                <div className="rounded-xl bg-amber-50/ text-slate-900 p-3">
+                <div className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/40 text-slate-900 dark:text-slate-100 p-3">
                   <p className="uppercase opacity-70 font-semibold text-[10px]">Follow-Up Fee</p>
-                  <p className="text-lg font-bold font-mono mt-0.5">{fmtCurrency(Number(d.followUpFee ?? 0), 0)}</p>
+                  <p className="text-lg font-bold font-mono tabular-nums mt-0.5">{fmtCurrency(Number(d.followUpFee ?? 0), 0)}</p>
                 </div>
               </div>
 
@@ -539,7 +537,7 @@ export function DoctorsPage() {
                     {qualifications.map((q: string) => (
                       <span
                         key={q}
-                        className="inline-flex items-center gap-1 rounded-full bg-slate-50 dark:bg-[#0F172A] px-3 py-1 text-xs"
+                        className="inline-flex items-center gap-1 rounded-md border border-slate-200/80 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0F172A] px-2.5 py-1 text-xs"
                       >
                         <Award className="h-3.5 w-3.5 text-teal-600" />
                         {q}
@@ -597,7 +595,7 @@ export function DoctorsPage() {
               value={form.avatarUrl}
               onChange={(url) => setForm((f) => ({ ...f, avatarUrl: url ?? '' }))}
             />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium opacity-75 mb-1">First Name</label>
                 <Input required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
@@ -607,7 +605,7 @@ export function DoctorsPage() {
                 <Input required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium opacity-75 mb-1">Email</label>
                 <Input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
@@ -617,7 +615,7 @@ export function DoctorsPage() {
                 <Input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium opacity-75 mb-1">Specialization</label>
                 <Select
@@ -647,7 +645,7 @@ export function DoctorsPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium opacity-75 mb-1">License Number</label>
                 <Input
@@ -668,7 +666,7 @@ export function DoctorsPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium opacity-75 mb-1">Consultation Fee (৳) *</label>
                 <Input
@@ -691,7 +689,7 @@ export function DoctorsPage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium opacity-75 mb-1">Base Salary (৳)</label>
                 <Input
@@ -723,27 +721,21 @@ export function DoctorsPage() {
       )}
 
       {removeTarget && (
-        <QuickModal title="Deactivate Doctor" onClose={() => setRemoveTarget(null)}>
-          <div className="space-y-4">
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+        <ConfirmDialog
+          open
+          title="Deactivate Doctor"
+          message={
+            <>
               Deactivate <strong>{fmtDoctorName(removeTarget)}</strong> ({removeTarget.employeeCode}) from active
               clinical scheduling?
-            </p>
-            <div className="flex justify-end gap-2">
-              <Button type="button" variant="secondary" onClick={() => setRemoveTarget(null)}>
-                Cancel
-              </Button>
-              <Button
-                type="button"
-                variant="danger"
-                disabled={deleteMut.isPending}
-                onClick={() => deleteMut.mutate(removeTarget.id)}
-              >
-                {deleteMut.isPending ? 'Removing...' : 'Deactivate'}
-              </Button>
-            </div>
-          </div>
-        </QuickModal>
+            </>
+          }
+          confirmLabel="Deactivate"
+          variant="danger"
+          loading={deleteMut.isPending}
+          onConfirm={() => deleteMut.mutate(removeTarget.id)}
+          onCancel={() => setRemoveTarget(null)}
+        />
       )}
     </div>
   );

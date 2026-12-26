@@ -6,6 +6,7 @@
   --bg-canvas: #F4F6F9;
   --bg-card: #FFFFFF;
   --bg-subtle: #F8FAFC;
+  --bg-nav: #0B162C;
   --border-hairline: #E2E8F0;
   --text-primary: #0F172A;
   --text-secondary: #475569;
@@ -14,12 +15,14 @@
   --brand-ink: #0F172A;
   --brand-accent: #0D9488;
   --brand-accent-hover: #0F766E;
+  --brand-blue: #0284C7;
 }
 
 .dark {
   --bg-canvas: #0B1120;
   --bg-card: #111827;
   --bg-subtle: #172033;
+  --bg-nav: #091224;
   --border-hairline: #1E293B;
   --text-primary: #F1F5F9;
   --text-secondary: #CBD5E1;
@@ -28,6 +31,7 @@
   --brand-ink: #F1F5F9;
   --brand-accent: #14B8A6;
   --brand-accent-hover: #0D9488;
+  --brand-blue: #38BDF8;
 }
 
 html,
@@ -69,7 +73,7 @@ h1, h2 {
   border: 1px solid var(--border-hairline) !important;
   border-radius: 10px !important;
   color: var(--text-primary) !important;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14) !important;
 }
 
 .recharts-tooltip-label {
@@ -111,6 +115,26 @@ h1, h2 {
   background: rgba(148, 163, 184, 0.24);
 }
 
+/* Dark nav scrollbar */
+.hms-nav-scroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.22) transparent;
+}
+
+.hms-nav-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.hms-nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hms-nav-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
 @layer base {
   table {
     border-collapse: collapse;
@@ -121,6 +145,7 @@ h1, h2 {
     padding: 0.625rem 0.875rem;
     font-size: 0.72rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
     line-height: 1.25;
     color: var(--text-muted);
     background-color: var(--bg-subtle);
@@ -161,6 +186,31 @@ h1, h2 {
 .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
   max-width: 100%;
+}
+
+/* Print optimization for clinical charts, invoices, and reports */
+@media print {
+  aside,
+  header,
+  nav[aria-label="Mobile navigation"],
+  nav[aria-label="Clinical workspace navigation"],
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  main {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+  }
 }
 
 /* Respect reduced motion preferences */

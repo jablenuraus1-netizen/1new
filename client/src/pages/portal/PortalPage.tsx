@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Calendar, FlaskConical, Pill, Receipt } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { Badge, Card, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Card, PageHeader, Skeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { fmtCurrency, fmtDateOnly, fmtDoctorName, fmtEnum, fmtNumber, fmtPlural } from '../../lib/utils';
 
@@ -38,15 +38,12 @@ export function PortalPage() {
 
   return (
     <div className="space-y-4">
-      <Card className="p-5 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white">
-        <div>
-          <p className="text-xs uppercase opacity-80">{t('Patient Portal Preview')}</p>
-          <h1 className="text-2xl font-bold mt-1">{patient.firstName} {patient.lastName}</h1>
-          <p className="text-sm opacity-90 mt-0.5">
-            {patient.patientCode} &middot; {fmtEnum(patient.gender)} &middot; {t('Blood Group')}: {patient.bloodGroup ?? '—'} &middot; {patient.phone}
-          </p>
-        </div>
-      </Card>
+      <PageHeader
+        eyebrow={t('Patient Portal Preview')}
+        title={`${patient.firstName} ${patient.lastName}`}
+        subtitle={`${patient.patientCode} · ${fmtEnum(patient.gender)} · ${t('Blood Group')}: ${patient.bloodGroup ?? '—'} · ${patient.phone}`}
+        actions={<Badge tone="teal">{patient.patientCode}</Badge>}
+      />
 
       {(() => {
         const appts = patient.appointments ?? [];
@@ -102,7 +99,7 @@ export function PortalPage() {
             {t('Appointments')} ({fmtNumber(patient.appointments?.length ?? 0)})
           </h2>
           {(patient.appointments ?? []).map((a: any) => (
-            <div key={a.id} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded text-xs flex justify-between items-center gap-2">
+            <div key={a.id} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-xs flex justify-between items-center gap-2">
               <span className="tabular-nums">{fmtDateOnly(a.scheduledAt)} — {fmtDoctorName(a.doctor)}</span>
               <Badge tone={a.status === 'COMPLETED' ? 'emerald' : 'amber'}>{fmtEnum(a.status)}</Badge>
             </div>
@@ -114,7 +111,7 @@ export function PortalPage() {
             {t('Prescriptions')} ({fmtNumber(patient.prescriptions?.length ?? 0)})
           </h2>
           {(patient.prescriptions ?? []).map((rx: any) => (
-            <div key={rx.id} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded text-xs flex justify-between items-center gap-2">
+            <div key={rx.id} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-xs flex justify-between items-center gap-2">
               <span>{(rx.items ?? []).map((i: any) => i.medicineName).join(', ') || t('Medication')}</span>
               <Badge tone="blue">{fmtEnum(rx.status)}</Badge>
             </div>
@@ -126,7 +123,7 @@ export function PortalPage() {
             {t('Lab Orders')} ({fmtNumber(patient.labOrders?.length ?? 0)})
           </h2>
           {(patient.labOrders ?? []).map((l: any) => (
-            <div key={l.id} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded text-xs flex justify-between items-center gap-2">
+            <div key={l.id} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-xs flex justify-between items-center gap-2">
               <span className="font-mono">{l.orderCode}</span>
               <Badge tone={l.status === 'COMPLETED' ? 'emerald' : 'amber'}>{fmtEnum(l.status)}</Badge>
             </div>
@@ -138,7 +135,7 @@ export function PortalPage() {
             {t('Invoices')} ({fmtNumber(patient.invoices?.length ?? 0)})
           </h2>
           {(patient.invoices ?? []).map((inv: any) => (
-            <div key={inv.id} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded text-xs flex justify-between items-center gap-2">
+            <div key={inv.id} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-xs flex justify-between items-center gap-2">
               <span className="font-mono tabular-nums">{inv.invoiceCode} — {fmtCurrency(Number(inv.totalAmount))}</span>
               <Badge tone={inv.status === 'PAID' ? 'emerald' : 'amber'}>{fmtEnum(inv.status)}</Badge>
             </div>

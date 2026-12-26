@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, CheckCircle2, FileCheck2, Plus, Search, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -159,17 +159,16 @@ export function OncologyPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Oncology / Chemotherapy</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            TNM staging, Mosteller BSA dosing, pre-chemo lab clearance gates, cycle progress, CTCAE toxicity grading, and pharmacy sign-off.
-          </p>
-        </div>
-        <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }}>
-          <Plus className="h-4 w-4" /> New Chemo Protocol
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Specialty Care"
+        title="Oncology / Chemotherapy"
+        subtitle="TNM staging, Mosteller BSA dosing, pre-chemo lab clearance gates, cycle progress, CTCAE toxicity grading, and pharmacy sign-off."
+        actions={
+          <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }} className="whitespace-nowrap shrink-0">
+            <Plus className="h-4 w-4" /> New Chemo Protocol
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -218,11 +217,11 @@ export function OncologyPage() {
 
       {/* Filters */}
       <Card className="p-3 flex flex-wrap gap-2.5">
-        <div className="relative flex-1 min-w-[220px] max-w-sm">
+        <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, diagnosis, regimen, chair..." className="pl-9" />
         </div>
-        <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-44">
+        <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-44">
           <option value="ALL">All Statuses</option>
           <option value="ACTIVE">Active</option>
           <option value="COMPLETED">Completed</option>
@@ -231,24 +230,25 @@ export function OncologyPage() {
         </Select>
       </Card>
 
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+          <table className="w-full text-[13px] text-left">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Patient</th>
-                <th className="px-3.5 py-2.5">Diagnosis / Stage</th>
-                <th className="px-3.5 py-2.5">Regimen &amp; BSA</th>
-                <th className="px-3.5 py-2.5">Cycle</th>
-                <th className="px-3.5 py-2.5">Lab Gates</th>
-                <th className="px-3.5 py-2.5">CTCAE</th>
-                <th className="px-3.5 py-2.5">Status</th>
-                <th className="px-3.5 py-2.5 text-right">Actions</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                <th className="px-3.5 py-2.5 text-left font-medium">Patient</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Diagnosis / Stage</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Regimen &amp; BSA</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Cycle</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Lab Gates</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">CTCAE</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Status</th>
+                <th className="px-3.5 py-2.5 text-right font-medium">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filtered.map((r: any) => {
                 const cycle = Number(r.cycle ?? 1);
                 const total = Math.max(1, Number(r.totalCycles ?? 6));
@@ -259,7 +259,7 @@ export function OncologyPage() {
                 const altOk = Number(r.alt ?? 28) <= 120;
                 const biliOk = Number(r.bilirubin ?? 0.8) <= 1.5;
                 return (
-                  <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+                  <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight">
                       <div className="font-medium text-slate-900 dark:text-slate-100">{r.patientName}</div>
                       <div className="text-[11px] text-slate-500 mt-0.5">{r.infusionChair ?? 'Chair A-01'}</div>
@@ -365,6 +365,7 @@ export function OncologyPage() {
               )}
             </tbody>
           </table>
+          </div>
         )}
       </Card>
 
@@ -373,7 +374,7 @@ export function OncologyPage() {
         <QuickModal title="New Chemotherapy Protocol" onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
               <SearchableSelect
                 required
                 value={form.patientId}
@@ -383,19 +384,19 @@ export function OncologyPage() {
                 searchPlaceholder="Search patient name..."
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Cancer Diagnosis *</label><Input required value={form.diagnosis} onChange={(e) => setForm({ ...form, diagnosis: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">TNM Stage</label><Input value={form.tnmStage} onChange={(e) => setForm({ ...form, tnmStage: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Cancer Diagnosis *</label><Input required value={form.diagnosis} onChange={(e) => setForm({ ...form, diagnosis: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">TNM Stage</label><Input value={form.tnmStage} onChange={(e) => setForm({ ...form, tnmStage: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Regimen *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Regimen *</label>
                 <Select required value={form.regimen} onChange={(e) => setForm({ ...form, regimen: e.target.value })}>
                   {CHEMO_REGIMENS.map((reg) => <option key={reg} value={reg}>{reg}</option>)}
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Cycle</label><Input type="number" min={1} value={form.cycle} onChange={(e) => setForm({ ...form, cycle: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Total Cycles</label><Input type="number" min={1} value={form.totalCycles} onChange={(e) => setForm({ ...form, totalCycles: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Cycle</label><Input type="number" min={1} value={form.cycle} onChange={(e) => setForm({ ...form, cycle: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Total Cycles</label><Input type="number" min={1} value={form.totalCycles} onChange={(e) => setForm({ ...form, totalCycles: e.target.value })} /></div>
             </div>
 
             {/* Mosteller BSA Calculator */}
@@ -404,7 +405,7 @@ export function OncologyPage() {
                 <span className="font-semibold text-slate-700 dark:text-slate-200">Mosteller BSA &amp; Dose Calculator</span>
                 <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">BSA: {bsaPreview.toFixed(2)} m² → {dosePreview} mg</span>
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div><label className="block text-[11px] text-slate-500 mb-0.5">Height (cm)</label><Input type="number" value={form.heightCm} onChange={(e) => setForm({ ...form, heightCm: e.target.value })} /></div>
                 <div><label className="block text-[11px] text-slate-500 mb-0.5">Weight (kg)</label><Input type="number" value={form.weightKg} onChange={(e) => setForm({ ...form, weightKg: e.target.value })} /></div>
                 <div><label className="block text-[11px] text-slate-500 mb-0.5">Dose (mg/m²)</label><Input type="number" value={form.doseMgPerM2} onChange={(e) => setForm({ ...form, doseMgPerM2: e.target.value })} /></div>
@@ -417,7 +418,7 @@ export function OncologyPage() {
                 <span className="font-semibold text-slate-700 dark:text-slate-200">Pre-Chemo Lab Clearance Gates</span>
                 <Badge tone={labGatePreview.allOk ? 'emerald' : 'rose'}>{labGatePreview.allOk ? 'Cleared' : 'Hold Required'}</Badge>
               </div>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div><label className="block text-[11px] text-slate-500 mb-0.5">ANC (≥1.5)</label><Input type="number" step="0.1" value={form.anc} onChange={(e) => setForm({ ...form, anc: e.target.value })} /></div>
                 <div><label className="block text-[11px] text-slate-500 mb-0.5">Plt (≥100)</label><Input type="number" value={form.platelets} onChange={(e) => setForm({ ...form, platelets: e.target.value })} /></div>
                 <div><label className="block text-[11px] text-slate-500 mb-0.5">ALT (≤120)</label><Input type="number" value={form.alt} onChange={(e) => setForm({ ...form, alt: e.target.value })} /></div>
@@ -425,25 +426,25 @@ export function OncologyPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Cycle Date</label><Input type="date" value={form.cycleDate} onChange={(e) => setForm({ ...form, cycleDate: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Next Cycle</label><Input type="date" value={form.nextCycleDate} onChange={(e) => setForm({ ...form, nextCycleDate: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Cycle Date</label><Input type="date" value={form.cycleDate} onChange={(e) => setForm({ ...form, cycleDate: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Next Cycle</label><Input type="date" value={form.nextCycleDate} onChange={(e) => setForm({ ...form, nextCycleDate: e.target.value })} /></div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Infusion Chair</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Infusion Chair</label>
                 <Select value={form.infusionChair} onChange={(e) => setForm({ ...form, infusionChair: e.target.value })}>
                   {INFUSION_CHAIRS.map((ch) => <option key={ch} value={ch}>{ch}</option>)}
                 </Select>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">CTCAE Grade</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">CTCAE Grade</label>
                 <Select value={form.ctcaeGrade} onChange={(e) => setForm({ ...form, ctcaeGrade: e.target.value })}>
                   {[0, 1, 2, 3, 4].map((g) => <option key={g} value={g}>{CTCAE_LABEL[g]}</option>)}
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Toxicity Description</label><Input value={form.toxicity} onChange={(e) => setForm({ ...form, toxicity: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Toxicity Description</label><Input value={form.toxicity} onChange={(e) => setForm({ ...form, toxicity: e.target.value })} /></div>
             </div>
 
             <div className="flex justify-end gap-2 pt-2">
@@ -476,13 +477,13 @@ export function OncologyPage() {
               {selected.pharmacySignedAt && ` · Signed ${fmtDateTime(selected.pharmacySignedAt)}`}
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">CTCAE Grade</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">CTCAE Grade</label>
               <Select value={editGrade} onChange={(e) => setEditGrade(e.target.value)}>
                 {[0, 1, 2, 3, 4].map((g) => <option key={g} value={g}>{CTCAE_LABEL[g]}</option>)}
               </Select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Toxicity Notes</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Toxicity Notes</label>
               <Input value={editTox} onChange={(e) => setEditTox(e.target.value)} placeholder="e.g. Grade 2 peripheral neuropathy" />
             </div>
             {Number(editGrade) >= 3 && (

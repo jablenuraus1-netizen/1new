@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
@@ -103,7 +103,7 @@ export function QualityPage() {
     type: 'Patient Fall', severity: 'MEDIUM', department: 'General Ward', reportedBy: '', description: '',
   });
 
-  const { data, isLoading } = useQuery<any>({
+  const { data, isLoading, isError, refetch } = useQuery<any>({
     queryKey: ['enterprise', 'quality'],
     queryFn: () => apiFetch('/enterprise/quality'),
   });
@@ -216,26 +216,24 @@ export function QualityPage() {
 
   return (
     <div className="space-y-5">
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Quality &amp; Accreditation</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            NABH, JCI &amp; ISO readiness, department compliance scores, patient safety indicators, CAPA tracking, and mock audits.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={handleExportCsv} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CAPAs
-          </Button>
-          <Button variant="secondary" onClick={() => setMockModal(true)} className="whitespace-nowrap shrink-0">
-            <Calendar className="h-4 w-4" /> Schedule Mock Audit
-          </Button>
-          <Button onClick={() => setCapaModal(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> New CAPA
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Quality & Safety"
+        title="Quality & Accreditation"
+        subtitle="NABH, JCI & ISO readiness, department compliance scores, patient safety indicators, CAPA tracking, and mock audits."
+        actions={
+          <>
+            <Button variant="secondary" onClick={handleExportCsv}>
+              <Download className="h-4 w-4" /> Export CAPAs
+            </Button>
+            <Button variant="secondary" onClick={() => setMockModal(true)}>
+              <Calendar className="h-4 w-4" /> Schedule Mock Audit
+            </Button>
+            <Button onClick={() => setCapaModal(true)}>
+              <Plus className="h-4 w-4" /> New CAPA
+            </Button>
+          </>
+        }
+      />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -323,7 +321,7 @@ export function QualityPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           {([
             ['overview', 'Overview & Indicators'],
             ['checklist', `Checklist (${checklist.length})`],
@@ -335,9 +333,9 @@ export function QualityPage() {
               key={k}
               type="button"
               onClick={() => { setTab(k); setStatusFilter('ALL'); }}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
                 tab === k
-                  ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm'
+                  ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
@@ -347,8 +345,8 @@ export function QualityPage() {
         </div>
 
         {(tab === 'overview' || tab === 'checklist' || tab === 'capa') && (
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative w-56">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="relative w-full sm:w-56">
               <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <Input
                 value={search}
@@ -358,14 +356,14 @@ export function QualityPage() {
               />
             </div>
             {tab === 'checklist' && (
-              <Select value={stdFilter} onChange={(e) => setStdFilter(e.target.value)} className="w-28 py-1.5 text-xs">
+              <Select value={stdFilter} onChange={(e) => setStdFilter(e.target.value)} className="w-full sm:w-28 py-1.5 text-xs">
                 <option value="ALL">All Std</option>
                 <option value="ISO">ISO</option>
                 <option value="JCI">JCI</option>
                 <option value="NABH">NABH</option>
               </Select>
             )}
-            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
               <option value="ALL">All Statuses</option>
               {tab === 'overview' && (
                 <>
@@ -393,7 +391,9 @@ export function QualityPage() {
         )}
       </div>
 
-      {isLoading ? (
+      {isError ? (
+        <ErrorState message="Unable to load quality & accreditation metrics." onRetry={() => refetch()} />
+      ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'overview' ? (
         <div className="space-y-4">
@@ -441,10 +441,10 @@ export function QualityPage() {
                   <p className="text-xs text-slate-500">Latest audit &amp; checklist rollup by unit</p>
                 </div>
               </div>
-              <div className="flex-1 min-h-[260px]">
+              <div className="flex-1 min-h-[260px] min-w-0 w-full">
                 <ResponsiveContainer width="100%" height={260}>
                   <BarChart data={departmentScores} margin={{ top: 8, right: 12, left: -12, bottom: 20 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" vertical={false} />
                     <XAxis dataKey="department" tick={{ fontSize: 11 }} angle={-18} textAnchor="end" interval={0} height={54} />
                     <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} unit="%" />
                     <Tooltip formatter={(val: number) => [`${val}%`, 'Compliance']} />
@@ -470,8 +470,8 @@ export function QualityPage() {
                 <Plus className="h-3.5 w-3.5" /> Log Indicator
               </Button>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-[13px] ">
+            <div className="w-full overflow-x-auto hms-scroll">
+              <table className="w-full text-[13px]">
                 <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                   <tr>
                     <th className="text-left px-4 py-3 font-medium">Indicator</th>
@@ -515,7 +515,7 @@ export function QualityPage() {
                     </tr>
                   ))}
                   {filteredIndicators.length === 0 && (
-                    <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-slate-500">No indicators match your filters.</td></tr>
+                    <tr><td colSpan={6}><EmptyState title="No indicators match your filters." /></td></tr>
                   )}
                 </tbody>
               </table>
@@ -524,8 +524,8 @@ export function QualityPage() {
         </div>
       ) : tab === 'checklist' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-4 py-3 font-medium">Standard</th>
@@ -569,7 +569,7 @@ export function QualityPage() {
                   </tr>
                 ))}
                 {filteredChecklist.length === 0 && (
-                  <tr><td colSpan={5} className="px-4 py-8 text-center text-sm text-slate-500">No checklist items match your filter.</td></tr>
+                  <tr><td colSpan={5}><EmptyState title="No checklist items match your filter." /></td></tr>
                 )}
               </tbody>
             </table>
@@ -577,8 +577,8 @@ export function QualityPage() {
         </Card>
       ) : tab === 'capa' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-4 py-3 font-medium">Root Cause &amp; Action Plan</th>
@@ -639,7 +639,7 @@ export function QualityPage() {
                   </tr>
                 ))}
                 {filteredCapas.length === 0 && (
-                  <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-slate-500">No CAPA records found.</td></tr>
+                  <tr><td colSpan={7}><EmptyState title="No CAPA records found." /></td></tr>
                 )}
               </tbody>
             </table>
@@ -660,7 +660,7 @@ export function QualityPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {mockAudits.map((m) => (
-                <div key={m.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3">
+                <div key={m.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3">
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <p className="font-semibold text-sm text-slate-900 dark:text-slate-100">{m.title}</p>
@@ -696,8 +696,8 @@ export function QualityPage() {
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Completed Accreditation Audits</h2>
               <p className="text-xs text-slate-500">Download official PDF audit reports for survey binders</p>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-[13px] ">
+            <div className="w-full overflow-x-auto hms-scroll">
+              <table className="w-full text-[13px]">
                 <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                   <tr>
                     <th className="text-left px-4 py-3 font-medium">Standard</th>
@@ -748,8 +748,8 @@ export function QualityPage() {
               <AlertTriangle className="h-3.5 w-3.5" /> Report Incident
             </Button>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-4 py-3 font-medium">Event &amp; Description</th>
@@ -793,7 +793,7 @@ export function QualityPage() {
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Action Title</label>
               <Input value={capaForm.title} onChange={(e) => setCapaForm({ ...capaForm, title: e.target.value })} placeholder="e.g. Standardize bedside fall-risk reassessment" className="mt-1" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Department</label>
                 <Select value={capaForm.department} onChange={(e) => setCapaForm({ ...capaForm, department: e.target.value })} className="mt-1">
@@ -805,7 +805,7 @@ export function QualityPage() {
                 <Input value={capaForm.owner} onChange={(e) => setCapaForm({ ...capaForm, owner: e.target.value })} placeholder="e.g. Senior Nurse Lead" className="mt-1" />
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Severity</label>
                 <Select value={capaForm.severity} onChange={(e) => setCapaForm({ ...capaForm, severity: e.target.value })} className="mt-1">
@@ -854,7 +854,7 @@ export function QualityPage() {
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Audit Title</label>
               <Input value={mockForm.title} onChange={(e) => setMockForm({ ...mockForm, title: e.target.value })} placeholder="e.g. Emergency Resuscitation Readiness Walk" className="mt-1" />
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Standard</label>
                 <Select value={mockForm.standard} onChange={(e) => setMockForm({ ...mockForm, standard: e.target.value })} className="mt-1">
@@ -897,7 +897,7 @@ export function QualityPage() {
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Indicator Name</label>
               <Input value={indForm.name} onChange={(e) => setIndForm({ ...indForm, name: e.target.value })} placeholder="e.g. CAUTI Rate" className="mt-1" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Category</label>
                 <Select value={indForm.category} onChange={(e) => setIndForm({ ...indForm, category: e.target.value })} className="mt-1">
@@ -911,7 +911,7 @@ export function QualityPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Target</label>
                 <Input type="number" step="0.01" value={indForm.target} onChange={(e) => setIndForm({ ...indForm, target: e.target.value })} className="mt-1" />
@@ -928,7 +928,7 @@ export function QualityPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Unit</label>
                 <Select value={indForm.unit} onChange={(e) => setIndForm({ ...indForm, unit: e.target.value })} className="mt-1">
@@ -953,7 +953,7 @@ export function QualityPage() {
       {incidentModal && (
         <QuickModal title="Report Safety Incident / Near Miss" onClose={() => setIncidentModal(false)}>
           <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Event Type</label>
                 <Select value={incForm.type} onChange={(e) => setIncForm({ ...incForm, type: e.target.value })} className="mt-1">
@@ -970,7 +970,7 @@ export function QualityPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Department</label>
                 <Select value={incForm.department} onChange={(e) => setIncForm({ ...incForm, department: e.target.value })} className="mt-1">

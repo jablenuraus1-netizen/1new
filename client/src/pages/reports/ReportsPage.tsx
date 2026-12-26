@@ -18,7 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { downloadAuthFile } from '../../components/ui/QuickModal';
 import { fmtCurrency, fmtNumber, sortByNameAsc } from '../../lib/utils';
@@ -114,25 +114,22 @@ export function ReportsPage() {
         <p className="text-xs font-semibold uppercase tracking-wider pt-1">Comprehensive Analytics &amp; Executive Report</p>
       </div>
 
-      <div className="flex flex-wrap items-start justify-between gap-3 print:hidden">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <BarChart3 className="h-6 w-6 text-emerald-600" />
-            {t('Reports & Analytics Suite')}
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {t('Live institutional data analytics across clinical, financial, operational, diagnostic, and compliance domains.')}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
-            <RefreshCw className="h-4 w-4" /> {t('Refresh')}
-          </Button>
-          <Button variant="secondary" onClick={handlePrint} className="whitespace-nowrap shrink-0">
-            <Printer className="h-4 w-4" /> {t('Print / PDF')}
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        className="print:hidden"
+        eyebrow="Analytics & Reporting"
+        title={t('Reports & Analytics Suite')}
+        subtitle={t('Live institutional data analytics across clinical, financial, operational, diagnostic, and compliance domains.')}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
+              <RefreshCw className="h-4 w-4" /> {t('Refresh')}
+            </Button>
+            <Button variant="secondary" onClick={handlePrint} className="whitespace-nowrap shrink-0">
+              <Printer className="h-4 w-4" /> {t('Print / PDF')}
+            </Button>
+          </div>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 print:grid-cols-4">
@@ -233,7 +230,7 @@ export function ReportsPage() {
 
       {/* Category Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-50 dark:bg-[#0F172A]">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100/90 dark:bg-[#0F172A] border border-slate-200/80 dark:border-slate-800 overflow-x-auto max-w-full hms-scroll">
           {CATEGORIES.map((cat) => {
             const active = category === cat;
             return (
@@ -241,8 +238,8 @@ export function ReportsPage() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-                  active ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+                  active ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 {t(cat)}
@@ -251,8 +248,8 @@ export function ReportsPage() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-56">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-56">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -271,10 +268,10 @@ export function ReportsPage() {
               </button>
             )}
           </div>
-          <div className="flex items-center gap-1.5">
-            <Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="py-1.5 text-xs w-36" aria-label="Start date" />
+          <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+            <Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="py-1.5 text-xs w-full sm:w-36" aria-label="Start date" />
             <span className="text-xs text-slate-400">to</span>
-            <Input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="py-1.5 text-xs w-36" aria-label="End date" />
+            <Input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="py-1.5 text-xs w-full sm:w-36" aria-label="End date" />
             {(startDate || endDate) && (
               <Button
                 type="button"
@@ -293,21 +290,19 @@ export function ReportsPage() {
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to generate analytics reports.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState
+          title="Unable to generate analytics reports."
+          message="Please verify your connection and try refreshing the dataset."
+          onRetry={() => refetch()}
+        />
       ) : isLoading ? (
         <Card className="p-12 text-center text-sm text-slate-500">Aggregating live institutional datasets...</Card>
       ) : !anyVisible ? (
-        <Card className="p-10 text-center space-y-2">
-          <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-            No report sections matched &ldquo;{search.trim()}&rdquo;
-          </p>
-          <p className="text-xs text-slate-500">
-            Try clearing the search term or switching back to &ldquo;All&rdquo; categories.
-          </p>
-          <div className="pt-1">
+        <EmptyState
+          icon={BarChart3}
+          title={`No report sections matched "${search.trim()}"`}
+          description='Try clearing the search term or switching back to "All" categories.'
+          action={
             <Button
               type="button"
               variant="secondary"
@@ -318,8 +313,8 @@ export function ReportsPage() {
             >
               Clear Filters
             </Button>
-          </div>
-        </Card>
+          }
+        />
       ) : (
         <div className="space-y-6">
           {/* Clinical Domain */}
@@ -526,7 +521,7 @@ export function ReportsPage() {
                   { title: 'Staff Roster', url: '/api/employees/export/csv', filename: 'employees-export.csv' },
                   { title: 'Invoices Ledger', url: '/api/billing/export/csv', filename: 'invoices-export.csv' },
                 ].map((ex) => (
-                  <div key={ex.url} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 flex items-center justify-between gap-2">
+                  <div key={ex.url} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 flex items-center justify-between gap-2 bg-slate-50/40 dark:bg-slate-900/30">
                     <span className="text-xs font-medium text-slate-800 dark:text-slate-200">{t(ex.title)}</span>
                     <Button variant="secondary" onClick={() => downloadAuthFile(ex.url, ex.filename)} className="text-xs px-2.5 py-1 whitespace-nowrap">
                       <Download className="h-3.5 w-3.5" /> CSV

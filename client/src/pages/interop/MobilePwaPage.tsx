@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, CardGridSkeleton, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, CardGridSkeleton, EmptyState, ErrorState, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { downloadCsvFile, fmtDateTime, sortByNameAsc } from '../../lib/utils';
 
@@ -115,22 +115,21 @@ export function MobilePwaPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Mobile Apps &amp; PWA</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Patient &amp; clinician portal health, release channels, offline-cache readiness, push notification delivery, and feature flags.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
-            <RefreshCw className="h-4 w-4" /> Refresh
-          </Button>
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Patient & Clinician Mobility"
+        title="Mobile Apps & PWA"
+        subtitle="Patient & clinician portal health, release channels, offline-cache readiness, push notification delivery, and feature flags."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
+              <RefreshCw className="h-4 w-4" /> Refresh
+            </Button>
+            <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+          </div>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -179,10 +178,11 @@ export function MobilePwaPage() {
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load mobile portal metrics.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState
+          title="Unable to load mobile portal metrics"
+          message="Portal release status and push notification metrics could not be fetched."
+          onRetry={() => refetch()}
+        />
       ) : isLoading ? (
         <CardGridSkeleton count={4} />
       ) : (
@@ -237,7 +237,7 @@ export function MobilePwaPage() {
                   </div>
 
                   {/* Push Delivery & Device Stats */}
-                  <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
                     <div>
                       <p className="text-slate-500">Active Devices</p>
                       <p className="text-base font-bold tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
@@ -256,7 +256,7 @@ export function MobilePwaPage() {
                   </div>
 
                   {/* Release Channel & Status Controls */}
-                  <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                     <div>
                       <label className="block text-[11px] text-slate-500 mb-1">Release Channel</label>
                       <Select
@@ -300,8 +300,8 @@ export function MobilePwaPage() {
                 <h2 className="font-semibold text-slate-900 dark:text-slate-100">Release &amp; Feature Flags</h2>
                 <p className="text-xs text-slate-500">Toggle client capabilities immediately without redeploying mobile builds.</p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="relative w-52">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <div className="relative w-full sm:w-52">
                   <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <Input
                     value={search}
@@ -310,14 +310,14 @@ export function MobilePwaPage() {
                     className="pl-8 py-1.5 text-xs"
                   />
                 </div>
-                <Select value={scopeFilter} onChange={(e) => setScopeFilter(e.target.value)} className="w-44 py-1.5 text-xs">
+                <Select value={scopeFilter} onChange={(e) => setScopeFilter(e.target.value)} className="w-full sm:w-44 py-1.5 text-xs">
                   <option value="ALL">All Portals</option>
                   {scopes.map((s) => <option key={s} value={s}>{s}</option>)}
                 </Select>
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="w-full overflow-x-auto hms-scroll">
               <table className="w-full text-[13px] ">
                 <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                   <tr>
@@ -331,7 +331,13 @@ export function MobilePwaPage() {
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {filteredFlags.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-4 py-8 text-center text-slate-500">No feature flags match your filter.</td>
+                      <td colSpan={5} className="p-0">
+                        <EmptyState
+                          icon={Flag}
+                          title="No feature flags match your filter"
+                          description="Adjust the portal scope or search text to view mobile capability flags."
+                        />
+                      </td>
                     </tr>
                   ) : filteredFlags.map((flag) => (
                     <tr key={flag.key} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">

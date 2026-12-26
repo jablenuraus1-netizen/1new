@@ -16,7 +16,7 @@ import {
 import { apiFetch } from '../../lib/api';
 import { fmtDateOnly, fmtDoctorName, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
 import { DOSAGE_ROUTES } from '../../lib/options';
-import { Badge, Button, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select, Textarea } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
@@ -329,7 +329,7 @@ export function PrescriptionsPage() {
                 <p className="text-[11px] opacity-60">+{rx.items.length - 3} more {rx.items.length - 3 === 1 ? 'medication' : 'medications'}</p>
               )}
               {rxWarnings.length > 0 && (
-                <div className="inline-flex items-center gap-1 rounded-full bg-rose-100 dark:bg-rose-950/60 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700 dark:text-rose-300">
+                <div className="inline-flex items-center gap-1 rounded-md bg-rose-100 dark:bg-rose-950/60 px-2 py-0.5 text-[11px] font-semibold text-rose-700 dark:text-rose-300">
                   <AlertTriangle className="h-3 w-3 shrink-0" />
                   {fmtPlural(rxWarnings.length, 'interaction warning', 'interaction warnings')}
                 </div>
@@ -415,20 +415,18 @@ export function PrescriptionsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Prescriptions (Rx)</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Write e-prescriptions, inspect drug-interaction alerts, edit, refill, cancel, dispense, and export PDF.
-          </p>
-        </div>
-        <Button type="button" onClick={openCreate}>
-          <Plus className="h-4 w-4" />
-          New Prescription
-        </Button>
-      </div>
+      <PageHeader
+        title="Prescriptions (Rx)"
+        description="Write e-prescriptions, inspect drug-interaction alerts, edit, refill, cancel, dispense, and export PDF."
+        actions={
+          <Button type="button" onClick={openCreate}>
+            <Plus className="h-4 w-4" />
+            New Prescription
+          </Button>
+        }
+      />
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
           title="Total Prescriptions"
           value={kpis.total}
@@ -531,7 +529,7 @@ export function PrescriptionsPage() {
                 {(rx.items ?? []).map((it: any) => (
                   <div
                     key={it.id ?? `${it.medicineName}-${it.dosage}`}
-                    className="rounded-[12px] border border-slate-200 dark:border-slate-800 p-3 text-xs"
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs"
                   >
                     <p className="font-semibold">{it.medicineName}</p>
                     <p className="opacity-70 mt-0.5">
@@ -542,7 +540,7 @@ export function PrescriptionsPage() {
               </div>
 
               {rx.notes && (
-                <div className="rounded-[12px] border border-slate-200 dark:border-slate-800 p-3 text-xs">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs">
                   <p className="text-[10px] font-semibold uppercase opacity-55 mb-1">Clinical Notes</p>
                   <p>{rx.notes}</p>
                 </div>
@@ -680,8 +678,11 @@ export function PrescriptionsPage() {
                       ? [{ value: it.medicineName, label: it.medicineName }, ...medicineOptions]
                       : medicineOptions;
                   return (
-                    <div key={idx} className="grid grid-cols-12 gap-1.5 items-center">
-                      <div className="col-span-4">
+                    <div
+                      key={idx}
+                      className="grid grid-cols-2 sm:grid-cols-12 gap-2 items-center rounded-xl sm:rounded-none border border-slate-200 dark:border-slate-800 sm:border-0 p-2.5 sm:p-0 bg-slate-50/50 dark:bg-slate-900/30 sm:bg-transparent"
+                    >
+                      <div className="col-span-2 sm:col-span-4">
                         <SearchableSelect
                           required
                           value={it.medicineName}
@@ -709,7 +710,7 @@ export function PrescriptionsPage() {
                           n[idx] = { ...it, dosage: e.target.value };
                           setItems(n);
                         }}
-                        className="col-span-2 text-xs py-1.5"
+                        className="col-span-1 sm:col-span-2 text-xs py-1.5"
                       />
                       <Input
                         required
@@ -720,7 +721,7 @@ export function PrescriptionsPage() {
                           n[idx] = { ...it, frequency: e.target.value };
                           setItems(n);
                         }}
-                        className="col-span-1 text-xs py-1.5"
+                        className="col-span-1 sm:col-span-1 text-xs py-1.5"
                       />
                       <Input
                         required
@@ -731,7 +732,7 @@ export function PrescriptionsPage() {
                           n[idx] = { ...it, duration: e.target.value };
                           setItems(n);
                         }}
-                        className="col-span-2 text-xs py-1.5"
+                        className="col-span-1 sm:col-span-2 text-xs py-1.5"
                       />
                       <Select
                         value={it.route}
@@ -740,7 +741,7 @@ export function PrescriptionsPage() {
                           n[idx] = { ...it, route: e.target.value };
                           setItems(n);
                         }}
-                        className="col-span-2 text-xs py-1.5 px-2"
+                        className="col-span-1 sm:col-span-2 text-xs py-1.5 px-2"
                       >
                         {ROUTES.map((r) => (
                           <option key={r} value={r}>
@@ -748,7 +749,7 @@ export function PrescriptionsPage() {
                           </option>
                         ))}
                       </Select>
-                      <div className="col-span-1 flex items-center gap-1">
+                      <div className="col-span-2 sm:col-span-1 flex items-center gap-1">
                         <Input
                           type="number"
                           min={1}
@@ -765,7 +766,7 @@ export function PrescriptionsPage() {
                           <button
                             type="button"
                             onClick={() => setItems(items.filter((_, i) => i !== idx))}
-                            className="text-rose-500 hover:text-rose-700 p-0.5"
+                            className="text-rose-500 hover:text-rose-700 p-1 shrink-0"
                             title="Remove medication"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -780,11 +781,10 @@ export function PrescriptionsPage() {
 
             <div>
               <label className="block text-xs font-medium opacity-75 mb-1">Clinical Notes (optional)</label>
-              <textarea
+              <Textarea
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
 

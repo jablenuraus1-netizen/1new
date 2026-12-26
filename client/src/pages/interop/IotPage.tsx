@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, CardGridSkeleton, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, CardGridSkeleton, EmptyState, ErrorState, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -163,25 +163,24 @@ export function IotPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">IoT &amp; Biomedical Device Feeds</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Connected telemetry across ICU monitors, infusion pumps, cold-chain temperature probes, and oxygen tank pressure sensors.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
-            <RefreshCw className="h-4 w-4" /> Refresh
-          </Button>
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Log Reading
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Connected Telemetry"
+        title="IoT & Biomedical Device Feeds"
+        subtitle="Connected telemetry across ICU monitors, infusion pumps, cold-chain temperature probes, and oxygen tank pressure sensors."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
+              <RefreshCw className="h-4 w-4" /> Refresh
+            </Button>
+            <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> Log Reading
+            </Button>
+          </div>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -244,12 +243,12 @@ export function IotPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('grid')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'grid' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'grid' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Device Grid ({devices.length})
@@ -257,8 +256,8 @@ export function IotPage() {
           <button
             type="button"
             onClick={() => setTab('feeds')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'feeds' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'feeds' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Telemetry Log ({feeds.length})
@@ -266,16 +265,16 @@ export function IotPage() {
           <button
             type="button"
             onClick={() => setTab('rules')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'rules' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'rules' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Alert Rules ({rules.length})
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-52">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-52">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -284,12 +283,12 @@ export function IotPage() {
               className="pl-8 py-1.5 text-xs"
             />
           </div>
-          <Select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className="w-48 py-1.5 text-xs">
+          <Select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className="w-full sm:w-48 py-1.5 text-xs">
             <option value="ALL">All Categories</option>
             {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </Select>
           {tab !== 'rules' && (
-            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
               <option value="ALL">All Statuses</option>
               <option value="Offline">Offline</option>
               <option value="Online">Online</option>
@@ -300,15 +299,22 @@ export function IotPage() {
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load IoT device feeds.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState
+          title="Unable to load IoT device feeds"
+          message="Connected monitor telemetry and threshold alert policies could not be fetched."
+          onRetry={() => refetch()}
+        />
       ) : isLoading ? (
         <CardGridSkeleton count={4} />
       ) : tab === 'grid' ? (
         filteredDevices.length === 0 ? (
-          <Card className="p-8 text-center text-sm text-slate-500">No devices match your filters.</Card>
+          <Card>
+            <EmptyState
+              icon={Cpu}
+              title="No devices match your filters"
+              description="Adjust device category, connectivity status, or search keywords."
+            />
+          </Card>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             {filteredDevices.map((d) => {
@@ -392,7 +398,7 @@ export function IotPage() {
         )
       ) : tab === 'feeds' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full text-[13px] ">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
@@ -408,7 +414,13 @@ export function IotPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredFeeds.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No telemetry readings match your filters.</td>
+                    <td colSpan={7} className="p-0">
+                      <EmptyState
+                        icon={Activity}
+                        title="No telemetry readings match your filters"
+                        description="Log a reading or adjust category and connectivity filters."
+                      />
+                    </td>
                   </tr>
                 ) : filteredFeeds.map((f) => (
                   <tr key={f.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -436,7 +448,7 @@ export function IotPage() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full text-[13px] ">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
@@ -452,7 +464,13 @@ export function IotPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredRules.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No threshold rules match your filters.</td>
+                    <td colSpan={7} className="p-0">
+                      <EmptyState
+                        icon={BellRing}
+                        title="No threshold rules match your filters"
+                        description="Adjust device category or search criteria to inspect escalation rules."
+                      />
+                    </td>
                   </tr>
                 ) : filteredRules.map((r) => (
                   <tr key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -499,7 +517,7 @@ export function IotPage() {
                 searchPlaceholder="Search device name or location..."
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Metric</label>
                 <Select required value={form.metric} onChange={(e) => setForm((f) => ({ ...f, metric: e.target.value }))}>

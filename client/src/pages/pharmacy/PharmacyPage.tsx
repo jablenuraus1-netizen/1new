@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
@@ -443,17 +443,15 @@ export function PharmacyPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Pharmacy (FEFO)</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            First-Expired, First-Out batch inventory, dispensing, and stock movement ledger. Click any row to inspect FEFO batches.
-          </p>
-        </div>
-        <Button onClick={() => { setEditingMed(null); setMedForm(EMPTY_MED); setMedModalOpen(true); }}>
-          <Plus className="h-4 w-4" /> Add Medicine
-        </Button>
-      </div>
+      <PageHeader
+        title="Pharmacy (FEFO)"
+        description="First-Expired, First-Out batch inventory, dispensing, and stock movement ledger. Click any row to inspect FEFO batches."
+        actions={
+          <Button onClick={() => { setEditingMed(null); setMedForm(EMPTY_MED); setMedModalOpen(true); }}>
+            <Plus className="h-4 w-4" /> Add Medicine
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <KpiCard
@@ -513,25 +511,31 @@ export function PharmacyPage() {
         />
       </div>
 
-      <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-1">
-        <button
-          type="button"
-          onClick={() => setTab('medicines')}
-          className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'medicines' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
-          }`}
-        >
-          Medicines &amp; FEFO Batches ({enriched.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('movements')}
-          className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'movements' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
-          }`}
-        >
-          Stock Movements ({movements.length})
-        </button>
+      <div className="overflow-x-auto max-w-full hms-scroll">
+        <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
+          <button
+            type="button"
+            onClick={() => setTab('medicines')}
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'medicines'
+                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            }`}
+          >
+            Medicines &amp; FEFO Batches ({enriched.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('movements')}
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'movements'
+                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            }`}
+          >
+            Stock Movements ({movements.length})
+          </button>
+        </div>
       </div>
 
       {tab === 'medicines' ? (
@@ -572,7 +576,7 @@ export function PharmacyPage() {
                   <p className="opacity-55">No batches received yet.</p>
                 ) : (
                   m.batches.map((b: any, idx: number) => (
-                    <div key={b.id} className="rounded-[12px] border border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between gap-2">
+                    <div key={b.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between gap-2">
                       <div>
                         <p className="font-mono font-semibold">#{idx + 1} · {b.batchNumber}</p>
                         <p className="opacity-60">Exp: {fmtDateOnly(b.expiryDate)} · Cost {fmtCurrency(Number(b.costPrice))}</p>
@@ -662,7 +666,7 @@ export function PharmacyPage() {
         <QuickModal title={`Receive Batch — ${batchMed.name}`} onClose={() => setBatchMed(null)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); batchMut.mutate(); }}>
             <div><label className="block text-xs font-medium opacity-75 mb-1">Batch Number *</label><Input required value={batchForm.batchNumber} onChange={(e) => setBatchForm({ ...batchForm, batchNumber: e.target.value })} /></div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium opacity-75 mb-1">Quantity *</label><Input required type="number" min={1} value={batchForm.quantity} onChange={(e) => setBatchForm({ ...batchForm, quantity: e.target.value })} /></div>
               <div><label className="block text-xs font-medium opacity-75 mb-1">Unit Cost (৳)</label><Input required type="number" step="0.01" min={0} value={batchForm.costPrice} onChange={(e) => setBatchForm({ ...batchForm, costPrice: e.target.value })} /></div>
             </div>

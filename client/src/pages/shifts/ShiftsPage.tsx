@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, CalendarDays, List, Moon, Pencil, PhoneCall, Plus, Sun, Sunset, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
@@ -270,40 +270,39 @@ export function ShiftsPage() {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Shift Roster</h1>
-          <p className="text-sm text-slate-500">
-            Schedule clinical and support shifts with standardized hours and automatic leave conflict detection.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
-            <button
-              type="button"
-              onClick={() => setView('list')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                view === 'list' ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
-              }`}
-            >
-              <List className="h-3.5 w-3.5" /> List
-            </button>
-            <button
-              type="button"
-              onClick={() => setView('weekly')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                view === 'weekly' ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
-              }`}
-            >
-              <CalendarDays className="h-3.5 w-3.5" /> Weekly Grid
-            </button>
-          </div>
-          <Button onClick={openCreate}>
-            <Plus className="h-4 w-4" /> Assign Shift
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Human Resources"
+        title="Shift Roster"
+        subtitle="Schedule clinical and support shifts with standardized hours and automatic leave conflict detection."
+        actions={
+          <>
+            <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
+              <button
+                type="button"
+                onClick={() => setView('list')}
+                className={`inline-flex items-center gap-1.5 rounded-md whitespace-nowrap shrink-0 px-3 py-1.5 text-xs font-medium transition ${
+                  view === 'list' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
+                }`}
+              >
+                <List className="h-3.5 w-3.5" /> List
+              </button>
+              <button
+                type="button"
+                onClick={() => setView('weekly')}
+                className={`inline-flex items-center gap-1.5 rounded-md whitespace-nowrap shrink-0 px-3 py-1.5 text-xs font-medium transition ${
+                  view === 'weekly' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
+                }`}
+              >
+                <CalendarDays className="h-3.5 w-3.5" /> Weekly Grid
+              </button>
+            </div>
+            <Button onClick={openCreate}>
+              <Plus className="h-4 w-4" /> Assign Shift
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -419,7 +418,7 @@ export function ShiftsPage() {
                         (s) => s.shiftType === type && new Date(s.date).toISOString().slice(0, 10) === d,
                       );
                       return (
-                        <td className="px-3.5 py-2.5 min-w-[140px]">
+                        <td key={d} className="px-3.5 py-2.5 min-w-[140px]">
                           {matches.length === 0 ? (
                             <span className="text-[11px] text-slate-400">Open</span>
                           ) : (
@@ -431,8 +430,8 @@ export function ShiftsPage() {
                                   onClick={() => openEdit(m)}
                                   className={`w-full text-left rounded-lg border px-2 py-1 transition ${
                                     m.hasLeaveConflict
-                                      ? 'border-orange-300 bg-orange-50 text-orange-800'
-                                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-emerald-400'
+                                      ? 'border-orange-300 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/40 text-orange-800 dark:text-orange-200'
+                                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-teal-400'
                                   }`}
                                 >
                                   <div className="flex items-center gap-1.5 min-w-0">
@@ -470,7 +469,7 @@ export function ShiftsPage() {
         <QuickModal title={editing ? 'Edit / Reassign Shift' : 'Assign Shift'} onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
             {err && (
-              <div className="text-xs text-rose-700 bg-rose-50 border border-rose-200 p-2.5 rounded-xl flex items-start gap-2">
+              <div className="text-xs text-rose-700 dark:text-rose-200 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 p-2.5 rounded-xl flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{err}</span>
               </div>
@@ -490,7 +489,7 @@ export function ShiftsPage() {
                 }))}
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Date</label><Input required type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} /></div>
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Shift Type</label>
@@ -507,7 +506,7 @@ export function ShiftsPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Start Time</label>
                 <Input

@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtDateOnly, fmtEnum } from '../../lib/utils';
@@ -241,26 +241,24 @@ export function ClinicalAuditPage() {
 
   return (
     <div className="space-y-5">
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Clinical Audit &amp; Research</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Evidence-based clinical compliance reviews, sample size vs. target tracking, severity findings, and linked corrective action plans.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button variant="secondary" onClick={() => setNewActionOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Link Action Plan
-          </Button>
-          <Button onClick={() => setNewAuditOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Record Audit
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Clinical Effectiveness"
+        title="Clinical Audit & Research"
+        subtitle="Evidence-based clinical compliance reviews, sample size vs. target tracking, severity findings, and linked corrective action plans."
+        actions={
+          <>
+            <Button variant="secondary" onClick={handleExport}>
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button variant="secondary" onClick={() => setNewActionOpen(true)}>
+              <Plus className="h-4 w-4" /> Link Action Plan
+            </Button>
+            <Button onClick={() => setNewAuditOpen(true)}>
+              <Plus className="h-4 w-4" /> Record Audit
+            </Button>
+          </>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -332,7 +330,7 @@ export function ClinicalAuditPage() {
         {chartData.length === 0 ? (
           <div className="h-56 flex items-center justify-center text-sm text-slate-500">Record a clinical audit to populate compliance analytics.</div>
         ) : (
-          <div className="h-64 w-full">
+          <div className="h-64 min-w-0 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={chartData} margin={{ top: 8, right: 16, left: -12, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" />
@@ -355,12 +353,12 @@ export function ClinicalAuditPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('audits')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'audits' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'audits' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Audit Cycles ({audits.length})
@@ -368,16 +366,16 @@ export function ClinicalAuditPage() {
           <button
             type="button"
             onClick={() => setTab('actions')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'actions' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'actions' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Action Plans ({actionPlans.length})
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-48">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-48">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -386,15 +384,15 @@ export function ClinicalAuditPage() {
               className="pl-8 py-1.5 text-xs"
             />
           </div>
-          <Select value={topicFilter} onChange={(e) => setTopicFilter(e.target.value)} className="w-44 py-1.5 text-xs">
+          <Select value={topicFilter} onChange={(e) => setTopicFilter(e.target.value)} className="w-full sm:w-44 py-1.5 text-xs">
             <option value="ALL">All Topics</option>
             {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
           </Select>
-          <Select value={deptFilter} onChange={(e) => setDeptFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+          <Select value={deptFilter} onChange={(e) => setDeptFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
             <option value="ALL">All Departments</option>
             {DEPARTMENTS.map((d) => <option key={d} value={d}>{d}</option>)}
           </Select>
-          <Select value={sevFilter} onChange={(e) => setSevFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+          <Select value={sevFilter} onChange={(e) => setSevFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
             <option value="ALL">All Severities</option>
             <option value="CRITICAL">Critical</option>
             <option value="MAJOR">Major</option>
@@ -406,16 +404,13 @@ export function ClinicalAuditPage() {
 
       {/* Main Content */}
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load clinical audit records.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState message="Unable to load clinical audit records." onRetry={() => refetch()} />
       ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'audits' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-3 text-left font-medium">Audit &amp; Topic</th>
@@ -431,9 +426,7 @@ export function ClinicalAuditPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredAudits.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-8 text-center text-slate-500">
-                      No clinical audits match your filters.
-                    </td>
+                    <td colSpan={8}><EmptyState title="No clinical audits match your filters." /></td>
                   </tr>
                 ) : filteredAudits.map((a) => (
                   <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -500,8 +493,8 @@ export function ClinicalAuditPage() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-3 text-left font-medium">Action Plan</th>
@@ -516,9 +509,7 @@ export function ClinicalAuditPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredActions.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
-                      No linked action plans match your filters.
-                    </td>
+                    <td colSpan={7}><EmptyState title="No linked action plans match your filters." /></td>
                   </tr>
                 ) : filteredActions.map((act) => (
                   <tr key={act.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -568,7 +559,7 @@ export function ClinicalAuditPage() {
       {selectedAudit && (
         <QuickModal title={`${selectedAudit.auditCode} — ${selectedAudit.topic}`} onClose={() => setSelectedAudit(null)} size="md">
           <div className="space-y-4 text-sm">
-            <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <p className="text-slate-500">Department</p>
                 <p className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">{selectedAudit.department}</p>
@@ -616,7 +607,7 @@ export function ClinicalAuditPage() {
       {newAuditOpen && (
         <QuickModal title="Record Clinical Audit" onClose={() => setNewAuditOpen(false)} size="md">
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); createAuditMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Audit Topic</label>
                 <Select value={auditForm.topic} onChange={(e) => setAuditForm((f) => ({ ...f, topic: e.target.value }))}>
@@ -638,7 +629,7 @@ export function ClinicalAuditPage() {
                 placeholder="e.g., Sepsis 1-Hour Bundle Compliance Audit"
               />
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Sample Size</label>
                 <Input type="number" min="1" required value={auditForm.sampleSize} onChange={(e) => setAuditForm((f) => ({ ...f, sampleSize: e.target.value }))} />
@@ -652,7 +643,7 @@ export function ClinicalAuditPage() {
                 <Input type="number" step="0.1" min="1" max="100" required value={auditForm.targetPct} onChange={(e) => setAuditForm((f) => ({ ...f, targetPct: e.target.value }))} />
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Severity</label>
                 <Select value={auditForm.findingSeverity} onChange={(e) => setAuditForm((f) => ({ ...f, findingSeverity: e.target.value }))}>
@@ -687,7 +678,7 @@ export function ClinicalAuditPage() {
       {newActionOpen && (
         <QuickModal title="Link Clinical Audit Action Plan" onClose={() => setNewActionOpen(false)} size="md">
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); createActionMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Audit Topic</label>
                 <Select value={actionForm.topic} onChange={(e) => setActionForm((f) => ({ ...f, topic: e.target.value }))}>
@@ -705,7 +696,7 @@ export function ClinicalAuditPage() {
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Corrective Action</label>
               <Input required value={actionForm.title} onChange={(e) => setActionForm((f) => ({ ...f, title: e.target.value }))} placeholder="e.g., Implement hard-stop sign-out prompt in OT module" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Assigned Owner</label>
                 <Input required value={actionForm.owner} onChange={(e) => setActionForm((f) => ({ ...f, owner: e.target.value }))} placeholder="Lead clinician or nurse manager" />
@@ -719,7 +710,7 @@ export function ClinicalAuditPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Due Date</label>
                 <Input type="date" value={actionForm.dueDate} onChange={(e) => setActionForm((f) => ({ ...f, dueDate: e.target.value }))} />

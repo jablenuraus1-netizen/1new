@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtCurrency, fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
@@ -67,7 +67,7 @@ export function CafeteriaPage() {
     checkedBy: '',
   });
 
-  const { data, isLoading } = useQuery<any>({
+  const { data, isLoading, isError, refetch } = useQuery<any>({
     queryKey: ['ops', 'cafeteria'],
     queryFn: () => apiFetch('/ops/cafeteria'),
   });
@@ -213,25 +213,32 @@ export function CafeteriaPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Cafeteria &amp; Dietary</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Patient diet-synced meal plans, NPO tray holds, staff/visitor POS summary, kitchen prep batches, and food safety logs.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button variant="secondary" onClick={() => setTempOpen(true)} className="whitespace-nowrap shrink-0">
-            <Thermometer className="h-4 w-4" /> Log Temp
-          </Button>
-          <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Add Menu Item
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Nutrition & Hospitality"
+        title="Cafeteria & Dietary"
+        subtitle="Patient diet-synced meal plans, NPO tray holds, staff/visitor POS summary, kitchen prep batches, and food safety logs."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button variant="secondary" onClick={() => setTempOpen(true)} className="whitespace-nowrap shrink-0">
+              <Thermometer className="h-4 w-4" /> Log Temp
+            </Button>
+            <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> Add Menu Item
+            </Button>
+          </div>
+        }
+      />
+
+      {isError && (
+        <ErrorState
+          title="Failed to load cafeteria & dietary data"
+          message="Could not retrieve dietary menus, batches, and NPO hold alerts."
+          onRetry={() => refetch()}
+        />
+      )}
 
       {/* NPO Safety Banner */}
       {npoChecks.length > 0 && (
@@ -313,12 +320,12 @@ export function CafeteriaPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('menu')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'menu' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'menu' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Menu &amp; Diets ({menu.length})
@@ -326,8 +333,8 @@ export function CafeteriaPage() {
           <button
             type="button"
             onClick={() => setTab('batches')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'batches' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'batches' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Prep Batches ({batches.length})
@@ -335,8 +342,8 @@ export function CafeteriaPage() {
           <button
             type="button"
             onClick={() => setTab('temps')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'temps' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'temps' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Food Safety Temps ({tempLogs.length})
@@ -344,16 +351,16 @@ export function CafeteriaPage() {
           <button
             type="button"
             onClick={() => setTab('npo')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'npo' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'npo' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             NPO Check ({npoChecks.length})
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-48">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-48">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -363,13 +370,13 @@ export function CafeteriaPage() {
             />
           </div>
           {(tab === 'menu' || tab === 'batches') && (
-            <Select value={dietFilter} onChange={(e) => setDietFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+            <Select value={dietFilter} onChange={(e) => setDietFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
               <option value="ALL">All Diets</option>
               {DIET_TYPES.map((d) => <option key={d} value={d}>{d}</option>)}
             </Select>
           )}
           {tab === 'menu' && (
-            <Select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+            <Select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
               <option value="ALL">All Categories</option>
               {categories.map((c) => <option key={c} value={c}>{c}</option>)}
             </Select>
@@ -381,8 +388,8 @@ export function CafeteriaPage() {
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'menu' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-3 text-left font-medium">Menu Item</th>
@@ -613,7 +620,7 @@ export function CafeteriaPage() {
                 placeholder="e.g., Steamed Herb Fish & Brown Rice"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Category</label>
                 <Select value={menuForm.category} onChange={(e) => setMenuForm((f) => ({ ...f, category: e.target.value }))}>
@@ -632,7 +639,7 @@ export function CafeteriaPage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Dietary Type</label>
                 <Select value={menuForm.dietType} onChange={(e) => setMenuForm((f) => ({ ...f, dietType: e.target.value }))}>
@@ -646,7 +653,7 @@ export function CafeteriaPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Calories</label>
                 <Input type="number" min="0" value={menuForm.calories} onChange={(e) => setMenuForm((f) => ({ ...f, calories: e.target.value }))} />
@@ -697,7 +704,7 @@ export function CafeteriaPage() {
                 placeholder="e.g., Walk-in Cold Room #1"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Zone</label>
                 <Select value={tempForm.zone} onChange={(e) => setTempForm((f) => ({ ...f, zone: e.target.value }))}>

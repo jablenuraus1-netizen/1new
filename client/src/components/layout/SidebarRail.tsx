@@ -230,12 +230,12 @@ export function SidebarRail() {
       <aside
         aria-label="Primary navigation"
         className={`${
-          collapsed ? 'w-[68px]' : 'w-[260px]'
-        } h-full bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 border-r border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden transition-[width] duration-200 ease-out`}
+          collapsed ? 'w-[68px]' : 'w-[264px]'
+        } h-full bg-[#0B162C] text-slate-200 border-r border-slate-800/80 flex flex-col overflow-hidden transition-[width] duration-200 ease-out`}
       >
         {/* Brand Header */}
         <div
-          className={`h-16 border-b border-slate-200 dark:border-slate-800 flex items-center shrink-0 ${
+          className={`h-16 border-b border-slate-800/80 flex items-center shrink-0 ${
             collapsed ? 'justify-center px-2' : 'justify-between px-4'
           }`}
         >
@@ -243,15 +243,20 @@ export function SidebarRail() {
             type="button"
             onClick={() => navigate('/')}
             title="Evercare HMS"
-            className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-lg"
+            className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg"
           >
-            <span className="h-8 w-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0">
+            <span className="h-8 w-8 rounded-lg bg-teal-500 text-slate-950 flex items-center justify-center shrink-0 shadow-xs">
               <HeartPulse className="h-4.5 w-4.5" />
             </span>
             {!collapsed && (
-              <span className="text-[17px] font-bold tracking-tight text-slate-900 dark:text-slate-100 truncate">
-                Evercare HMS
-              </span>
+              <div className="min-w-0">
+                <span className="block text-[15px] font-bold tracking-tight text-white truncate">
+                  Evercare HMS
+                </span>
+                <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400 truncate">
+                  Enterprise Clinical
+                </span>
+              </div>
             )}
           </button>
 
@@ -261,7 +266,7 @@ export function SidebarRail() {
               onClick={toggleCollapsed}
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
-              className="h-7 w-7 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+              className="h-7 w-7 rounded-md flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -285,15 +290,14 @@ export function SidebarRail() {
                 }}
                 placeholder="Filter modules…"
                 aria-label="Filter sidebar modules"
-                className="w-full h-9 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 pl-8.5 pr-7 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition"
-                style={{ paddingLeft: '2rem' }}
+                className="w-full h-9 rounded-lg bg-slate-900/80 border border-slate-700/80 pl-8 pr-7 text-xs text-slate-100 placeholder:text-slate-400 outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/20 transition"
               />
               {quickFilter && (
                 <button
                   type="button"
                   onClick={() => setQuickFilter('')}
                   aria-label="Clear filter"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded flex items-center justify-center text-slate-400 hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -306,7 +310,7 @@ export function SidebarRail() {
                 onClick={toggleCollapsed}
                 aria-label="Expand sidebar"
                 title="Expand sidebar"
-                className="h-9 w-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="h-9 w-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -315,7 +319,7 @@ export function SidebarRail() {
                 onClick={() => openUniversalSearch('')}
                 aria-label="Search"
                 title="Search (Ctrl+K)"
-                className="h-9 w-9 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-teal-500 hover:text-teal-600 transition-colors"
+                className="h-9 w-9 rounded-lg bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:border-teal-400 hover:text-teal-300 transition-colors"
               >
                 <Search className="h-4 w-4" />
               </button>
@@ -327,8 +331,8 @@ export function SidebarRail() {
         <nav
           ref={navRef}
           aria-label="Hospital modules"
-          className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden hms-scroll overscroll-contain pb-4 ${
-            collapsed ? 'px-2 space-y-1 flex flex-col items-center' : 'px-3 space-y-1'
+          className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden hms-nav-scroll overscroll-contain pb-4 ${
+            collapsed ? 'px-2 space-y-1.5 flex flex-col items-center' : 'px-3 space-y-1'
           }`}
         >
           {visibleGroups.map((group) => {
@@ -362,10 +366,10 @@ export function SidebarRail() {
                   onBlur={() => setHoveredCollapsedGroup((c) => (c?.id === group.id ? null : c))}
                   aria-label={group.label}
                   aria-expanded={collapsedFlyoutGroup === group.id}
-                  className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+                  className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
                     isCollapsedActive
-                      ? 'bg-teal-600 text-white'
-                      : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100'
+                      ? 'bg-teal-600 text-white shadow-xs'
+                      : 'text-slate-400 hover:bg-slate-800/80 hover:text-white'
                   }`}
                 >
                   <GroupIcon className="h-[18px] w-[18px]" />
@@ -380,27 +384,25 @@ export function SidebarRail() {
                   onClick={() => handleGroupClick(group.id)}
                   aria-expanded={isExpanded}
                   title={group.description}
-                  className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+                  className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
                     isExpanded
-                      ? 'bg-slate-100/90 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 font-semibold'
+                      ? 'bg-slate-800/90 text-white font-semibold'
                       : isActiveGroup
-                        ? 'text-teal-700 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/30 font-semibold'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 font-medium'
+                        ? 'bg-teal-500/15 text-teal-300 font-semibold'
+                        : 'text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <GroupIcon
                       className={`h-4 w-4 shrink-0 ${
-                        isExpanded || isActiveGroup
-                          ? 'text-teal-600 dark:text-teal-400'
-                          : 'text-slate-400 dark:text-slate-500'
+                        isExpanded || isActiveGroup ? 'text-teal-400' : 'text-slate-400'
                       }`}
                     />
                     <span className="text-[13px] truncate">{group.label}</span>
                   </span>
 
                   <span className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[11px] font-medium tabular-nums text-slate-400 dark:text-slate-500">
+                    <span className="text-[11px] font-medium tabular-nums text-slate-400">
                       {rawItems.length}
                     </span>
                     {isExpanded ? (
@@ -412,7 +414,7 @@ export function SidebarRail() {
                 </button>
 
                 {isExpanded && (
-                  <div className="mt-1 mb-2 ml-3 pl-2.5 space-y-0.5 border-l border-slate-200 dark:border-slate-800">
+                  <div className="mt-1 mb-2 ml-3 pl-2.5 space-y-0.5 border-l border-slate-700/70">
                     {rawItems.length > 8 && (
                       <div className="mb-1.5 pr-1">
                         <div className="relative">
@@ -422,7 +424,7 @@ export function SidebarRail() {
                             value={groupFilter}
                             onChange={(e) => setGroupFilter(e.target.value)}
                             placeholder={`Filter ${group.label.split(' ')[0]}…`}
-                            className="w-full h-7 rounded-md bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 pl-7 pr-2.5 text-[11px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:border-teal-500"
+                            className="w-full h-7 rounded-md bg-slate-900/90 border border-slate-700 pl-7 pr-2.5 text-[11px] text-slate-100 placeholder:text-slate-500 outline-none focus:border-teal-400"
                           />
                         </div>
                       </div>
@@ -433,7 +435,7 @@ export function SidebarRail() {
                     ) : subGrouped ? (
                       subGrouped.map(([subTitle, subItems]) => (
                         <div key={subTitle} className="pt-2 first:pt-0.5 space-y-0.5">
-                          <p className="text-[11px] font-medium text-slate-400 dark:text-slate-500 px-2 pb-0.5">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400/90 px-2 pb-0.5">
                             {subTitle}
                           </p>
                           {subItems.map((item) => {
@@ -445,8 +447,8 @@ export function SidebarRail() {
                                 key={item.to}
                                 className={`group flex items-center justify-between rounded-lg transition-colors ${
                                   isCurrent
-                                    ? 'bg-teal-600 text-white'
-                                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-100'
+                                    ? 'bg-teal-600 text-white shadow-xs'
+                                    : 'text-slate-300 hover:bg-slate-800/75 hover:text-white'
                                 }`}
                               >
                                 <button
@@ -454,9 +456,13 @@ export function SidebarRail() {
                                   type="button"
                                   onClick={() => selectRoute(item.to)}
                                   title={item.description}
-                                  className="flex-1 min-w-0 flex items-center gap-2 py-1.5 pl-2 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-lg"
+                                  className="flex-1 min-w-0 flex items-center gap-2 py-1.5 pl-2 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg"
                                 >
-                                  <ItemIcon className={`h-3.5 w-3.5 shrink-0 ${isCurrent ? 'text-white' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'}`} />
+                                  <ItemIcon
+                                    className={`h-3.5 w-3.5 shrink-0 ${
+                                      isCurrent ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
+                                    }`}
+                                  />
                                   <span className={`text-[13px] truncate ${isCurrent ? 'font-semibold' : 'font-medium'}`}>
                                     {item.label}
                                   </span>
@@ -473,10 +479,10 @@ export function SidebarRail() {
                                     isPin
                                       ? isCurrent
                                         ? 'opacity-100 text-amber-200'
-                                        : 'opacity-100 text-amber-500'
+                                        : 'opacity-100 text-amber-400'
                                       : isCurrent
                                         ? 'opacity-0 group-hover:opacity-100 text-white/75 hover:text-white'
-                                        : 'opacity-0 group-hover:opacity-100 text-slate-300 hover:text-slate-600 dark:text-slate-600 dark:hover:text-slate-300'
+                                        : 'opacity-0 group-hover:opacity-100 text-slate-400 hover:text-slate-200'
                                   }`}
                                 >
                                   <Star className={`h-3 w-3 ${isPin ? 'fill-current' : ''}`} />
@@ -496,8 +502,8 @@ export function SidebarRail() {
                             key={item.to}
                             className={`group flex items-center justify-between rounded-lg transition-colors ${
                               isCurrent
-                                ? 'bg-teal-600 text-white'
-                                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-100'
+                                ? 'bg-teal-600 text-white shadow-xs'
+                                : 'text-slate-300 hover:bg-slate-800/75 hover:text-white'
                             }`}
                           >
                             <button
@@ -505,9 +511,13 @@ export function SidebarRail() {
                               type="button"
                               onClick={() => selectRoute(item.to)}
                               title={item.description}
-                              className="flex-1 min-w-0 flex items-center gap-2 py-1.5 pl-2 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-lg"
+                              className="flex-1 min-w-0 flex items-center gap-2 py-1.5 pl-2 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg"
                             >
-                              <ItemIcon className={`h-3.5 w-3.5 shrink-0 ${isCurrent ? 'text-white' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'}`} />
+                              <ItemIcon
+                                className={`h-3.5 w-3.5 shrink-0 ${
+                                  isCurrent ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
+                                }`}
+                              />
                               <span className={`text-[13px] truncate ${isCurrent ? 'font-semibold' : 'font-medium'}`}>
                                 {item.label}
                               </span>
@@ -524,10 +534,10 @@ export function SidebarRail() {
                                 isPin
                                   ? isCurrent
                                     ? 'opacity-100 text-amber-200'
-                                    : 'opacity-100 text-amber-500'
+                                    : 'opacity-100 text-amber-400'
                                   : isCurrent
                                     ? 'opacity-0 group-hover:opacity-100 text-white/75 hover:text-white'
-                                    : 'opacity-0 group-hover:opacity-100 text-slate-300 hover:text-slate-600 dark:text-slate-600 dark:hover:text-slate-300'
+                                    : 'opacity-0 group-hover:opacity-100 text-slate-400 hover:text-slate-200'
                               }`}
                             >
                               <Star className={`h-3 w-3 ${isPin ? 'fill-current' : ''}`} />
@@ -546,13 +556,13 @@ export function SidebarRail() {
             quickFilter.trim() &&
             visibleGroups.every((g) => filterItems(visibleItemsByGroup.get(g.id) ?? [], quickFilter).length === 0) && (
               <div className="px-3 py-6 text-center space-y-1.5">
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-slate-400">
                   No modules match &ldquo;{quickFilter.trim()}&rdquo;
                 </p>
                 <button
                   type="button"
                   onClick={() => openUniversalSearch(quickFilter.trim())}
-                  className="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline"
+                  className="text-xs font-semibold text-teal-400 hover:underline"
                 >
                   Search records instead
                 </button>
@@ -562,13 +572,13 @@ export function SidebarRail() {
 
         {/* Bottom User Profile & Sign Out */}
         {collapsed ? (
-          <div className="p-2.5 border-t border-slate-200 dark:border-slate-800 flex flex-col items-center gap-1.5 shrink-0">
+          <div className="p-2.5 border-t border-slate-800/80 flex flex-col items-center gap-1.5 shrink-0 bg-[#091224]">
             <button
               type="button"
               onClick={() => navigate('/profile')}
               title={`${user?.firstName ?? 'Super'} ${user?.lastName ?? 'User'}`}
               aria-label="Profile"
-              className="rounded-lg hover:ring-2 hover:ring-teal-500 transition"
+              className="rounded-lg hover:ring-2 hover:ring-teal-400 transition"
             >
               <Avatar
                 src={user?.avatarUrl}
@@ -582,17 +592,17 @@ export function SidebarRail() {
               onClick={handleLogout}
               title="Sign out"
               aria-label="Sign out"
-              className="h-9 w-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+              className="h-9 w-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 transition-colors"
             >
               <LogOut className="h-4 w-4" />
             </button>
           </div>
         ) : (
-          <div className="p-3 shrink-0 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div className="p-3 shrink-0 border-t border-slate-800/80 bg-[#091224] flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => navigate('/profile')}
-              className="flex items-center gap-2.5 min-w-0 text-left hover:opacity-85 transition-opacity"
+              className="flex items-center gap-2.5 min-w-0 text-left hover:opacity-90 transition-opacity"
             >
               <Avatar
                 src={user?.avatarUrl}
@@ -601,10 +611,10 @@ export function SidebarRail() {
                 shape="rounded"
               />
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+                <p className="text-xs font-semibold text-white truncate">
                   {user?.firstName ?? 'Super'} {user?.lastName ?? 'User'}
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                <p className="text-[11px] text-slate-400 truncate">
                   Account &amp; Security
                 </p>
               </div>
@@ -614,7 +624,7 @@ export function SidebarRail() {
               onClick={handleLogout}
               title="Sign out"
               aria-label="Sign out"
-              className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors shrink-0"
+              className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 transition-colors shrink-0"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -627,7 +637,7 @@ export function SidebarRail() {
         <div
           role="tooltip"
           style={{ top: `${hoveredCollapsedGroup.top}px`, left: `${hoveredCollapsedGroup.left}px` }}
-          className="pointer-events-none fixed -translate-y-1/2 z-50 whitespace-nowrap rounded-lg bg-slate-900 text-white px-2.5 py-1.5 text-xs font-medium shadow-lg"
+          className="pointer-events-none fixed -translate-y-1/2 z-50 whitespace-nowrap rounded-lg bg-[#0B162C] border border-slate-700 text-white px-2.5 py-1.5 text-xs font-medium shadow-xl"
         >
           {hoveredCollapsedGroup.label}
         </div>
@@ -638,12 +648,12 @@ export function SidebarRail() {
         <div
           role="menu"
           aria-label={collapsedFlyoutMeta.label}
-          className="fixed top-2 bottom-2 left-[76px] z-50 w-[264px] rounded-xl bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col overflow-hidden"
+          className="fixed top-2 bottom-2 left-[76px] z-50 w-[272px] rounded-xl bg-[#0B162C] text-slate-100 border border-slate-700/80 shadow-2xl flex flex-col overflow-hidden"
         >
-          <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2 shrink-0">
+          <div className="px-4 py-3 border-b border-slate-800 flex items-start justify-between gap-2 shrink-0">
             <div className="min-w-0">
-              <p className="text-sm font-bold leading-snug">{collapsedFlyoutMeta.label}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">
+              <p className="text-sm font-bold text-white leading-snug">{collapsedFlyoutMeta.label}</p>
+              <p className="text-xs text-slate-400 line-clamp-2 mt-0.5">
                 {collapsedFlyoutMeta.description}
               </p>
             </div>
@@ -651,7 +661,7 @@ export function SidebarRail() {
               type="button"
               onClick={() => setCollapsedFlyoutGroup(null)}
               aria-label="Close menu"
-              className="h-7 w-7 rounded-md flex items-center justify-center text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+              className="h-7 w-7 rounded-md flex items-center justify-center text-slate-400 hover:bg-slate-800 hover:text-white shrink-0"
             >
               <X className="h-4 w-4" />
             </button>
@@ -666,13 +676,13 @@ export function SidebarRail() {
                   value={groupFilter}
                   onChange={(e) => setGroupFilter(e.target.value)}
                   placeholder="Filter modules…"
-                  className="w-full h-8 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 pl-8 pr-3 text-xs outline-none focus:border-teal-500"
+                  className="w-full h-8 rounded-lg bg-slate-900 border border-slate-700 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-500 outline-none focus:border-teal-400"
                 />
               </div>
             </div>
           )}
 
-          <div className="flex-1 min-h-0 overflow-y-auto hms-scroll overscroll-contain p-2 space-y-0.5">
+          <div className="flex-1 min-h-0 overflow-y-auto hms-nav-scroll overscroll-contain p-2 space-y-0.5">
             {collapsedFlyoutItems.map((item) => {
               const Icon = getNavIcon(item.icon);
               const isCurrent = isNavItemActive(item.to, location.pathname, location.search);
@@ -684,18 +694,18 @@ export function SidebarRail() {
                   className={`w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors ${
                     isCurrent
                       ? 'bg-teal-600 text-white'
-                      : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
+                      : 'hover:bg-slate-800/80 text-slate-200'
                   }`}
                 >
                   <Icon className={`h-4 w-4 shrink-0 ${isCurrent ? 'text-white' : 'text-slate-400'}`} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1 min-w-0">
                       {pinned.includes(item.to) && (
-                        <Star className={`h-3 w-3 shrink-0 fill-current ${isCurrent ? 'text-amber-200' : 'text-amber-500'}`} />
+                        <Star className={`h-3 w-3 shrink-0 fill-current ${isCurrent ? 'text-amber-200' : 'text-amber-400'}`} />
                       )}
                       <p className="text-xs font-semibold truncate">{item.label}</p>
                     </div>
-                    <p className={`text-[11px] truncate ${isCurrent ? 'text-teal-50' : 'text-slate-500 dark:text-slate-400'}`}>
+                    <p className={`text-[11px] truncate ${isCurrent ? 'text-teal-50' : 'text-slate-400'}`}>
                       {item.description}
                     </p>
                   </div>

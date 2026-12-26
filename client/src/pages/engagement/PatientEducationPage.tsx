@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, CardGridSkeleton, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, CardGridSkeleton, EmptyState, ErrorState, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -154,25 +154,24 @@ export function PatientEducationPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Patient Education Library</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Clinician-reviewed guides for post-op recovery, diabetes diet, asthma inhalers, and prenatal care with multilingual patient assignment tracking.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
-            <RefreshCw className="h-4 w-4" /> Refresh
-          </Button>
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Add Resource
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Health Literacy"
+        title="Patient Education Library"
+        subtitle="Clinician-reviewed guides for post-op recovery, diabetes diet, asthma inhalers, and prenatal care with multilingual patient assignment tracking."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => refetch()}>
+              <RefreshCw className="h-4 w-4" /> Refresh
+            </Button>
+            <Button variant="secondary" onClick={handleExport}>
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => setNewOpen(true)}>
+              <Plus className="h-4 w-4" /> Add Resource
+            </Button>
+          </>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -230,12 +229,12 @@ export function PatientEducationPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('library')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'library' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'library' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Content Library ({items.length})
@@ -243,16 +242,16 @@ export function PatientEducationPage() {
           <button
             type="button"
             onClick={() => setTab('assignments')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'assignments' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'assignments' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Patient Assignments ({assignments.length})
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-52">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-52">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -261,20 +260,20 @@ export function PatientEducationPage() {
               className="pl-8 py-1.5 text-xs"
             />
           </div>
-          <Select value={formatFilter} onChange={(e) => setFormatFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+          <Select value={formatFilter} onChange={(e) => setFormatFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
             <option value="ALL">All Formats</option>
             <option value="Article">Article</option>
             <option value="Checklist">Checklist</option>
             <option value="Video">Video</option>
           </Select>
-          <Select value={langFilter} onChange={(e) => setLangFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+          <Select value={langFilter} onChange={(e) => setLangFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
             <option value="ALL">All Languages</option>
             <option value="Bengali">Bengali</option>
             <option value="English">English</option>
             <option value="Hindi">Hindi</option>
           </Select>
           {tab === 'library' && (
-            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
               <option value="ALL">All Statuses</option>
               <option value="Approved">Approved</option>
               <option value="Draft">Draft</option>
@@ -285,16 +284,13 @@ export function PatientEducationPage() {
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load patient education library.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState message="Unable to load patient education library." onRetry={() => refetch()} />
       ) : isLoading ? (
         <CardGridSkeleton count={4} />
       ) : tab === 'library' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {filteredItems.length === 0 ? (
-            <Card className="p-8 text-center text-sm text-slate-500 col-span-full">No education guides match your filters.</Card>
+            <Card className="col-span-full"><EmptyState title="No education guides match your filters." /></Card>
           ) : filteredItems.map((r) => {
             const Icon = formatIcon(r.format);
             return (
@@ -363,8 +359,8 @@ export function PatientEducationPage() {
         </div>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-3.5 py-2.5 text-left font-medium">Patient</th>
@@ -379,7 +375,7 @@ export function PatientEducationPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredAssignments.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No patient assignments match your filters.</td>
+                    <td colSpan={7}><EmptyState title="No patient assignments match your filters." /></td>
                   </tr>
                 ) : filteredAssignments.map((a) => (
                   <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -444,7 +440,7 @@ export function PatientEducationPage() {
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Guide Title</label>
               <Input required value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="e.g., Knee Replacement Rehab Exercises" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Topic</label>
                 <Select value={form.topic} onChange={(e) => setForm((f) => ({ ...f, topic: e.target.value }))}>
@@ -464,7 +460,7 @@ export function PatientEducationPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Languages (comma-separated)</label>
                 <Input value={form.languages} onChange={(e) => setForm((f) => ({ ...f, languages: e.target.value }))} />

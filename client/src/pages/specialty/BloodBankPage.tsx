@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, Droplet, Plus, ShieldCheck, Thermometer, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -105,22 +105,20 @@ export function BloodBankPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Blood Bank &amp; Transfusion</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Blood group inventory, TTI-screened donor registry, crossmatch logs, transfusion requests, and cold-chain logs.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => setCcOpen(true)}><Thermometer className="h-4 w-4" /> Log Temp</Button>
-          <Button variant="secondary" onClick={() => setReqOpen(true)}><Droplet className="h-4 w-4" /> Request Blood</Button>
-          <Button variant="secondary" onClick={() => { setCmForm({ ...cmForm, patientId: patients[0]?.id ?? '', unitId: units[0]?.id ?? '' }); setCmOpen(true); }}>
-            <Plus className="h-4 w-4" /> New Crossmatch
-          </Button>
-          <Button onClick={() => setDonorOpen(true)}><Plus className="h-4 w-4" /> Register Donor</Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Blood Bank &amp; Transfusion"
+        description="Blood group inventory, TTI-screened donor registry, crossmatch logs, transfusion requests, and cold-chain logs."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setCcOpen(true)}><Thermometer className="h-4 w-4" /> Log Temp</Button>
+            <Button variant="secondary" onClick={() => setReqOpen(true)}><Droplet className="h-4 w-4" /> Request Blood</Button>
+            <Button variant="secondary" onClick={() => { setCmForm({ ...cmForm, patientId: patients[0]?.id ?? '', unitId: units[0]?.id ?? '' }); setCmOpen(true); }}>
+              <Plus className="h-4 w-4" /> New Crossmatch
+            </Button>
+            <Button onClick={() => setDonorOpen(true)}><Plus className="h-4 w-4" /> Register Donor</Button>
+          </>
+        }
+      />
 
       {/* Blood Bank Summary KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -168,7 +166,7 @@ export function BloodBankPage() {
       </div>
 
       {/* Blood Group Inventory KPIs */}
-      <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
         {BLOOD_GROUPS.map((g) => {
           const count = inv[g] ?? 0;
           return (
@@ -189,19 +187,30 @@ export function BloodBankPage() {
       )}
 
       {/* Tab Bar */}
-      <Card className="p-2 inline-flex flex-wrap gap-1">
-        {([
-          ['units', `Blood Units (${units.length})`],
-          ['crossmatch', `Crossmatch Logs (${crossmatches.length})`],
-          ['donors', `Donors (${donors.length})`],
-          ['requests', `Requests (${requests.length})`],
-          ['coldchain', `Cold-Chain Log (${coldChain.length})`],
-        ] as const).map(([key, label]) => (
-          <button key={key} type="button" onClick={() => setTab(key)} className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${tab === key ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'}`}>
-            {label}
-          </button>
-        ))}
-      </Card>
+      <div className="overflow-x-auto max-w-full hms-scroll">
+        <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
+          {([
+            ['units', `Blood Units (${units.length})`],
+            ['crossmatch', `Crossmatch Logs (${crossmatches.length})`],
+            ['donors', `Donors (${donors.length})`],
+            ['requests', `Requests (${requests.length})`],
+            ['coldchain', `Cold-Chain Log (${coldChain.length})`],
+          ] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setTab(key)}
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap shrink-0 ${
+                tab === key
+                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
@@ -336,11 +345,11 @@ export function BloodBankPage() {
         <QuickModal title="Register Blood Donor" onClose={() => setDonorOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); addDonorMut.mutate(); }}>
             <div><label className="block text-xs font-medium text-slate-600 mb-1">Full Name *</label><Input required value={donorForm.fullName} onChange={(e) => setDonorForm({ ...donorForm, fullName: e.target.value })} /></div>
-            <div className="grid grid-cols-2 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Blood Group</label><Select value={donorForm.bloodGroup} onChange={(e) => setDonorForm({ ...donorForm, bloodGroup: e.target.value })}>{BLOOD_GROUPS.map((g) => <option key={g}>{g}</option>)}</Select></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Phone *</label><Input required value={donorForm.phone} onChange={(e) => setDonorForm({ ...donorForm, phone: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Blood Group</label><Select value={donorForm.bloodGroup} onChange={(e) => setDonorForm({ ...donorForm, bloodGroup: e.target.value })}>{BLOOD_GROUPS.map((g) => <option key={g}>{g}</option>)}</Select></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Phone *</label><Input required value={donorForm.phone} onChange={(e) => setDonorForm({ ...donorForm, phone: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium text-slate-600 mb-1">TTI Screening</label><Select value={donorForm.ttiStatus} onChange={(e) => setDonorForm({ ...donorForm, ttiStatus: e.target.value })}><option value="NEGATIVE">Negative (Cleared)</option><option value="PENDING">Pending</option><option value="REACTIVE">Reactive (Deferred)</option></Select></div>
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Hemoglobin (g/dL)</label><Input type="number" step="0.1" value={donorForm.hemoglobin} onChange={(e) => setDonorForm({ ...donorForm, hemoglobin: e.target.value })} /></div>
             </div>
@@ -374,7 +383,7 @@ export function BloodBankPage() {
                 searchPlaceholder="Search group or bag..."
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">Method</label>
                 <Select value={cmForm.method} onChange={(e) => setCmForm({ ...cmForm, method: e.target.value })}>
@@ -395,7 +404,7 @@ export function BloodBankPage() {
         <QuickModal title="Request Blood Unit" onClose={() => setReqOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); addReqMut.mutate(); }}>
             <div><label className="block text-xs font-medium text-slate-600 mb-1">Patient Name *</label><Input required value={reqForm.patientName} onChange={(e) => setReqForm({ ...reqForm, patientName: e.target.value })} /></div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Group</label><Select value={reqForm.bloodGroup} onChange={(e) => setReqForm({ ...reqForm, bloodGroup: e.target.value })}>{BLOOD_GROUPS.map((g) => <option key={g}>{g}</option>)}</Select></div>
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Component</label><Select value={reqForm.component} onChange={(e) => setReqForm({ ...reqForm, component: e.target.value })}><option>FFP</option><option>PLATELET</option><option>PRBC</option><option>WHOLE</option></Select></div>
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Urgency</label><Select value={reqForm.urgency} onChange={(e) => setReqForm({ ...reqForm, urgency: e.target.value })}><option>ROUTINE</option><option>STAT</option><option>URGENT</option></Select></div>

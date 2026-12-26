@@ -3,9 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Building2, FileDown, Pencil, Plus, Search, Trash2, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
-import { QuickModal } from '../../components/ui/QuickModal';
+import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { downloadCsvFile, fmtCurrency, sortByNameAsc } from '../../lib/utils';
 
@@ -74,19 +74,19 @@ export function CostBudgetingPage() {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Cost &amp; Budgeting</h1>
-          <p className="text-sm text-slate-500">Department fiscal budgets, actual spend tracking, utilization, and variance analysis.</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>
-          <Button onClick={() => { setEditing(null); setForm({ departmentId: departments[0]?.id ?? '', fiscalYear: '2026', allocated: '50000', spent: '0' }); setModalOpen(true); }}>
-            <Plus className="h-4 w-4" /> Add Budget
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Cost &amp; Budgeting"
+        description="Department fiscal budgets, actual spend tracking, utilization, and variance analysis."
+        actions={
+          <>
+            <Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>
+            <Button onClick={() => { setEditing(null); setForm({ departmentId: departments[0]?.id ?? '', fiscalYear: '2026', allocated: '50000', spent: '0' }); setModalOpen(true); }}>
+              <Plus className="h-4 w-4" /> Add Budget
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <KpiCard
@@ -136,15 +136,15 @@ export function CostBudgetingPage() {
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
             <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search department name or code..." className="pl-8" />
           </div>
-          <Select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} className="w-40">
+          <Select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} className="w-full sm:w-40">
             <option value="">All Fiscal Years</option>
             {years.map((y) => <option key={y} value={y}>FY {y}</option>)}
           </Select>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="w-full overflow-x-auto hms-scroll">
           {isLoading ? <TableSkeleton rows={5} cols={5} /> : (
-            <table className="w-full text-[13px] ">
+            <table className="w-full text-[13px] text-left">
               <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Department</th><th className="px-3.5 py-2.5">Fiscal Year</th><th className="px-3.5 py-2.5 text-right">Allocated</th><th className="px-3.5 py-2.5 text-right">Spent</th><th className="px-3.5 py-2.5 text-right">Remaining / Variance</th><th className="px-3.5 py-2.5 w-44">% Utilized</th><th className="px-3.5 py-2.5 text-right">Actions</th></tr></thead>
               <tbody>
                 {filtered.map((b) => {
@@ -203,21 +203,31 @@ export function CostBudgetingPage() {
                 {fiscalYearOptions.map((y) => <option key={y} value={y}>FY {y}</option>)}
               </Select>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Allocated (৳) *</label><Input required type="number" min={0} step="0.01" value={form.allocated} onChange={(e) => setForm({ ...form, allocated: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Spent (৳)</label><Input type="number" min={0} step="0.01" value={form.spent} onChange={(e) => setForm({ ...form, spent: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Allocated (৳) *</label><Input required type="number" min={0} step="0.01" value={form.allocated} onChange={(e) => setForm({ ...form, allocated: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Spent (৳)</label><Input type="number" min={0} step="0.01" value={form.spent} onChange={(e) => setForm({ ...form, spent: e.target.value })} /></div>
             </div>
             <div className="flex justify-end gap-2 pt-2"><Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>Cancel</Button><Button type="submit" disabled={saveMut.isPending}>{editing ? 'Save Changes' : 'Create Budget'}</Button></div>
           </form>
         </QuickModal>
       )}
 
-      {delTarget && (
-        <QuickModal title="Delete Department Budget" onClose={() => setDelTarget(null)}>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Delete the FY {delTarget.fiscalYear} budget for <strong>{delTarget.department?.name}</strong>?</p>
-          <div className="flex justify-end gap-2 pt-4"><Button variant="secondary" onClick={() => setDelTarget(null)}>Cancel</Button><Button variant="danger" onClick={() => delMut.mutate(delTarget.id)}>Delete</Button></div>
-        </QuickModal>
-      )}
+      <ConfirmDialog
+        open={Boolean(delTarget)}
+        title="Delete Department Budget"
+        message={
+          delTarget
+            ? `Delete the FY ${delTarget.fiscalYear} budget for ${delTarget.department?.name ?? 'this department'}?`
+            : ''
+        }
+        confirmLabel="Delete"
+        variant="danger"
+        loading={delMut.isPending}
+        onCancel={() => setDelTarget(null)}
+        onConfirm={() => {
+          if (delTarget) delMut.mutate(delTarget.id);
+        }}
+      />
     </div>
   );
 }

@@ -430,7 +430,7 @@ export function ReceptionistPortalPage() {
             {data.callingTokens.slice(0, 8).map((tok: any) => (
               <div
                 key={tok.id}
-                className="flex items-center justify-between gap-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 p-2.5 text-xs"
+                className="flex items-center justify-between gap-2.5 rounded-xl border border-slate-200 dark:border-slate-800 p-2.5 text-xs"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="min-w-[3rem] h-9 px-2 rounded-lg bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950 font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums whitespace-nowrap">
@@ -455,7 +455,7 @@ export function ReceptionistPortalPage() {
       {/* Main Front-Desk Workspace Tabs */}
       <Card className="p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-50 dark:bg-[#0F172A]">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100/90 dark:bg-[#0F172A] border border-slate-200/80 dark:border-slate-800 overflow-x-auto max-w-full hms-scroll">
             {[
               { key: 'QUEUE' as const, label: t('Check-In Queue') },
               { key: 'VISITORS' as const, label: isBn ? `দর্শনার্থী পাস (${tn(data.visitors?.length ?? 0)})` : `Visitor Passes (${data.visitors?.length ?? 0})` },
@@ -465,10 +465,10 @@ export function ReceptionistPortalPage() {
                 key={item.key}
                 type="button"
                 onClick={() => setDeskTab(item.key)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap ${
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
                   deskTab === item.key
                     ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 {item.label}
@@ -477,8 +477,8 @@ export function ReceptionistPortalPage() {
           </div>
 
           {deskTab === 'QUEUE' && (
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative w-56">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <div className="relative w-full sm:w-56">
                 <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
                 <Input
                   value={queueSearch}
@@ -487,7 +487,7 @@ export function ReceptionistPortalPage() {
                   className="pl-8 text-xs"
                 />
               </div>
-              <Select className="w-40 text-xs" value={queueStatus} onChange={(e) => setQueueStatus(e.target.value)}>
+              <Select className="w-full sm:w-40 text-xs" value={queueStatus} onChange={(e) => setQueueStatus(e.target.value)}>
                 <option value="">All Statuses</option>
                 <option value="SCHEDULED">Scheduled</option>
                 <option value="CONFIRMED">Confirmed</option>
@@ -505,7 +505,7 @@ export function ReceptionistPortalPage() {
           )}
 
           {deskTab === 'BILLING' && (
-            <div className="relative w-64">
+            <div className="relative w-full sm:w-64">
               <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
               <Input
                 value={invSearch}
@@ -519,7 +519,7 @@ export function ReceptionistPortalPage() {
 
         {/* Tab 1: Check-In Queue */}
         {deskTab === 'QUEUE' && (
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full min-w-[760px] text-left text-xs border-collapse">
               <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500 whitespace-nowrap">
                 <tr>
@@ -602,7 +602,7 @@ export function ReceptionistPortalPage() {
 
         {/* Tab 2: Visitor Passes */}
         {deskTab === 'VISITORS' && (
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full min-w-[680px] text-left text-xs border-collapse">
               <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500 whitespace-nowrap">
                 <tr>
@@ -649,7 +649,7 @@ export function ReceptionistPortalPage() {
 
         {/* Tab 3: Billing & Invoice Receipt Lookup */}
         {deskTab === 'BILLING' && (
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full min-w-[740px] text-left text-xs border-collapse">
               <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500 whitespace-nowrap">
                 <tr>
@@ -890,7 +890,7 @@ export function ReceptionistPortalPage() {
               </div>
             );
           })()}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Date & Time</label>
               <Input type="datetime-local" className="mt-1" value={bookForm.scheduledAt} onChange={(e) => setBookForm((f) => ({ ...f, scheduledAt: e.target.value }))} />
@@ -941,7 +941,7 @@ export function ReceptionistPortalPage() {
             <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Visitor Name *</label>
             <Input className="mt-1" value={visForm.visitorName} onChange={(e) => setVisForm((f) => ({ ...f, visitorName: e.target.value }))} />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Visiting Patient / Ward *</label>
               <Input className="mt-1" placeholder="e.g., Ward A Bed 03" value={visForm.visiting} onChange={(e) => setVisForm((f) => ({ ...f, visiting: e.target.value }))} />
@@ -1007,7 +1007,7 @@ export function ReceptionistPortalPage() {
             <div className="text-xs text-slate-600 dark:text-slate-300">
               {t('Patient')}: <span className="font-semibold">{payInv.patient?.firstName} {payInv.patient?.lastName}</span> · {t('Due')} <span className="font-mono font-semibold">{fmtCurrency(payInv.balanceDue)}</span>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Amount (BDT ৳)</label>
                 <Input type="number" step="0.01" className="mt-1" value={payForm.amount} onChange={(e) => setPayForm((f) => ({ ...f, amount: e.target.value }))} />

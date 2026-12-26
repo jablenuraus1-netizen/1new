@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton, Textarea } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -101,25 +101,23 @@ export function NursingPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Nursing Station</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Full care plans, structured MAR with co-sign attribution, vitals flowsheet, and SBAR shift handovers.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => setSbarOpen(true)}>
-            <ClipboardList className="h-4 w-4" /> New SBAR Handover
-          </Button>
-          <Button variant="secondary" onClick={() => { setMarForm({ ...marForm, patientId: patients[0]?.id ?? '' }); setMarOpen(true); }}>
-            <Plus className="h-4 w-4" /> Log MAR Dose
-          </Button>
-          <Button onClick={() => { setPlanForm({ patientId: patients[0]?.id ?? '', plan: '', status: 'ACTIVE' }); setPlanOpen(true); }}>
-            <Plus className="h-4 w-4" /> New Care Plan
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Nursing Station"
+        description="Full care plans, structured MAR with co-sign attribution, vitals flowsheet, and SBAR shift handovers."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setSbarOpen(true)}>
+              <ClipboardList className="h-4 w-4" /> New SBAR Handover
+            </Button>
+            <Button variant="secondary" onClick={() => { setMarForm({ ...marForm, patientId: patients[0]?.id ?? '' }); setMarOpen(true); }}>
+              <Plus className="h-4 w-4" /> Log MAR Dose
+            </Button>
+            <Button onClick={() => { setPlanForm({ patientId: patients[0]?.id ?? '', plan: '', status: 'ACTIVE' }); setPlanOpen(true); }}>
+              <Plus className="h-4 w-4" /> New Care Plan
+            </Button>
+          </>
+        }
+      />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -168,14 +166,14 @@ export function NursingPage() {
 
       {/* Tabs + Search */}
       <Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-[#0F172A] p-0.5">
           {([
             ['plans', `Care Plans (${carePlans.length})`],
             ['mar', `MAR (${mar.length})`],
             ['vitals', `Vitals Flowsheet (${vitals.length})`],
             ['handover', `SBAR Handover (${handovers.length})`],
           ] as const).map(([key, label]) => (
-            <button key={key} type="button" onClick={() => setTab(key)} className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${tab === key ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300'}`}>
+            <button key={key} type="button" onClick={() => setTab(key)} className={`px-3 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap shrink-0 ${tab === key ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}>
               {label}
             </button>
           ))}
@@ -345,8 +343,8 @@ export function NursingPage() {
                 searchPlaceholder="Search patient name..."
               />
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Care Plan *</label><textarea required rows={3} value={planForm.plan} onChange={(e) => setPlanForm({ ...planForm, plan: e.target.value })} className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm" /></div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Status</label><Select value={planForm.status} onChange={(e) => setPlanForm({ ...planForm, status: e.target.value })}><option value="ACTIVE">Active</option><option value="COMPLETED">Completed</option><option value="HOLD">Hold</option></Select></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Care Plan *</label><Textarea required rows={3} value={planForm.plan} onChange={(e) => setPlanForm({ ...planForm, plan: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label><Select value={planForm.status} onChange={(e) => setPlanForm({ ...planForm, status: e.target.value })}><option value="ACTIVE">Active</option><option value="COMPLETED">Completed</option><option value="HOLD">Hold</option></Select></div>
             <div className="flex justify-end gap-2 pt-2"><Button type="button" variant="secondary" onClick={() => setPlanOpen(false)}>Cancel</Button><Button type="submit">Save Care Plan</Button></div>
           </form>
         </QuickModal>
@@ -356,7 +354,7 @@ export function NursingPage() {
         <QuickModal title="Log MAR Medication Entry" onClose={() => setMarOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); addMarMut.mutate(); }}>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
               <SearchableSelect
                 required
                 value={marForm.patientId}
@@ -366,23 +364,23 @@ export function NursingPage() {
                 searchPlaceholder="Search patient name..."
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Medication *</label><Input required value={marForm.medication} onChange={(e) => setMarForm({ ...marForm, medication: e.target.value })} placeholder="Ceftriaxone" /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Dose *</label><Input required value={marForm.dose} onChange={(e) => setMarForm({ ...marForm, dose: e.target.value })} placeholder="1g" /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Medication *</label><Input required value={marForm.medication} onChange={(e) => setMarForm({ ...marForm, medication: e.target.value })} placeholder="Ceftriaxone" /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Dose *</label><Input required value={marForm.dose} onChange={(e) => setMarForm({ ...marForm, dose: e.target.value })} placeholder="1g" /></div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Route</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Route</label>
                 <Select value={marForm.route} onChange={(e) => setMarForm({ ...marForm, route: e.target.value })}>
                   {sortByNameAsc([...DOSAGE_ROUTES], (r) => fmtEnum(r)).map((r) => (
                     <option key={r} value={r}>{fmtEnum(r)}</option>
                   ))}
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Frequency</label><Input value={marForm.frequency} onChange={(e) => setMarForm({ ...marForm, frequency: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Status</label><Select value={marForm.status} onChange={(e) => setMarForm({ ...marForm, status: e.target.value })}><option value="GIVEN">Given</option><option value="HELD">Held</option><option value="MISSED">Missed</option><option value="REFUSED">Refused</option><option value="SCHEDULED">Scheduled</option></Select></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Frequency</label><Input value={marForm.frequency} onChange={(e) => setMarForm({ ...marForm, frequency: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label><Select value={marForm.status} onChange={(e) => setMarForm({ ...marForm, status: e.target.value })}><option value="GIVEN">Given</option><option value="HELD">Held</option><option value="MISSED">Missed</option><option value="REFUSED">Refused</option><option value="SCHEDULED">Scheduled</option></Select></div>
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Administered By</label><Input value={marForm.administeredBy} onChange={(e) => setMarForm({ ...marForm, administeredBy: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Administered By</label><Input value={marForm.administeredBy} onChange={(e) => setMarForm({ ...marForm, administeredBy: e.target.value })} /></div>
             <div className="flex justify-end gap-2 pt-2"><Button type="button" variant="secondary" onClick={() => setMarOpen(false)}>Cancel</Button><Button type="submit">Save MAR Entry</Button></div>
           </form>
         </QuickModal>
@@ -391,14 +389,14 @@ export function NursingPage() {
       {sbarOpen && (
         <QuickModal title="New SBAR Shift Handover" onClose={() => setSbarOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); addSbarMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Shift</label><Select value={sbarForm.shift} onChange={(e) => setSbarForm({ ...sbarForm, shift: e.target.value })}><option>Evening → Night</option><option>Morning → Evening</option><option>Night → Morning</option></Select></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Patient / Ward</label><Input required value={sbarForm.patientLabel} onChange={(e) => setSbarForm({ ...sbarForm, patientLabel: e.target.value })} placeholder="e.g., Ward A · Bed 4" /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Shift</label><Select value={sbarForm.shift} onChange={(e) => setSbarForm({ ...sbarForm, shift: e.target.value })}><option>Evening → Night</option><option>Morning → Evening</option><option>Night → Morning</option></Select></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient / Ward</label><Input required value={sbarForm.patientLabel} onChange={(e) => setSbarForm({ ...sbarForm, patientLabel: e.target.value })} placeholder="e.g., Ward A · Bed 4" /></div>
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Situation *</label><textarea required rows={2} value={sbarForm.situation} onChange={(e) => setSbarForm({ ...sbarForm, situation: e.target.value })} className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm" /></div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Background</label><textarea rows={2} value={sbarForm.background} onChange={(e) => setSbarForm({ ...sbarForm, background: e.target.value })} className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm" /></div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Assessment</label><textarea rows={2} value={sbarForm.assessment} onChange={(e) => setSbarForm({ ...sbarForm, assessment: e.target.value })} className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm" /></div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Recommendation *</label><textarea required rows={2} value={sbarForm.recommendation} onChange={(e) => setSbarForm({ ...sbarForm, recommendation: e.target.value })} className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm" /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Situation *</label><Textarea required rows={2} value={sbarForm.situation} onChange={(e) => setSbarForm({ ...sbarForm, situation: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Background</label><Textarea rows={2} value={sbarForm.background} onChange={(e) => setSbarForm({ ...sbarForm, background: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Assessment</label><Textarea rows={2} value={sbarForm.assessment} onChange={(e) => setSbarForm({ ...sbarForm, assessment: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Recommendation *</label><Textarea required rows={2} value={sbarForm.recommendation} onChange={(e) => setSbarForm({ ...sbarForm, recommendation: e.target.value })} /></div>
             <div className="flex justify-end gap-2 pt-2"><Button type="button" variant="secondary" onClick={() => setSbarOpen(false)}>Cancel</Button><Button type="submit">Post Handover</Button></div>
           </form>
         </QuickModal>

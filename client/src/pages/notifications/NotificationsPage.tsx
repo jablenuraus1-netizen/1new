@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, ListSkeleton, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, ErrorState, Input, ListSkeleton, PageHeader, Select, Textarea } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtDateTime } from '../../lib/utils';
@@ -130,30 +130,29 @@ export function NotificationsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Notifications &amp; Alert Center</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Unified clinical, billing, HR, approval, and system alerts with channel routing policies and hospital announcements.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
-            <RefreshCw className="h-4 w-4" /> Refresh
-          </Button>
-          <Button
-            variant="secondary"
-            disabled={bulkReadMut.isPending || unreadInTab === 0}
-            onClick={() => bulkReadMut.mutate()}
-            className="whitespace-nowrap shrink-0"
-          >
-            <CheckCheck className="h-4 w-4" /> {t(`Acknowledge All (${unreadInTab})`)}
-          </Button>
-          <Button onClick={() => setOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> {t('Post Announcement')}
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Communications & Alerts"
+        title="Notifications & Alert Center"
+        subtitle="Unified clinical, billing, HR, approval, and system alerts with channel routing policies and hospital announcements."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
+              <RefreshCw className="h-4 w-4" /> Refresh
+            </Button>
+            <Button
+              variant="secondary"
+              disabled={bulkReadMut.isPending || unreadInTab === 0}
+              onClick={() => bulkReadMut.mutate()}
+              className="whitespace-nowrap shrink-0"
+            >
+              <CheckCheck className="h-4 w-4" /> {t(`Acknowledge All (${unreadInTab})`)}
+            </Button>
+            <Button onClick={() => setOpen(true)} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> {t('Post Announcement')}
+            </Button>
+          </div>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -218,7 +217,7 @@ export function NotificationsPage() {
 
       {/* Category Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-50 dark:bg-[#0F172A]">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100/90 dark:bg-[#0F172A] border border-slate-200/80 dark:border-slate-800 overflow-x-auto max-w-full hms-scroll">
           {CATEGORIES.map((cat) => {
             const count = cat === 'All'
               ? notifications.filter((n) => !n.isRead).length
@@ -229,13 +228,13 @@ export function NotificationsPage() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-2.5 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
-                  active ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
+                  active ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 <span>{t(cat)}</span>
                 {count > 0 && (
-                  <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-semibold tabular-nums ${active ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-200 text-slate-700'}`}>
+                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold tabular-nums ${active ? 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300' : 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`}>
                     {tn(count)}
                   </span>
                 )}
@@ -244,8 +243,8 @@ export function NotificationsPage() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-52">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-52">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -254,7 +253,7 @@ export function NotificationsPage() {
               className="pl-8 py-1.5 text-xs"
             />
           </div>
-          <Select value={readFilter} onChange={(e) => setReadFilter(e.target.value as any)} className="w-32 py-1.5 text-xs">
+          <Select value={readFilter} onChange={(e) => setReadFilter(e.target.value as any)} className="w-full sm:w-36 py-1.5 text-xs">
             <option value="ALL">All States</option>
             <option value="UNREAD">Unread Only</option>
             <option value="READ">Acknowledged</option>
@@ -263,10 +262,11 @@ export function NotificationsPage() {
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load notifications.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState
+          title="Unable to load notifications."
+          message="Please check your connection and try refreshing the feed."
+          onRetry={() => refetch()}
+        />
       ) : isLoading ? (
         <Card><ListSkeleton rows={5} /></Card>
       ) : (
@@ -338,7 +338,7 @@ export function NotificationsPage() {
                 {routingRules.map((rule) => {
                   const Icon = channelIcon(rule.channel);
                   return (
-                    <div key={rule.channel} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+                    <div key={rule.channel} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
                       <div className="flex items-start gap-2">
                         <Icon className="h-4 w-4 text-indigo-600 mt-0.5 shrink-0" />
                         <div className="min-w-0">
@@ -378,7 +378,7 @@ export function NotificationsPage() {
               </div>
               <div className="space-y-2.5">
                 {announcements.map((a) => (
-                  <div key={a.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3 space-y-1">
+                  <div key={a.id} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3 space-y-1">
                     <div className="flex items-start justify-between gap-2">
                       <p className="font-semibold text-xs text-slate-900 dark:text-slate-100">{a.title}</p>
                       <Badge tone="blue">{a.audienceLabel ?? a.audience}</Badge>
@@ -412,12 +412,11 @@ export function NotificationsPage() {
             </div>
             <div>
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Message</label>
-              <textarea
+              <Textarea
                 required
                 rows={3}
                 value={form.body}
                 onChange={(e) => setForm({ ...form, body: e.target.value })}
-                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">

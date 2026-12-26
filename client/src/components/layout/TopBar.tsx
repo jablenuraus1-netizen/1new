@@ -1,16 +1,18 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Bell, Moon, Search, Settings, Sun } from 'lucide-react';
+import { Bell, ChevronRight, Home, Moon, Search, Settings, Sun } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { isNavItemActive, NAV_GROUPS, NAV_ITEMS } from '../../lib/constants';
 import { useAuthStore } from '../../store/auth.store';
 import { useUiStore } from '../../store/ui.store';
+import { usePermission } from '../../hooks/usePermission';
 import { Avatar } from '../ui/Avatar';
 import { UniversalSearchModal } from './UniversalSearch';
 
 export function TopBar() {
   const user = useAuthStore((s) => s.user);
+  const { hasRole } = usePermission();
   const {
     darkMode,
     toggleDarkMode,
@@ -51,32 +53,58 @@ export function TopBar() {
   }, [notifData]);
 
   const activeBreadcrumb = useMemo(() => {
-    const item = NAV_ITEMS.find((i) => isNavItemActive(i.to, location.pathname, location.search));
-    if (!item) return { group: 'Workspace', page: 'Overview' };
+    const item =
+      NAV_ITEMS.find((i) => isNavItemActive(i.to, location.pathname, location.search)) ??
+      NAV_ITEMS.find((i) => i.to.split('?')[0] === location.pathname);
+    if (!item) {
+      return { group: 'Workspace', page: 'Overview', groupHome: '/' };
+    }
     const group = NAV_GROUPS.find((g) => g.id === item.groupId);
-    return { group: group?.label ?? 'Workspace', page: item.label };
+    const groupItems = NAV_ITEMS.filter((i) => i.groupId === item.groupId);
+    return {
+      group: group?.label ?? item.group ?? 'Workspace',
+      page: item.label,
+      groupHome: groupItems[0]?.to ?? '/',
+    };
   }, [location.pathname, location.search]);
 
   const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.platform);
   const fullName = `${user?.firstName ?? ''} ${user?.lastName ?? ''}`.trim() || 'Super User';
+  const primaryRole = user?.roles?.[0]?.replace(/_/g, ' ') ?? 'Staff';
 
   return (
     <>
-      <header className="shrink-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-sm">
+      <header className="shrink-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-sm no-print">
         <div className="flex items-center justify-between gap-4 px-4 md:px-6 lg:px-7 h-14 md:h-16">
           {/* Left: Contextual Breadcrumb (Desktop) / Wordmark (Mobile) */}
           <div className="flex items-center gap-2 min-w-0 shrink-0">
-            <span className="md:hidden text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap">
-              Evercare
-            </span>
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="md:hidden text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap"
+            >
+              Evercare HMS
+            </button>
             <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-sm min-w-0">
-              <span className="text-slate-500 dark:text-slate-400 truncate max-w-[160px] hidden lg:inline">
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                aria-label="Command Dashboard"
+                title="Home"
+                className="inline-flex items-center justify-center h-6 w-6 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <Home className="h-3.5 w-3.5" />
+              </button>
+              <ChevronRight className="h-3.5 w-3.5 text-slate-300 dark:text-slate-600 hidden lg:inline shrink-0" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={() => navigate(activeBreadcrumb.groupHome)}
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 truncate max-w-[170px] hidden lg:inline transition-colors"
+              >
                 {activeBreadcrumb.group}
-              </span>
-              <span className="text-slate-300 dark:text-slate-600 hidden lg:inline" aria-hidden="true">
-                /
-              </span>
-              <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[220px]">
+              </button>
+              <ChevronRight className="h-3.5 w-3.5 text-slate-300 dark:text-slate-600 shrink-0" aria-hidden="true" />
+              <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[230px]">
                 {activeBreadcrumb.page}
               </span>
             </nav>
@@ -145,15 +173,17 @@ export function TopBar() {
               {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
-            <button
-              type="button"
-              onClick={() => navigate('/settings')}
-              aria-label="Settings"
-              title="Settings"
-              className="hidden sm:flex h-9 w-9 rounded-lg items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-            >
-              <Settings className="h-4 w-4" />
-            </button>
+            {hasRole('ADMIN', 'SUPER_ADMIN') && (
+              <button
+                type="button"
+                onClick={() => navigate('/settings')}
+                aria-label="Settings"
+                title="Settings"
+                className="hidden sm:flex h-9 w-9 rounded-lg items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+              >
+                <Settings className="h-4 w-4" />
+              </button>
+            )}
 
             <span className="hidden sm:block h-5 w-px bg-slate-200 dark:bg-slate-700 mx-1" aria-hidden="true" />
 
@@ -161,7 +191,7 @@ export function TopBar() {
               type="button"
               onClick={() => navigate('/profile')}
               aria-label="Open profile"
-              title={fullName}
+              title={`${fullName} (${primaryRole})`}
               className="flex items-center gap-2 rounded-lg p-1 pr-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
               <Avatar
@@ -171,9 +201,14 @@ export function TopBar() {
                 shape="rounded"
                 className="!h-7 !w-7 !rounded-md"
               />
-              <span className="hidden xl:inline text-xs font-medium text-slate-700 dark:text-slate-200 max-w-[120px] truncate">
-                {fullName}
-              </span>
+              <div className="hidden xl:block text-left leading-tight">
+                <span className="block text-xs font-semibold text-slate-800 dark:text-slate-100 max-w-[130px] truncate">
+                  {fullName}
+                </span>
+                <span className="block text-[10px] font-medium text-slate-500 dark:text-slate-400 max-w-[130px] truncate">
+                  {primaryRole}
+                </span>
+              </div>
             </button>
           </div>
         </div>

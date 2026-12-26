@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, Baby, CalendarPlus, Plus, Search, Stethoscope } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -161,29 +161,29 @@ export function MaternityPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Maternity / Antenatal Care</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Auto-calculated EDD from LMP (+280 days), high-risk flags, linked antenatal visits, ultrasound logs, and delivery APGAR records.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant="secondary"
-            disabled={pregnancies.length === 0}
-            onClick={() => {
-              setVisitForm({ ...visitForm, pregnancyRecordId: selectedPregId !== 'ALL' ? selectedPregId : pregnancies[0]?.id ?? '' });
-              setOpenVisit(true);
-            }}
-          >
-            <CalendarPlus className="h-4 w-4" /> Log Antenatal Visit
-          </Button>
-          <Button onClick={() => { setPregForm({ ...pregForm, patientId: patients[0]?.id ?? '' }); setOpenPreg(true); }}>
-            <Plus className="h-4 w-4" /> New Pregnancy Record
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Specialty Care"
+        title="Maternity / Antenatal Care"
+        subtitle="Auto-calculated EDD from LMP (+280 days), high-risk flags, linked antenatal visits, ultrasound logs, and delivery APGAR records."
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="secondary"
+              disabled={pregnancies.length === 0}
+              onClick={() => {
+                setVisitForm({ ...visitForm, pregnancyRecordId: selectedPregId !== 'ALL' ? selectedPregId : pregnancies[0]?.id ?? '' });
+                setOpenVisit(true);
+              }}
+              className="whitespace-nowrap shrink-0"
+            >
+              <CalendarPlus className="h-4 w-4" /> Log Antenatal Visit
+            </Button>
+            <Button onClick={() => { setPregForm({ ...pregForm, patientId: patients[0]?.id ?? '' }); setOpenPreg(true); }} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> New Pregnancy Record
+            </Button>
+          </div>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -234,7 +234,7 @@ export function MaternityPage() {
 
       {/* Search */}
       <Card className="p-3 flex flex-wrap items-center gap-2.5">
-        <div className="relative flex-1 min-w-[220px] max-w-sm">
+        <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, risk factors, ultrasound..." className="pl-9" />
         </div>
@@ -265,7 +265,7 @@ export function MaternityPage() {
                   <div
                     key={p.id}
                     onClick={() => setSelectedPregId(active ? 'ALL' : p.id)}
-                    className={`p-4 cursor-pointer transition ${active ? 'bg-teal-50/70 dark:bg-teal-950/35 border-l-2 border-teal-600 dark:border-teal-400' : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/60'}`}
+                    className={`p-4 cursor-pointer transition ${active ? 'bg-teal-50/80 dark:bg-teal-950/35 ring-1 ring-inset ring-teal-500/40' : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/60'}`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -366,7 +366,7 @@ export function MaternityPage() {
         <QuickModal title="New Pregnancy Record" onClose={() => setOpenPreg(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); pregMut.mutate(); }}>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
               <SearchableSelect
                 required
                 value={pregForm.patientId}
@@ -376,9 +376,9 @@ export function MaternityPage() {
                 searchPlaceholder="Search patient name..."
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">LMP Date *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">LMP Date *</label>
                 <Input
                   type="date"
                   required
@@ -390,22 +390,22 @@ export function MaternityPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Auto-Calculated EDD (+280d)</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Auto-Calculated EDD (+280d)</label>
                 <Input type="date" value={pregForm.eddDate} onChange={(e) => setPregForm({ ...pregForm, eddDate: e.target.value })} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Gravida (G)</label><Input type="number" min={1} value={pregForm.gravida} onChange={(e) => setPregForm({ ...pregForm, gravida: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Para (P)</label><Input type="number" min={0} value={pregForm.para} onChange={(e) => setPregForm({ ...pregForm, para: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Gravida (G)</label><Input type="number" min={1} value={pregForm.gravida} onChange={(e) => setPregForm({ ...pregForm, gravida: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Para (P)</label><Input type="number" min={0} value={pregForm.para} onChange={(e) => setPregForm({ ...pregForm, para: e.target.value })} /></div>
             </div>
             <label className="flex items-center gap-2 text-sm text-rose-700 dark:text-rose-400">
               <input type="checkbox" checked={pregForm.highRisk} onChange={(e) => setPregForm({ ...pregForm, highRisk: e.target.checked })} />
               Flag as High-Risk Pregnancy
             </label>
             {pregForm.highRisk && (
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Risk Factors</label><Input value={pregForm.riskFactors} onChange={(e) => setPregForm({ ...pregForm, riskFactors: e.target.value })} placeholder="e.g. Gestational diabetes, prior C-section" /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Risk Factors</label><Input value={pregForm.riskFactors} onChange={(e) => setPregForm({ ...pregForm, riskFactors: e.target.value })} placeholder="e.g. Gestational diabetes, prior C-section" /></div>
             )}
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Ultrasound Log</label><Input value={pregForm.ultrasoundLog} onChange={(e) => setPregForm({ ...pregForm, ultrasoundLog: e.target.value })} placeholder="e.g. 20wk anomaly scan normal, anterior placenta" /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Ultrasound Log</label><Input value={pregForm.ultrasoundLog} onChange={(e) => setPregForm({ ...pregForm, ultrasoundLog: e.target.value })} placeholder="e.g. 20wk anomaly scan normal, anterior placenta" /></div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setOpenPreg(false)}>Cancel</Button>
               <Button type="submit" disabled={pregMut.isPending}>Save Pregnancy</Button>
@@ -419,7 +419,7 @@ export function MaternityPage() {
         <QuickModal title="Log Antenatal Visit" onClose={() => setOpenVisit(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); visitMut.mutate(); }}>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Patient / Pregnancy *</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient / Pregnancy *</label>
               <SearchableSelect
                 required
                 value={visitForm.pregnancyRecordId}
@@ -429,16 +429,16 @@ export function MaternityPage() {
                 searchPlaceholder="Search patient name..."
               />
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Gestation (wks)</label><Input type="number" required value={visitForm.gestationWeeks} onChange={(e) => setVisitForm({ ...visitForm, gestationWeeks: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Fundal Ht (cm)</label><Input type="number" step="0.5" value={visitForm.fundalHeightCm} onChange={(e) => setVisitForm({ ...visitForm, fundalHeightCm: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Weight (kg)</label><Input type="number" step="0.1" value={visitForm.weightKg} onChange={(e) => setVisitForm({ ...visitForm, weightKg: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Gestation (wks)</label><Input type="number" required value={visitForm.gestationWeeks} onChange={(e) => setVisitForm({ ...visitForm, gestationWeeks: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Fundal Ht (cm)</label><Input type="number" step="0.5" value={visitForm.fundalHeightCm} onChange={(e) => setVisitForm({ ...visitForm, fundalHeightCm: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Weight (kg)</label><Input type="number" step="0.1" value={visitForm.weightKg} onChange={(e) => setVisitForm({ ...visitForm, weightKg: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">BP (mmHg)</label><Input value={visitForm.bloodPressure} onChange={(e) => setVisitForm({ ...visitForm, bloodPressure: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">FHR (bpm)</label><Input type="number" value={visitForm.fetalHeartRate} onChange={(e) => setVisitForm({ ...visitForm, fetalHeartRate: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">BP (mmHg)</label><Input value={visitForm.bloodPressure} onChange={(e) => setVisitForm({ ...visitForm, bloodPressure: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">FHR (bpm)</label><Input type="number" value={visitForm.fetalHeartRate} onChange={(e) => setVisitForm({ ...visitForm, fetalHeartRate: e.target.value })} /></div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Presentation</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Presentation</label>
                 <Select value={visitForm.presentation} onChange={(e) => setVisitForm({ ...visitForm, presentation: e.target.value })}>
                   <option>Breech</option>
                   <option>Cephalic</option>
@@ -447,8 +447,8 @@ export function MaternityPage() {
                 </Select>
               </div>
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Urine Protein</label><Select value={visitForm.urineProtein} onChange={(e) => setVisitForm({ ...visitForm, urineProtein: e.target.value })}><option>1+</option><option>2+</option><option>3+</option><option>Negative</option><option>Trace</option></Select></div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Notes</label><Input value={visitForm.notes} onChange={(e) => setVisitForm({ ...visitForm, notes: e.target.value })} placeholder="Fetal movement, edema check, supplements..." /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Urine Protein</label><Select value={visitForm.urineProtein} onChange={(e) => setVisitForm({ ...visitForm, urineProtein: e.target.value })}><option>1+</option><option>2+</option><option>3+</option><option>Negative</option><option>Trace</option></Select></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Notes</label><Input value={visitForm.notes} onChange={(e) => setVisitForm({ ...visitForm, notes: e.target.value })} placeholder="Fetal movement, edema check, supplements..." /></div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setOpenVisit(false)}>Cancel</Button>
               <Button type="submit" disabled={visitMut.isPending}>Save Visit</Button>
@@ -462,19 +462,19 @@ export function MaternityPage() {
         <QuickModal title={`Delivery & APGAR · ${deliveryTarget.patientName}`} onClose={() => setDeliveryTarget(null)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); deliveryMut.mutate(); }}>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Delivery Mode</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Delivery Mode</label>
               <Select value={deliveryForm.deliveryMode} onChange={(e) => setDeliveryForm({ ...deliveryForm, deliveryMode: e.target.value })}>
                 <option>Assisted Vaginal (Vacuum/Forceps)</option>
                 <option>Lower Segment Cesarean Section (LSCS)</option>
                 <option>Normal Vaginal Delivery</option>
               </Select>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">APGAR (1 min)</label><Input type="number" min={0} max={10} value={deliveryForm.apgar1} onChange={(e) => setDeliveryForm({ ...deliveryForm, apgar1: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">APGAR (5 min)</label><Input type="number" min={0} max={10} value={deliveryForm.apgar5} onChange={(e) => setDeliveryForm({ ...deliveryForm, apgar5: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Birth Wt (kg)</label><Input type="number" step="0.05" value={deliveryForm.birthWeightKg} onChange={(e) => setDeliveryForm({ ...deliveryForm, birthWeightKg: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">APGAR (1 min)</label><Input type="number" min={0} max={10} value={deliveryForm.apgar1} onChange={(e) => setDeliveryForm({ ...deliveryForm, apgar1: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">APGAR (5 min)</label><Input type="number" min={0} max={10} value={deliveryForm.apgar5} onChange={(e) => setDeliveryForm({ ...deliveryForm, apgar5: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Birth Wt (kg)</label><Input type="number" step="0.05" value={deliveryForm.birthWeightKg} onChange={(e) => setDeliveryForm({ ...deliveryForm, birthWeightKg: e.target.value })} /></div>
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Delivery Date</label><Input type="date" value={deliveryForm.deliveredAt} onChange={(e) => setDeliveryForm({ ...deliveryForm, deliveredAt: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Delivery Date</label><Input type="date" value={deliveryForm.deliveredAt} onChange={(e) => setDeliveryForm({ ...deliveryForm, deliveredAt: e.target.value })} /></div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setDeliveryTarget(null)}>Cancel</Button>
               <Button type="submit" disabled={deliveryMut.isPending}>Save Delivery Record</Button>

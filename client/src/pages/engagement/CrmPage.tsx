@@ -23,7 +23,7 @@ import {
 } from 'recharts';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtDateOnly } from '../../lib/utils';
@@ -181,25 +181,24 @@ export function CrmPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">CRM &amp; Outreach Campaigns</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Patient outreach for vaccination drives, annual checkup reminders, and chronic care follow-ups across SMS, Email, WhatsApp, and Push.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
-            <RefreshCw className="h-4 w-4" /> Refresh
-          </Button>
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> New Campaign
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Patient Outreach"
+        title="CRM & Outreach Campaigns"
+        subtitle="Patient outreach for vaccination drives, annual checkup reminders, and chronic care follow-ups across SMS, Email, WhatsApp, and Push."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => refetch()}>
+              <RefreshCw className="h-4 w-4" /> Refresh
+            </Button>
+            <Button variant="secondary" onClick={handleExport}>
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => setNewOpen(true)}>
+              <Plus className="h-4 w-4" /> New Campaign
+            </Button>
+          </>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -256,10 +255,10 @@ export function CrmPage() {
             <h2 className="font-semibold text-slate-900 dark:text-slate-100">Campaign Engagement Rates (%)</h2>
             <p className="text-xs text-slate-500">Delivery, open, and booking conversion performance across outreach programs.</p>
           </div>
-          <div className="h-56 w-full">
+          <div className="h-56 min-w-0 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 6, right: 16, left: -16, bottom: 10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" vertical={false} />
                 <XAxis
                   dataKey="name"
                   interval={0}
@@ -285,12 +284,12 @@ export function CrmPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => { setTab('campaigns'); setStatusFilter('ALL'); }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'campaigns' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'campaigns' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Campaigns ({campaigns.length})
@@ -298,16 +297,16 @@ export function CrmPage() {
           <button
             type="button"
             onClick={() => { setTab('leads'); setStatusFilter('ALL'); }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'leads' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'leads' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Inquiry Leads ({leads.length})
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-52">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-52">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -317,7 +316,7 @@ export function CrmPage() {
             />
           </div>
           {tab === 'campaigns' && (
-            <Select value={channelFilter} onChange={(e) => setChannelFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+            <Select value={channelFilter} onChange={(e) => setChannelFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
               <option value="ALL">All Channels</option>
               <option value="Email">Email</option>
               <option value="Push">Push</option>
@@ -325,7 +324,7 @@ export function CrmPage() {
               <option value="WhatsApp">WhatsApp</option>
             </Select>
           )}
-          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
             <option value="ALL">All Statuses</option>
             {tab === 'campaigns' ? (
               <>
@@ -349,16 +348,13 @@ export function CrmPage() {
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load CRM &amp; campaigns data.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState message="Unable to load CRM & campaigns data." onRetry={() => refetch()} />
       ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'campaigns' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-3.5 py-2.5 text-left font-medium">Campaign</th>
@@ -374,7 +370,7 @@ export function CrmPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredCampaigns.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-8 text-center text-slate-500">No campaigns match your filters.</td>
+                    <td colSpan={8}><EmptyState title="No campaigns match your filters." /></td>
                   </tr>
                 ) : filteredCampaigns.map((c) => (
                   <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -432,8 +428,8 @@ export function CrmPage() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-3.5 py-2.5 text-left font-medium">Lead</th>
@@ -447,7 +443,7 @@ export function CrmPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredLeads.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center text-slate-500">No inquiry leads match your filters.</td>
+                    <td colSpan={6}><EmptyState title="No inquiry leads match your filters." /></td>
                   </tr>
                 ) : filteredLeads.map((l) => (
                   <tr key={l.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -496,7 +492,7 @@ export function CrmPage() {
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Campaign Name</label>
               <Input required value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g., Spring Pediatric Vaccination Drive" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Category</label>
                 <Select value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}>
@@ -514,7 +510,7 @@ export function CrmPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Audience Segment</label>
                 <Input value={form.segmentName} onChange={(e) => setForm((f) => ({ ...f, segmentName: e.target.value }))} />
@@ -524,7 +520,7 @@ export function CrmPage() {
                 <Input type="number" min="1" value={form.segmentSize} onChange={(e) => setForm((f) => ({ ...f, segmentSize: e.target.value }))} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Initial Status</label>
                 <Select value={form.status} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}>

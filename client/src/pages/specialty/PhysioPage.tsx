@@ -3,9 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Activity, Calendar, CheckCircle2, Plus, Search, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
-import { QuickModal } from '../../components/ui/QuickModal';
+import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
 
@@ -143,17 +143,16 @@ export function PhysioPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Physiotherapy &amp; Rehab</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Staff-linked therapists, VAS pain tracking, ROM metrics, session progress, attendance status, and home exercise plans.
-          </p>
-        </div>
-        <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '', therapistId: staff[0]?.id ?? '' }); setOpen(true); }}>
-          <Plus className="h-4 w-4" /> New Rehab Session
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Specialty Care"
+        title="Physiotherapy & Rehab"
+        subtitle="Staff-linked therapists, VAS pain tracking, ROM metrics, session progress, attendance status, and home exercise plans."
+        actions={
+          <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '', therapistId: staff[0]?.id ?? '' }); setOpen(true); }} className="whitespace-nowrap shrink-0">
+            <Plus className="h-4 w-4" /> New Rehab Session
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -207,11 +206,11 @@ export function PhysioPage() {
 
       {/* Filters */}
       <Card className="p-3 flex flex-wrap gap-2.5">
-        <div className="relative flex-1 min-w-[220px] max-w-sm">
+        <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, therapist, plan, ROM..." className="pl-9" />
         </div>
-        <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-44">
+        <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-44">
           <option value="ALL">All Attendance</option>
           <option value="ATTENDED">Attended</option>
           <option value="CANCELLED">Cancelled</option>
@@ -221,27 +220,28 @@ export function PhysioPage() {
       </Card>
 
       {/* Table */}
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+          <table className="w-full text-[13px] text-left">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Patient / Session</th>
-                <th className="px-3.5 py-2.5">Therapist</th>
-                <th className="px-3.5 py-2.5">Plan &amp; Outcome</th>
-                <th className="px-3.5 py-2.5">VAS / ROM</th>
-                <th className="px-3.5 py-2.5">Home Exercise</th>
-                <th className="px-3.5 py-2.5">Attendance</th>
-                <th className="px-3.5 py-2.5 text-right">Actions</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                <th className="px-3.5 py-2.5 text-left font-medium">Patient / Session</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Therapist</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Plan &amp; Outcome</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">VAS / ROM</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Home Exercise</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Attendance</th>
+                <th className="px-3.5 py-2.5 text-right font-medium">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filtered.map((r: any) => {
                 const drop = Number(r.vasPre ?? 0) - Number(r.vasPost ?? 0);
                 return (
-                  <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+                  <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight">
                       <div className="font-medium text-slate-900 dark:text-slate-100">{r.patientName}</div>
                       <div className="text-[10px] text-slate-500 mt-0.5">
@@ -299,6 +299,7 @@ export function PhysioPage() {
               )}
             </tbody>
           </table>
+          </div>
         )}
       </Card>
 
@@ -306,9 +307,9 @@ export function PhysioPage() {
       {open && (
         <QuickModal title="New Physiotherapy Session" onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
                 <SearchableSelect
                   required
                   value={form.patientId}
@@ -319,7 +320,7 @@ export function PhysioPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Therapist (Staff Directory)</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Therapist (Staff Directory)</label>
                 <SearchableSelect
                   value={form.therapistId}
                   onChange={(val) => setForm({ ...form, therapistId: val })}
@@ -329,11 +330,11 @@ export function PhysioPage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Date &amp; Time</label><Input type="datetime-local" value={form.sessionAt} onChange={(e) => setForm({ ...form, sessionAt: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Duration (min)</label><Input type="number" value={form.durationMin} onChange={(e) => setForm({ ...form, durationMin: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Date &amp; Time</label><Input type="datetime-local" value={form.sessionAt} onChange={(e) => setForm({ ...form, sessionAt: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Duration (min)</label><Input type="number" value={form.durationMin} onChange={(e) => setForm({ ...form, durationMin: e.target.value })} /></div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Attendance</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Attendance</label>
                 <Select value={form.attendanceStatus} onChange={(e) => setForm({ ...form, attendanceStatus: e.target.value })}>
                   <option value="ATTENDED">Attended</option>
                   <option value="CANCELLED">Cancelled</option>
@@ -342,16 +343,16 @@ export function PhysioPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div><label className="block text-[11px] text-slate-500 mb-0.5">Session #</label><Input type="number" min={1} value={form.sessionNumber} onChange={(e) => setForm({ ...form, sessionNumber: e.target.value })} /></div>
               <div><label className="block text-[11px] text-slate-500 mb-0.5">Total</label><Input type="number" min={1} value={form.totalSessions} onChange={(e) => setForm({ ...form, totalSessions: e.target.value })} /></div>
               <div><label className="block text-[11px] text-slate-500 mb-0.5">VAS Pre (0–10)</label><Input type="number" min={0} max={10} value={form.vasPre} onChange={(e) => setForm({ ...form, vasPre: e.target.value })} /></div>
               <div><label className="block text-[11px] text-slate-500 mb-0.5">VAS Post (0–10)</label><Input type="number" min={0} max={10} value={form.vasPost} onChange={(e) => setForm({ ...form, vasPost: e.target.value })} /></div>
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Treatment Plan *</label><Input required value={form.plan} onChange={(e) => setForm({ ...form, plan: e.target.value })} /></div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">ROM Metrics</label><Input value={form.romMetric} onChange={(e) => setForm({ ...form, romMetric: e.target.value })} placeholder="e.g. Knee flexion 90° → 115°" /></div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Outcome / Response</label><Input value={form.outcome} onChange={(e) => setForm({ ...form, outcome: e.target.value })} /></div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Home Exercise Plan</label><Input value={form.homeExercisePlan} onChange={(e) => setForm({ ...form, homeExercisePlan: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Treatment Plan *</label><Input required value={form.plan} onChange={(e) => setForm({ ...form, plan: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ROM Metrics</label><Input value={form.romMetric} onChange={(e) => setForm({ ...form, romMetric: e.target.value })} placeholder="e.g. Knee flexion 90° → 115°" /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Outcome / Response</label><Input value={form.outcome} onChange={(e) => setForm({ ...form, outcome: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Home Exercise Plan</label><Input value={form.homeExercisePlan} onChange={(e) => setForm({ ...form, homeExercisePlan: e.target.value })} /></div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
               <Button type="submit" disabled={saveMut.isPending}>Save Session</Button>
@@ -364,7 +365,7 @@ export function PhysioPage() {
       {selected && (
         <QuickModal title={`Rehab Summary · ${selected.patientName}`} onClose={() => setSelected(null)}>
           <div className="space-y-2.5 text-sm">
-            <div className="grid grid-cols-2 gap-2 text-xs bg-slate-50 dark:bg-[#0F172A]/70 rounded-lg p-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 dark:bg-[#0F172A]/70 rounded-lg p-3">
               <div><span className="text-slate-500">Therapist:</span> <strong>{selected.therapistName}</strong></div>
               <div><span className="text-slate-500">Date:</span> <strong>{fmtDateTime(selected.sessionAt)}</strong></div>
               <div><span className="text-slate-500">Session:</span> <strong>{selected.sessionNumber} of {selected.totalSessions}</strong> ({selected.durationMin} min)</div>
@@ -381,15 +382,16 @@ export function PhysioPage() {
 
       {/* Delete Confirm Modal */}
       {deleteTarget && (
-        <QuickModal title="Delete Rehab Session" onClose={() => setDeleteTarget(null)}>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            Delete physiotherapy session for <strong>{deleteTarget.patientName}</strong>? This cannot be undone.
-          </p>
-          <div className="flex justify-end gap-2 pt-4">
-            <Button variant="secondary" onClick={() => setDeleteTarget(null)}>Cancel</Button>
-            <Button variant="danger" disabled={delMut.isPending} onClick={() => delMut.mutate(deleteTarget.id)}>Delete</Button>
-          </div>
-        </QuickModal>
+        <ConfirmDialog
+          open
+          title="Delete Rehab Session"
+          message={`Delete physiotherapy session for ${deleteTarget.patientName}? This cannot be undone.`}
+          confirmLabel="Delete"
+          variant="danger"
+          loading={delMut.isPending}
+          onConfirm={() => delMut.mutate(deleteTarget.id)}
+          onCancel={() => setDeleteTarget(null)}
+        />
       )}
     </div>
   );

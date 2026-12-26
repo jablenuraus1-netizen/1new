@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, Ban, CheckCircle2, Plus, Search, ShieldCheck, Utensils } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -135,17 +135,16 @@ export function DietaryPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Dietary &amp; Nutrition</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Food allergy alerts, NPO hold toggles, real BMI &amp; MUST/SGA/MNA risk-tier scoring, macro/fluid targets, meal tray status, and dietitian sign-off.
-          </p>
-        </div>
-        <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }}>
-          <Plus className="h-4 w-4" /> New Diet Order
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Specialty Care"
+        title="Dietary & Nutrition"
+        subtitle="Food allergy alerts, NPO hold toggles, real BMI & MUST/SGA/MNA risk-tier scoring, macro/fluid targets, meal tray status, and dietitian sign-off."
+        actions={
+          <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }} className="whitespace-nowrap shrink-0">
+            <Plus className="h-4 w-4" /> New Diet Order
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -195,11 +194,11 @@ export function DietaryPage() {
 
       {/* Filters */}
       <Card className="p-3 flex flex-wrap gap-2.5">
-        <div className="relative flex-1 min-w-[220px] max-w-sm">
+        <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, diet, allergy..." className="pl-9" />
         </div>
-        <Select value={riskFilter} onChange={(e) => setRiskFilter(e.target.value)} className="w-48">
+        <Select value={riskFilter} onChange={(e) => setRiskFilter(e.target.value)} className="w-full sm:w-48">
           <option value="ALL">All Orders</option>
           <option value="ALLERGY">Has Food Allergy</option>
           <option value="HIGH">High Nutrition Risk</option>
@@ -210,24 +209,25 @@ export function DietaryPage() {
       </Card>
 
       {/* Table */}
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+          <table className="w-full text-[13px] text-left">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Patient</th>
-                <th className="px-3.5 py-2.5">Diet / Allergy Alerts</th>
-                <th className="px-3.5 py-2.5">BMI &amp; Screening Risk</th>
-                <th className="px-3.5 py-2.5">Calorie / Macro / Fluid</th>
-                <th className="px-3.5 py-2.5">Meal Tray / NPO</th>
-                <th className="px-3.5 py-2.5">Dietitian Sign-Off</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                <th className="px-3.5 py-2.5 text-left font-medium">Patient</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Diet / Allergy Alerts</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">BMI &amp; Screening Risk</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Calorie / Macro / Fluid</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Meal Tray / NPO</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Dietitian Sign-Off</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filtered.map((r: any) => (
-                <tr key={r.id} className={`border-b border-slate-200 dark:border-slate-800 align-top ${r.npo ? 'bg-rose-50/40 dark:bg-rose-950/10' : ''}`}>
+                <tr key={r.id} className={`align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40 ${r.npo ? 'bg-rose-50/40 dark:bg-rose-950/10' : ''}`}>
                   <td className="px-3.5 py-3">
                     <div className="font-medium">{r.patientName}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5">{fmtDateOnly(r.createdAt)}</div>
@@ -304,6 +304,7 @@ export function DietaryPage() {
               )}
             </tbody>
           </table>
+          </div>
         )}
       </Card>
 
@@ -312,7 +313,7 @@ export function DietaryPage() {
         <QuickModal title="New Diet & Nutrition Order" onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
               <SearchableSelect
                 required
                 value={form.patientId}
@@ -322,9 +323,9 @@ export function DietaryPage() {
                 searchPlaceholder="Search patient name..."
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Therapeutic Diet *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Therapeutic Diet *</label>
                 <Select value={form.dietType} onChange={(e) => setForm({ ...form, dietType: e.target.value })} disabled={form.npo}>
                   {THERAPEUTIC_DIETS.map((d) => <option key={d} value={d}>{d}</option>)}
                 </Select>
@@ -334,16 +335,16 @@ export function DietaryPage() {
                 NPO (Nil By Mouth Hold)
               </label>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Food Allergies (alert)</label><Input value={form.allergies} onChange={(e) => setForm({ ...form, allergies: e.target.value })} placeholder="e.g. Peanuts, Shellfish" /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Intolerances</label><Input value={form.intolerances} onChange={(e) => setForm({ ...form, intolerances: e.target.value })} placeholder="e.g. Lactose, Gluten" /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Food Allergies (alert)</label><Input value={form.allergies} onChange={(e) => setForm({ ...form, allergies: e.target.value })} placeholder="e.g. Peanuts, Shellfish" /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Intolerances</label><Input value={form.intolerances} onChange={(e) => setForm({ ...form, intolerances: e.target.value })} placeholder="e.g. Lactose, Gluten" /></div>
             </div>
             <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]/60 p-3 space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold">BMI &amp; Screening Calculator</span>
                 <span className="font-mono">BMI <strong>{bmiPreview.toFixed(1)}</strong> · <Badge tone={RISK_TONE[riskPreview]}>{riskPreview} Risk</Badge></span>
               </div>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div><label className="block text-[11px] text-slate-500 mb-0.5">Height (cm)</label><Input type="number" value={form.heightCm} onChange={(e) => setForm({ ...form, heightCm: e.target.value })} /></div>
                 <div><label className="block text-[11px] text-slate-500 mb-0.5">Weight (kg)</label><Input type="number" step="0.1" value={form.weightKg} onChange={(e) => setForm({ ...form, weightKg: e.target.value })} /></div>
                 <div>
@@ -357,14 +358,14 @@ export function DietaryPage() {
                 <div><label className="block text-[11px] text-slate-500 mb-0.5">Score</label><Input type="number" value={form.screeningScore} onChange={(e) => setForm({ ...form, screeningScore: e.target.value })} /></div>
               </div>
             </div>
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
               <div><label className="block text-[11px] text-slate-500 mb-0.5">kcal</label><Input type="number" value={form.calorieTargetKcal} onChange={(e) => setForm({ ...form, calorieTargetKcal: e.target.value })} /></div>
               <div><label className="block text-[11px] text-slate-500 mb-0.5">Prot (g)</label><Input type="number" value={form.proteinG} onChange={(e) => setForm({ ...form, proteinG: e.target.value })} /></div>
               <div><label className="block text-[11px] text-slate-500 mb-0.5">Carbs (g)</label><Input type="number" value={form.carbsG} onChange={(e) => setForm({ ...form, carbsG: e.target.value })} /></div>
               <div><label className="block text-[11px] text-slate-500 mb-0.5">Fat (g)</label><Input type="number" value={form.fatG} onChange={(e) => setForm({ ...form, fatG: e.target.value })} /></div>
               <div><label className="block text-[11px] text-slate-500 mb-0.5">Fluid (mL)</label><Input type="number" value={form.fluidMl} onChange={(e) => setForm({ ...form, fluidMl: e.target.value })} /></div>
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Clinical Notes</label><Input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Clinical Notes</label><Input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
               <Button type="submit" disabled={saveMut.isPending}>Save Order</Button>

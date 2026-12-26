@@ -13,7 +13,7 @@ import {
 import { apiFetch } from '../../lib/api';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { fmtDateTime, fmtEnum, fmtPlural, type BadgeTone } from '../../lib/utils';
-import { Badge, Button, Card, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, ErrorState, PageHeader, Skeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 
 interface OperationsData {
@@ -160,32 +160,35 @@ export function OperationsOverviewPage() {
   }
 
   if (error || !data) {
-    return <Card className="p-6 text-rose-600">{t('Unable to load operations overview.')}</Card>;
+    return (
+      <ErrorState
+        title={t('Unable to load operations overview')}
+        message={t('Live hospital floor status could not be loaded.')}
+      />
+    );
   }
 
   const { kpis } = data;
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{t('Operations Overview')}</h1>
-          <p className="text-sm text-slate-500">
-            {t('Live ward capacity, emergency triage, OT schedule, ambulance fleet, and diagnostic bottlenecks.')}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => navigate('/wards')}>
-            <BedDouble className="h-4 w-4" /> {t('Wards & Beds')}
-          </Button>
-          <Button variant="secondary" onClick={() => navigate('/emergency')}>
-            <Siren className="h-4 w-4" /> {t('Emergency Board')}
-          </Button>
-          <Button variant="secondary" onClick={() => navigate('/surgery')}>
-            <Scissors className="h-4 w-4" /> {t('Operation Theater (OT)')}
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title={t('Operations Overview')}
+        subtitle={t('Live ward capacity, emergency triage, OT schedule, ambulance fleet, and diagnostic bottlenecks.')}
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => navigate('/wards')}>
+              <BedDouble className="h-4 w-4" /> {t('Wards & Beds')}
+            </Button>
+            <Button variant="secondary" onClick={() => navigate('/emergency')}>
+              <Siren className="h-4 w-4" /> {t('Emergency Board')}
+            </Button>
+            <Button variant="secondary" onClick={() => navigate('/surgery')}>
+              <Scissors className="h-4 w-4" /> {t('Operation Theater (OT)')}
+            </Button>
+          </>
+        }
+      />
 
       {/* Operational KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -251,7 +254,7 @@ export function OperationsOverviewPage() {
 
           <div className="space-y-3">
             {data.wardBreakdown.map((w) => (
-              <div key={w.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+              <div key={w.id} className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{w.name}</p>
@@ -355,7 +358,7 @@ export function OperationsOverviewPage() {
               {data.theaters.map((th) => (
                 <div
                   key={th.id}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 px-3 py-1.5 flex items-center gap-2 text-xs"
+                  className="rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-1.5 flex items-center gap-2 text-xs"
                 >
                   <span className="font-semibold text-slate-800 dark:text-slate-100">{th.name}</span>
                   <Badge tone={fleetTone(th.status)}>{fmtEnum(th.status)}</Badge>
@@ -370,7 +373,7 @@ export function OperationsOverviewPage() {
               {data.surgeries.map((s) => (
                 <div
                   key={s.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 p-3 text-xs"
                 >
                   <div className="min-w-0">
                     <p className="font-semibold text-slate-900 dark:text-slate-100">{s.procedureName}</p>
@@ -402,7 +405,7 @@ export function OperationsOverviewPage() {
               {data.ambulances.map((amb) => (
                 <div
                   key={amb.id}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 flex flex-col gap-1.5 text-xs"
+                  className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 flex flex-col gap-1.5 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono font-bold text-slate-900 dark:text-slate-100">{amb.plateNumber}</span>

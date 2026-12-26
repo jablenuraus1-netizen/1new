@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select, Textarea } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
@@ -291,17 +291,15 @@ export function RadiologyPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Radiology (RIS)</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Imaging orders, clinical gender validation, report viewer, and PDF export.
-          </p>
-        </div>
-        <Button onClick={() => setCreateOpen(true)}>
-          <Plus className="h-4 w-4" /> New Imaging Order
-        </Button>
-      </div>
+      <PageHeader
+        title="Radiology (RIS)"
+        description="Imaging orders, clinical gender validation, report viewer, and PDF export."
+        actions={
+          <Button onClick={() => setCreateOpen(true)}>
+            <Plus className="h-4 w-4" /> New Imaging Order
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <KpiCard
@@ -432,7 +430,7 @@ export function RadiologyPage() {
                 searchPlaceholder="Search patient by name..."
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium opacity-75 mb-1">Modality *</label>
                 <Select value={form.modality} onChange={(e) => setForm({ ...form, modality: e.target.value })}>
@@ -453,7 +451,7 @@ export function RadiologyPage() {
               </div>
             </div>
             {isMaleMammo && (
-              <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-xs text-rose-700">
+              <div className="flex items-start gap-2 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 p-2.5 text-xs text-rose-700 dark:text-rose-300">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>Clinical mismatch: Mammography screening cannot be ordered for a male patient.</span>
               </div>
@@ -467,7 +465,7 @@ export function RadiologyPage() {
                 onChange={(e) => setForm({ ...form, studyName: e.target.value })}
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium opacity-75 mb-1">Ordering Physician</label>
                 <SearchableSelect
@@ -494,14 +492,14 @@ export function RadiologyPage() {
       {viewerOrder && (
         <QuickModal title={`Imaging Viewer — ${viewerOrder.orderCode}`} size="lg" onClose={() => setViewerOrder(null)}>
           <div className="space-y-4">
-            <div className="rounded-[18px] bg-slate-900 text-slate-50 dark:bg-slate-100 dark:text-slate-900 p-6 flex flex-col items-center justify-center min-h-[180px]">
-              <Scan className="h-12 w-12 text-teal-600 mb-2" />
+            <div className="rounded-xl bg-slate-950 text-slate-100 border border-slate-800 p-6 flex flex-col items-center justify-center min-h-[180px]">
+              <Scan className="h-12 w-12 text-teal-500 mb-2" />
               <p className="font-semibold text-sm">{fmtEnum(viewerOrder.modality)} — {viewerOrder.studyName}</p>
-              <p className="text-xs opacity-65 mt-1">
+              <p className="text-xs text-slate-400 mt-1">
                 {viewerOrder.studies?.length ? `${viewerOrder.studies.length} DICOM series archived` : 'Diagnostic study preview placeholder'}
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3">
                 <p className="opacity-60">Patient</p>
                 <p className="font-semibold">{viewerOrder.patient?.firstName} {viewerOrder.patient?.lastName} ({viewerOrder.patient?.patientCode})</p>
@@ -545,12 +543,11 @@ export function RadiologyPage() {
             </div>
             <div>
               <label className="block text-xs font-medium opacity-75 mb-1">Findings &amp; Impression *</label>
-              <textarea
+              <Textarea
                 required
                 rows={5}
                 value={reportText}
                 onChange={(e) => setReportText(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
                 placeholder="Enter structured findings and clinical impression..."
               />
             </div>

@@ -18,7 +18,7 @@ interface AuthState {
   refreshToken: string | null;
   setSession: (user: AuthUser, accessToken: string, refreshToken: string) => void;
   setAccessToken: (token: string) => void;
-  logout: () => void;
+  logout: () => Promise<void>;
 }
 
 function readStoredUser(): AuthUser | null {
@@ -58,7 +58,18 @@ export const useAuthStore = create<AuthState>((set) => ({
     localStorage.setItem('hms_access_token', accessToken);
     set({ accessToken });
   },
-  logout: () => {
+  logout: async () => {
+    try {
+      const token = localStorage.getItem('hms_access_token');
+      if (token) {
+        await fetch('/api/auth/logout', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` },
+        }).catch(() => {});
+      }
+    } catch {
+      // ignore
+    }
     localStorage.removeItem('hms_user');
     localStorage.removeItem('hms_access_token');
     localStorage.removeItem('hms_refresh_token');

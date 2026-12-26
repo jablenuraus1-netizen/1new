@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -121,25 +121,24 @@ export function ReferralsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Referrals Tracker</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Inbound and outbound provider referral management with urgency prioritization, pipeline stages, and turnaround tracking.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
-            <RefreshCw className="h-4 w-4" /> Refresh
-          </Button>
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> New Referral
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Care Coordination"
+        title="Referrals Tracker"
+        subtitle="Inbound and outbound provider referral management with urgency prioritization, pipeline stages, and turnaround tracking."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => refetch()}>
+              <RefreshCw className="h-4 w-4" /> Refresh
+            </Button>
+            <Button variant="secondary" onClick={handleExport}>
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => setNewOpen(true)}>
+              <Plus className="h-4 w-4" /> New Referral
+            </Button>
+          </>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -218,7 +217,7 @@ export function ReferralsPage() {
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative w-56">
+        <div className="relative w-full sm:w-56">
           <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
             value={search}
@@ -227,34 +226,31 @@ export function ReferralsPage() {
             className="pl-8 py-1.5 text-xs"
           />
         </div>
-        <Select value={dirFilter} onChange={(e) => setDirFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+        <Select value={dirFilter} onChange={(e) => setDirFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
           <option value="ALL">All Directions</option>
           <option value="Inbound">Inbound</option>
           <option value="Outbound">Outbound</option>
         </Select>
-        <Select value={urgencyFilter} onChange={(e) => setUrgencyFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+        <Select value={urgencyFilter} onChange={(e) => setUrgencyFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
           <option value="ALL">All Urgency</option>
           <option value="Routine">Routine</option>
           <option value="Stat">Stat</option>
           <option value="Urgent">Urgent</option>
         </Select>
-        <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+        <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
           <option value="ALL">All Stages</option>
           {PIPELINE.map((st) => <option key={st} value={st}>{st}</option>)}
         </Select>
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load referrals tracker.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState message="Unable to load referrals tracker." onRetry={() => refetch()} />
       ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="px-3.5 py-2.5 text-left font-medium">Direction</th>
@@ -270,7 +266,7 @@ export function ReferralsPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-8 text-center text-slate-500">No referrals match your filters.</td>
+                    <td colSpan={8}><EmptyState title="No referrals match your filters." /></td>
                   </tr>
                 ) : filtered.map((r) => (
                   <tr key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -333,7 +329,7 @@ export function ReferralsPage() {
       {selected && (
         <QuickModal title={`Referral Details — ${selected.refCode}`} onClose={() => setSelected(null)} size="md">
           <div className="space-y-3 text-xs">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <p className="text-slate-500">Patient</p>
                 <p className="font-semibold text-slate-900 dark:text-slate-100 mt-0.5">{selected.patientName}</p>
@@ -381,7 +377,7 @@ export function ReferralsPage() {
       {newOpen && (
         <QuickModal title="Log New Referral" onClose={() => setNewOpen(false)} size="md">
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); createMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Direction</label>
                 <Select value={form.direction} onChange={(e) => setForm((f) => ({ ...f, direction: e.target.value }))}>
@@ -412,7 +408,7 @@ export function ReferralsPage() {
                 }))}
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Hospital / Clinic</label>
                 <Input required value={form.provider} onChange={(e) => setForm((f) => ({ ...f, provider: e.target.value }))} placeholder="e.g., Apollo Care Clinic" />

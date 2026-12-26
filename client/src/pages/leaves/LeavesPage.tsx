@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, Textarea } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
@@ -365,40 +365,39 @@ export function LeavesPage() {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Leave Requests</h1>
-          <p className="text-sm text-slate-500">
-            Manage staff leave requests, check shift roster conflicts, inspect balances, and view the team calendar.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
-            <button
-              type="button"
-              onClick={() => setView('list')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                view === 'list' ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
-              }`}
-            >
-              <List className="h-3.5 w-3.5" /> List
-            </button>
-            <button
-              type="button"
-              onClick={() => setView('calendar')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                view === 'calendar' ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
-              }`}
-            >
-              <CalendarIcon className="h-3.5 w-3.5" /> Team Calendar
-            </button>
-          </div>
-          <Button onClick={openCreate}>
-            <Plus className="h-4 w-4" /> Apply Leave
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Human Resources"
+        title="Leave Requests"
+        subtitle="Manage staff leave requests, check shift roster conflicts, inspect balances, and view the team calendar."
+        actions={
+          <>
+            <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
+              <button
+                type="button"
+                onClick={() => setView('list')}
+                className={`inline-flex items-center gap-1.5 rounded-md whitespace-nowrap shrink-0 px-3 py-1.5 text-xs font-medium transition ${
+                  view === 'list' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
+                }`}
+              >
+                <List className="h-3.5 w-3.5" /> List
+              </button>
+              <button
+                type="button"
+                onClick={() => setView('calendar')}
+                className={`inline-flex items-center gap-1.5 rounded-md whitespace-nowrap shrink-0 px-3 py-1.5 text-xs font-medium transition ${
+                  view === 'calendar' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800'
+                }`}
+              >
+                <CalendarIcon className="h-3.5 w-3.5" /> Team Calendar
+              </button>
+            </div>
+            <Button onClick={openCreate}>
+              <Plus className="h-4 w-4" /> Apply Leave
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -555,51 +554,53 @@ export function LeavesPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Team Leave Calendar</h2>
-              <p className="text-xs text-slate-500">Approved and pending leave overlays across the selected month.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Approved and pending leave overlays across the selected month.</p>
             </div>
             <Input
               type="month"
               value={calendarMonth}
               onChange={(e) => setCalendarMonth(e.target.value)}
-              className="w-44"
+              className="w-full sm:w-44"
             />
           </div>
-          <div className="grid grid-cols-7 gap-px rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-800 text-xs">
-            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
-              <div key={d} className="bg-slate-50 dark:bg-slate-900 px-2 py-1.5 font-semibold text-slate-500 text-center">
-                {d}
-              </div>
-            ))}
-            {calendarDays.map((cell, idx) => (
-              <div
-                key={idx}
-                className={`min-h-[84px] p-1.5 bg-white dark:bg-slate-950 ${cell.day === null ? 'opacity-40' : ''}`}
-              >
-                {cell.day !== null && (
-                  <>
-                    <div className="text-[11px] font-medium text-slate-500 mb-1">{cell.day}</div>
-                    <div className="space-y-1">
-                      {cell.leaves.slice(0, 3).map((lv: any) => (
-                        <div
-                          key={lv.id}
-                          className={`truncate rounded px-1.5 py-0.5 text-[10px] font-medium ${
-                            lv.status === 'APPROVED'
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                              : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                          }`}
-                          title={`${lv.employee?.firstName} ${lv.employee?.lastName} (${fmtEnum(lv.leaveType)}) - ${fmtEnum(lv.status)}`}
-                        >
-                          {lv.employee?.firstName} · {fmtEnum(lv.leaveType)}
-                        </div>
-                      ))}
-                      {cell.leaves.length > 3 && (
-                        <div className="text-[10px] text-slate-500 font-medium">+{cell.leaves.length - 3} more</div>
-                      )}
-                    </div>
-                  </>
-                )}
-              </div>
-            ))}
+          <div className="w-full overflow-x-auto hms-scroll">
+            <div className="min-w-[640px] grid grid-cols-7 gap-px rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-800 text-xs">
+              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
+                <div key={d} className="bg-slate-50 dark:bg-slate-900 px-2 py-1.5 font-semibold text-slate-500 dark:text-slate-400 text-center">
+                  {d}
+                </div>
+              ))}
+              {calendarDays.map((cell, idx) => (
+                <div
+                  key={idx}
+                  className={`min-h-[84px] p-1.5 bg-white dark:bg-slate-950 ${cell.day === null ? 'opacity-40' : ''}`}
+                >
+                  {cell.day !== null && (
+                    <>
+                      <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">{cell.day}</div>
+                      <div className="space-y-1">
+                        {cell.leaves.slice(0, 3).map((lv: any) => (
+                          <div
+                            key={lv.id}
+                            className={`truncate rounded px-1.5 py-0.5 text-[10px] font-medium ${
+                              lv.status === 'APPROVED'
+                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                            }`}
+                            title={`${lv.employee?.firstName} ${lv.employee?.lastName} (${fmtEnum(lv.leaveType)}) - ${fmtEnum(lv.status)}`}
+                          >
+                            {lv.employee?.firstName} · {fmtEnum(lv.leaveType)}
+                          </div>
+                        ))}
+                        {cell.leaves.length > 3 && (
+                          <div className="text-[10px] text-slate-500 font-medium">+{cell.leaves.length - 3} more</div>
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </Card>
       )}
@@ -646,18 +647,17 @@ export function LeavesPage() {
                 ))}
               </Select>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Start Date</label><Input required type="date" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} /></div>
               <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">End Date</label><Input required type="date" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} /></div>
             </div>
             <div>
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Reason / Notes</label>
-              <textarea
+              <Textarea
                 required
                 rows={2}
                 value={form.reason}
                 onChange={(e) => setForm({ ...form, reason: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
                 placeholder="Provide reason for leave..."
               />
             </div>
@@ -701,13 +701,12 @@ export function LeavesPage() {
             </p>
             <div>
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Rejection Reason</label>
-              <textarea
+              <Textarea
                 required
                 rows={3}
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
                 placeholder="e.g., Insufficient staffing coverage in Emergency Medicine on requested dates."
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-rose-500"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
@@ -746,12 +745,12 @@ export function LeavesPage() {
               </div>
             )}
             {(balanceTarget.shiftConflicts ?? []).length > 0 && (
-              <div className="rounded-xl border border-orange-200 bg-orange-50 p-3 space-y-1.5">
-                <div className="text-xs font-semibold text-orange-800 flex items-center gap-1.5">
+              <div className="rounded-xl border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/30 p-3 space-y-1.5">
+                <div className="text-xs font-semibold text-orange-800 dark:text-orange-300 flex items-center gap-1.5">
                   <AlertTriangle className="h-3.5 w-3.5" /> Overlapping Scheduled Shifts
                 </div>
                 {balanceTarget.shiftConflicts.map((s: any) => (
-                  <div key={s.id} className="text-xs text-orange-700">
+                  <div key={s.id} className="text-xs text-orange-700 dark:text-orange-200">
                     {fmtDateOnly(s.date)} · {fmtEnum(s.shiftType)} ({s.startTime}–{s.endTime})
                   </div>
                 ))}

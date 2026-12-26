@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, Award, CheckCircle2, Paperclip, Plus, Search, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -116,17 +116,16 @@ export function CredentialingPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Credentialing &amp; Privileging</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Verify clinical licenses, track renewal alerts, and oversee committee-approved scope of practice privileges.
-          </p>
-        </div>
-        <Button onClick={openCreate}>
-          <Plus className="h-4 w-4" /> Add Credential
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Workforce & Talent"
+        title="Credentialing & Privileging"
+        subtitle="Verify clinical licenses, track renewal alerts, and oversee committee-approved scope of practice privileges."
+        actions={
+          <Button onClick={openCreate}>
+            <Plus className="h-4 w-4" /> Add Credential
+          </Button>
+        }
+      />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -187,12 +186,12 @@ export function CredentialingPage() {
 
       {/* Tab & Filter Bar */}
       <Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
+        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5 overflow-x-auto max-w-full hms-scroll">
           <button
             type="button"
             onClick={() => setTab('credentials')}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
-              tab === 'credentials' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'
+            className={`px-3 py-1.5 rounded-md whitespace-nowrap shrink-0 text-xs font-semibold transition ${
+              tab === 'credentials' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
             Credentials ({credentials.length})
@@ -200,15 +199,15 @@ export function CredentialingPage() {
           <button
             type="button"
             onClick={() => setTab('privileges')}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
-              tab === 'privileges' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'
+            className={`px-3 py-1.5 rounded-md whitespace-nowrap shrink-0 text-xs font-semibold transition ${
+              tab === 'privileges' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
             Clinical Privileges ({privileges.length})
           </button>
         </div>
-        <div className="flex items-center gap-2 flex-1 max-w-md justify-end">
-          <div className="relative flex-1">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:flex-1 sm:max-w-md justify-end">
+          <div className="relative flex-1 min-w-[180px]">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
             <Input
               value={search}
@@ -218,7 +217,7 @@ export function CredentialingPage() {
             />
           </div>
           {tab === 'credentials' && (
-            <Select value={verifyFilter} onChange={(e) => setVerifyFilter(e.target.value)} className="w-36">
+            <Select value={verifyFilter} onChange={(e) => setVerifyFilter(e.target.value)} className="w-full sm:w-36">
               <option value="ALL">All</option>
               {sortByNameAsc(
                 [
@@ -235,49 +234,53 @@ export function CredentialingPage() {
 
       {tab === 'credentials' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             {isLoading ? (
-              <TableSkeleton rows={5} cols={5} />
+              <TableSkeleton rows={5} cols={6} />
             ) : filteredCreds.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No credentials match your filters.</p>
+              <EmptyState
+                icon={<Award className="h-5 w-5" />}
+                title="No credentials match your filters"
+                description="Try clearing your search or status filter, or add a new staff credential."
+              />
             ) : (
-              <table className="w-full text-[13px] ">
+              <table className="w-full text-[13px]">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                    <th className="px-3.5 py-2.5">Employee</th>
-                    <th className="px-3.5 py-2.5">Department</th>
-                    <th className="px-3.5 py-2.5">Credential</th>
-                    <th className="px-3.5 py-2.5">Issuer &amp; License #</th>
-                    <th className="px-3.5 py-2.5">Issued</th>
-                    <th className="px-3.5 py-2.5">Expiry</th>
-                    <th className="px-3.5 py-2.5">Verification</th>
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                    <th className="px-3.5 py-2.5 text-left">Employee</th>
+                    <th className="px-3.5 py-2.5 text-left">Department</th>
+                    <th className="px-3.5 py-2.5 text-left">Credential</th>
+                    <th className="px-3.5 py-2.5 text-left">Issuer &amp; License #</th>
+                    <th className="px-3.5 py-2.5 text-left">Issued</th>
+                    <th className="px-3.5 py-2.5 text-left">Expiry</th>
+                    <th className="px-3.5 py-2.5 text-left">Verification</th>
                     <th className="px-3.5 py-2.5 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {filteredCreds.map((c: any) => {
                     const expired = c.daysToExpiry !== null && c.daysToExpiry < 0;
                     const expiringSoon = c.daysToExpiry !== null && c.daysToExpiry >= 0 && c.daysToExpiry <= 60;
                     return (
-                      <tr key={c.id} className="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
-                        <td className="px-3.5 py-2.5 font-medium text-slate-900 dark:text-slate-100 max-w-[120px] leading-tight">
+                      <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                        <td className="px-3.5 py-2.5 font-medium text-slate-900 dark:text-slate-100 max-w-[140px] leading-tight">
                           {c.employeeName}
                         </td>
                         <td className="px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300 leading-tight">{c.departmentName}</td>
                         <td className="px-3.5 py-2.5 max-w-[175px]">
                           <div className="flex items-start gap-1.5 font-medium leading-tight">
-                            <Award className="h-3.5 w-3.5 text-indigo-600 shrink-0 mt-0.5" />
+                            <Award className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                             <span>{c.name}</span>
                           </div>
                           {c.fileName && (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 mt-0.5">
+                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 mt-0.5">
                               <Paperclip className="h-3 w-3" /> {c.fileName}
                             </span>
                           )}
                         </td>
                         <td className="px-3.5 py-2.5 text-[11px] leading-tight">
                           <div className="font-medium text-slate-700 dark:text-slate-300">{c.issuer}</div>
-                          <div className="font-mono text-slate-500">{c.licenseNumber}</div>
+                          <div className="font-mono text-slate-500 dark:text-slate-400">{c.licenseNumber}</div>
                         </td>
                         <td className="px-3.5 py-2.5 text-[11px] whitespace-nowrap">{fmtDateOnly(c.issueDate)}</td>
                         <td className="px-3.5 py-2.5 text-[11px] whitespace-nowrap">
@@ -299,7 +302,7 @@ export function CredentialingPage() {
                               <Badge tone="emerald" className="gap-1">
                                 <ShieldCheck className="h-3 w-3" /> Verified
                               </Badge>
-                              <div className="text-[11px] text-slate-500 break-all leading-tight">
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 break-all leading-tight">
                                 {c.verifiedBy}
                               </div>
                             </div>
@@ -311,8 +314,9 @@ export function CredentialingPage() {
                           {!c.verified && (
                             <Button
                               variant="secondary"
+                              size="sm"
                               title="Verify & Approve"
-                              className="px-2 py-1 text-xs border-emerald-300 text-emerald-700 hover:bg-emerald-50 whitespace-nowrap"
+                              className="border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
                               disabled={verifyMut.isPending}
                               onClick={() => verifyMut.mutate(c.id)}
                             >
@@ -330,23 +334,27 @@ export function CredentialingPage() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             {filteredPrivs.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500">No clinical privilege records found.</p>
+              <EmptyState
+                icon={<ShieldCheck className="h-5 w-5" />}
+                title="No clinical privilege records found"
+                description="Approved clinical privileges will appear here."
+              />
             ) : (
-              <table className="w-full text-[13px] ">
+              <table className="w-full text-[13px]">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                    <th className="px-3.5 py-2.5">Employee</th>
-                    <th className="px-3.5 py-2.5">Department</th>
-                    <th className="px-3.5 py-2.5">Scope of Practice</th>
-                    <th className="px-3.5 py-2.5">Status</th>
-                    <th className="px-3.5 py-2.5">Granted Date</th>
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                    <th className="px-3.5 py-2.5 text-left">Employee</th>
+                    <th className="px-3.5 py-2.5 text-left">Department</th>
+                    <th className="px-3.5 py-2.5 text-left">Scope of Practice</th>
+                    <th className="px-3.5 py-2.5 text-left">Status</th>
+                    <th className="px-3.5 py-2.5 text-left">Granted Date</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {filteredPrivs.map((p: any) => (
-                    <tr key={p.id} className="border-b border-slate-200 dark:border-slate-800">
+                    <tr key={p.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                       <td className="px-3.5 py-2.5 font-medium">{p.employeeName}</td>
                       <td className="px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300">{p.departmentName}</td>
                       <td className="px-3.5 py-2.5">{p.privilege ?? p.scope}</td>
@@ -365,7 +373,7 @@ export function CredentialingPage() {
         <QuickModal title="Add Staff Credential" onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); createMut.mutate(); }}>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Employee</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Employee</label>
               <SearchableSelect
                 required
                 value={form.employeeId}
@@ -381,30 +389,30 @@ export function CredentialingPage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Credential Name</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Credential Name</label>
                 <Input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g., Board Certified Cardiology" />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Issuing Body</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Issuing Body</label>
                 <Input required value={form.issuer} onChange={(e) => setForm({ ...form, issuer: e.target.value })} placeholder="e.g., State Medical Board" />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">License Number</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">License Number</label>
               <Input value={form.licenseNumber} onChange={(e) => setForm({ ...form, licenseNumber: e.target.value })} placeholder="e.g., MD-2026-44109" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Issue Date</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Issue Date</label>
                 <Input type="date" value={form.issueDate} onChange={(e) => setForm({ ...form, issueDate: e.target.value })} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Expiry Date</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Expiry Date</label>
                 <Input type="date" value={form.expiryDate} onChange={(e) => setForm({ ...form, expiryDate: e.target.value })} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Document Upload (optional)</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Document Upload (optional)</label>
               <Input
                 type="file"
                 accept=".pdf,.png,.jpg,.jpeg"
@@ -413,7 +421,7 @@ export function CredentialingPage() {
                   if (f) setForm((prev) => ({ ...prev, fileName: f.name }));
                 }}
               />
-              {form.fileName && <p className="text-[11px] text-emerald-700 mt-1">Selected: {form.fileName}</p>}
+              {form.fileName && <p className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-1">Selected: {form.fileName}</p>}
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>

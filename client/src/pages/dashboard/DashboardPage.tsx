@@ -41,7 +41,7 @@ import {
   fmtEnum,
   fmtNumber,
 } from '../../lib/utils';
-import { Button, Card, Skeleton } from '../../components/ui/Primitives';
+import { Button, Card, ErrorState, Skeleton } from '../../components/ui/Primitives';
 import { KpiCard, type KpiBadge, type KpiTone } from '../../components/ui/KpiCard';
 
 interface DashboardSummary {
@@ -242,13 +242,11 @@ export function DashboardPage() {
 
   if (error || !data) {
     return (
-      <Card className="p-8 text-center space-y-3">
-        <AlertTriangle className="h-6 w-6 text-rose-600 mx-auto" />
-        <p className="text-base font-semibold text-rose-600">Unable to load dashboard telemetry.</p>
-        <Button variant="secondary" onClick={() => refetch()}>
-          <RefreshCw className="h-4 w-4" /> Retry
-        </Button>
-      </Card>
+      <ErrorState
+        title="Unable to load dashboard telemetry"
+        message="Live hospital telemetry could not be retrieved right now."
+        onRetry={() => refetch()}
+      />
     );
   }
 
@@ -416,7 +414,7 @@ export function DashboardPage() {
       {/* Greeting Bar & Role Actions */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-1">
         <div className="min-w-0 space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             {getTimeGreeting()}, {user?.firstName || 'Doctor'}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -567,7 +565,7 @@ export function DashboardPage() {
               </span>
             </div>
 
-            <div className="h-64 w-full">
+            <div className="h-64 w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={flowData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridLineColor} vertical={false} />

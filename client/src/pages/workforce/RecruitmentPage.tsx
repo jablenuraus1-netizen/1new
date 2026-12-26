@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, Input, PageHeader, Select, TableSkeleton, Textarea } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
@@ -265,17 +265,16 @@ export function RecruitmentPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Recruitment &amp; ATS</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Manage open requisitions, candidate pipelines, interview schedules, and direct onboarding into Employees.
-          </p>
-        </div>
-        <Button onClick={openCreateJob}>
-          <Plus className="h-4 w-4" /> New Requisition
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Workforce & Talent"
+        title="Recruitment & ATS"
+        subtitle="Manage open requisitions, candidate pipelines, interview schedules, and direct onboarding into Employees."
+        actions={
+          <Button onClick={openCreateJob}>
+            <Plus className="h-4 w-4" /> New Requisition
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -341,33 +340,37 @@ export function RecruitmentPage() {
 
       {/* Requisitions Table */}
       <Card className="overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="w-full overflow-x-auto hms-scroll">
           {isLoading ? (
-            <TableSkeleton rows={5} cols={5} />
+            <TableSkeleton rows={5} cols={6} />
           ) : filtered.length === 0 ? (
-            <p className="p-6 text-sm text-slate-500">No job requisitions found.</p>
+            <EmptyState
+              icon={<Briefcase className="h-5 w-5" />}
+              title="No job requisitions found"
+              description="Adjust your search or status filter, or create a new job requisition."
+            />
           ) : (
-            <table className="w-full text-[13px] ">
+            <table className="w-full text-[13px]">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                  <th className="px-3.5 py-2.5">Job Title</th>
-                  <th className="px-3.5 py-2.5">Department</th>
-                  <th className="px-3.5 py-2.5">Salary Range</th>
-                  <th className="px-3.5 py-2.5">Openings</th>
-                  <th className="px-3.5 py-2.5">Candidates</th>
-                  <th className="px-3.5 py-2.5">Status</th>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                  <th className="px-3.5 py-2.5 text-left">Job Title</th>
+                  <th className="px-3.5 py-2.5 text-left">Department</th>
+                  <th className="px-3.5 py-2.5 text-left">Salary Range</th>
+                  <th className="px-3.5 py-2.5 text-left">Openings</th>
+                  <th className="px-3.5 py-2.5 text-left">Candidates</th>
+                  <th className="px-3.5 py-2.5 text-left">Status</th>
                   <th className="px-3.5 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filtered.map((j: any) => (
-                  <tr key={j.id} className="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                  <tr key={j.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 max-w-[200px]">
                       <div className="font-medium text-slate-900 dark:text-slate-100 flex items-center gap-1.5 leading-tight">
-                        <Briefcase className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                        <Briefcase className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
                         <span>{j.jobTitle}</span>
                       </div>
-                      <div className="text-[11px] text-slate-500 truncate mt-0.5">{j.description}</div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">{j.description}</div>
                     </td>
                     <td className="px-3.5 py-2.5">
                       <div className="flex items-center gap-1.5 flex-wrap">
@@ -379,7 +382,7 @@ export function RecruitmentPage() {
                         )}
                       </div>
                     </td>
-                    <td className="px-3.5 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 leading-tight">
+                    <td className="px-3.5 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 leading-tight whitespace-nowrap">
                       {j.salaryRange}
                     </td>
                     <td className="px-3.5 py-2.5 font-medium tabular-nums">{j.vacancies ?? j.openings ?? 1}</td>
@@ -392,11 +395,11 @@ export function RecruitmentPage() {
                       <Badge tone={statusTone(j.status)}>{fmtEnum(j.status)}</Badge>
                     </td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap">
-                      <div className="flex items-center justify-end gap-1">
-                        <Button variant="secondary" className="px-2 py-1 text-xs" onClick={() => setPipelineJob(j)}>
+                      <div className="flex items-center justify-end gap-1.5">
+                        <Button variant="secondary" size="sm" onClick={() => setPipelineJob(j)}>
                           <Users className="h-3 w-3" /> Pipeline
                         </Button>
-                        <Button variant="secondary" className="px-2 py-1 text-xs" onClick={() => openEditJob(j)}>
+                        <Button variant="secondary" size="sm" onClick={() => openEditJob(j)}>
                           <Pencil className="h-3 w-3" /> Edit
                         </Button>
                       </div>
@@ -417,7 +420,7 @@ export function RecruitmentPage() {
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Job Title</label>
               <Input required value={jobForm.jobTitle} onChange={(e) => setJobForm({ ...jobForm, jobTitle: e.target.value })} placeholder="e.g., ICU Staff Nurse" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Department</label>
                 <Select required value={jobForm.department} onChange={(e) => setJobForm({ ...jobForm, department: e.target.value })}>
@@ -431,7 +434,7 @@ export function RecruitmentPage() {
                 <Input required type="number" min={1} value={jobForm.openings} onChange={(e) => setJobForm({ ...jobForm, openings: Number(e.target.value) })} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label>
                 <Select value={jobForm.status} onChange={(e) => setJobForm({ ...jobForm, status: e.target.value })}>
@@ -447,11 +450,10 @@ export function RecruitmentPage() {
             </div>
             <div>
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Description</label>
-              <textarea
+              <Textarea
                 rows={3}
                 value={jobForm.description}
                 onChange={(e) => setJobForm({ ...jobForm, description: e.target.value })}
-                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
@@ -477,11 +479,11 @@ export function RecruitmentPage() {
 
             <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
               {(pipelineJob.candidates ?? []).map((c: any) => (
-                <div key={c.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+                <div key={c.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="font-medium text-sm text-slate-900 dark:text-slate-100">{c.name}</div>
-                      <div className="text-xs text-slate-500">{c.email}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">{c.email}</div>
                     </div>
                     <Badge tone={stageTone(c.stage)}>{fmtEnum(c.stage)}</Badge>
                   </div>
@@ -489,7 +491,7 @@ export function RecruitmentPage() {
                     <Select
                       value={c.stage}
                       onChange={(e) => updateCandidateStage(c.id, e.target.value as Stage)}
-                      className="text-xs py-1 w-36"
+                      className="text-xs py-1 w-full sm:w-36"
                     >
                       {sortByNameAsc(STAGES, fmtEnum).map((st) => (
                         <option key={st} value={st}>{fmtEnum(st)}</option>
@@ -499,13 +501,14 @@ export function RecruitmentPage() {
                       type="date"
                       value={c.interviewDate ? String(c.interviewDate).slice(0, 10) : ''}
                       onChange={(e) => updateCandidateDate(c.id, e.target.value)}
-                      className="text-xs py-1 w-36"
+                      className="text-xs py-1 w-full sm:w-36"
                       title="Interview date"
                     />
                     {c.stage !== 'HIRED' && c.stage !== 'REJECTED' && (
                       <Button
                         variant="secondary"
-                        className="px-2.5 py-1 text-xs border-emerald-300 text-emerald-700 hover:bg-emerald-50 ml-auto"
+                        size="sm"
+                        className="border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 sm:ml-auto"
                         onClick={() => openHireModal(pipelineJob, c)}
                       >
                         <UserCheck className="h-3 w-3" /> Hire → Employee
@@ -545,29 +548,29 @@ export function RecruitmentPage() {
       {hireTarget && (
         <QuickModal title={`Onboard Candidate — ${hireTarget.candidate.name}`} onClose={() => setHireTarget(null)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); hireMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">First Name</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">First Name</label>
                 <Input required value={hireForm.firstName} onChange={(e) => setHireForm({ ...hireForm, firstName: e.target.value })} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Last Name</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Last Name</label>
                 <Input required value={hireForm.lastName} onChange={(e) => setHireForm({ ...hireForm, lastName: e.target.value })} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Email</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Email</label>
                 <Input required type="email" value={hireForm.email} onChange={(e) => setHireForm({ ...hireForm, email: e.target.value })} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Phone</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Phone</label>
                 <Input required value={hireForm.phone} onChange={(e) => setHireForm({ ...hireForm, phone: e.target.value })} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Designation</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Designation</label>
                 <Select required value={hireForm.designation} onChange={(e) => setHireForm({ ...hireForm, designation: e.target.value })}>
                   <option value="">Select designation...</option>
                   {designationOptions.map((d) => (
@@ -576,7 +579,7 @@ export function RecruitmentPage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Department</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Department</label>
                 <Select value={hireForm.departmentId} onChange={(e) => setHireForm({ ...hireForm, departmentId: e.target.value })}>
                   <option value="">Select department...</option>
                   {sortedDepartments.map((d: any) => (
@@ -585,9 +588,9 @@ export function RecruitmentPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Gender</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Gender</label>
                 <Select value={hireForm.gender} onChange={(e) => setHireForm({ ...hireForm, gender: e.target.value })}>
                   {sortByNameAsc(['FEMALE', 'MALE', 'OTHER'], fmtEnum).map((g) => (
                     <option key={g} value={g}>{fmtEnum(g)}</option>
@@ -595,7 +598,7 @@ export function RecruitmentPage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Employment</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Employment</label>
                 <Select value={hireForm.employmentType} onChange={(e) => setHireForm({ ...hireForm, employmentType: e.target.value })}>
                   {sortByNameAsc(['CONTRACT', 'FULL_TIME', 'PART_TIME'], fmtEnum).map((et) => (
                     <option key={et} value={et}>{fmtEnum(et)}</option>
@@ -603,7 +606,7 @@ export function RecruitmentPage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Base Salary (৳)</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Base Salary (৳)</label>
                 <Input required type="number" min={0} value={hireForm.baseSalary} onChange={(e) => setHireForm({ ...hireForm, baseSalary: Number(e.target.value) })} />
               </div>
             </div>

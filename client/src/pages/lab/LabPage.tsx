@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
@@ -325,17 +325,15 @@ export function LabPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Laboratory (LIS)</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Order diagnostic panels, track specimens, enter results, and flag abnormal findings.
-          </p>
-        </div>
-        <Button onClick={() => setCreateOpen(true)}>
-          <Plus className="h-4 w-4" /> New Lab Order
-        </Button>
-      </div>
+      <PageHeader
+        title="Laboratory (LIS)"
+        description="Order diagnostic panels, track specimens, enter results, and flag abnormal findings."
+        actions={
+          <Button onClick={() => setCreateOpen(true)}>
+            <Plus className="h-4 w-4" /> New Lab Order
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
         <KpiCard
@@ -452,7 +450,7 @@ export function LabPage() {
                   Panel ({fmtPlural((o.items ?? []).length, 'test', 'tests')})
                 </p>
                 {(o.items ?? []).map((it: any) => (
-                  <div key={it.id} className="rounded-[12px] border border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between gap-2">
+                  <div key={it.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between gap-2">
                     <div>
                       <p className="font-semibold">{it.labTest?.name}</p>
                       <p className="opacity-60">Ref: {it.labTest?.normalRange ?? '—'} {it.labTest?.unit ?? ''}</p>

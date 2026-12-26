@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, CheckCircle2, ClipboardList, Clock, Layers, Plus, Search, ShieldAlert, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -46,7 +46,7 @@ export function CpoePage() {
     orderSet: '',
   });
 
-  const { data, isLoading } = useQuery<{ orders: any[]; orderSets: any[] }>({
+  const { data, isLoading, isError, refetch } = useQuery<{ orders: any[]; orderSets: any[] }>({
     queryKey: ['ops', 'cpoe'],
     queryFn: () => apiFetch('/ops/cpoe'),
   });
@@ -144,17 +144,24 @@ export function CpoePage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">CPOE Orders</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Unified Computerized Physician Order Entry across Lab, Radiology, Medication, Nursing &amp; Diet with order sets and safety alerts.
-          </p>
-        </div>
-        <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '', orderedById: staff[0]?.id ?? '' }); setOpen(true); }}>
-          <Plus className="h-4 w-4" /> New CPOE Order
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Clinical Orders"
+        title="CPOE Orders"
+        subtitle="Unified Computerized Physician Order Entry across Lab, Radiology, Medication, Nursing & Diet with order sets and safety alerts."
+        actions={
+          <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '', orderedById: staff[0]?.id ?? '' }); setOpen(true); }}>
+            <Plus className="h-4 w-4" /> New CPOE Order
+          </Button>
+        }
+      />
+
+      {isError && (
+        <ErrorState
+          title="Failed to load CPOE orders"
+          message="Could not retrieve active clinical orders from the server."
+          onRetry={() => refetch()}
+        />
+      )}
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -241,7 +248,7 @@ export function CpoePage() {
       </Card>
 
       {/* Type Tabs */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
         {ORDER_TYPES.map((t) => {
           const count = t === 'ALL' ? orders.length : orders.filter((o) => o.orderType === t).length;
           return (
@@ -249,7 +256,7 @@ export function CpoePage() {
               key={t}
               type="button"
               onClick={() => { setTypeFilter(t); setPage(1); }}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${typeFilter === t ? 'bg-teal-600 text-white border-teal-600 dark:bg-teal-500 dark:text-slate-950 dark:border-teal-500' : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800'}`}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap shrink-0 ${typeFilter === t ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
             >
               {t === 'ALL' ? 'All Orders' : t} ({count})
             </button>
@@ -259,17 +266,17 @@ export function CpoePage() {
 
       {/* Filters */}
       <Card className="p-3 flex flex-wrap gap-2.5">
-        <div className="relative flex-1 min-w-[200px] max-w-sm">
+        <div className="relative w-full sm:flex-1 sm:min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search patient, order #, summary, physician..." className="pl-9" />
         </div>
-        <Select value={prioFilter} onChange={(e) => { setPrioFilter(e.target.value); setPage(1); }} className="w-36">
+        <Select value={prioFilter} onChange={(e) => { setPrioFilter(e.target.value); setPage(1); }} className="w-full sm:w-36">
           <option value="ALL">All Priorities</option>
           <option value="ROUTINE">Routine</option>
           <option value="STAT">STAT</option>
           <option value="URGENT">Urgent</option>
         </Select>
-        <Select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }} className="w-40">
+        <Select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }} className="w-full sm:w-40">
           <option value="ALL">All Statuses</option>
           <option value="CANCELLED">Cancelled</option>
           <option value="COMPLETED">Completed</option>
@@ -277,7 +284,7 @@ export function CpoePage() {
           <option value="PENDING">Pending</option>
           <option value="VERIFIED">Verified</option>
         </Select>
-        <Select value={sortBy} onChange={(e) => setSortBy(e.target.value as any)} className="w-40">
+        <Select value={sortBy} onChange={(e) => setSortBy(e.target.value as any)} className="w-full sm:w-40">
           <option value="date">Sort: Newest</option>
           <option value="patient">Sort: Patient</option>
           <option value="priority">Sort: Priority</option>
@@ -285,24 +292,25 @@ export function CpoePage() {
       </Card>
 
       {/* Table */}
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+          <table className="w-full text-[13px]">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Order Type</th>
-                <th className="px-3.5 py-2.5">Patient / Bed</th>
-                <th className="px-3.5 py-2.5">Order Summary &amp; Alerts</th>
-                <th className="px-3.5 py-2.5">Ordering MD / Time</th>
-                <th className="px-3.5 py-2.5">Priority / Status</th>
-                <th className="px-3.5 py-2.5 text-right">Actions</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Order Type</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Patient / Bed</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Order Summary &amp; Alerts</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Ordering MD / Time</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Priority / Status</th>
+                <th className="px-3.5 py-2.5 text-right font-medium">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {paged.map((o: any) => (
-                <tr key={`${o.sourceType}-${o.id}`} className="border-b border-slate-200 dark:border-slate-800 align-top">
+                <tr key={`${o.sourceType}-${o.id}`} className="align-top hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
                   <td className="px-3.5 py-3 whitespace-nowrap">
                     <Badge tone="neutral"><ClipboardList className="h-3 w-3 mr-1" /> {o.orderType}</Badge>
                   </td>
@@ -371,12 +379,13 @@ export function CpoePage() {
                 </tr>
               ))}
               {paged.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-slate-500">No CPOE orders match your filters.</td></tr>
+                <tr><td colSpan={6}><EmptyState title="No CPOE orders match your filters" description="Try clearing the search query or priority filters." /></td></tr>
               )}
             </tbody>
           </table>
+          </div>
         )}
-        <div className="px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+        <div className="px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
           <span>Showing {paged.length} of {filtered.length} orders</span>
           <div className="flex flex-wrap gap-1.5">
             <Button variant="secondary" className="px-2.5 py-1 text-xs" disabled={page <= 1} onClick={() => setPage(page - 1)}>Prev</Button>
@@ -390,9 +399,9 @@ export function CpoePage() {
       {open && (
         <QuickModal title="New CPOE Order" onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); createMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
                 <SearchableSelect
                   required
                   value={form.patientId}
@@ -403,7 +412,7 @@ export function CpoePage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Ordering Physician</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Ordering Physician</label>
                 <SearchableSelect
                   value={form.orderedById}
                   onChange={(val) => setForm({ ...form, orderedById: val })}
@@ -413,9 +422,9 @@ export function CpoePage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Order Type</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Order Type</label>
                 <Select value={form.orderType} onChange={(e) => setForm({ ...form, orderType: e.target.value })}>
                   <option value="DIET">Diet</option>
                   <option value="LAB">Lab</option>
@@ -425,7 +434,7 @@ export function CpoePage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Priority</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Priority</label>
                 <Select value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value })}>
                   <option value="ROUTINE">Routine</option>
                   <option value="STAT">STAT</option>
@@ -435,7 +444,7 @@ export function CpoePage() {
             </div>
             {form.orderType === 'RADIOLOGY' && (
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Modality</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Modality</label>
                 <Select value={form.modality} onChange={(e) => setForm({ ...form, modality: e.target.value })}>
                   <option value="CT">CT</option>
                   <option value="MRI">MRI</option>
@@ -444,7 +453,7 @@ export function CpoePage() {
                 </Select>
               </div>
             )}
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Order Details *</label><Input required value={form.summary} onChange={(e) => setForm({ ...form, summary: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Order Details *</label><Input required value={form.summary} onChange={(e) => setForm({ ...form, summary: e.target.value })} /></div>
             {form.orderSet && <p className="text-xs text-emerald-700">Template applied: <strong>{form.orderSet}</strong></p>}
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>

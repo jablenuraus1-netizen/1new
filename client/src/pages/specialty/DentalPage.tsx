@@ -3,9 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, CheckCircle2, Clock, FileImage, Plus, Search, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
-import { QuickModal } from '../../components/ui/QuickModal';
+import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
 
@@ -221,25 +221,25 @@ export function DentalPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Dental / Odontogram</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Interactive Universal (1–32) / FDI tooth chart, M/O/D/B/L surface selector, CDT procedure codes, provider tracking, and X-ray attachments.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant="secondary"
-            onClick={() => setNumbering(numbering === 'UNIVERSAL' ? 'FDI' : 'UNIVERSAL')}
-          >
-            System: {numbering === 'UNIVERSAL' ? 'Universal (1–32)' : 'FDI (11–48)'}
-          </Button>
-          <Button onClick={() => openToothEditor(14)}>
-            <Plus className="h-4 w-4" /> Add Tooth Record
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Specialty Care"
+        title="Dental / Odontogram"
+        subtitle="Interactive Universal (1–32) / FDI tooth chart, M/O/D/B/L surface selector, CDT procedure codes, provider tracking, and X-ray attachments."
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="secondary"
+              onClick={() => setNumbering(numbering === 'UNIVERSAL' ? 'FDI' : 'UNIVERSAL')}
+              className="whitespace-nowrap shrink-0"
+            >
+              System: {numbering === 'UNIVERSAL' ? 'Universal (1–32)' : 'FDI (11–48)'}
+            </Button>
+            <Button onClick={() => openToothEditor(14)} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> Add Tooth Record
+            </Button>
+          </div>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -287,7 +287,7 @@ export function DentalPage() {
       <Card className="p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold">Interactive Visual Tooth Chart ({numbering === 'UNIVERSAL' ? 'Universal 1–32' : 'FDI 11–48'}) — click any tooth to edit</h2>
-          <Select value={patientFilter} onChange={(e) => setPatientFilter(e.target.value)} className="w-64">
+          <Select value={patientFilter} onChange={(e) => setPatientFilter(e.target.value)} className="w-full sm:w-64">
             <option value="ALL">All Patients (Combined Chart)</option>
             {sortedPatients.map((p: any) => (
               <option key={p.id} value={p.id}>{p.firstName} {p.lastName}</option>
@@ -312,25 +312,26 @@ export function DentalPage() {
       </Card>
 
       {/* Table */}
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+          <table className="w-full text-[13px] text-left">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Patient</th>
-                <th className="px-3.5 py-2.5">Tooth #</th>
-                <th className="px-3.5 py-2.5">Condition / Surfaces</th>
-                <th className="px-3.5 py-2.5">CDT Code &amp; Procedure</th>
-                <th className="px-3.5 py-2.5">Provider / X-Ray</th>
-                <th className="px-3.5 py-2.5">Status / Updated</th>
-                <th className="px-3.5 py-2.5 text-right">Actions</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                <th className="px-3.5 py-2.5 text-left font-medium">Patient</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Tooth #</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Condition / Surfaces</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">CDT Code &amp; Procedure</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Provider / X-Ray</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Status / Updated</th>
+                <th className="px-3.5 py-2.5 text-right font-medium">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filtered.map((r: any) => (
-                <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+                <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                   <td className="px-3.5 py-2.5">
                     <div className="font-medium">{r.patientName}</div>
                   </td>
@@ -379,6 +380,7 @@ export function DentalPage() {
               )}
             </tbody>
           </table>
+          </div>
         )}
       </Card>
 
@@ -388,7 +390,7 @@ export function DentalPage() {
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
             {!form.id && (
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
                 <SearchableSelect
                   required
                   value={form.patientId}
@@ -399,19 +401,19 @@ export function DentalPage() {
                 />
               </div>
             )}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Tooth (Universal)</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tooth (Universal)</label>
                 <Input type="number" min={1} max={32} value={form.toothNumber} onChange={(e) => setForm({ ...form, toothNumber: Number(e.target.value) })} disabled={Boolean(form.id)} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Condition</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Condition</label>
                 <Select value={form.condition} onChange={(e) => setForm({ ...form, condition: e.target.value })}>
                   {['Caries', 'Crown', 'Filled', 'Fractured', 'Healthy', 'Missing'].map((c) => <option key={c}>{c}</option>)}
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Status</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label>
                 <Select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                   <option value="COMPLETED">Completed</option>
                   <option value="IN_PROGRESS">In Progress</option>
@@ -421,7 +423,7 @@ export function DentalPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1.5">Tooth Surfaces (M / O / D / B / L)</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Tooth Surfaces (M / O / D / B / L)</label>
               <div className="flex flex-wrap gap-2">
                 {SURFACES.map((s) => {
                   const checked = form.surfaces.includes(s.code);
@@ -439,9 +441,9 @@ export function DentalPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">CDT Code</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">CDT Code</label>
                 <Select
                   value={form.cdtCode}
                   onChange={(e) => {
@@ -452,13 +454,13 @@ export function DentalPage() {
                   {CDT_CODES.map((c) => <option key={c.code} value={c.code}>{c.label}</option>)}
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Procedure</label><Input value={form.procedure} onChange={(e) => setForm({ ...form, procedure: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Procedure</label><Input value={form.procedure} onChange={(e) => setForm({ ...form, procedure: e.target.value })} /></div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Provider</label><Input value={form.providerName} onChange={(e) => setForm({ ...form, providerName: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Provider</label><Input value={form.providerName} onChange={(e) => setForm({ ...form, providerName: e.target.value })} /></div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">X-Ray Attachment</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">X-Ray Attachment</label>
                 <Input
                   type="file"
                   accept="image/*,.pdf,.dcm"
@@ -478,15 +480,16 @@ export function DentalPage() {
 
       {/* Delete Confirm Modal */}
       {deleteTarget && (
-        <QuickModal title="Delete Tooth Record" onClose={() => setDeleteTarget(null)}>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            Delete record for tooth <strong>#{deleteTarget.toothNumber}</strong> ({deleteTarget.patientName})? This cannot be undone.
-          </p>
-          <div className="flex justify-end gap-2 pt-4">
-            <Button variant="secondary" onClick={() => setDeleteTarget(null)}>Cancel</Button>
-            <Button variant="danger" disabled={delMut.isPending} onClick={() => delMut.mutate(deleteTarget.id)}>Delete</Button>
-          </div>
-        </QuickModal>
+        <ConfirmDialog
+          open
+          title="Delete Tooth Record"
+          message={`Delete record for tooth #${deleteTarget.toothNumber} (${deleteTarget.patientName})? This cannot be undone.`}
+          confirmLabel="Delete"
+          variant="danger"
+          loading={delMut.isPending}
+          onConfirm={() => delMut.mutate(deleteTarget.id)}
+          onCancel={() => setDeleteTarget(null)}
+        />
       )}
     </div>
   );

@@ -11,11 +11,10 @@ import {
   ShieldAlert,
   ShieldCheck,
   UserCheck,
-  X,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
@@ -68,7 +67,7 @@ export function ConsentsPage() {
     documentUrl: '',
   });
 
-  const { data, isLoading } = useQuery<any>({
+  const { data, isLoading, isError, refetch } = useQuery<any>({
     queryKey: ['enterprise', 'consents'],
     queryFn: () => apiFetch('/enterprise/consents'),
   });
@@ -149,23 +148,21 @@ export function ConsentsPage() {
 
   return (
     <div className="space-y-5">
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Consent Management</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Digital surgical, anesthesia, blood transfusion, AMA discharge, and contrast imaging consents with witness &amp; clinician verification.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => openNewFromTemplate()} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Issue Consent
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Clinical Governance"
+        title="Consent Management"
+        subtitle="Digital surgical, anesthesia, blood transfusion, AMA discharge, and contrast imaging consents with witness & clinician verification."
+        actions={
+          <>
+            <Button variant="secondary" onClick={handleExport}>
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => openNewFromTemplate()}>
+              <Plus className="h-4 w-4" /> Issue Consent
+            </Button>
+          </>
+        }
+      />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -225,12 +222,12 @@ export function ConsentsPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('register')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'register' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'register' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Consent Register ({consents.length})
@@ -238,8 +235,8 @@ export function ConsentsPage() {
           <button
             type="button"
             onClick={() => setTab('templates')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'templates' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'templates' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Digital Templates ({templates.length})
@@ -247,16 +244,16 @@ export function ConsentsPage() {
         </div>
 
         {tab === 'register' && (
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative w-56">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="relative w-full sm:w-56">
               <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, encounter..." className="pl-8 py-1.5 text-xs" />
             </div>
-            <Select value={templateFilter} onChange={(e) => setTemplateFilter(e.target.value)} className="w-40 py-1.5 text-xs">
+            <Select value={templateFilter} onChange={(e) => setTemplateFilter(e.target.value)} className="w-full sm:w-40 py-1.5 text-xs">
               <option value="ALL">All Templates</option>
               {templates.map((t) => <option key={t.key} value={t.key}>{TEMPLATE_LABELS[t.key] ?? t.name}</option>)}
             </Select>
-            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
               <option value="ALL">All Statuses</option>
               <option value="EXPIRED">Expired</option>
               <option value="PENDING">Pending</option>
@@ -267,12 +264,14 @@ export function ConsentsPage() {
         )}
       </div>
 
-      {isLoading ? (
+      {isError ? (
+        <ErrorState message="Unable to load consent register." onRetry={() => refetch()} />
+      ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'register' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-2.5 font-medium">Patient &amp; Ref</th>
@@ -349,7 +348,7 @@ export function ConsentsPage() {
                   </tr>
                 ))}
                 {filtered.length === 0 && (
-                  <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-slate-500">No consent records match your filters.</td></tr>
+                  <tr><td colSpan={7}><EmptyState title="No consent records match your filters." /></td></tr>
                 )}
               </tbody>
             </table>
@@ -555,13 +554,13 @@ export function ConsentsPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
                 <p className="text-slate-500 font-medium">Encounter &amp; Procedure</p>
                 <p className="text-slate-900 dark:text-slate-100 font-medium">{detail.procedureName}</p>
                 <p className="text-slate-600 dark:text-slate-400">{detail.encounterRef}</p>
                 <p className="text-slate-500">Department: {detail.department}</p>
               </div>
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
                 <p className="text-slate-500 font-medium">Verification &amp; Execution</p>
                 <p className="text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                   <UserCheck className="h-3.5 w-3.5 text-emerald-600" /> {detail.clinicianName} ({detail.verifiedByClinician ? 'Verified' : 'Unverified'})
@@ -571,7 +570,7 @@ export function ConsentsPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1">
               <p className="text-slate-500 font-medium">Disclosed Risk Summary</p>
               <p className="text-slate-700 dark:text-slate-300">{detail.riskSummary}</p>
               {detail.notes && <p className="text-slate-500 pt-1">Notes: {detail.notes}</p>}
@@ -583,7 +582,7 @@ export function ConsentsPage() {
             </div>
 
             {detail.documentUrl && (
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2 space-y-2">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2 space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500 px-1">
                   <span>Signed Consent Scan</span>
                   <button
@@ -642,29 +641,11 @@ export function ConsentsPage() {
       )}
 
       {scanPreview && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
-          onClick={() => setScanPreview(null)}
-        >
-          <div
-            className="relative max-w-3xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{scanPreview.title}</h3>
-              <button
-                type="button"
-                onClick={() => setScanPreview(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
-              <img src={scanPreview.url} alt={scanPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
-            </div>
+        <QuickModal title={scanPreview.title} onClose={() => setScanPreview(null)} size="lg">
+          <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
+            <img src={scanPreview.url} alt={scanPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
           </div>
-        </div>
+        </QuickModal>
       )}
     </div>
   );

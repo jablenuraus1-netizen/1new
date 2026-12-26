@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, GraduationCap, Paperclip, Pencil, Plus, Search, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -169,17 +169,16 @@ export function TrainingPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Training &amp; Competency</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Track mandatory clinical certifications, course completions, scores, expiry dates, and department compliance.
-          </p>
-        </div>
-        <Button onClick={openCreate}>
-          <Plus className="h-4 w-4" /> Assign Training
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Workforce & Talent"
+        title="Training & Competency"
+        subtitle="Track mandatory clinical certifications, course completions, scores, expiry dates, and department compliance."
+        actions={
+          <Button onClick={openCreate}>
+            <Plus className="h-4 w-4" /> Assign Training
+          </Button>
+        }
+      />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -279,42 +278,46 @@ export function TrainingPage() {
       </Card>
 
       <Card className="overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="w-full overflow-x-auto hms-scroll">
           {isLoading ? (
-            <TableSkeleton rows={5} cols={5} />
+            <TableSkeleton rows={5} cols={6} />
           ) : filtered.length === 0 ? (
-            <p className="p-6 text-sm text-slate-500">No training records match your filters.</p>
+            <EmptyState
+              icon={<GraduationCap className="h-5 w-5" />}
+              title="No training records found"
+              description="No training assignments match your active search or department filters."
+            />
           ) : (
-            <table className="w-full text-[13px] ">
+            <table className="w-full text-[13px]">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                  <th className="px-3.5 py-2.5">Employee</th>
-                  <th className="px-3.5 py-2.5">Department</th>
-                  <th className="px-3.5 py-2.5 min-w-[180px]">Course Title</th>
-                  <th className="px-3.5 py-2.5">Category</th>
-                  <th className="px-3.5 py-2.5">Score</th>
-                  <th className="px-3.5 py-2.5">Completed</th>
-                  <th className="px-3.5 py-2.5">Expiry</th>
-                  <th className="px-3.5 py-2.5">Status</th>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                  <th className="px-3.5 py-2.5 text-left">Employee</th>
+                  <th className="px-3.5 py-2.5 text-left">Department</th>
+                  <th className="px-3.5 py-2.5 text-left min-w-[180px]">Course Title</th>
+                  <th className="px-3.5 py-2.5 text-left">Category</th>
+                  <th className="px-3.5 py-2.5 text-left">Score</th>
+                  <th className="px-3.5 py-2.5 text-left">Completed</th>
+                  <th className="px-3.5 py-2.5 text-left">Expiry</th>
+                  <th className="px-3.5 py-2.5 text-left">Status</th>
                   <th className="px-3.5 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filtered.map((r: any) => (
-                  <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
-                    <td className="px-3.5 py-2.5 font-medium text-slate-900 dark:text-slate-100 max-w-[120px] leading-tight">
+                  <tr key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <td className="px-3.5 py-2.5 font-medium text-slate-900 dark:text-slate-100 max-w-[140px] leading-tight">
                       {r.employeeName}
                     </td>
                     <td className="px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300 leading-tight">{r.departmentName}</td>
                     <td className="px-3.5 py-2.5 min-w-[180px]">
                       <div className="flex items-start gap-1.5 font-medium text-slate-800 dark:text-slate-200 leading-tight">
-                        <GraduationCap className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <GraduationCap className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
                         <span>{r.title}</span>
                       </div>
                       <div className="flex items-center gap-2 mt-0.5">
                         {r.mandatory && <Badge tone="rose" className="text-[10px] py-0 px-1.5">Mandatory</Badge>}
                         {r.fileName && (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700">
+                          <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400">
                             <Paperclip className="h-3 w-3" /> {r.fileName}
                           </span>
                         )}
@@ -330,7 +333,7 @@ export function TrainingPage() {
                       <Badge tone={statusTone(r.status)}>{fmtEnum(r.status)}</Badge>
                     </td>
                     <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
-                      <Button variant="secondary" className="px-2 py-1 text-xs" onClick={() => openEdit(r)}>
+                      <Button variant="secondary" size="sm" onClick={() => openEdit(r)}>
                         <Pencil className="h-3 w-3" /> Edit
                       </Button>
                     </td>
@@ -348,14 +351,14 @@ export function TrainingPage() {
             {!editing && (
               <>
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Course Preset (quick fill)</label>
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Course Preset (quick fill)</label>
                   <div className="flex flex-wrap gap-1.5">
                     {COURSE_PRESETS.slice(0, 4).map((p) => (
                       <button
                         type="button"
                         key={p.title}
                         onClick={() => setForm((prev) => ({ ...prev, title: p.title, category: p.category, mandatory: p.mandatory }))}
-                        className="text-[11px] rounded-md border border-slate-200 dark:border-slate-800 px-2 py-1 hover:border-emerald-400 hover:text-emerald-700 transition"
+                        className="text-[11px] rounded-md border border-slate-200 dark:border-slate-800 px-2 py-1 hover:border-teal-400 hover:text-teal-700 dark:hover:text-teal-300 transition"
                       >
                         {p.title.split(' ').slice(0, 3).join(' ')}
                       </button>
@@ -363,7 +366,7 @@ export function TrainingPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Employee</label>
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Employee</label>
                   <SearchableSelect
                     required
                     value={form.employeeId}
@@ -381,11 +384,11 @@ export function TrainingPage() {
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Course Title</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Course Title</label>
                 <Input required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Category</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Category</label>
                 <Select required value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
                   {categoryOptions.map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -393,9 +396,9 @@ export function TrainingPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Status</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label>
                 <Select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                   {sortByNameAsc(['COMPLETED', 'IN_PROGRESS', 'OVERDUE', 'SCHEDULED'], fmtEnum).map((st) => (
                     <option key={st} value={st}>{fmtEnum(st)}</option>
@@ -403,17 +406,17 @@ export function TrainingPage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Score (%)</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Score (%)</label>
                 <Input type="number" min={0} max={100} value={form.score} onChange={(e) => setForm({ ...form, score: e.target.value })} placeholder="e.g., 94" />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Completed Date</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Completed Date</label>
                 <Input type="date" value={form.completedAt} onChange={(e) => setForm({ ...form, completedAt: e.target.value })} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Expiry Date</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Expiry Date</label>
                 <Input type="date" value={form.expiryDate} onChange={(e) => setForm({ ...form, expiryDate: e.target.value })} />
               </div>
             </div>
@@ -430,7 +433,7 @@ export function TrainingPage() {
               </label>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Certificate Upload (optional)</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Certificate Upload (optional)</label>
               <Input
                 type="file"
                 accept=".pdf,.png,.jpg,.jpeg"
@@ -439,7 +442,7 @@ export function TrainingPage() {
                   if (f) setForm((prev) => ({ ...prev, fileName: f.name }));
                 }}
               />
-              {form.fileName && <p className="text-[11px] text-emerald-700 mt-1">Selected: {form.fileName}</p>}
+              {form.fileName && <p className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-1">Selected: {form.fileName}</p>}
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>

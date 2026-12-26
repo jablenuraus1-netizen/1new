@@ -21,7 +21,7 @@ import {
 } from 'recharts';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton, Textarea } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -167,22 +167,20 @@ export function IcuPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">ICU / Critical Care</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            SOFA &amp; NEWS2 auto-scoring with critical alerts, ABGs, vasopressor infusions, I/O balance, and ventilator telemetry.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => { setVentForm({ ...ventForm, patientId: patientOptions[0]?.value ?? '' }); setVentOpen(true); }}>
-            <Wind className="h-4 w-4" /> Log Ventilator
-          </Button>
-          <Button onClick={() => { setRecForm({ ...recForm, patientId: patientOptions[0]?.value ?? '' }); setRecOpen(true); }}>
-            <Plus className="h-4 w-4" /> New ICU Assessment
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="ICU / Critical Care"
+        description="SOFA & NEWS2 auto-scoring with critical alerts, ABGs, vasopressor infusions, I/O balance, and ventilator telemetry."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => { setVentForm({ ...ventForm, patientId: patientOptions[0]?.value ?? '' }); setVentOpen(true); }}>
+              <Wind className="h-4 w-4" /> Log Ventilator
+            </Button>
+            <Button onClick={() => { setRecForm({ ...recForm, patientId: patientOptions[0]?.value ?? '' }); setRecOpen(true); }}>
+              <Plus className="h-4 w-4" /> New ICU Assessment
+            </Button>
+          </>
+        }
+      />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -238,10 +236,10 @@ export function IcuPage() {
             <Activity className="h-4 w-4 text-emerald-600" />
             <h2 className="text-sm font-semibold">SOFA &amp; NEWS2 Acuity Trend</h2>
           </div>
-          <div className="h-56">
+          <div className="h-56 min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={trendData} margin={{ top: 6, right: 16, left: -12, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" />
                 <XAxis dataKey="label" tick={{ fontSize: 10 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
@@ -256,11 +254,11 @@ export function IcuPage() {
 
       {/* Tabs + Search */}
       <Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
-          <button type="button" onClick={() => setTab('records')} className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${tab === 'records' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300'}`}>
+        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-[#0F172A] p-0.5">
+          <button type="button" onClick={() => setTab('records')} className={`px-3 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap shrink-0 ${tab === 'records' ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}>
             ICU Records ({records.length})
           </button>
-          <button type="button" onClick={() => setTab('ventilators')} className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${tab === 'ventilators' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300'}`}>
+          <button type="button" onClick={() => setTab('ventilators')} className={`px-3 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap shrink-0 ${tab === 'ventilators' ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}>
             Ventilator Logs ({ventilators.length})
           </button>
         </div>
@@ -411,9 +409,9 @@ export function IcuPage() {
                 <span>Auto NEWS2 Calculator</span>
                 <Badge tone={newsTone(computedNews2)}>Total NEWS2: {computedNews2}</Badge>
               </div>
-              <div className="grid grid-cols-4 gap-2 text-[11px]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                 {(['rr', 'spo2', 'o2', 'temp', 'sbp', 'hr', 'avpu'] as const).map((k) => (
-                  <label key={k} className="space-y-0.5 uppercase text-slate-600">
+                  <label key={k} className="space-y-0.5 uppercase text-slate-600 dark:text-slate-300">
                     <span>{k}</span>
                     <Input type="number" min={0} max={3} value={newsCalc[k]} onChange={(e) => setNewsCalc({ ...newsCalc, [k]: Number(e.target.value) })} className="py-1 text-xs" />
                   </label>
@@ -421,31 +419,31 @@ export function IcuPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label className="text-[11px] font-medium text-slate-600">Bed Link</label>
+                <label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">Bed Link</label>
                 <Select value={recForm.bedLabel} onChange={(e) => setRecForm({ ...recForm, bedLabel: e.target.value })}>
                   {ICU_BEDS.map((b) => <option key={b} value={b}>{b}</option>)}
                 </Select>
               </div>
-              <div><label className="text-[11px] font-medium text-slate-600">GCS (/15)</label><Input type="number" min={3} max={15} value={recForm.gcs} onChange={(e) => setRecForm({ ...recForm, gcs: e.target.value })} /></div>
-              <div><label className="text-[11px] font-medium text-slate-600">SpO₂ (%)</label><Input type="number" min={50} max={100} value={recForm.spo2} onChange={(e) => setRecForm({ ...recForm, spo2: e.target.value })} /></div>
+              <div><label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">GCS (/15)</label><Input type="number" min={3} max={15} value={recForm.gcs} onChange={(e) => setRecForm({ ...recForm, gcs: e.target.value })} /></div>
+              <div><label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">SpO₂ (%)</label><Input type="number" min={50} max={100} value={recForm.spo2} onChange={(e) => setRecForm({ ...recForm, spo2: e.target.value })} /></div>
             </div>
 
-            <div className="grid grid-cols-4 gap-2">
-              <div><label className="text-[11px] font-medium text-slate-600">ABG pH</label><Input value={recForm.abgPh} onChange={(e) => setRecForm({ ...recForm, abgPh: e.target.value })} /></div>
-              <div><label className="text-[11px] font-medium text-slate-600">PaO₂</label><Input value={recForm.abgPao2} onChange={(e) => setRecForm({ ...recForm, abgPao2: e.target.value })} /></div>
-              <div><label className="text-[11px] font-medium text-slate-600">PaCO₂</label><Input value={recForm.abgPaco2} onChange={(e) => setRecForm({ ...recForm, abgPaco2: e.target.value })} /></div>
-              <div><label className="text-[11px] font-medium text-slate-600">Lactate</label><Input value={recForm.abgLactate} onChange={(e) => setRecForm({ ...recForm, abgLactate: e.target.value })} /></div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div><label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">ABG pH</label><Input value={recForm.abgPh} onChange={(e) => setRecForm({ ...recForm, abgPh: e.target.value })} /></div>
+              <div><label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">PaO₂</label><Input value={recForm.abgPao2} onChange={(e) => setRecForm({ ...recForm, abgPao2: e.target.value })} /></div>
+              <div><label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">PaCO₂</label><Input value={recForm.abgPaco2} onChange={(e) => setRecForm({ ...recForm, abgPaco2: e.target.value })} /></div>
+              <div><label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">Lactate</label><Input value={recForm.abgLactate} onChange={(e) => setRecForm({ ...recForm, abgLactate: e.target.value })} /></div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              <div><label className="text-[11px] font-medium text-slate-600">Fluid In (mL)</label><Input type="number" value={recForm.fluidInMl} onChange={(e) => setRecForm({ ...recForm, fluidInMl: e.target.value })} /></div>
-              <div><label className="text-[11px] font-medium text-slate-600">Fluid Out (mL)</label><Input type="number" value={recForm.fluidOutMl} onChange={(e) => setRecForm({ ...recForm, fluidOutMl: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">Fluid In (mL)</label><Input type="number" value={recForm.fluidInMl} onChange={(e) => setRecForm({ ...recForm, fluidInMl: e.target.value })} /></div>
+              <div><label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">Fluid Out (mL)</label><Input type="number" value={recForm.fluidOutMl} onChange={(e) => setRecForm({ ...recForm, fluidOutMl: e.target.value })} /></div>
             </div>
 
-            <div><label className="text-[11px] font-medium text-slate-600">Vasopressors / Infusions</label><Input value={recForm.infusions} onChange={(e) => setRecForm({ ...recForm, infusions: e.target.value })} /></div>
-            <div><label className="text-[11px] font-medium text-slate-600">Clinical Notes</label><textarea rows={2} value={recForm.notes} onChange={(e) => setRecForm({ ...recForm, notes: e.target.value })} className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm" /></div>
+            <div><label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">Vasopressors / Infusions</label><Input value={recForm.infusions} onChange={(e) => setRecForm({ ...recForm, infusions: e.target.value })} /></div>
+            <div><label className="text-[11px] font-medium text-slate-600 dark:text-slate-300">Clinical Notes</label><Textarea rows={2} value={recForm.notes} onChange={(e) => setRecForm({ ...recForm, notes: e.target.value })} /></div>
 
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setRecOpen(false)}>Cancel</Button>

@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Activity, Download, FileEdit, KeyRound, RefreshCw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button } from '../../components/ui/Primitives';
+import { Badge, Button, PageHeader } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterTable } from '../../components/ui/MasterTable';
 import { downloadCsvFile, fmtDateTime, fmtPlural } from '../../lib/utils';
@@ -141,25 +141,22 @@ export function AuditPage() {
   ], [modules]);
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            Audit Logs &amp; Security Trail
-          </h1>
-          <p className="text-sm text-slate-500">
-            Tamper-evident record of clinical changes, logins, exports, merges, and approvals with field-level before/after diffs.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => refetch()}>
-            <RefreshCw className="h-4 w-4" /> Refresh
-          </Button>
-          <Button variant="secondary" onClick={handleExport}>
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Governance & Security"
+        title="Audit Logs & Security Trail"
+        subtitle="Tamper-evident record of clinical changes, logins, exports, merges, and approvals with field-level before/after diffs."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => refetch()}>
+              <RefreshCw className="h-4 w-4" /> Refresh
+            </Button>
+            <Button variant="secondary" onClick={handleExport}>
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -274,7 +271,7 @@ export function AuditPage() {
                 </p>
                 <div className="w-full overflow-x-auto hms-scroll rounded-xl border border-slate-200 dark:border-slate-800">
                   <table className="w-full text-[13px] ">
-                    <thead className="bg-slate-50/90 dark:bg-slate-900/80/80 text-slate-500 dark:text-slate-400 text-[11.5px] font-semibold whitespace-nowrap border-b border-slate-200 dark:border-slate-800">
+                    <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-slate-500 dark:text-slate-400 text-[11.5px] font-semibold whitespace-nowrap border-b border-slate-200 dark:border-slate-800">
                       <tr>
                         <th className="px-3.5 py-2.5 text-left">Field</th>
                         <th className="px-3.5 py-2.5 text-left">Before</th>

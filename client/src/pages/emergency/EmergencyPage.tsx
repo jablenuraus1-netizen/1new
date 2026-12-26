@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { fmtDateTime, fmtDoctorName, fmtEnum, sortByNameAsc } from '../../lib/utils';
-import { Badge, Button, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select, Textarea } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
@@ -225,8 +225,8 @@ export function EmergencyPage() {
             <div className="text-xs space-y-1 whitespace-nowrap">
               <p>{fmtDateTime(c.arrivedAt)}</p>
               {!waitDone && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 px-2 py-0.5 font-mono text-[11px] font-semibold">
-                  <Clock className="h-3 w-3 text-amber-700" />
+                <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums">
+                  <Clock className="h-3 w-3 text-amber-700 dark:text-amber-400" />
                   {formatWaitTime(c.arrivedAt, nowMs)}
                 </span>
               )}
@@ -282,20 +282,18 @@ export function EmergencyPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Emergency Board (ER)</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Live triage board sorted by acuity (RED first) with wait timers, bays, and rapid disposition.
-          </p>
-        </div>
-        <Button type="button" variant="danger" onClick={() => { setErErr(''); setOpen(true); }}>
-          <Plus className="h-4 w-4" />
-          New ER Case
-        </Button>
-      </div>
+      <PageHeader
+        title="Emergency Board (ER)"
+        description="Live triage board sorted by acuity (RED first) with wait timers, bays, and rapid disposition."
+        actions={
+          <Button type="button" variant="danger" onClick={() => { setErErr(''); setOpen(true); }}>
+            <Plus className="h-4 w-4" />
+            New ER Case
+          </Button>
+        }
+      />
 
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
         <KpiCard
           title="Total ER Cases"
           value={items.length}
@@ -342,7 +340,7 @@ export function EmergencyPage() {
           loading={isLoading}
           subtitle="Fast-track outpatient"
           badge={{ tone: 'ok', label: 'Low Acuity' }}
-          className="col-span-2 lg:col-span-1"
+          className="sm:col-span-2 lg:col-span-1"
         />
       </div>
 
@@ -451,7 +449,7 @@ export function EmergencyPage() {
               <label className="block text-xs font-medium mb-1">Patient Name *</label>
               <Input required value={form.patientName} onChange={(e) => setForm({ ...form, patientName: e.target.value })} />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium mb-1">Triage Level</label>
                 <Select value={form.triageLevel} onChange={(e) => setForm({ ...form, triageLevel: e.target.value })}>
@@ -484,12 +482,11 @@ export function EmergencyPage() {
             </div>
             <div>
               <label className="block text-xs font-medium mb-1">Chief Complaint</label>
-              <textarea
+              <Textarea
                 required
                 rows={3}
                 value={form.chiefComplaint}
                 onChange={(e) => setForm({ ...form, chiefComplaint: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">

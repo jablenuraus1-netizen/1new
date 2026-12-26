@@ -16,7 +16,6 @@ import {
   Shield,
   Syringe,
   Trash2,
-  X,
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import {
@@ -29,7 +28,7 @@ import {
   fmtPlural,
   sortByNameAsc,
 } from '../../lib/utils';
-import { Badge, Button, Card, Input, ListSkeleton, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, ListSkeleton, PageHeader, Select, Textarea } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
@@ -357,40 +356,38 @@ export function EmrPage() {
   const latestVital = history?.vitals?.[0];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Patient History &amp; EMR</h1>
-          <p className="text-sm text-slate-500">
-            Longitudinal chart with SOAP notes, vitals, labs, imaging, documents, discharge summaries, and immunizations.
-          </p>
-        </div>
-        {history && (
-          <div className="flex flex-wrap gap-2">
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() =>
-                downloadAuthFile(`/api/patients/${history.id}/id-card`, `id-card-${history.patientCode}.pdf`)
-              }
-            >
-              <FileText className="h-4 w-4" />
-              Patient ID PDF
-            </Button>
-            <Button
-              type="button"
-              onClick={() => {
-                setErr('');
-                setNoteForm((f) => ({ ...f, doctorId: f.doctorId || (doctors[0] as any)?.id || '' }));
-                setNoteOpen(true);
-              }}
-            >
-              <Plus className="h-4 w-4" />
-              New SOAP Note
-            </Button>
-          </div>
-        )}
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Patient History & EMR"
+        description="Longitudinal chart with SOAP notes, vitals, labs, imaging, documents, discharge summaries, and immunizations."
+        actions={
+          history ? (
+            <>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() =>
+                  downloadAuthFile(`/api/patients/${history.id}/id-card`, `id-card-${history.patientCode}.pdf`)
+                }
+              >
+                <FileText className="h-4 w-4" />
+                Patient ID PDF
+              </Button>
+              <Button
+                type="button"
+                onClick={() => {
+                  setErr('');
+                  setNoteForm((f) => ({ ...f, doctorId: f.doctorId || (doctors[0] as any)?.id || '' }));
+                  setNoteOpen(true);
+                }}
+              >
+                <Plus className="h-4 w-4" />
+                New SOAP Note
+              </Button>
+            </>
+          ) : undefined
+        }
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <Card className="lg:col-span-3 p-3 space-y-2 max-h-[78dvh] overflow-y-auto hms-scroll overscroll-contain">
@@ -537,16 +534,16 @@ export function EmrPage() {
                 );
               })()}
 
-              <div className="flex flex-wrap gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div className="flex items-center gap-1 overflow-x-auto hms-scroll border-b border-slate-200 dark:border-slate-800 pb-2">
                 {tabs.map(([key, label]) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => setTab(key)}
-                    className={`px-3.5 py-1.5 text-xs rounded-full font-semibold transition whitespace-nowrap ${
+                    className={`px-3 py-1.5 text-xs rounded-lg font-semibold transition whitespace-nowrap shrink-0 ${
                       tab === key
                         ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950 shadow-sm'
-                        : 'bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70'
                     }`}
                   >
                     {label}
@@ -1003,7 +1000,7 @@ export function EmrPage() {
                         return (
                           <div
                             key={d.id}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-sm"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-sm"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               {isImage ? (
@@ -1096,7 +1093,7 @@ export function EmrPage() {
                       {immunizations.map((im: any) => (
                         <div
                           key={im.id}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-sm"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-sm"
                         >
                           <div className="flex items-center gap-2.5">
                             <Syringe className="h-4 w-4 text-teal-600 shrink-0" />
@@ -1274,12 +1271,11 @@ export function EmrPage() {
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1 capitalize">
                   {field}
                 </label>
-                <textarea
+                <Textarea
                   required
                   rows={2}
                   value={noteForm[field]}
                   onChange={(e) => setNoteForm({ ...noteForm, [field]: e.target.value })}
-                  className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
             ))}
@@ -1582,34 +1578,20 @@ export function EmrPage() {
       )}
 
       {docPreview && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
-          onClick={() => setDocPreview(null)}
+        <QuickModal
+          title={docPreview.title}
+          size="xl"
+          onClose={() => setDocPreview(null)}
         >
-          <div
-            className="relative max-w-3xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{docPreview.title}</h3>
-              <button
-                type="button"
-                onClick={() => setDocPreview(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
-              <img
-                src={docPreview.url}
-                alt={docPreview.title}
-                referrerPolicy="no-referrer"
-                className="max-h-[70vh] w-auto object-contain rounded"
-              />
-            </div>
+          <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
+            <img
+              src={docPreview.url}
+              alt={docPreview.title}
+              referrerPolicy="no-referrer"
+              className="max-h-[70vh] w-auto object-contain rounded"
+            />
           </div>
-        </div>
+        </QuickModal>
       )}
     </div>
   );

@@ -28,7 +28,7 @@ import {
   fmtQueueToken,
   sortByNameAsc,
 } from '../../lib/utils';
-import { Badge, Button, Card, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, Select, Skeleton, Textarea } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -259,7 +259,7 @@ export function DoctorPortalPage() {
       {/* Physician Profile Header */}
       <Card className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-[260px] flex-1">
+          <div className="flex items-center gap-4 min-w-0 flex-1">
             <Avatar
               src={profile.avatarUrl}
               name={`Dr. ${profile.firstName} ${profile.lastName}`}
@@ -287,11 +287,11 @@ export function DoctorPortalPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
             {data.isAdminPreview && data.doctorOptions?.length > 0 && (
               <Select
                 aria-label="Preview Doctor Profile"
-                className="w-auto min-w-[280px] sm:min-w-[320px] max-w-full text-xs"
+                className="w-full sm:w-auto sm:min-w-[280px] max-w-full text-xs"
                 value={selectedDoctorId || profile.id}
                 onChange={(e) => setSelectedDoctorId(e.target.value)}
               >
@@ -415,7 +415,7 @@ export function DoctorPortalPage() {
                 )}
               </div>
 
-              <div className="lg:col-span-4 grid grid-cols-2 gap-2">
+              <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {next.status !== 'IN_PROGRESS' && next.status !== 'COMPLETED' && (
                   <Button
                     onClick={() => statusMut.mutate({ id: next.id, status: 'IN_PROGRESS' })}
@@ -481,7 +481,7 @@ export function DoctorPortalPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full text-left text-xs border-collapse">
               <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
                 <tr>
@@ -593,7 +593,7 @@ export function DoctorPortalPage() {
                 {data.icuAlerts.slice(0, 4).map((alert: any) => (
                   <div
                     key={alert.id}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 p-2.5 text-xs"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 p-2.5 text-xs"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Avatar src={alert.photoUrl} name={alert.patientName} size="sm" />
@@ -798,7 +798,7 @@ export function DoctorPortalPage() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {(data.leaveBalances ?? []).map((lb: any) => (
-              <div key={lb.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-2.5">
+              <div key={lb.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-2.5">
                 <p className="text-[11px] text-slate-500">{fmtEnum(lb.leaveType)}</p>
                 <p className="text-base font-bold tabular-nums mt-0.5">
                   {tn(lb.remaining)} <span className="text-xs font-normal text-slate-400">/ {tn(lb.allocated)}{isBn ? 'দিন' : 'd'}</span>
@@ -864,7 +864,7 @@ export function DoctorPortalPage() {
               </Button>
             </div>
             {rxForm.items.map((item, idx) => (
-              <div key={idx} className="grid grid-cols-1 sm:grid-cols-6 gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-2.5">
+              <div key={idx} className="grid grid-cols-1 sm:grid-cols-6 gap-2 rounded-xl border border-slate-200 dark:border-slate-800 p-2.5">
                 <div className="sm:col-span-2">
                   <SearchableSelect
                     value={item.medicineId}
@@ -1023,9 +1023,9 @@ export function DoctorPortalPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Subjective</label>
-              <textarea
+              <Textarea
                 rows={3}
-                className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                className="mt-1"
                 placeholder="Patient history & symptoms..."
                 value={soapForm.subjective}
                 onChange={(e) => setSoapForm((f) => ({ ...f, subjective: e.target.value }))}
@@ -1033,9 +1033,9 @@ export function DoctorPortalPage() {
             </div>
             <div>
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Objective</label>
-              <textarea
+              <Textarea
                 rows={3}
-                className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                className="mt-1"
                 placeholder="Physical exam findings & vitals..."
                 value={soapForm.objective}
                 onChange={(e) => setSoapForm((f) => ({ ...f, objective: e.target.value }))}
@@ -1043,9 +1043,9 @@ export function DoctorPortalPage() {
             </div>
             <div>
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Assessment</label>
-              <textarea
+              <Textarea
                 rows={2}
-                className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                className="mt-1"
                 placeholder="Clinical impression..."
                 value={soapForm.assessment}
                 onChange={(e) => setSoapForm((f) => ({ ...f, assessment: e.target.value }))}
@@ -1053,9 +1053,9 @@ export function DoctorPortalPage() {
             </div>
             <div>
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Plan</label>
-              <textarea
+              <Textarea
                 rows={2}
-                className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                className="mt-1"
                 placeholder="Treatment & follow-up plan..."
                 value={soapForm.plan}
                 onChange={(e) => setSoapForm((f) => ({ ...f, plan: e.target.value }))}
@@ -1099,7 +1099,7 @@ export function DoctorPortalPage() {
               ))}
             </Select>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Start Date</label>
               <Input

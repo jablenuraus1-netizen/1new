@@ -27,7 +27,7 @@ import {
   getDoctorVisitFee,
   sortByNameAsc,
 } from '../../lib/utils';
-import { Badge, Button, Card, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, Skeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
@@ -568,14 +568,14 @@ export function AppointmentsPage() {
   );
 
   const viewSwitcher = (
-    <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111827] p-0.5">
+    <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-100/80 dark:bg-[#0F172A] p-0.5">
       <button
         type="button"
         onClick={() => setView('list')}
-        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+        className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap shrink-0 ${
           view === 'list'
-            ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
-            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800'
+            ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-slate-100 shadow-sm'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
         }`}
       >
         <List className="h-3.5 w-3.5" />
@@ -584,10 +584,10 @@ export function AppointmentsPage() {
       <button
         type="button"
         onClick={() => setView('calendar')}
-        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+        className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap shrink-0 ${
           view === 'calendar'
-            ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
-            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800'
+            ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-slate-100 shadow-sm'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
         }`}
       >
         <CalendarIcon className="h-3.5 w-3.5" />
@@ -596,10 +596,10 @@ export function AppointmentsPage() {
       <button
         type="button"
         onClick={() => setView('google')}
-        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+        className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap shrink-0 ${
           view === 'google'
-            ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
-            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800'
+            ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-slate-100 shadow-sm'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
         }`}
       >
         <CalendarIcon className="h-3.5 w-3.5" />
@@ -610,32 +610,30 @@ export function AppointmentsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Appointments</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Schedule OPD visits, switch list and calendar views, reschedule slots, and manage queue transitions.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0 flex-wrap">
-          {viewSwitcher}
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => downloadAuthFile('/api/appointments/export/csv', 'appointments-export.csv')}
-          >
-            <Download className="h-4 w-4" />
-            Server CSV
-          </Button>
-          <Button type="button" onClick={openBook}>
-            <Plus className="h-4 w-4" />
-            Book Appointment
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Appointments"
+        description="Schedule OPD visits, switch list and calendar views, reschedule slots, and manage queue transitions."
+        actions={
+          <>
+            {viewSwitcher}
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => downloadAuthFile('/api/appointments/export/csv', 'appointments-export.csv')}
+            >
+              <Download className="h-4 w-4" />
+              Server CSV
+            </Button>
+            <Button type="button" onClick={openBook}>
+              <Plus className="h-4 w-4" />
+              Book Appointment
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
           title="Total Appointments"
           value={kpis.total}
@@ -872,7 +870,7 @@ export function AppointmentsPage() {
               {groupedByDate.map(([dateKey, dayItems]) => (
                 <div
                   key={dateKey}
-                  className="rounded-[18px] border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-[#0F172A]/55"
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-[#0F172A]/55"
                 >
                   <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
                     <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -1009,7 +1007,7 @@ export function AppointmentsPage() {
               />
             </div>
             {selectedDoctor && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 dark:border-teal-800/60 bg-teal-50/ dark:bg-teal-950/30 px-3 py-2 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 dark:border-teal-800/60 bg-teal-50/70 dark:bg-teal-950/30 px-3 py-2 text-xs">
                 <div>
                   <span className="opacity-75">Visit Fee ({fmtEnum(form.visitType)}): </span>
                   <strong className="text-slate-900 dark:text-teal-400 tabular-nums">

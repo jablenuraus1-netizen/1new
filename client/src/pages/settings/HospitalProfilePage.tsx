@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Building2, Check, Clock, Cloud, Globe, MapPin, Phone, RefreshCw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Button, Card, CardGridSkeleton, Input } from '../../components/ui/Primitives';
+import { Button, Card, CardGridSkeleton, Input, PageHeader, Textarea } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -90,22 +90,20 @@ export function HospitalProfilePage() {
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <Building2 className="h-6 w-6 text-emerald-600" />
-            {isBn ? 'হাসপাতালের প্রোফাইল ও ব্র্যান্ডিং' : 'Hospital Profile & Branding'}
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {isBn
-              ? 'প্রেসক্রিপশন, ইনভয়েস, ল্যাব রিপোর্ট এবং হেডার ব্র্যান্ডিংয়ে ব্যবহৃত প্রাতিষ্ঠানিক তথ্য কনফিগার করুন।'
-              : 'Configure official institution details displayed on prescriptions, invoices, lab reports, and header branding.'}
-          </p>
-        </div>
-        <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
-          <RefreshCw className="h-4 w-4" /> {t('Refresh')}
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Facility Governance"
+        title={isBn ? 'হাসপাতালের প্রোফাইল ও ব্র্যান্ডিং' : 'Hospital Profile & Branding'}
+        subtitle={
+          isBn
+            ? 'প্রেসক্রিপশন, ইনভয়েস, ল্যাব রিপোর্ট এবং হেডার ব্র্যান্ডিংয়ে ব্যবহৃত প্রাতিষ্ঠানিক তথ্য কনফিগার করুন।'
+            : 'Configure official institution details displayed on prescriptions, invoices, lab reports, and header branding.'
+        }
+        actions={
+          <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
+            <RefreshCw className="h-4 w-4" /> {t('Refresh')}
+          </Button>
+        }
+      />
 
       {/* Institutional Snapshot KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -325,11 +323,10 @@ export function HospitalProfilePage() {
             </div>
             <div className="sm:col-span-2">
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">{t('Footer Disclaimer / Print Note')}</label>
-              <textarea
+              <Textarea
                 rows={3}
                 value={form.footerDisclaimer}
                 onChange={(e) => setForm({ ...form, footerDisclaimer: e.target.value })}
-                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
           </div>

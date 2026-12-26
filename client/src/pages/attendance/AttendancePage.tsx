@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Calendar, CheckCircle2, Clock, FileDown, Pencil, Plus, Trash2, Users, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch, downloadAuthedFile } from '../../lib/api';
-import { Badge, Button, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
@@ -217,27 +217,26 @@ export function AttendancePage() {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Attendance</h1>
-          <p className="text-sm text-slate-500">
-            Daily clock-in/out tracking, shift linkage, overtime controls, and bulk marking.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-40" aria-label="Attendance date" />
-          <Button variant="secondary" onClick={() => downloadAuthedFile('/attendance/export/csv', 'attendance-export.csv')}>
-            <FileDown className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button variant="secondary" onClick={() => setBulkOpen(true)}>
-            <Users className="h-4 w-4" /> Bulk Mark
-          </Button>
-          <Button onClick={() => { setEditing(null); setForm({ employeeId: employees[0]?.id ?? '', status: 'PRESENT', overtime: '0', notes: '' }); setModalOpen(true); }}>
-            <Plus className="h-4 w-4" /> Mark Attendance
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Human Resources"
+        title="Attendance"
+        subtitle="Daily clock-in/out tracking, shift linkage, overtime controls, and bulk marking."
+        actions={
+          <>
+            <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full sm:w-40" aria-label="Attendance date" />
+            <Button variant="secondary" onClick={() => downloadAuthedFile('/attendance/export/csv', 'attendance-export.csv')}>
+              <FileDown className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button variant="secondary" onClick={() => setBulkOpen(true)}>
+              <Users className="h-4 w-4" /> Bulk Mark
+            </Button>
+            <Button onClick={() => { setEditing(null); setForm({ employeeId: employees[0]?.id ?? '', status: 'PRESENT', overtime: '0', notes: '' }); setModalOpen(true); }}>
+              <Plus className="h-4 w-4" /> Mark Attendance
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -323,7 +322,7 @@ export function AttendancePage() {
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
             {!editing && (
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Employee *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Employee *</label>
                 <SearchableSelect
                   required
                   value={form.employeeId}
@@ -338,9 +337,9 @@ export function AttendancePage() {
                 />
               </div>
             )}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Status</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label>
                 <Select
                   value={form.status}
                   onChange={(e) =>
@@ -357,7 +356,7 @@ export function AttendancePage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Overtime (hrs)</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Overtime (hrs)</label>
                 <Input
                   type="number"
                   step="0.5"
@@ -368,7 +367,7 @@ export function AttendancePage() {
                 />
               </div>
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Notes</label><Input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Notes</label><Input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>Cancel</Button>
               <Button type="submit" disabled={saveMut.isPending}>Save</Button>
@@ -381,14 +380,14 @@ export function AttendancePage() {
         <QuickModal title={`Bulk Mark Attendance — ${date}`} onClose={() => setBulkOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); bulkMut.mutate(); }}>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Department Scope</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Department Scope</label>
               <Select value={bulkForm.departmentId} onChange={(e) => setBulkForm({ ...bulkForm, departmentId: e.target.value })}>
                 <option value="">All Active Staff</option>
                 {sortedDepartments.map((d: any) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </Select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Mark As</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Mark As</label>
               <Select value={bulkForm.status} onChange={(e) => setBulkForm({ ...bulkForm, status: e.target.value })}>
                 {sortByNameAsc(['ABSENT', 'HOLIDAY', 'PRESENT'], fmtEnum).map((st) => (
                   <option key={st} value={st}>{fmtEnum(st)}</option>

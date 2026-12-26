@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { fmtDateOnly, fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
-import { Badge, Button, Card, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, Select, Skeleton, Textarea } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -234,11 +234,11 @@ export function NursePortalPage() {
               </div>
             </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
             {data.isAdminPreview && data.nurseOptions?.length > 0 && (
               <Select
                 aria-label="Preview Nurse Profile"
-                className="w-56 text-xs"
+                className="w-full sm:w-56 text-xs"
                 value={selectedNurseId || profile.id}
                 onChange={(e) => setSelectedNurseId(e.target.value)}
               >
@@ -326,8 +326,8 @@ export function NursePortalPage() {
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Assigned Ward & Bed Grid</h2>
             <p className="text-xs text-slate-500">Real-time bed status, clinical acuity, allergies, and latest vitals</p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-50 dark:bg-[#0F172A]">
+          <div className="flex flex-wrap items-center gap-2 max-w-full">
+            <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100/90 dark:bg-[#0F172A] border border-slate-200/80 dark:border-slate-800 overflow-x-auto max-w-full hms-scroll">
               <button
                 type="button"
                 onClick={() => setWardFilter('ALL')}
@@ -456,7 +456,7 @@ export function NursePortalPage() {
               {data.dueMedications.slice(0, 6).map((due: any) => (
                 <div
                   key={due.key}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 p-2.5 text-xs"
+                  className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 p-2.5 text-xs"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Avatar src={due.photoUrl} name={due.patientName} size="sm" />
@@ -595,7 +595,7 @@ export function NursePortalPage() {
           </div>
           <div className="space-y-2.5">
             {(data.handovers ?? []).slice(0, 5).map((h: any) => (
-              <div key={h.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1">
+              <div key={h.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-slate-900 dark:text-slate-100">{h.patientLabel}</span>
                   <span className="text-[11px] text-slate-500">{h.shift} · {fmtDateTime(h.createdAt)}</span>
@@ -646,7 +646,7 @@ export function NursePortalPage() {
             ))}
           </div>
           {(data.leaveBalances ?? []).length > 0 && (
-            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
               {data.leaveBalances.slice(0, 3).map((lb: any) => (
                 <div key={lb.id} className="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-2 text-xs">
                   <p className="text-[11px] text-slate-500">{fmtEnum(lb.leaveType)}</p>
@@ -798,9 +798,9 @@ export function NursePortalPage() {
           </div>
           <div>
             <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Nursing Intervention / Task</label>
-            <textarea
+            <Textarea
               rows={3}
-              className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              className="mt-1"
               placeholder="e.g., Strict I/O monitoring q4h, surgical dressing check..."
               value={careForm.plan}
               onChange={(e) => setCareForm((f) => ({ ...f, plan: e.target.value }))}
@@ -836,7 +836,7 @@ export function NursePortalPage() {
               ))}
             </Select>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Start Date</label>
               <Input type="date" className="mt-1" value={leaveForm.startDate} onChange={(e) => setLeaveForm((f) => ({ ...f, startDate: e.target.value }))} />

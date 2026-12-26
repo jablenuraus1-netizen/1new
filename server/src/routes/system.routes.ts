@@ -5,6 +5,7 @@ import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { requireRoles } from '../middleware/rbac.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { sendSpreadsheet } from '../services/export.service';
+import bcrypt from 'bcryptjs';
 
 const router = Router();
 router.use(authenticate);
@@ -861,6 +862,164 @@ router.get('/reports/comprehensive-analytics', async (req, res) => {
       statutoryFilings: taxFilings.map((t) => ({ period: t.period, type: t.taxType, amount: t.amount, status: t.status })),
     },
   });
+});
+
+// ── Super Admin & User Management Endpoints ──────────────────────────────────
+const USER_SAFE_SELECT = {
+  id: true,
+  email: true,
+  firstName: true,
+  lastName: true,
+  phone: true,
+  avatarUrl: true,
+  isActive: true,
+  twoFactorEnabled: true,
+  lastLoginAt: true,
+  branchId: true,
+  createdAt: true,
+  updatedAt: true,
+  userRoles: { include: { role: true } },
+  employee: { select: { id: true, employeeCode: true, designation: true, departmentId: true } },
+} as const;
+
+router.get('/users', requireRoles('SUPER_ADMIN', 'ADMIN'), async (_req, res) => {
+  const users = await prisma.user.findMany({
+    select: USER_SAFE_SELECT,
+    orderBy: [{ createdAt: 'desc' }],
+  });
+  return ok(res, users);
+});
+
+router.post('/users', requireRoles('SUPER_ADMIN', 'ADMIN'), async (req: AuthRequest, res) => {
+  const { email, password, firstName, lastName, phone, roles, twoFactorEnabled, isActive } = req.body;
+  if (!email || !password || !firstName || !lastName) {
+    return fail(res, 'Email, password, first name and last name are required', 400);
+  }
+  const normalizedEmail = String(email).trim().toLowerCase();
+  const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } });
+  if (existing) {
+    return fail(res, 'User with this email already exists', 409);
+  }
+
+  const roleNames: string[] = Array.isArray(roles) && roles.length > 0 ? (roles as string[]) : ['STAFF'];
+  const isActorSuperAdmin = req.user?.roles.includes('SUPER_ADMIN') ?? false;
+  if (roleNames.includes('SUPER_ADMIN') && !isActorSuperAdmin) {
+    return fail(res, 'Only a Super Admin can create a Super Admin account', 403);
+  }
+
+  const passwordHash = await bcrypt.hash(String(password), 10);
+
+  const roleRecords = await Promise.all(
+    roleNames.map(async (rName: string) => {
+      let r = await prisma.role.findUnique({ where: { name: rName } });
+      if (!r) {
+        r = await prisma.role.create({ data: { name: rName, description: `${rName.replace(/_/g, ' ')} system role` } });
+      }
+      return r;
+    }),
+  );
+
+  const newUser = await prisma.user.create({
+    data: {
+      email: normalizedEmail,
+      passwordHash,
+      firstName: String(firstName).trim(),
+      lastName: String(lastName).trim(),
+      phone: phone ? String(phone).trim() : null,
+      twoFactorEnabled: Boolean(twoFactorEnabled),
+      isActive: isActive !== undefined ? Boolean(isActive) : true,
+      userRoles: {
+        create: roleRecords.map((r) => ({ roleId: r.id })),
+      },
+    },
+    select: USER_SAFE_SELECT,
+  });
+
+  await writeAudit(req, 'CREATE', 'User', newUser.id, null, { email: normalizedEmail, roles: roleNames });
+  return ok(res, newUser);
+});
+
+router.patch('/users/:id', requireRoles('SUPER_ADMIN', 'ADMIN'), async (req: AuthRequest, res) => {
+  const userId = String(req.params.id);
+  const { email, firstName, lastName, phone, password, roles, twoFactorEnabled, isActive } = req.body;
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    include: { userRoles: { include: { role: true } } },
+  });
+  if (!user) return fail(res, 'User not found', 404);
+
+  const isActorSuperAdmin = req.user?.roles.includes('SUPER_ADMIN') ?? false;
+  const targetIsSuperAdmin = user.userRoles.some((ur) => ur.role.name === 'SUPER_ADMIN');
+  const roleNames: string[] | undefined = Array.isArray(roles) ? (roles as string[]) : undefined;
+
+  if ((targetIsSuperAdmin || roleNames?.includes('SUPER_ADMIN')) && !isActorSuperAdmin) {
+    return fail(res, 'Only a Super Admin can modify Super Admin accounts or assign the Super Admin role', 403);
+  }
+
+  const data: Record<string, unknown> = {};
+  if (email && String(email).trim().toLowerCase() !== user.email) {
+    const normalizedEmail = String(email).trim().toLowerCase();
+    const taken = await prisma.user.findUnique({ where: { email: normalizedEmail } });
+    if (taken) return fail(res, 'Email already in use', 409);
+    data.email = normalizedEmail;
+  }
+  if (firstName !== undefined) data.firstName = String(firstName).trim();
+  if (lastName !== undefined) data.lastName = String(lastName).trim();
+  if (phone !== undefined) data.phone = phone ? String(phone).trim() : null;
+  if (twoFactorEnabled !== undefined) data.twoFactorEnabled = Boolean(twoFactorEnabled);
+  if (isActive !== undefined) data.isActive = Boolean(isActive);
+  if (password && typeof password === 'string' && password.length >= 6) {
+    data.passwordHash = await bcrypt.hash(password, 10);
+  }
+
+  if (roleNames) {
+    await prisma.userRole.deleteMany({ where: { userId } });
+    const roleRecords = await Promise.all(
+      roleNames.map(async (rName: string) => {
+        let r = await prisma.role.findUnique({ where: { name: rName } });
+        if (!r) {
+          r = await prisma.role.create({ data: { name: rName, description: `${rName.replace(/_/g, ' ')} system role` } });
+        }
+        return r;
+      }),
+    );
+    await prisma.userRole.createMany({
+      data: roleRecords.map((r) => ({ userId, roleId: r.id })),
+    });
+  }
+
+  const updated = await prisma.user.update({
+    where: { id: userId },
+    data,
+    select: USER_SAFE_SELECT,
+  });
+
+  await writeAudit(req, 'UPDATE', 'User', userId, { email: user.email }, { email: updated.email, roles: roleNames });
+  return ok(res, updated);
+});
+
+router.delete('/users/:id', requireRoles('SUPER_ADMIN', 'ADMIN'), async (req: AuthRequest, res) => {
+  const userId = String(req.params.id);
+  if (req.user?.userId === userId) {
+    return fail(res, 'You cannot delete your own active account', 400);
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    include: { userRoles: { include: { role: true } } },
+  });
+  if (!user) return fail(res, 'User not found', 404);
+
+  const isActorSuperAdmin = req.user?.roles.includes('SUPER_ADMIN') ?? false;
+  const targetIsSuperAdmin = user.userRoles.some((ur) => ur.role.name === 'SUPER_ADMIN');
+  if (targetIsSuperAdmin && !isActorSuperAdmin) {
+    return fail(res, 'Only a Super Admin can delete a Super Admin account', 403);
+  }
+
+  await prisma.user.delete({ where: { id: userId } });
+  await writeAudit(req, 'DELETE', 'User', userId, { email: user.email }, null);
+  return ok(res, { success: true });
 });
 
 export default router;

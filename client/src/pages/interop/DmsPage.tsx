@@ -13,11 +13,10 @@ import {
   Search,
   Shield,
   ShieldAlert,
-  X,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
@@ -235,22 +234,21 @@ export function DmsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Document Management (DMS)</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Version-controlled clinical and administrative repository covering Discharge Summaries, Lab PDFs, Consent Scans, Insurance Policies, and SOPs.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Register Document
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Records Repository"
+        title="Document Management (DMS)"
+        subtitle="Version-controlled clinical and administrative repository covering Discharge Summaries, Lab PDFs, Consent Scans, Insurance Policies, and SOPs."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> Register Document
+            </Button>
+          </div>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -310,7 +308,7 @@ export function DmsPage() {
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative w-60">
+        <div className="relative w-full sm:w-60">
           <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
             value={search}
@@ -319,18 +317,18 @@ export function DmsPage() {
             className="pl-8 py-1.5 text-xs"
           />
         </div>
-        <Select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className="w-44 py-1.5 text-xs">
+        <Select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className="w-full sm:w-44 py-1.5 text-xs">
           <option value="ALL">All Categories</option>
           {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
         </Select>
-        <Select value={accessFilter} onChange={(e) => setAccessFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+        <Select value={accessFilter} onChange={(e) => setAccessFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
           <option value="ALL">All Access Levels</option>
           <option value="ADMIN_ONLY">Admin Only</option>
           <option value="PUBLIC_STAFF">All Staff</option>
           <option value="CLINICAL_TEAM">Clinical Team</option>
           <option value="RESTRICTED_PHI">Restricted PHI</option>
         </Select>
-        <Select value={retFilter} onChange={(e) => setRetFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+        <Select value={retFilter} onChange={(e) => setRetFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
           <option value="ALL">All Retention</option>
           <option value="ACTIVE">Active</option>
           <option value="EXPIRED">Expired</option>
@@ -340,15 +338,16 @@ export function DmsPage() {
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load document repository.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState
+          title="Unable to load document repository"
+          message="The version-controlled repository could not be fetched."
+          onRetry={() => refetch()}
+        />
       ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full text-[13px] ">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
@@ -364,7 +363,13 @@ export function DmsPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No documents match your search or filters.</td>
+                    <td colSpan={7} className="p-0">
+                      <EmptyState
+                        icon={FileText}
+                        title="No documents match your search or filters"
+                        description="Register a document or adjust category, access level, and retention filters."
+                      />
+                    </td>
                   </tr>
                 ) : filtered.map((d) => (
                   <tr key={d.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -442,7 +447,7 @@ export function DmsPage() {
               <h3 className="font-semibold text-slate-900 dark:text-slate-100">{selected.title}</h3>
               <p className="text-xs text-slate-500 mt-1">{selected.summary}</p>
             </div>
-            <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-200 dark:border-slate-800">
               <div>
                 <p className="text-slate-500">Category</p>
                 <p className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">{selected.category}</p>
@@ -473,7 +478,7 @@ export function DmsPage() {
               </div>
             </div>
             {Boolean(selected.fileUrl) && (String(selected.mimeType ?? '').startsWith('image/') || String(selected.fileUrl).includes('/uploads/') || /\.(jpe?g|png|webp)$/i.test(String(selected.fileUrl))) && (
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2 space-y-2">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2 space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500 px-1">
                   <span>Attached Document Image</span>
                   <button
@@ -568,7 +573,7 @@ export function DmsPage() {
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Document Title</label>
               <Input required value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="e.g., Post-Op Discharge Summary — Ward A" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Category</label>
                 <Select value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}>
@@ -585,7 +590,7 @@ export function DmsPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Linked Patient (optional)</label>
                 <SearchableSelect
@@ -652,29 +657,11 @@ export function DmsPage() {
       )}
 
       {docPreview && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
-          onClick={() => setDocPreview(null)}
-        >
-          <div
-            className="relative max-w-3xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{docPreview.title}</h3>
-              <button
-                type="button"
-                onClick={() => setDocPreview(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
-              <img src={docPreview.url} alt={docPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
-            </div>
+        <QuickModal title={docPreview.title} onClose={() => setDocPreview(null)} size="lg">
+          <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
+            <img src={docPreview.url} alt={docPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
           </div>
-        </div>
+        </QuickModal>
       )}
     </div>
   );

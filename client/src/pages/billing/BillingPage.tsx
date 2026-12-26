@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
@@ -414,23 +414,21 @@ export function BillingPage() {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Billing &amp; Invoices</h1>
-          <p className="text-sm text-slate-500">
-            Create itemized invoices with configurable tax, discounts, payer linkage, and PDF exports.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => downloadAuthFile('/api/billing/export/csv', 'invoices-export.csv')}>
-            <FileDown className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={openCreate}>
-            <Plus className="h-4 w-4" /> Create Invoice
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Billing &amp; Invoices"
+        description="Create itemized invoices with configurable tax, discounts, payer linkage, and PDF exports."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => downloadAuthFile('/api/billing/export/csv', 'invoices-export.csv')}>
+              <FileDown className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={openCreate}>
+              <Plus className="h-4 w-4" /> Create Invoice
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -538,7 +536,7 @@ export function BillingPage() {
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
                 <div className="w-full overflow-x-auto hms-scroll">
                   <table className="w-full text-[13px] ">
-                    <thead className="bg-slate-50/90 dark:bg-slate-900/80/80 text-slate-500 dark:text-slate-400 text-[11.5px] font-semibold whitespace-nowrap border-b border-slate-200 dark:border-slate-800">
+                    <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-slate-500 dark:text-slate-400 text-[11.5px] font-semibold whitespace-nowrap border-b border-slate-200 dark:border-slate-800">
                       <tr>
                         <th className="px-3.5 py-2.5 text-left">Description</th>
                         <th className="px-3.5 py-2.5 text-right">Qty</th>
@@ -690,7 +688,7 @@ export function BillingPage() {
                   + Add Item
                 </Button>
               </div>
-              <div className="grid grid-cols-12 gap-2 px-1 text-[11px] font-semibold uppercase text-slate-500">
+              <div className="hidden sm:grid grid-cols-12 gap-2 px-1 text-[11px] font-semibold uppercase text-slate-500">
                 <span className="col-span-5">Description</span>
                 <span className="col-span-2">Category</span>
                 <span className="col-span-1">Qty</span>
@@ -699,9 +697,9 @@ export function BillingPage() {
                 <span className="col-span-1"></span>
               </div>
               {lines.map((it, idx) => (
-                <div key={idx} className="grid grid-cols-12 gap-2 items-center">
-                  <Input required placeholder="Service description" value={it.description} onChange={(e) => { const n = [...lines]; n[idx] = { ...it, description: e.target.value }; setLines(n); }} className="col-span-5 py-1.5 text-xs" />
-                  <Select value={it.category} onChange={(e) => { const n = [...lines]; n[idx] = { ...it, category: e.target.value }; setLines(n); }} className="col-span-2 py-1.5 text-xs">
+                <div key={idx} className="grid grid-cols-2 sm:grid-cols-12 gap-2 items-center rounded-lg sm:rounded-none border sm:border-0 border-slate-200 dark:border-slate-800 p-2 sm:p-0">
+                  <Input required placeholder="Service description" value={it.description} onChange={(e) => { const n = [...lines]; n[idx] = { ...it, description: e.target.value }; setLines(n); }} className="col-span-2 sm:col-span-5 py-1.5 text-xs" />
+                  <Select value={it.category} onChange={(e) => { const n = [...lines]; n[idx] = { ...it, category: e.target.value }; setLines(n); }} className="col-span-1 sm:col-span-2 py-1.5 text-xs">
                     <option value="CONSULTATION">Consult</option>
                     <option value="LAB">Lab</option>
                     <option value="RADIOLOGY">Radiology</option>
@@ -710,12 +708,14 @@ export function BillingPage() {
                     <option value="BED">Inpatient Bed</option>
                     <option value="SURGERY">Surgery</option>
                   </Select>
-                  <Input type="number" min={1} value={it.quantity} onChange={(e) => { const n = [...lines]; n[idx] = { ...it, quantity: Number(e.target.value) }; setLines(n); }} className="col-span-1 py-1.5 text-xs" />
-                  <Input type="number" min={0} step="0.01" value={it.unitPrice} onChange={(e) => { const n = [...lines]; n[idx] = { ...it, unitPrice: Number(e.target.value) }; setLines(n); }} className="col-span-2 py-1.5 text-xs" />
-                  <div className="col-span-1 text-right text-xs font-mono font-medium">{fmtCurrency(it.quantity * it.unitPrice)}</div>
-                  <button type="button" disabled={lines.length === 1} onClick={() => setLines(lines.filter((_, i) => i !== idx))} className="col-span-1 text-rose-500 disabled:opacity-30">
-                    <Trash2 className="h-3.5 w-3.5 mx-auto" />
-                  </button>
+                  <Input type="number" min={1} aria-label="Quantity" value={it.quantity} onChange={(e) => { const n = [...lines]; n[idx] = { ...it, quantity: Number(e.target.value) }; setLines(n); }} className="col-span-1 sm:col-span-1 py-1.5 text-xs" />
+                  <Input type="number" min={0} step="0.01" aria-label="Unit price" value={it.unitPrice} onChange={(e) => { const n = [...lines]; n[idx] = { ...it, unitPrice: Number(e.target.value) }; setLines(n); }} className="col-span-1 sm:col-span-2 py-1.5 text-xs" />
+                  <div className="col-span-1 sm:col-span-2 flex items-center justify-end gap-2">
+                    <span className="text-xs font-mono font-medium tabular-nums">{fmtCurrency(it.quantity * it.unitPrice)}</span>
+                    <button type="button" disabled={lines.length === 1} onClick={() => setLines(lines.filter((_, i) => i !== idx))} className="p-1 text-rose-500 disabled:opacity-30 shrink-0" aria-label="Remove item">
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

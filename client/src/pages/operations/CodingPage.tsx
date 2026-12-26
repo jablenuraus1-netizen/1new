@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -92,7 +92,7 @@ export function CodingPage() {
 
   const [drgForm, setDrgForm] = useState({ code: '', description: '', weight: '1.00' });
 
-  const { data, isLoading } = useQuery<{
+  const { data, isLoading, isError, refetch } = useQuery<{
     encounters: any[];
     drgCodes: any[];
     icd10Catalog: { code: string; description: string }[];
@@ -412,15 +412,12 @@ export function CodingPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Medical Coding &amp; DRG</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Encounter ICD-10-CM &amp; CPT/ICD-10-PCS coding, MS-DRG assignment, Case Mix Index (CMI), reimbursement variance, and query tracking.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          {tab === 'ENCOUNTERS' ? (
+      <PageHeader
+        eyebrow="Health Information Management"
+        title="Medical Coding & DRG"
+        subtitle="Encounter ICD-10-CM & CPT/ICD-10-PCS coding, MS-DRG assignment, Case Mix Index (CMI), reimbursement variance, and query tracking."
+        actions={
+          tab === 'ENCOUNTERS' ? (
             <Button onClick={openNewEncounter}>
               <Plus className="h-4 w-4" /> New Coded Encounter
             </Button>
@@ -428,9 +425,17 @@ export function CodingPage() {
             <Button onClick={() => { setEditingDrg(null); setDrgForm({ code: 'DRG-', description: '', weight: '1.25' }); setDrgModalOpen(true); }}>
               <Plus className="h-4 w-4" /> New DRG Code
             </Button>
-          )}
-        </div>
-      </div>
+          )
+        }
+      />
+
+      {isError && (
+        <ErrorState
+          title="Failed to load coding workbench"
+          message="Could not retrieve coded encounters and DRG catalog."
+          onRetry={() => refetch()}
+        />
+      )}
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -478,20 +483,28 @@ export function CodingPage() {
       </div>
 
       {/* Sub-tabs */}
-      <div className="flex gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
-        <Button variant={tab === 'ENCOUNTERS' ? 'primary' : 'secondary'} onClick={() => setTab('ENCOUNTERS')}>
+      <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <button
+          type="button"
+          onClick={() => setTab('ENCOUNTERS')}
+          className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${tab === 'ENCOUNTERS' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
+        >
           Encounter Coding Workbench ({encounters.length})
-        </Button>
-        <Button variant={tab === 'DRG' ? 'primary' : 'secondary'} onClick={() => setTab('DRG')}>
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('DRG')}
+          className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${tab === 'DRG' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
+        >
           DRG Weight Catalog ({drgCodes.length})
-        </Button>
+        </button>
       </div>
 
       {tab === 'ENCOUNTERS' ? (
         <>
           {/* Filter Bar */}
           <Card className="p-3 flex flex-wrap gap-2.5 items-center">
-            <div className="relative flex-1 min-w-[220px] max-w-sm">
+            <div className="relative w-full sm:flex-1 sm:min-w-[220px] sm:max-w-sm">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
               <Input
                 value={search}
@@ -500,7 +513,7 @@ export function CodingPage() {
                 className="pl-9"
               />
             </div>
-            <Select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }} className="w-40">
+            <Select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }} className="w-full sm:w-40">
               <option value="ALL">All Statuses</option>
               <option value="AUDITED">Audited</option>
               <option value="BILLED">Billed</option>
@@ -508,41 +521,42 @@ export function CodingPage() {
               <option value="IN_REVIEW">In Review</option>
               <option value="UN_CODED">Un-coded</option>
             </Select>
-            <Select value={alertFilter} onChange={(e) => { setAlertFilter(e.target.value); setPage(1); }} className="w-48">
+            <Select value={alertFilter} onChange={(e) => { setAlertFilter(e.target.value); setPage(1); }} className="w-full sm:w-48">
               <option value="ALL">All Encounters</option>
               <option value="HAS_OPEN_QUERY">Open Query / Rejection</option>
               <option value="VARIANCE_ALERT">Under-Reimbursed (&lt; Expected)</option>
             </Select>
           </Card>
 
-          <Card className="overflow-x-auto">
+          <Card className="overflow-hidden">
             {isLoading ? (
               <TableSkeleton rows={5} cols={5} />
             ) : (
               <>
-                <table className="w-full text-[13px] ">
+                <div className="w-full overflow-x-auto hms-scroll">
+                <table className="w-full text-[13px]">
                   <thead>
                     <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                      <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('admittedAt')}>
+                      <th className="px-3.5 py-2.5 text-left font-medium cursor-pointer select-none" onClick={() => toggleSort('admittedAt')}>
                         <span className="inline-flex items-center gap-1">Encounter <ArrowUpDown className="h-3 w-3" /></span>
                       </th>
-                      <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('patientName')}>
+                      <th className="px-3.5 py-2.5 text-left font-medium cursor-pointer select-none" onClick={() => toggleSort('patientName')}>
                         <span className="inline-flex items-center gap-1">Patient / Bed <ArrowUpDown className="h-3 w-3" /></span>
                       </th>
-                      <th className="px-3.5 py-2.5">ICD-10 &amp; CPT</th>
-                      <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('drgWeight')}>
+                      <th className="px-3.5 py-2.5 text-left font-medium">ICD-10 &amp; CPT</th>
+                      <th className="px-3.5 py-2.5 text-left font-medium cursor-pointer select-none" onClick={() => toggleSort('drgWeight')}>
                         <span className="inline-flex items-center gap-1">DRG / CMI <ArrowUpDown className="h-3 w-3" /></span>
                       </th>
-                      <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('expectedReimbursement')}>
+                      <th className="px-3.5 py-2.5 text-left font-medium cursor-pointer select-none" onClick={() => toggleSort('expectedReimbursement')}>
                         <span className="inline-flex items-center gap-1">Reimb. <ArrowUpDown className="h-3 w-3" /></span>
                       </th>
-                      <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('status')}>
+                      <th className="px-3.5 py-2.5 text-left font-medium cursor-pointer select-none" onClick={() => toggleSort('status')}>
                         <span className="inline-flex items-center gap-1">Status <ArrowUpDown className="h-3 w-3" /></span>
                       </th>
-                      <th className="px-3.5 py-2.5 text-right">Actions</th>
+                      <th className="px-3.5 py-2.5 text-right font-medium">Actions</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {paged.map((enc) => {
                       const nextStep = NEXT_STATUS[enc.status];
                       return (
@@ -637,13 +651,14 @@ export function CodingPage() {
                     })}
                     {paged.length === 0 && (
                       <tr>
-                        <td colSpan={7} className="px-4 py-8 text-center text-sm text-slate-500">
-                          No coding encounters match your filters.
+                        <td colSpan={7}>
+                          <EmptyState title="No coding encounters match your filters" description="Try adjusting the status filter or search query." />
                         </td>
                       </tr>
                     )}
                   </tbody>
                 </table>
+                </div>
 
                 {/* Pagination */}
                 <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
@@ -662,20 +677,21 @@ export function CodingPage() {
         </>
       ) : (
         /* DRG Weight Catalog Tab */
-        <Card className="overflow-x-auto">
-          <table className="w-full text-[13px] ">
+        <Card className="overflow-hidden">
+          <div className="w-full overflow-x-auto hms-scroll">
+          <table className="w-full text-[13px]">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-4 py-2.5">DRG Code</th>
-                <th className="px-4 py-2.5">Clinical Description</th>
-                <th className="px-4 py-2.5">Relative Weight</th>
-                <th className="px-4 py-2.5">
+                <th className="px-4 py-2.5 text-left font-medium">DRG Code</th>
+                <th className="px-4 py-2.5 text-left font-medium">Clinical Description</th>
+                <th className="px-4 py-2.5 text-left font-medium">Relative Weight</th>
+                <th className="px-4 py-2.5 text-left font-medium">
                   {t('Est. Base Reimbursement')} ({fmtCurrency(BASE_RATE, 0)} {t('rate')})
                 </th>
-                <th className="px-4 py-2.5 text-right">Actions</th>
+                <th className="px-4 py-2.5 text-right font-medium">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {drgCodes.map((d) => (
                 <tr key={d.id} className="border-b border-slate-200 dark:border-slate-800">
                   <td className="px-4 py-3 font-mono font-bold text-emerald-700 dark:text-emerald-400">{d.code}</td>
@@ -706,6 +722,7 @@ export function CodingPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </Card>
       )}
 
@@ -788,7 +805,7 @@ export function CodingPage() {
                 />
                 <div className="flex flex-wrap gap-1 min-h-[24px]">
                   {encForm.secondaryIcd10s.map((s) => (
-                    <span key={s.code} className="inline-flex items-center gap-1 rounded-full bg-slate-50 dark:bg-[#0F172A] px-2 py-0.5 text-[11px] font-mono">
+                    <span key={s.code} className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0F172A] px-2 py-0.5 text-[11px] font-mono">
                       {s.code}
                       <button type="button" onClick={() => setEncForm((f) => ({ ...f, secondaryIcd10s: f.secondaryIcd10s.filter((x) => x.code !== s.code) }))}>
                         <X className="h-3 w-3 text-slate-400 hover:text-rose-500" />
@@ -817,7 +834,7 @@ export function CodingPage() {
                 />
                 <div className="flex flex-wrap gap-1 min-h-[24px]">
                   {encForm.procedures.map((p) => (
-                    <span key={p.code} className="inline-flex items-center gap-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 text-[11px] font-mono">
+                    <span key={p.code} className="inline-flex items-center gap-1 rounded-md border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 text-[11px] font-mono">
                       {p.code}
                       <button type="button" onClick={() => setEncForm((f) => ({ ...f, procedures: f.procedures.filter((x) => x.code !== p.code) }))}>
                         <X className="h-3 w-3 text-indigo-400 hover:text-rose-500" />
@@ -900,7 +917,7 @@ export function CodingPage() {
                 <p className="text-xs text-slate-500 text-center py-3">No queries or payer rejections logged on this encounter.</p>
               ) : (
                 (queryTarget.queries ?? []).map((q: any) => (
-                  <div key={q.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1">
+                  <div key={q.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
                         <Badge tone={QUERY_TONE[q.status] ?? 'amber'}>{fmtEnum(q.status)}</Badge>

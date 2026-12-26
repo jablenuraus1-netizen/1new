@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtDateTime, fmtEnum } from '../../lib/utils';
@@ -140,22 +140,21 @@ export function InteropPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Interop Engine (HL7 / FHIR)</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Endpoint connectivity, HL7 v2 (ADT, ORU, ORM) &amp; FHIR R4 message queues, delivery throughput, and payload inspection.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => setNewEpOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Add Endpoint
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Health Information Exchange"
+        title="Interop Engine (HL7 / FHIR)"
+        subtitle="Endpoint connectivity, HL7 v2 (ADT, ORU, ORM) & FHIR R4 message queues, delivery throughput, and payload inspection."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => setNewEpOpen(true)} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> Add Endpoint
+            </Button>
+          </div>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -215,12 +214,12 @@ export function InteropPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('messages')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'messages' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'messages' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Message Monitor ({messages.length})
@@ -228,16 +227,16 @@ export function InteropPage() {
           <button
             type="button"
             onClick={() => setTab('endpoints')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'endpoints' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'endpoints' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Endpoints ({endpoints.length})
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-52">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-52">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -246,13 +245,13 @@ export function InteropPage() {
               className="pl-8 py-1.5 text-xs"
             />
           </div>
-          <Select value={protoFilter} onChange={(e) => setProtoFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+          <Select value={protoFilter} onChange={(e) => setProtoFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
             <option value="ALL">All Protocols</option>
             <option value="FHIR R4">FHIR R4</option>
             <option value="HL7 v2">HL7 v2</option>
           </Select>
           {tab === 'messages' && (
-            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
               <option value="ALL">All Statuses</option>
               <option value="DELIVERED">Delivered</option>
               <option value="FAILED">Failed</option>
@@ -264,15 +263,16 @@ export function InteropPage() {
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load interoperability monitor.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState
+          title="Unable to load interoperability monitor"
+          message="The HL7 / FHIR endpoint and message queue telemetry could not be fetched."
+          onRetry={() => refetch()}
+        />
       ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'messages' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full text-[13px] ">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
@@ -288,7 +288,13 @@ export function InteropPage() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {filteredMessages.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No messages match your filters.</td>
+                    <td colSpan={7} className="p-0">
+                      <EmptyState
+                        icon={Network}
+                        title="No messages match your filters"
+                        description="Adjust protocol, delivery status, or search text to view exchanged messages."
+                      />
+                    </td>
                   </tr>
                 ) : filteredMessages.map((m) => (
                   <tr key={`${m.protocol}-${m.id}`} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
@@ -340,7 +346,7 @@ export function InteropPage() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full text-[13px] ">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
@@ -355,7 +361,17 @@ export function InteropPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filteredEndpoints.map((ep) => (
+                {filteredEndpoints.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="p-0">
+                      <EmptyState
+                        icon={Network}
+                        title="No endpoints match your filters"
+                        description="Register a new HL7 v2, FHIR R4, or REST integration endpoint or clear filters."
+                      />
+                    </td>
+                  </tr>
+                ) : filteredEndpoints.map((ep) => (
                   <tr key={ep.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 max-w-[220px]">
                       <div className="flex items-start gap-2">
@@ -400,7 +416,7 @@ export function InteropPage() {
       {inspectMsg && (
         <QuickModal title={`Payload Inspector — ${inspectMsg.msgCode} (${inspectMsg.messageType})`} onClose={() => setInspectMsg(null)} size="lg">
           <div className="space-y-4 text-sm">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
               <div>
                 <p className="text-slate-500">Protocol</p>
                 <p className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">{inspectMsg.protocol}</p>
@@ -451,7 +467,7 @@ export function InteropPage() {
               <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Endpoint Name</label>
               <Input required value={epForm.name} onChange={(e) => setEpForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g., Regional HIE Gateway" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Protocol</label>
                 <Select value={epForm.protocol} onChange={(e) => setEpForm((f) => ({ ...f, protocol: e.target.value }))}>

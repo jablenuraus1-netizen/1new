@@ -24,7 +24,7 @@ import {
 } from 'recharts';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, CardGridSkeleton, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, CardGridSkeleton, EmptyState, ErrorState, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { downloadCsvFile, fmtDateOnly, fmtDateTime, sortByNameAsc } from '../../lib/utils';
 
@@ -110,22 +110,21 @@ export function AiPlatformPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">AI &amp; Predictive Analytics</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Clinical risk model monitoring, accuracy &amp; calibration tracking, drift governance, and decision-support alert review.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
-            <RefreshCw className="h-4 w-4" /> Refresh
-          </Button>
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Clinical Intelligence"
+        title="AI & Predictive Analytics"
+        subtitle="Clinical risk model monitoring, accuracy & calibration tracking, drift governance, and decision-support alert review."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
+              <RefreshCw className="h-4 w-4" /> Refresh
+            </Button>
+            <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+          </div>
+        }
+      />
 
       {/* Clinical Decision-Support Disclaimer Banner */}
       <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-3 flex items-start gap-3">
@@ -187,10 +186,11 @@ export function AiPlatformPage() {
       </div>
 
       {isError ? (
-        <Card className="p-8 text-center">
-          <p className="text-sm text-rose-600 mb-3">Unable to load predictive analytics platform.</p>
-          <Button variant="secondary" onClick={() => refetch()}>Retry</Button>
-        </Card>
+        <ErrorState
+          title="Unable to load predictive analytics platform"
+          message="Clinical risk models and decision-support alerts could not be loaded."
+          onRetry={() => refetch()}
+        />
       ) : isLoading ? (
         <CardGridSkeleton count={4} />
       ) : (
@@ -202,10 +202,10 @@ export function AiPlatformPage() {
                 <h2 className="font-semibold text-slate-900 dark:text-slate-100">Accuracy vs. ROC-AUC (%)</h2>
                 <p className="text-xs text-slate-500">Comparison across deployed clinical &amp; ops models.</p>
               </div>
-              <div className="h-64 w-full">
+              <div className="h-64 min-w-0 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" vertical={false} />
                     <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
                     <YAxis domain={[60, 100]} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
                     <Tooltip contentStyle={{ fontSize: '12px' }} />
@@ -274,8 +274,8 @@ export function AiPlatformPage() {
                 <h2 className="font-semibold text-slate-900 dark:text-slate-100">Recent Prediction Alerts</h2>
                 <p className="text-xs text-slate-500">Review patient-level risk flags and record clinician disposition.</p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="relative w-52">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <div className="relative w-full sm:w-52">
                   <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <Input
                     value={search}
@@ -284,17 +284,17 @@ export function AiPlatformPage() {
                     className="pl-8 py-1.5 text-xs"
                   />
                 </div>
-                <Select value={modelFilter} onChange={(e) => setModelFilter(e.target.value)} className="w-44 py-1.5 text-xs">
+                <Select value={modelFilter} onChange={(e) => setModelFilter(e.target.value)} className="w-full sm:w-44 py-1.5 text-xs">
                   <option value="ALL">All Models</option>
                   {sortByNameAsc(models, (m) => m.name).map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
                 </Select>
-                <Select value={sevFilter} onChange={(e) => setSevFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+                <Select value={sevFilter} onChange={(e) => setSevFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
                   <option value="ALL">All Severity</option>
                   <option value="High">High</option>
                   <option value="Low">Low</option>
                   <option value="Moderate">Moderate</option>
                 </Select>
-                <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+                <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
                   <option value="ALL">All Status</option>
                   <option value="Dismissed">Dismissed</option>
                   <option value="Open">Open</option>
@@ -303,7 +303,7 @@ export function AiPlatformPage() {
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="w-full overflow-x-auto hms-scroll">
               <table className="w-full text-[13px] ">
                 <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                   <tr>
@@ -318,7 +318,13 @@ export function AiPlatformPage() {
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {filteredAlerts.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-4 py-8 text-center text-slate-500">No alerts match your filters.</td>
+                      <td colSpan={6} className="p-0">
+                        <EmptyState
+                          icon={Brain}
+                          title="No alerts match your filters"
+                          description="Adjust model, severity, or alert status filters to review prediction alerts."
+                        />
+                      </td>
                     </tr>
                   ) : filteredAlerts.map((a) => (
                     <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50 align-top">

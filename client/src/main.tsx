@@ -22,8 +22,7 @@ console.error = (...args: unknown[]) => {
 };
 
 // Auto-recover cleanly when a rebuild swaps lazy chunk hashes while a tab is open
-window.addEventListener('vite:preloadError', (event) => {
-  event.preventDefault();
+window.addEventListener('vite:preloadError', () => {
   try {
     const key = 'evercare_chunk_reload_ts';
     const last = Number(sessionStorage.getItem(key) || '0');

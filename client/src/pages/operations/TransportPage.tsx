@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtCurrency, fmtDateOnly, fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
@@ -112,7 +112,7 @@ export function TransportPage() {
     return [...hubMarkers, ...cloudMarkers];
   }, [savedLocations]);
 
-  const { data, isLoading } = useQuery<any>({
+  const { data, isLoading, isError, refetch } = useQuery<any>({
     queryKey: ['ops', 'transport'],
     queryFn: () => apiFetch('/ops/transport'),
   });
@@ -175,28 +175,35 @@ export function TransportPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Transport &amp; Fleet</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Non-ambulance hospital fleet: supply vans, staff shuttles, mobile clinics, trip logs, and service alerts.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => setTab('map')} className="whitespace-nowrap shrink-0">
-            <Route className="h-4 w-4" /> Route Map
-          </Button>
-          <Button variant="secondary" onClick={openLog} className="whitespace-nowrap shrink-0">
-            <Fuel className="h-4 w-4" /> Log Fuel / Service
-          </Button>
-          <Button variant="secondary" onClick={openTrip} className="whitespace-nowrap shrink-0">
-            <Navigation className="h-4 w-4" /> Dispatch Trip
-          </Button>
-          <Button onClick={() => setVehOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Add Vehicle
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Fleet & Logistics"
+        title="Transport & Fleet"
+        subtitle="Non-ambulance hospital fleet: supply vans, staff shuttles, mobile clinics, trip logs, and service alerts."
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={() => setTab('map')} className="whitespace-nowrap shrink-0">
+              <Route className="h-4 w-4" /> Route Map
+            </Button>
+            <Button variant="secondary" onClick={openLog} className="whitespace-nowrap shrink-0">
+              <Fuel className="h-4 w-4" /> Log Fuel / Service
+            </Button>
+            <Button variant="secondary" onClick={openTrip} className="whitespace-nowrap shrink-0">
+              <Navigation className="h-4 w-4" /> Dispatch Trip
+            </Button>
+            <Button onClick={() => setVehOpen(true)} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> Add Vehicle
+            </Button>
+          </div>
+        }
+      />
+
+      {isError && (
+        <ErrorState
+          title="Failed to load transport fleet"
+          message="Could not retrieve vehicle status, trip logs, and maintenance data."
+          onRetry={() => refetch()}
+        />
+      )}
 
       {/* KPI Strip */}
       {(() => {
@@ -267,14 +274,14 @@ export function TransportPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           {([['fleet', `Fleet (${vehicles.length})`], ['trips', `Trip Logs (${trips.length})`], ['fuel', `Fuel & Maint. (${fuelLogs.length})`], ['map', 'Campus & Route Map']] as const).map(([k, label]) => (
             <button
               key={k}
               type="button"
               onClick={() => setTab(k)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-                tab === k ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+                tab === k ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
               {label}
@@ -283,12 +290,12 @@ export function TransportPage() {
         </div>
 
         {tab === 'fleet' && (
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative w-48">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="relative w-full sm:w-48">
               <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search plate, driver..." className="pl-8 py-1.5 text-xs" />
             </div>
-            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
               <option value="ALL">All Statuses</option>
               <option value="AVAILABLE">Available</option>
               <option value="IN_USE">In Use</option>
@@ -302,8 +309,8 @@ export function TransportPage() {
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'fleet' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-3 font-medium">Vehicle</th>
@@ -359,8 +366,8 @@ export function TransportPage() {
         </Card>
       ) : tab === 'trips' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-3 font-medium">Vehicle &amp; Driver</th>
@@ -402,8 +409,8 @@ export function TransportPage() {
         </Card>
       ) : tab === 'fuel' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-xs text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-3 font-medium">Vehicle</th>
@@ -485,7 +492,7 @@ export function TransportPage() {
                       });
                       setWaypointName(hub.name);
                     }}
-                    className="rounded-full border border-slate-200 dark:border-slate-800 px-2.5 py-1 text-[11px] font-medium hover:bg-slate-100/80 dark:hover:bg-slate-800 transition"
+                    className="rounded-md border border-slate-200 dark:border-slate-800 px-2.5 py-1 text-[11px] font-medium hover:bg-slate-100/80 dark:hover:bg-slate-800 transition"
                   >
                     {hub.name}
                   </button>
@@ -528,7 +535,7 @@ export function TransportPage() {
               )}
 
               {routeSummary && (
-                <div className="grid grid-cols-2 gap-2.5 rounded-2xl bg-teal-50/80 dark:bg-teal-950/45 p-3.5 text-xs">
+                <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-teal-50/80 dark:bg-teal-950/45 p-3.5 text-xs">
                   <div>
                     <p className="text-[11px] opacity-70">Estimated Distance</p>
                     <p className="text-base font-bold tabular-nums">{routeSummary.distanceKm} km</p>
@@ -686,7 +693,7 @@ export function TransportPage() {
       {vehOpen && (
         <QuickModal title="Register Fleet Vehicle" onClose={() => setVehOpen(false)}>
           <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Plate Number</label>
                 <Input value={vehForm.plateNumber} onChange={(e) => setVehForm({ ...vehForm, plateNumber: e.target.value })} placeholder="DHA-FLT-207" className="mt-1" />
@@ -701,7 +708,7 @@ export function TransportPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Assigned Driver</label>
                 <Input value={vehForm.driverName} onChange={(e) => setVehForm({ ...vehForm, driverName: e.target.value })} className="mt-1" />
@@ -726,7 +733,7 @@ export function TransportPage() {
       {tripOpen && (
         <QuickModal title="Dispatch Fleet Trip" onClose={() => setTripOpen(false)}>
           <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Vehicle</label>
                 <Select value={tripForm.plateNumber} onChange={(e) => setTripForm({ ...tripForm, plateNumber: e.target.value })} className="mt-1">
@@ -742,7 +749,7 @@ export function TransportPage() {
               <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Purpose</label>
               <Input value={tripForm.purpose} onChange={(e) => setTripForm({ ...tripForm, purpose: e.target.value })} placeholder="e.g. Diagnostic Annex Sample Transfer" className="mt-1" />
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Origin</label>
                 <Input value={tripForm.origin} onChange={(e) => setTripForm({ ...tripForm, origin: e.target.value })} className="mt-1" />
@@ -767,7 +774,7 @@ export function TransportPage() {
       {logOpen && (
         <QuickModal title="Log Fuel or Maintenance Entry" onClose={() => setLogOpen(false)}>
           <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Vehicle</label>
                 <Select value={logForm.plateNumber} onChange={(e) => setLogForm({ ...logForm, plateNumber: e.target.value })} className="mt-1">
@@ -782,7 +789,7 @@ export function TransportPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Cost (৳)</label>
                 <Input type="number" step="0.01" value={logForm.cost} onChange={(e) => setLogForm({ ...logForm, cost: e.target.value })} className="mt-1" />

@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Activity, CheckCircle2, Clock, Plus, Search, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -132,17 +132,16 @@ export function EndoscopyPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Endoscopy Unit</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Procedure-accurate findings, Boston bowel prep score, sedation logs, biopsy/histopathology tracking, and IPC/CSSD HLD scope reprocessing.
-          </p>
-        </div>
-        <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '', endoscopistId: staff[0]?.id ?? '' }); setOpen(true); }}>
-          <Plus className="h-4 w-4" /> Log Procedure
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Specialty Care"
+        title="Endoscopy Unit"
+        subtitle="Procedure-accurate findings, Boston bowel prep score, sedation logs, biopsy/histopathology tracking, and IPC/CSSD HLD scope reprocessing."
+        actions={
+          <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '', endoscopistId: staff[0]?.id ?? '' }); setOpen(true); }} className="whitespace-nowrap shrink-0">
+            <Plus className="h-4 w-4" /> Log Procedure
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -200,24 +199,25 @@ export function EndoscopyPage() {
       </Card>
 
       {/* Table */}
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+          <table className="w-full text-[13px] text-left">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Patient / Date</th>
-                <th className="px-3.5 py-2.5">Procedure / Endoscopist</th>
-                <th className="px-3.5 py-2.5">Findings &amp; Recovery</th>
-                <th className="px-3.5 py-2.5">Sedation / Prep</th>
-                <th className="px-3.5 py-2.5">Biopsy / Histopath</th>
-                <th className="px-3.5 py-2.5">HLD / CSSD Reprocessing</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                <th className="px-3.5 py-2.5 text-left font-medium">Patient / Date</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Procedure / Endoscopist</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Findings &amp; Recovery</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Sedation / Prep</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Biopsy / Histopath</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">HLD / CSSD Reprocessing</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filtered.map((r: any) => (
-                <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+                <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                   <td className="px-3.5 py-3">
                     <div className="font-medium">{r.patientName}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5 whitespace-nowrap">{fmtDateTime(r.performedAt)}</div>
@@ -283,6 +283,7 @@ export function EndoscopyPage() {
               )}
             </tbody>
           </table>
+          </div>
         )}
       </Card>
 
@@ -290,9 +291,9 @@ export function EndoscopyPage() {
       {open && (
         <QuickModal title="Log Endoscopy Procedure" onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
                 <SearchableSelect
                   required
                   value={form.patientId}
@@ -303,7 +304,7 @@ export function EndoscopyPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Endoscopist</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Endoscopist</label>
                 <SearchableSelect
                   value={form.endoscopistId}
                   onChange={(val) => setForm({ ...form, endoscopistId: val })}
@@ -313,9 +314,9 @@ export function EndoscopyPage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Procedure</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Procedure</label>
                 <Select
                   value={form.procedure}
                   onChange={(e) => {
@@ -337,34 +338,34 @@ export function EndoscopyPage() {
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Scope Code *</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Scope Code *</label>
                 <Select value={form.scopeCode} onChange={(e) => setForm({ ...form, scopeCode: e.target.value })}>
                   {ENDO_SCOPES.map((s) => <option key={s} value={s}>{s}</option>)}
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Date &amp; Time</label><Input type="datetime-local" value={form.performedAt} onChange={(e) => setForm({ ...form, performedAt: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Date &amp; Time</label><Input type="datetime-local" value={form.performedAt} onChange={(e) => setForm({ ...form, performedAt: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Sedation Agent</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Sedation Agent</label>
                 <Select value={form.sedationDrug} onChange={(e) => setForm({ ...form, sedationDrug: e.target.value })}>
                   {SEDATION_AGENTS.map((a) => <option key={a} value={a}>{a}</option>)}
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Sedation Dose</label><Input value={form.sedationDose} onChange={(e) => setForm({ ...form, sedationDose: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Sedation Dose</label><Input value={form.sedationDose} onChange={(e) => setForm({ ...form, sedationDose: e.target.value })} /></div>
               {isColonoForm && (
-                <div><label className="block text-xs font-medium text-slate-600 mb-1">Boston Prep (0–9)</label><Input type="number" min={0} max={9} value={form.bostonPrepScore} onChange={(e) => setForm({ ...form, bostonPrepScore: e.target.value })} /></div>
+                <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Boston Prep (0–9)</label><Input type="number" min={0} max={9} value={form.bostonPrepScore} onChange={(e) => setForm({ ...form, bostonPrepScore: e.target.value })} /></div>
               )}
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Findings</label><Input value={form.findings} onChange={(e) => setForm({ ...form, findings: e.target.value })} /></div>
-            <div className="grid grid-cols-2 gap-2">
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Findings</label><Input value={form.findings} onChange={(e) => setForm({ ...form, findings: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <label className="flex items-center gap-2 text-xs pt-5">
                 <input type="checkbox" checked={form.biopsyTaken} onChange={(e) => setForm({ ...form, biopsyTaken: e.target.checked, histopathologyStatus: e.target.checked ? 'PENDING' : 'NOT_TAKEN' })} />
                 Biopsy Taken for Histopathology
               </label>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">HLD Cycle ID (CSSD/IPC)</label><Input value={form.hldCycleId} onChange={(e) => setForm({ ...form, hldCycleId: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">HLD Cycle ID (CSSD/IPC)</label><Input value={form.hldCycleId} onChange={(e) => setForm({ ...form, hldCycleId: e.target.value })} /></div>
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Recovery Notes</label><Input value={form.recoveryNotes} onChange={(e) => setForm({ ...form, recoveryNotes: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Recovery Notes</label><Input value={form.recoveryNotes} onChange={(e) => setForm({ ...form, recoveryNotes: e.target.value })} /></div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
               <Button type="submit" disabled={saveMut.isPending}>Save Procedure</Button>

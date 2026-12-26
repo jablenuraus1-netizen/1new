@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, CheckCircle2, Eye, Plus, Printer, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -91,17 +91,17 @@ export function OphthalmologyPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Ophthalmology / Refraction</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Visual acuity (UCVA/BCVA), tonometry with &gt;21 mmHg elevated-IOP alerts, structured OD/OS refraction Rx, slit-lamp &amp; fundus notes, and printable prescriptions.
-          </p>
-        </div>
-        <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }}>
-          <Plus className="h-4 w-4" /> New Eye Exam
-        </Button>
-      </div>
+      <PageHeader
+        className="print:hidden"
+        eyebrow="Specialty Care"
+        title="Ophthalmology / Refraction"
+        subtitle="Visual acuity (UCVA/BCVA), tonometry with >21 mmHg elevated-IOP alerts, structured OD/OS refraction Rx, slit-lamp & fundus notes, and printable prescriptions."
+        actions={
+          <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }} className="whitespace-nowrap shrink-0">
+            <Plus className="h-4 w-4" /> New Eye Exam
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 print:hidden">
@@ -149,11 +149,11 @@ export function OphthalmologyPage() {
 
       {/* Filters */}
       <Card className="p-3 flex flex-wrap gap-2.5 print:hidden">
-        <div className="relative flex-1 min-w-[220px] max-w-sm">
+        <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, Rx, slit-lamp, fundus..." className="pl-9" />
         </div>
-        <Select value={iopFilter} onChange={(e) => setIopFilter(e.target.value as 'ALL' | 'ELEVATED')} className="w-52">
+        <Select value={iopFilter} onChange={(e) => setIopFilter(e.target.value as 'ALL' | 'ELEVATED')} className="w-full sm:w-52">
           <option value="ALL">All IOP Readings</option>
           <option value="ELEVATED">Elevated IOP (&gt;21 mmHg)</option>
         </Select>
@@ -165,15 +165,15 @@ export function OphthalmologyPage() {
           <TableSkeleton rows={5} cols={6} />
         ) : (
           <div className="w-full overflow-x-auto hms-scroll">
-            <table className="w-full text-[13px] ">
+            <table className="w-full text-[13px] text-left">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                  <th className="px-3.5 py-2.5">Patient / Date</th>
-                  <th className="px-3.5 py-2.5">UCVA / BCVA</th>
-                  <th className="px-3.5 py-2.5">IOP (mmHg)</th>
-                  <th className="px-3.5 py-2.5">Refraction Rx (OD / OS)</th>
-                  <th className="px-3.5 py-2.5">Slit-Lamp / Fundus</th>
-                  <th className="px-3.5 py-2.5 text-right">Rx</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Patient / Date</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">UCVA / BCVA</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">IOP (mmHg)</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Refraction Rx (OD / OS)</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Slit-Lamp / Fundus</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Rx</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -227,7 +227,7 @@ export function OphthalmologyPage() {
         <QuickModal title="New Ophthalmology Exam" onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
               <SearchableSelect
                 required
                 value={form.patientId}
@@ -237,25 +237,25 @@ export function OphthalmologyPage() {
                 searchPlaceholder="Search patient name..."
               />
             </div>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div><label className="block text-[11px] text-slate-500 mb-0.5">UCVA OD</label><Input value={form.ucvaRight} onChange={(e) => setForm({ ...form, ucvaRight: e.target.value })} /></div>
               <div><label className="block text-[11px] text-slate-500 mb-0.5">UCVA OS</label><Input value={form.ucvaLeft} onChange={(e) => setForm({ ...form, ucvaLeft: e.target.value })} /></div>
               <div><label className="block text-[11px] text-slate-500 mb-0.5">BCVA OD</label><Input value={form.bcvaRight} onChange={(e) => setForm({ ...form, bcvaRight: e.target.value })} /></div>
               <div><label className="block text-[11px] text-slate-500 mb-0.5">BCVA OS</label><Input value={form.bcvaLeft} onChange={(e) => setForm({ ...form, bcvaLeft: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">IOP OD (mmHg)</label><Input type="number" value={form.iopRight} onChange={(e) => setForm({ ...form, iopRight: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">IOP OS (mmHg)</label><Input type="number" value={form.iopLeft} onChange={(e) => setForm({ ...form, iopLeft: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">PD (mm)</label><Input value={form.pdMm} onChange={(e) => setForm({ ...form, pdMm: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">IOP OD (mmHg)</label><Input type="number" value={form.iopRight} onChange={(e) => setForm({ ...form, iopRight: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">IOP OS (mmHg)</label><Input type="number" value={form.iopLeft} onChange={(e) => setForm({ ...form, iopLeft: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">PD (mm)</label><Input value={form.pdMm} onChange={(e) => setForm({ ...form, pdMm: e.target.value })} /></div>
             </div>
             {(Number(form.iopRight) > 21 || Number(form.iopLeft) > 21) && (
               <p className="text-xs text-rose-700 bg-rose-50 dark:bg-rose-950/40 rounded-lg px-3 py-1.5 flex items-center gap-1.5">
                 <AlertTriangle className="h-3.5 w-3.5" /> Elevated IOP (&gt;21 mmHg) alert will be flagged on save.
               </p>
             )}
-            <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 space-y-2">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 space-y-2 overflow-x-auto hms-scroll">
               <div className="text-xs font-semibold">Refraction Rx</div>
-              <div className="grid grid-cols-5 gap-1.5 items-center text-[11px]">
+              <div className="grid grid-cols-5 min-w-[380px] gap-1.5 items-center text-[11px]">
                 <span className="font-bold">OD</span>
                 <Input placeholder="Sph" value={form.odSphere} onChange={(e) => setForm({ ...form, odSphere: e.target.value })} />
                 <Input placeholder="Cyl" value={form.odCyl} onChange={(e) => setForm({ ...form, odCyl: e.target.value })} />
@@ -268,8 +268,8 @@ export function OphthalmologyPage() {
                 <Input placeholder="Add" value={form.osAdd} onChange={(e) => setForm({ ...form, osAdd: e.target.value })} />
               </div>
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Slit-Lamp Notes</label><Input value={form.slitLampNotes} onChange={(e) => setForm({ ...form, slitLampNotes: e.target.value })} /></div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Fundus Notes</label><Input value={form.fundusNotes} onChange={(e) => setForm({ ...form, fundusNotes: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Slit-Lamp Notes</label><Input value={form.slitLampNotes} onChange={(e) => setForm({ ...form, slitLampNotes: e.target.value })} /></div>
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Fundus Notes</label><Input value={form.fundusNotes} onChange={(e) => setForm({ ...form, fundusNotes: e.target.value })} /></div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
               <Button type="submit" disabled={saveMut.isPending}>Save Exam &amp; Rx</Button>

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Activity, ArrowRight, CheckCircle2, Clock, FileDown, TrendingUp, Wallet } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { downloadCsvFile, fmtCurrency, fmtEnum, fmtPlural } from '../../lib/utils';
 
@@ -54,20 +54,20 @@ export function RcmPage() {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Revenue Cycle Management (RCM)</h1>
-          <p className="text-sm text-slate-500">Charge capture, claims rollup, clean claim metrics, and AR aging buckets.</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="w-36" title="From date" />
-          <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="w-36" title="To date" />
-          {(from || to) && <Button variant="ghost" className="text-xs" onClick={() => { setFrom(''); setTo(''); }}>Clear</Button>}
-          <Button variant="secondary" onClick={() => refetch()}>Refresh</Button>
-          <Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Revenue Cycle Management (RCM)"
+        description="Charge capture, claims rollup, clean claim metrics, and AR aging buckets."
+        actions={
+          <>
+            <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="w-full sm:w-36" title="From date" />
+            <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="w-full sm:w-36" title="To date" />
+            {(from || to) && <Button variant="ghost" size="sm" onClick={() => { setFrom(''); setTo(''); }}>Clear</Button>}
+            <Button variant="secondary" onClick={() => refetch()}>Refresh</Button>
+            <Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <KpiCard
@@ -177,10 +177,10 @@ export function RcmPage() {
                 <div className="flex items-center gap-2"><TrendingUp className="h-4 w-4 text-emerald-600" /><h2 className="font-semibold">AR Aging Buckets</h2></div>
                 <Link to="/ar-ap" className="text-xs font-medium text-emerald-600 hover:underline inline-flex items-center gap-1">Open AR / AP Ledger <ArrowRight className="h-3.5 w-3.5" /></Link>
               </div>
-              <div className="h-52">
+              <div className="h-52 min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={arAging}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.25)" />
                     <XAxis dataKey="bucket" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 11 }} />
                     <Tooltip formatter={(v: any) => fmtCurrency(Number(v))} />

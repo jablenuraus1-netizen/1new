@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtDateOnly, fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
@@ -87,7 +87,7 @@ export function GrievancesPage() {
   });
   const [fbForm, setFbForm] = useState({ rating: '5', npsScore: '9', department: 'Outpatient Clinic', channel: 'QR Survey', comment: '' });
 
-  const { data, isLoading } = useQuery<any>({
+  const { data, isLoading, isError, refetch } = useQuery<any>({
     queryKey: ['enterprise', 'grievances'],
     queryFn: () => apiFetch('/enterprise/grievances'),
   });
@@ -174,26 +174,24 @@ export function GrievancesPage() {
 
   return (
     <div className="space-y-5">
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Grievances &amp; Feedback</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Patient &amp; family complaint intake, SLA escalation tracking, resolution notes, and Net Promoter Score (NPS) analytics.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={handleExport} className="whitespace-nowrap shrink-0">
-            <Download className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button variant="secondary" onClick={() => setFbOpen(true)} className="whitespace-nowrap shrink-0">
-            <MessageSquarePlus className="h-4 w-4" /> Record NPS
-          </Button>
-          <Button onClick={() => setNewOpen(true)} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> Log Complaint
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Patient Experience"
+        title="Grievances & Feedback"
+        subtitle="Patient & family complaint intake, SLA escalation tracking, resolution notes, and Net Promoter Score (NPS) analytics."
+        actions={
+          <>
+            <Button variant="secondary" onClick={handleExport}>
+              <Download className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button variant="secondary" onClick={() => setFbOpen(true)}>
+              <MessageSquarePlus className="h-4 w-4" /> Record NPS
+            </Button>
+            <Button onClick={() => setNewOpen(true)}>
+              <Plus className="h-4 w-4" /> Log Complaint
+            </Button>
+          </>
+        }
+      />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
@@ -276,10 +274,10 @@ export function GrievancesPage() {
             <div className="bg-amber-400" style={{ width: `${nps.passivePct}%` }} title={`Passives ${nps.passivePct}%`} />
             <div className="bg-rose-500" style={{ width: `${nps.detractorPct}%` }} title={`Detractors ${nps.detractorPct}%`} />
           </div>
-          <div className="h-[220px]">
+          <div className="h-[220px] min-w-0 w-full">
             <ResponsiveContainer width="100%" height={220}>
               <ComposedChart data={nps.npsTrend} margin={{ top: 4, right: 8, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                 <YAxis yAxisId="left" domain={[-20, 100]} tick={{ fontSize: 11 }} />
                 <YAxis yAxisId="right" orientation="right" domain={[1, 5]} tick={{ fontSize: 11 }} />
@@ -297,10 +295,10 @@ export function GrievancesPage() {
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Complaints by Category</h2>
             <p className="text-xs text-slate-500">Active vs resolved case volume across service lines</p>
           </div>
-          <div className="h-[248px]">
+          <div className="h-[248px] min-w-0 w-full">
             <ResponsiveContainer width="100%" height={248}>
               <BarChart data={nps.categoryBreakdown} margin={{ top: 8, right: 12, left: -16, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" vertical={false} />
                 <XAxis dataKey="category" tick={{ fontSize: 11 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
@@ -315,12 +313,12 @@ export function GrievancesPage() {
 
       {/* Tabs & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('queue')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'queue' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'queue' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Grievance Queue ({grievances.length})
@@ -328,8 +326,8 @@ export function GrievancesPage() {
           <button
             type="button"
             onClick={() => setTab('feedback')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-full transition whitespace-nowrap shrink-0 ${
-              tab === 'feedback' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'feedback' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Patient Feedback ({feedback.length})
@@ -337,23 +335,23 @@ export function GrievancesPage() {
         </div>
 
         {tab === 'queue' && (
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative w-52">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="relative w-full sm:w-52">
               <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search case, owner..." className="pl-8 py-1.5 text-xs" />
             </div>
-            <Select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+            <Select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
               <option value="ALL">All Categories</option>
               {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </Select>
-            <Select value={sevFilter} onChange={(e) => setSevFilter(e.target.value)} className="w-32 py-1.5 text-xs">
+            <Select value={sevFilter} onChange={(e) => setSevFilter(e.target.value)} className="w-full sm:w-32 py-1.5 text-xs">
               <option value="ALL">All Severities</option>
               <option value="CRITICAL">Critical</option>
               <option value="HIGH">High</option>
               <option value="LOW">Low</option>
               <option value="MEDIUM">Medium</option>
             </Select>
-            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-36 py-1.5 text-xs">
+            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-36 py-1.5 text-xs">
               <option value="ALL">All Statuses</option>
               <option value="ESCALATED">Escalated</option>
               <option value="INVESTIGATING">Investigating</option>
@@ -364,12 +362,14 @@ export function GrievancesPage() {
         )}
       </div>
 
-      {isLoading ? (
+      {isError ? (
+        <ErrorState message="Unable to load patient grievances and feedback." onRetry={() => refetch()} />
+      ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'queue' ? (
         <Card className="overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead className="bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] text-slate-500 whitespace-nowrap">
                 <tr>
                   <th className="text-left px-3.5 py-2.5 font-medium">Case &amp; Reporter</th>
@@ -423,7 +423,7 @@ export function GrievancesPage() {
                   </tr>
                 ))}
                 {filtered.length === 0 && (
-                  <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-slate-500">No complaints match your filters.</td></tr>
+                  <tr><td colSpan={7}><EmptyState title="No complaints match your filters." /></td></tr>
                 )}
               </tbody>
             </table>
@@ -537,7 +537,7 @@ export function GrievancesPage() {
       {selected && (
         <QuickModal title={`Manage Grievance · ${selected.caseCode}`} size="lg" onClose={() => setSelected(null)}>
           <div className="space-y-4">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone={CATEGORY_TONE[selected.category] ?? 'blue'}>{selected.category}</Badge>
                 <Badge tone={SEVERITY_TONE[selected.severity] ?? 'neutral'}>{fmtEnum(selected.severity)}</Badge>
@@ -601,7 +601,7 @@ export function GrievancesPage() {
       {fbOpen && (
         <QuickModal title="Record Patient Feedback / NPS" onClose={() => setFbOpen(false)}>
           <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Star Rating (1–5)</label>
                 <Select value={fbForm.rating} onChange={(e) => setFbForm({ ...fbForm, rating: e.target.value })} className="mt-1">
@@ -617,7 +617,7 @@ export function GrievancesPage() {
                 <Input type="number" min={0} max={10} value={fbForm.npsScore} onChange={(e) => setFbForm({ ...fbForm, npsScore: e.target.value })} className="mt-1" />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Department</label>
                 <Select value={fbForm.department} onChange={(e) => setFbForm({ ...fbForm, department: e.target.value })} className="mt-1">

@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Banknote, CheckCircle2, CreditCard, Download, FileText, MinusCircle, Plus, TrendingUp } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
@@ -252,23 +252,22 @@ export function PayrollPage() {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Payroll</h1>
-          <p className="text-sm text-slate-500">
-            Generate monthly payroll runs with overtime &amp; deductions, approve payouts, download payslips, and export bank CSV.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => downloadAuthFile('/api/payroll/export/bank-csv', 'payroll-bank-export.csv')}>
-            <Download className="h-4 w-4" /> Bank CSV
-          </Button>
-          <Button onClick={() => setOpen(true)}>
-            <Plus className="h-4 w-4" /> Generate Payroll
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Human Resources"
+        title="Payroll"
+        subtitle="Generate monthly payroll runs with overtime & deductions, approve payouts, download payslips, and export bank CSV."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => downloadAuthFile('/api/payroll/export/bank-csv', 'payroll-bank-export.csv')}>
+              <Download className="h-4 w-4" /> Bank CSV
+            </Button>
+            <Button onClick={() => setOpen(true)}>
+              <Plus className="h-4 w-4" /> Generate Payroll
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -404,7 +403,7 @@ export function PayrollPage() {
             <p className="text-xs text-slate-500">
               Automatically calculates base salary, 15% allowances, overtime pay from attendance logs, and tax/PF deductions for all active staff.
             </p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Month</label>
                 <Select value={String(month)} onChange={(e) => setMonth(Number(e.target.value))}>

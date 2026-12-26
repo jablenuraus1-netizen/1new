@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, Clock, FileDown, Plus, RotateCcw, ShieldCheck, SlidersHorizontal, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Input } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
@@ -277,23 +277,21 @@ export function InsurancePage() {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Insurance Claims</h1>
-          <p className="text-sm text-slate-500">
-            Submit payer claims with ICD-10/CPT coding, pre-auth numbers, partial approvals, and denial tracking.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => downloadAuthFile('/api/insurance/export/csv', 'insurance-claims-export.csv')}>
-            <FileDown className="h-4 w-4" /> Export CSV
-          </Button>
-          <Button onClick={() => setOpen(true)}>
-            <Plus className="h-4 w-4" /> Submit Claim
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Insurance Claims"
+        description="Submit payer claims with ICD-10/CPT coding, pre-auth numbers, partial approvals, and denial tracking."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => downloadAuthFile('/api/insurance/export/csv', 'insurance-claims-export.csv')}>
+              <FileDown className="h-4 w-4" /> Export CSV
+            </Button>
+            <Button onClick={() => setOpen(true)}>
+              <Plus className="h-4 w-4" /> Submit Claim
+            </Button>
+          </>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">

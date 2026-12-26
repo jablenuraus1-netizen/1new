@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Archive, ArrowRightLeft, Box, Calendar, FileDown, Landmark, Pencil, Plus, Search, Trash2, Wallet, X } from 'lucide-react';
+import { Archive, ArrowRightLeft, Box, Calendar, FileDown, Landmark, Pencil, Plus, Search, Trash2, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
-import { QuickModal } from '../../components/ui/QuickModal';
+import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { downloadCsvFile, fmtCurrency, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
@@ -106,17 +106,17 @@ export function FixedAssetsPage() {
   const statusTone = (s: string) => (s === 'ACTIVE' ? 'emerald' : s === 'DISPOSED' ? 'rose' : s === 'MAINTENANCE' ? 'amber' : 'blue');
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Fixed Assets</h1>
-          <p className="text-sm text-slate-500">Capital asset register, Net Book Value, depreciation schedules, transfers, and disposals.</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>
-          <Button onClick={() => { setEditing(null); setForm(EMPTY); setModalOpen(true); }}><Plus className="h-4 w-4" /> Add Asset</Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Fixed Assets"
+        description="Capital asset register, Net Book Value, depreciation schedules, transfers, and disposals."
+        actions={
+          <>
+            <Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>
+            <Button onClick={() => { setEditing(null); setForm(EMPTY); setModalOpen(true); }}><Plus className="h-4 w-4" /> Add Asset</Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <KpiCard
@@ -166,7 +166,7 @@ export function FixedAssetsPage() {
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
             <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search tag, name, serial, department..." className="pl-8" />
           </div>
-          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-40">
+          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-40">
             <option value="">All Statuses</option>
             {sortByNameAsc(['ACTIVE', 'DISPOSED', 'MAINTENANCE', 'TRANSFERRED'], fmtEnum).map((st) => (
               <option key={st} value={st}>{fmtEnum(st)}</option>
@@ -285,7 +285,7 @@ export function FixedAssetsPage() {
       {schedAsset && (
         <QuickModal title={`Depreciation Schedule — ${schedAsset.name}`} size="lg" onClose={() => setSchedAsset(null)}>
           <div className="space-y-3">
-            <div className="grid grid-cols-3 gap-2 text-xs bg-slate-50 dark:bg-slate-900 p-3 rounded-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-slate-50 dark:bg-slate-900 p-3 rounded-lg">
               <div><span className="text-slate-500">Method:</span> <strong>{fmtEnum(schedAsset.method)}</strong></div>
               <div><span className="text-slate-500">Useful Life:</span> <strong>{schedAsset.usefulLifeYears} yrs</strong></div>
               <div><span className="text-slate-500">Salvage:</span> <strong>{fmtCurrency(Number(schedAsset.salvageValue))}</strong></div>
@@ -334,37 +334,25 @@ export function FixedAssetsPage() {
         </QuickModal>
       )}
 
-      {delTarget && (
-        <QuickModal title="Delete Fixed Asset" onClose={() => setDelTarget(null)}>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Delete <strong>{delTarget.name}</strong> ({delTarget.assetTag})?</p>
-          <div className="flex justify-end gap-2 pt-4"><Button variant="secondary" onClick={() => setDelTarget(null)}>Cancel</Button><Button variant="danger" onClick={() => delMut.mutate(delTarget.id)}>Delete</Button></div>
-        </QuickModal>
-      )}
+      <ConfirmDialog
+        open={Boolean(delTarget)}
+        title="Delete Fixed Asset"
+        message={delTarget ? `Delete ${delTarget.name} (${delTarget.assetTag})?` : ''}
+        confirmLabel="Delete"
+        variant="danger"
+        loading={delMut.isPending}
+        onCancel={() => setDelTarget(null)}
+        onConfirm={() => {
+          if (delTarget) delMut.mutate(delTarget.id);
+        }}
+      />
 
       {photoPreview && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
-          onClick={() => setPhotoPreview(null)}
-        >
-          <div
-            className="relative max-w-2xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{photoPreview.title}</h3>
-              <button
-                type="button"
-                onClick={() => setPhotoPreview(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
-              <img src={photoPreview.url} alt={photoPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
-            </div>
+        <QuickModal title={photoPreview.title} size="lg" onClose={() => setPhotoPreview(null)}>
+          <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
+            <img src={photoPreview.url} alt={photoPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
           </div>
-        </div>
+        </QuickModal>
       )}
     </div>
   );

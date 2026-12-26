@@ -13,11 +13,10 @@ import {
   QrCode,
   Search,
   Wrench,
-  X,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -175,7 +174,7 @@ export function BiomedicalPage() {
     status: 'OPEN',
   });
 
-  const { data: assets = [], isLoading } = useQuery<any[]>({
+  const { data: assets = [], isLoading, isError, refetch } = useQuery<any[]>({
     queryKey: ['ops', 'biomedical'],
     queryFn: () => apiFetch('/ops/biomedical'),
   });
@@ -389,17 +388,24 @@ export function BiomedicalPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Biomedical Assets</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Clinical equipment inventory, calibration &amp; PM compliance schedules, warranty tracking, repair work orders, downtime KPIs, and QR asset labels.
-          </p>
-        </div>
-        <Button onClick={openCreate}>
-          <Plus className="h-4 w-4" /> New Biomedical Asset
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Clinical Engineering"
+        title="Biomedical Assets"
+        subtitle="Clinical equipment inventory, calibration & PM compliance schedules, warranty tracking, repair work orders, downtime KPIs, and QR asset labels."
+        actions={
+          <Button onClick={openCreate}>
+            <Plus className="h-4 w-4" /> New Biomedical Asset
+          </Button>
+        }
+      />
+
+      {isError && (
+        <ErrorState
+          title="Failed to load biomedical assets"
+          message="Could not retrieve equipment inventory and calibration schedules."
+          onRetry={() => refetch()}
+        />
+      )}
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -450,7 +456,7 @@ export function BiomedicalPage() {
 
       {/* Filter Bar */}
       <Card className="p-3 flex flex-wrap gap-2.5 items-center">
-        <div className="relative flex-1 min-w-[220px] max-w-sm">
+        <div className="relative w-full sm:flex-1 sm:min-w-[220px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input
             value={search}
@@ -459,58 +465,59 @@ export function BiomedicalPage() {
             className="pl-9"
           />
         </div>
-        <Select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }} className="w-40">
+        <Select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }} className="w-full sm:w-40">
           <option value="ALL">All Statuses</option>
           <option value="DOWN">Down / Out of Service</option>
           <option value="MAINTENANCE">Maintenance</option>
           <option value="OPERATIONAL">Operational</option>
           <option value="RETIRED">Retired</option>
         </Select>
-        <Select value={riskFilter} onChange={(e) => { setRiskFilter(e.target.value); setPage(1); }} className="w-36">
+        <Select value={riskFilter} onChange={(e) => { setRiskFilter(e.target.value); setPage(1); }} className="w-full sm:w-36">
           <option value="ALL">All Risk</option>
           <option value="HIGH">High Risk</option>
           <option value="LOW">Low Risk</option>
           <option value="MEDIUM">Medium Risk</option>
         </Select>
-        <Select value={dueFilter} onChange={(e) => { setDueFilter(e.target.value); setPage(1); }} className="w-44">
+        <Select value={dueFilter} onChange={(e) => { setDueFilter(e.target.value); setPage(1); }} className="w-full sm:w-44">
           <option value="ALL">All Cal/PM States</option>
           <option value="COMPLIANT">Compliant</option>
           <option value="DUE_SOON">Due Soon (&le;30d)</option>
           <option value="OVERDUE">Overdue</option>
         </Select>
-        <Select value={deptFilter} onChange={(e) => { setDeptFilter(e.target.value); setPage(1); }} className="w-44">
+        <Select value={deptFilter} onChange={(e) => { setDeptFilter(e.target.value); setPage(1); }} className="w-full sm:w-44">
           <option value="ALL">All Departments</option>
           {activeDepts.map((d) => <option key={d} value={d}>{d}</option>)}
         </Select>
       </Card>
 
       {/* Asset Table */}
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
           <>
-            <table className="w-full text-[13px] ">
+            <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px]">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                  <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('name')}>
+                  <th className="px-3.5 py-2.5 text-left font-medium cursor-pointer select-none" onClick={() => toggleSort('name')}>
                     <span className="inline-flex items-center gap-1">Equipment <ArrowUpDown className="h-3 w-3" /></span>
                   </th>
-                  <th className="px-3.5 py-2.5">Dept / Loc</th>
-                  <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('riskClass')}>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Dept / Loc</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium cursor-pointer select-none" onClick={() => toggleSort('riskClass')}>
                     <span className="inline-flex items-center gap-1">Status <ArrowUpDown className="h-3 w-3" /></span>
                   </th>
-                  <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('nextCalibration')}>
+                  <th className="px-3.5 py-2.5 text-left font-medium cursor-pointer select-none" onClick={() => toggleSort('nextCalibration')}>
                     <span className="inline-flex items-center gap-1">Cal / PM <ArrowUpDown className="h-3 w-3" /></span>
                   </th>
-                  <th className="px-3.5 py-2.5">Warranty</th>
-                  <th className="px-3.5 py-2.5 cursor-pointer select-none" onClick={() => toggleSort('downtimeHours')}>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Warranty</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium cursor-pointer select-none" onClick={() => toggleSort('downtimeHours')}>
                     <span className="inline-flex items-center gap-1">Downtime <ArrowUpDown className="h-3 w-3" /></span>
                   </th>
-                  <th className="px-3.5 py-2.5 text-right">Actions</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {paged.map((a) => {
                   const woCount = (a.workOrders ?? []).length;
                   return (
@@ -585,13 +592,14 @@ export function BiomedicalPage() {
                 })}
                 {paged.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-sm text-slate-500">
-                      No biomedical assets match the current filters.
+                    <td colSpan={7}>
+                      <EmptyState title="No biomedical assets match the current filters" description="Try adjusting the department, calibration status, or search filter." />
                     </td>
                   </tr>
                 )}
               </tbody>
             </table>
+            </div>
 
             {/* Pagination */}
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
@@ -744,7 +752,7 @@ export function BiomedicalPage() {
                 <p className="text-xs text-slate-500 py-3 text-center">No repair or PM work orders logged yet for this asset.</p>
               ) : (
                 (woAsset.workOrders ?? []).map((w: any) => (
-                  <div key={w.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1.5">
+                  <div key={w.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">{w.woNumber}</span>
@@ -832,7 +840,7 @@ export function BiomedicalPage() {
       {qrAsset && (
         <QuickModal title={`Print Asset QR Label · ${qrAsset.assetCode}`} onClose={() => setQrAsset(null)}>
           <div className="space-y-4">
-            <div className="rounded-xl border-2 border-slate-800 dark:border-slate-300 bg-white text-slate-900 p-4 flex gap-4 items-center shadow-inner">
+            <div className="rounded-xl border-2 border-slate-800 dark:border-slate-300 bg-white text-slate-900 p-4 flex flex-col sm:flex-row gap-4 items-center shadow-inner">
               <div className="shrink-0 flex flex-col items-center">
                 <DeterministicQrSvg seed={`${qrAsset.assetCode}|${qrAsset.serialNumber}`} size={120} />
                 <span className="mt-1 font-mono text-xs font-bold tracking-wider">{qrAsset.assetCode}</span>
@@ -856,7 +864,7 @@ export function BiomedicalPage() {
                 </div>
               </div>
             </div>
-            <div className="flex justify-end gap-2">
+            <div className="flex flex-wrap justify-end gap-2">
               <Button variant="secondary" onClick={() => setQrAsset(null)}>Close</Button>
               <Button variant="secondary" onClick={() => downloadQrLabelSvg(qrAsset)}>
                 <Download className="h-4 w-4" /> Download SVG Label
@@ -870,29 +878,11 @@ export function BiomedicalPage() {
       )}
 
       {photoPreview && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-[2px] p-4 overflow-y-auto"
-          onClick={() => setPhotoPreview(null)}
-        >
-          <div
-            className="relative max-w-2xl w-full bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-semibold text-slate-900 dark:text-slate-100 truncate">{photoPreview.title}</h3>
-              <button
-                type="button"
-                onClick={() => setPhotoPreview(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
-              <img src={photoPreview.url} alt={photoPreview.title} referrerPolicy="no-referrer" className="max-h-[70vh] w-auto object-contain rounded" />
-            </div>
+        <QuickModal title={photoPreview.title} onClose={() => setPhotoPreview(null)} size="lg">
+          <div className="max-h-[70vh] overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-lg p-2">
+            <img src={photoPreview.url} alt={photoPreview.title} referrerPolicy="no-referrer" className="max-h-[65vh] w-auto object-contain rounded" />
           </div>
-        </div>
+        </QuickModal>
       )}
     </div>
   );

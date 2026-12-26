@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, Contrast, Download, Eye, Images, Layers, Plus, Ruler, ScanLine, Search, ZoomIn, ZoomOut } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch, downloadAuthedFile } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -93,17 +93,15 @@ export function RisPacsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">RIS / PACS Archive</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Accession-tracked imaging studies, series/image counts, referring &amp; reporting physicians, simulated DICOM viewer, and PDF report export.
-          </p>
-        </div>
-        <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }}>
-          <Plus className="h-4 w-4" /> Archive Imaging Study
-        </Button>
-      </div>
+      <PageHeader
+        title="RIS / PACS Archive"
+        description="Accession-tracked imaging studies, series/image counts, referring & reporting physicians, simulated DICOM viewer, and PDF report export."
+        actions={
+          <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }}>
+            <Plus className="h-4 w-4" /> Archive Imaging Study
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       {(() => {
@@ -167,7 +165,7 @@ export function RisPacsPage() {
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, accession #, study, finding..." className="pl-9" />
         </div>
-        <Select value={modFilter} onChange={(e) => setModFilter(e.target.value)} className="w-40">
+        <Select value={modFilter} onChange={(e) => setModFilter(e.target.value)} className="w-full sm:w-44">
           <option value="ALL">All Modalities</option>
           <option value="CT">CT</option>
           <option value="MAMMOGRAM">Mammogram</option>
@@ -178,22 +176,23 @@ export function RisPacsPage() {
       </Card>
 
       {/* Table */}
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-[13px] ">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Study Date</th>
-                <th className="px-3.5 py-2.5">Patient</th>
-                <th className="px-3.5 py-2.5">Modality / Study</th>
-                <th className="px-3.5 py-2.5">Referring / Radiologist</th>
-                <th className="px-3.5 py-2.5">Key Finding</th>
-                <th className="px-3.5 py-2.5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px] text-left">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                  <th className="px-3.5 py-2.5">Study Date</th>
+                  <th className="px-3.5 py-2.5">Patient</th>
+                  <th className="px-3.5 py-2.5">Modality / Study</th>
+                  <th className="px-3.5 py-2.5">Referring / Radiologist</th>
+                  <th className="px-3.5 py-2.5">Key Finding</th>
+                  <th className="px-3.5 py-2.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filtered.map((r: any) => (
                 <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
                   <td className="px-3.5 py-3 whitespace-nowrap">
@@ -237,7 +236,8 @@ export function RisPacsPage() {
                 <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-slate-500">No imaging studies found.</td></tr>
               )}
             </tbody>
-          </table>
+            </table>
+          </div>
         )}
       </Card>
 
@@ -318,20 +318,20 @@ export function RisPacsPage() {
                 searchPlaceholder="Search patient name..."
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Modality</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Modality</label>
                 <Select value={form.modality} onChange={(e) => setForm({ ...form, modality: e.target.value })}>
                   <option value="CT">CT</option><option value="MAMMOGRAM">Mammogram</option><option value="MRI">MRI</option><option value="ULTRASOUND">Ultrasound</option><option value="XRAY">X-Ray</option>
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Study Name *</label><Input required value={form.studyName} onChange={(e) => setForm({ ...form, studyName: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Study Name *</label><Input required value={form.studyName} onChange={(e) => setForm({ ...form, studyName: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Referring MD</label><Input value={form.referringMd} onChange={(e) => setForm({ ...form, referringMd: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Radiologist</label><Input value={form.radiologistName} onChange={(e) => setForm({ ...form, radiologistName: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Referring MD</label><Input value={form.referringMd} onChange={(e) => setForm({ ...form, referringMd: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Radiologist</label><Input value={form.radiologistName} onChange={(e) => setForm({ ...form, radiologistName: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Series Count</label><Input type="number" value={form.seriesCount} onChange={(e) => setForm({ ...form, seriesCount: e.target.value })} /></div>
               <div><label className="block text-xs font-medium text-slate-600 mb-1">Image Count</label><Input type="number" value={form.imageCount} onChange={(e) => setForm({ ...form, imageCount: e.target.value })} /></div>
             </div>

@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Input } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
@@ -381,22 +381,20 @@ export function SuppliersPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Suppliers &amp; POs</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Vendor directory and strict Draft → Approved → Received purchase order workflow.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => { setEditSup(null); setSupForm(EMPTY_SUP); setSupModal(true); }}>
-            <Plus className="h-4 w-4" /> Add Supplier
-          </Button>
-          <Button onClick={openCreatePo}>
-            <Plus className="h-4 w-4" /> Create PO
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Suppliers &amp; POs"
+        description="Vendor directory and strict Draft → Approved → Received purchase order workflow."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => { setEditSup(null); setSupForm(EMPTY_SUP); setSupModal(true); }}>
+              <Plus className="h-4 w-4" /> Add Supplier
+            </Button>
+            <Button onClick={openCreatePo}>
+              <Plus className="h-4 w-4" /> Create PO
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <KpiCard
@@ -454,25 +452,31 @@ export function SuppliersPage() {
         />
       </div>
 
-      <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-1">
-        <button
-          type="button"
-          onClick={() => setTab('pos')}
-          className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'pos' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
-          }`}
-        >
-          Purchase Orders ({pos.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('suppliers')}
-          className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'suppliers' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
-          }`}
-        >
-          Suppliers ({suppliers.length})
-        </button>
+      <div className="overflow-x-auto max-w-full hms-scroll">
+        <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
+          <button
+            type="button"
+            onClick={() => setTab('pos')}
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'pos'
+                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            }`}
+          >
+            Purchase Orders ({pos.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('suppliers')}
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'suppliers'
+                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            }`}
+          >
+            Suppliers ({suppliers.length})
+          </button>
+        </div>
       </div>
 
       {tab === 'pos' ? (
@@ -559,11 +563,11 @@ export function SuppliersPage() {
         <QuickModal title={editSup ? 'Edit Supplier' : 'Add Supplier'} onClose={() => setSupModal(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveSupMut.mutate(); }}>
             <div><label className="block text-xs font-medium opacity-75 mb-1">Supplier Name *</label><Input required value={supForm.name} onChange={(e) => setSupForm({ ...supForm, name: e.target.value })} /></div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium opacity-75 mb-1">Contact Person</label><Input value={supForm.contact} onChange={(e) => setSupForm({ ...supForm, contact: e.target.value })} /></div>
               <div><label className="block text-xs font-medium opacity-75 mb-1">Rating (1–5)</label><Input type="number" step="0.1" min={1} max={5} value={supForm.rating} onChange={(e) => setSupForm({ ...supForm, rating: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium opacity-75 mb-1">Email</label><Input type="email" value={supForm.email} onChange={(e) => setSupForm({ ...supForm, email: e.target.value })} /></div>
               <div><label className="block text-xs font-medium opacity-75 mb-1">Phone</label><Input value={supForm.phone} onChange={(e) => setSupForm({ ...supForm, phone: e.target.value })} /></div>
             </div>
@@ -603,15 +607,15 @@ export function SuppliersPage() {
                   + Add Line
                 </Button>
               </div>
-              <div className="grid grid-cols-12 gap-2 text-[11px] font-medium opacity-60 px-1">
+              <div className="hidden sm:grid grid-cols-12 gap-2 text-[11px] font-medium opacity-60 px-1">
                 <span className="col-span-6">Medicine</span>
                 <span className="col-span-2">Qty</span>
                 <span className="col-span-3">Unit Cost (৳)</span>
                 <span className="col-span-1"></span>
               </div>
               {poLines.map((line, idx) => (
-                <div key={idx} className="grid grid-cols-12 gap-2 items-center">
-                  <div className="col-span-6">
+                <div key={idx} className="grid grid-cols-2 sm:grid-cols-12 gap-2 items-center rounded-lg sm:rounded-none border sm:border-0 border-slate-200 dark:border-slate-800 p-2 sm:p-0">
+                  <div className="col-span-2 sm:col-span-6">
                     <SearchableSelect
                       required
                       value={line.medicineId}
@@ -626,11 +630,13 @@ export function SuppliersPage() {
                       searchPlaceholder="Search medicine..."
                     />
                   </div>
-                  <Input required type="number" min={1} value={line.quantity} onChange={(e) => { const next = [...poLines]; next[idx] = { ...line, quantity: Number(e.target.value) }; setPoLines(next); }} className="col-span-2 py-1.5 text-xs" />
-                  <Input required type="number" step="0.01" min={0} value={line.unitCost} onChange={(e) => { const next = [...poLines]; next[idx] = { ...line, unitCost: Number(e.target.value) }; setPoLines(next); }} className="col-span-3 py-1.5 text-xs" />
-                  <button type="button" onClick={() => setPoLines(poLines.filter((_, i) => i !== idx))} disabled={poLines.length === 1} className="col-span-1 text-rose-500 disabled:opacity-30">
-                    <Trash2 className="h-4 w-4 mx-auto" />
-                  </button>
+                  <Input required type="number" min={1} aria-label="Quantity" value={line.quantity} onChange={(e) => { const next = [...poLines]; next[idx] = { ...line, quantity: Number(e.target.value) }; setPoLines(next); }} className="col-span-1 sm:col-span-2 py-1.5 text-xs" />
+                  <div className="flex items-center gap-1.5 col-span-1 sm:col-span-4">
+                    <Input required type="number" step="0.01" min={0} aria-label="Unit cost" value={line.unitCost} onChange={(e) => { const next = [...poLines]; next[idx] = { ...line, unitCost: Number(e.target.value) }; setPoLines(next); }} className="flex-1 py-1.5 text-xs" />
+                    <button type="button" onClick={() => setPoLines(poLines.filter((_, i) => i !== idx))} disabled={poLines.length === 1} className="p-1.5 text-rose-500 disabled:opacity-30 shrink-0" aria-label="Remove line">
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

@@ -122,17 +122,17 @@ export function MobileDock() {
             onClick={(e) => e.stopPropagation()}
             className="w-full max-h-[85dvh] rounded-t-2xl bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 border-t border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden shadow-2xl"
           >
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 shrink-0">
+            <div className="flex items-center justify-between px-4 py-3.5 bg-[#0B162C] text-white border-b border-slate-800 shrink-0">
               <div>
                 <p className="text-base font-bold">Evercare HMS</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Hospital Modules</p>
+                <p className="text-xs text-slate-400">Hospital Modules</p>
               </div>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={toggleDarkMode}
                   aria-label="Toggle theme"
-                  className="min-h-[44px] min-w-[44px] rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300"
+                  className="min-h-[44px] min-w-[44px] rounded-lg hover:bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white"
                 >
                   {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
                 </button>
@@ -140,7 +140,7 @@ export function MobileDock() {
                   type="button"
                   onClick={() => setSheetOpen(false)}
                   aria-label="Close menu"
-                  className="min-h-[44px] min-w-[44px] rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300"
+                  className="min-h-[44px] min-w-[44px] rounded-lg hover:bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white"
                 >
                   <X className="h-5 w-5" />
                 </button>

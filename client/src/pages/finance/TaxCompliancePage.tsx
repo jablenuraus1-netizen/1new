@@ -3,9 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Banknote, CheckCircle2, Code2, FileDown, FileJson, FileText, KeyRound, Pencil, Plus, QrCode, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
-import { QuickModal } from '../../components/ui/QuickModal';
+import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtCurrency, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
 
 function DeterministicQr({ value }: { value: string }) {
@@ -134,22 +134,22 @@ export function TaxCompliancePage() {
   }, [summary, filings, form.period]);
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">e-Invoicing &amp; Tax</h1>
-          <p className="text-sm text-slate-500">Dynamic quarterly VAT from Billing &amp; Invoices, IRN/UUID generation, QR previews, and XML/JSON exports.</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={handleExportCsv}><FileDown className="h-4 w-4" /> Export CSV</Button>
-          <Button onClick={() => {
-            const latestQ = summary[0];
-            setEditing(null);
-            setForm({ period: latestQ?.period ?? '2026-Q4', taxType: 'VAT', amount: latestQ ? String(latestQ.collectedTax) : '0', status: 'PENDING', dueDate: '', referenceNumber: '' });
-            setModalOpen(true);
-          }}><Plus className="h-4 w-4" /> Add Filing</Button>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="e-Invoicing &amp; Tax"
+        description="Dynamic quarterly VAT from Billing & Invoices, IRN/UUID generation, QR previews, and XML/JSON exports."
+        actions={
+          <>
+            <Button variant="secondary" onClick={handleExportCsv}><FileDown className="h-4 w-4" /> Export CSV</Button>
+            <Button onClick={() => {
+              const latestQ = summary[0];
+              setEditing(null);
+              setForm({ period: latestQ?.period ?? '2026-Q4', taxType: 'VAT', amount: latestQ ? String(latestQ.collectedTax) : '0', status: 'PENDING', dueDate: '', referenceNumber: '' });
+              setModalOpen(true);
+            }}><Plus className="h-4 w-4" /> Add Filing</Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <KpiCard
@@ -211,20 +211,21 @@ export function TaxCompliancePage() {
         </Card>
       )}
 
-      <Card className="p-4 overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? <TableSkeleton rows={5} cols={5} /> : (
-          <table className="w-full text-[13px] ">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Tax Period</th>
-                <th className="px-3.5 py-2.5">Tax Type</th>
-                <th className="px-3.5 py-2.5 text-right">Amount / Live VAT</th>
-                <th className="px-3.5 py-2.5">Due / Filed Date</th>
-                <th className="px-3.5 py-2.5">Status</th>
-                <th className="px-3.5 py-2.5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px] text-left">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                  <th className="px-3.5 py-2.5">Tax Period</th>
+                  <th className="px-3.5 py-2.5">Tax Type</th>
+                  <th className="px-3.5 py-2.5 text-right">Amount / Live VAT</th>
+                  <th className="px-3.5 py-2.5">Due / Filed Date</th>
+                  <th className="px-3.5 py-2.5">Status</th>
+                  <th className="px-3.5 py-2.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filings.map((f) => (
                 <tr key={f.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
                   <td className="px-3.5 py-2.5 font-medium text-xs whitespace-nowrap">{f.period}</td>
@@ -259,15 +260,16 @@ export function TaxCompliancePage() {
                 </tr>
               ))}
               {filings.length === 0 && <tr><td colSpan={6} className="py-8 text-center text-sm text-slate-400">No tax filings found.</td></tr>}
-            </tbody>
-          </table>
+              </tbody>
+            </table>
+          </div>
         )}
       </Card>
 
       {modalOpen && (
         <QuickModal title={editing ? `Edit Tax Filing — ${editing.period}` : 'New Tax Filing'} onClose={() => setModalOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">Period *</label>
                 <Select required value={form.period} onChange={(e) => setForm({ ...form, period: e.target.value })}>
@@ -302,12 +304,18 @@ export function TaxCompliancePage() {
         </QuickModal>
       )}
 
-      {delTarget && (
-        <QuickModal title="Delete Tax Filing" onClose={() => setDelTarget(null)}>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Delete the <strong>{delTarget.period}</strong> {delTarget.taxType} filing?</p>
-          <div className="flex justify-end gap-2 pt-4"><Button variant="secondary" onClick={() => setDelTarget(null)}>Cancel</Button><Button variant="danger" onClick={() => delMut.mutate(delTarget.id)}>Delete</Button></div>
-        </QuickModal>
-      )}
+      <ConfirmDialog
+        open={Boolean(delTarget)}
+        title="Delete Tax Filing"
+        message={delTarget ? `Delete the ${delTarget.period} ${delTarget.taxType} filing?` : ''}
+        confirmLabel="Delete"
+        variant="danger"
+        loading={delMut.isPending}
+        onCancel={() => setDelTarget(null)}
+        onConfirm={() => {
+          if (delTarget) delMut.mutate(delTarget.id);
+        }}
+      />
     </div>
   );
 }

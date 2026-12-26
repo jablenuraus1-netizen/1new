@@ -22,7 +22,7 @@ import {
 import { apiFetch } from '../../lib/api';
 import { fmtCurrency, fmtDateOnly, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
 import { BLOOD_GROUPS, GUARDIAN_RELATIONS } from '../../lib/options';
-import { Badge, Button, Input, Select, Skeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader, Select, Skeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
@@ -874,7 +874,29 @@ export function PatientsPage() {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
+      <PageHeader
+        title="Patients"
+        subtitle="Click any patient row to open their clinical summary, appointments, and billing."
+        actions={
+          <>
+            <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 min-h-[38px] text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+              <input
+                type="checkbox"
+                checked={includeArchived}
+                onChange={(e) => setIncludeArchived(e.target.checked)}
+                className="rounded accent-teal-600 dark:accent-teal-500"
+              />
+              Show Archived
+            </label>
+            <Button type="button" onClick={openAdd}>
+              <Plus className="h-4 w-4" />
+              Add Patient
+            </Button>
+          </>
+        }
+      />
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <KpiCard
           title="Total Patients"
@@ -927,8 +949,6 @@ export function PatientsPage() {
       </div>
       <MasterTable<PatientRow>
         tableId="patients"
-        title="Patients"
-        subtitle="Click any patient row to open their clinical summary, appointments, and billing."
         data={rows}
         columns={columns}
         loading={isLoading}
@@ -951,23 +971,6 @@ export function PatientsPage() {
         defaultPageSize={25}
         exportFilename="evercare-patients"
         itemLabel={['patient', 'patients']}
-        headerActions={
-          <>
-            <label className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3.5 min-h-[40px] text-xs font-semibold text-slate-900 dark:text-slate-100 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={includeArchived}
-                onChange={(e) => setIncludeArchived(e.target.checked)}
-                className="rounded accent-teal-600 dark:accent-teal-500"
-              />
-              Show Archived
-            </label>
-            <Button type="button" onClick={openAdd} className="min-h-[40px]">
-              <Plus className="h-4 w-4" />
-              Add Patient
-            </Button>
-          </>
-        }
       />
 
       {/* Register / Edit Patient Modal */}

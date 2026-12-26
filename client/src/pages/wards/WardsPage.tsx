@@ -15,9 +15,9 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { fmtCurrency, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
-import { Badge, Button, Card, CardGridSkeleton, Input, Select } from '../../components/ui/Primitives';
+import { Badge, Button, Card, CardGridSkeleton, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
-import { QuickModal } from '../../components/ui/QuickModal';
+import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 
 const BED_STATUS_STYLE: Record<string, { card: string; dot: string; tone: 'emerald' | 'rose' | 'amber' | 'blue' | 'neutral' }> = {
@@ -197,19 +197,17 @@ export function WardsPage() {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Wards &amp; Beds</h1>
-          <p className="text-sm text-slate-500">
-            Manage wards, beds, patient occupancy, real-time status updates, and bed transfers.
-          </p>
-        </div>
-        <Button type="button" onClick={openAddWard}>
-          <Plus className="h-4 w-4" />
-          Add Ward
-        </Button>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Wards & Beds"
+        description="Manage wards, beds, patient occupancy, real-time status updates, and bed transfers."
+        actions={
+          <Button type="button" onClick={openAddWard}>
+            <Plus className="h-4 w-4" />
+            Add Ward
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
@@ -392,15 +390,15 @@ export function WardsPage() {
                       )}
 
                       <div className="flex items-center gap-1">
-                        <select
+                        <Select
                           value={b.status}
                           onChange={(e) => bedMut.mutate({ id: b.id, status: e.target.value })}
-                          className="flex-1 text-xs border border-slate-200 dark:border-slate-800 rounded px-1.5 py-1 bg-white dark:bg-[#111827]"
+                          className="flex-1 text-xs py-1 px-2"
                         >
                           {sortByNameAsc(Object.keys(BED_STATUS_STYLE), fmtEnum).map((st) => (
                             <option key={st} value={st}>{fmtEnum(st)}</option>
                           ))}
-                        </select>
+                        </Select>
                         {b.status === 'OCCUPIED' && adm && (
                           <button
                             type="button"
@@ -442,7 +440,7 @@ export function WardsPage() {
               <label className="block text-xs font-medium mb-1">Ward Name</label>
               <Input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Cardiac Step-Down Unit" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium mb-1">Type</label>
                 <Select value={form.wardType} onChange={(e) => setForm({ ...form, wardType: e.target.value })}>
@@ -456,7 +454,7 @@ export function WardsPage() {
                 <Input value={form.floor} onChange={(e) => setForm({ ...form, floor: e.target.value })} placeholder="3rd Floor" />
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-medium mb-1">Capacity</label>
                 <Input type="number" min={1} value={form.capacity} onChange={(e) => setForm({ ...form, capacity: Number(e.target.value) })} />
@@ -536,19 +534,20 @@ export function WardsPage() {
 
       {/* Delete Ward Confirmation */}
       {deleteWardTarget && (
-        <QuickModal title="Delete Ward" onClose={() => setDeleteWardTarget(null)}>
-          <div className="space-y-4">
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+        <ConfirmDialog
+          open
+          title="Delete Ward"
+          message={
+            <>
               Delete <strong>{deleteWardTarget.name}</strong>? Wards with active or historical admissions cannot be deleted.
-            </p>
-            <div className="flex justify-end gap-2">
-              <Button type="button" variant="secondary" onClick={() => setDeleteWardTarget(null)}>Cancel</Button>
-              <Button type="button" variant="danger" disabled={deleteWardMut.isPending} onClick={() => deleteWardMut.mutate(deleteWardTarget.id)}>
-                Delete Ward
-              </Button>
-            </div>
-          </div>
-        </QuickModal>
+            </>
+          }
+          confirmLabel="Delete Ward"
+          variant="danger"
+          loading={deleteWardMut.isPending}
+          onConfirm={() => deleteWardMut.mutate(deleteWardTarget.id)}
+          onCancel={() => setDeleteWardTarget(null)}
+        />
       )}
     </div>
   );

@@ -13,7 +13,7 @@ import {
 } from 'recharts';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Card, Input, Select, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -116,17 +116,16 @@ export function DialysisPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Dialysis / Renal Care</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Infectious zone segregation, UF &amp; dry weight tracking, vascular access, intra-dialytic vitals, and Kt/V adequacy trend.
-          </p>
-        </div>
-        <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }}>
-          <Plus className="h-4 w-4" /> New Dialysis Session
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Specialty Care"
+        title="Dialysis / Renal Care"
+        subtitle="Infectious zone segregation, UF & dry weight tracking, vascular access, intra-dialytic vitals, and Kt/V adequacy trend."
+        actions={
+          <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }} className="whitespace-nowrap shrink-0">
+            <Plus className="h-4 w-4" /> New Dialysis Session
+          </Button>
+        }
+      />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -181,10 +180,10 @@ export function DialysisPage() {
             <Activity className="h-4 w-4 text-emerald-600" />
             <h2 className="text-sm font-semibold">Kt/V Dialysis Adequacy Trend (Target ≥ 1.20)</h2>
           </div>
-          <div className="h-52">
+          <div className="h-52 min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={trend} margin={{ top: 14, right: 16, left: -12, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.25)" />
                 <XAxis dataKey="label" tick={{ fontSize: 10 }} />
                 <YAxis domain={[0.8, 1.8]} tick={{ fontSize: 11 }} />
                 <Tooltip />
@@ -198,39 +197,40 @@ export function DialysisPage() {
 
       {/* Filters */}
       <Card className="p-3 flex flex-wrap gap-2.5">
-        <div className="relative flex-1 max-w-sm">
+        <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, machine, access..." className="pl-9" />
         </div>
-        <Select value={zoneFilter} onChange={(e) => setZoneFilter(e.target.value)} className="w-48">
+        <Select value={zoneFilter} onChange={(e) => setZoneFilter(e.target.value)} className="w-full sm:w-48">
           <option value="ALL">All Zones</option>
           <option value="NEGATIVE">Negative (Standard)</option>
           <option value="POSITIVE">Positive (Isolation)</option>
         </Select>
       </Card>
 
-      <Card className="overflow-x-auto">
+      <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
-          <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+          <table className="w-full text-[13px] text-left">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                <th className="px-3.5 py-2.5">Patient</th>
-                <th className="px-3.5 py-2.5">Machine / Zone</th>
-                <th className="px-3.5 py-2.5">Dialyzer / Access</th>
-                <th className="px-3.5 py-2.5">Weights / UF</th>
-                <th className="px-3.5 py-2.5">Qb / Qd / Dur</th>
-                <th className="px-3.5 py-2.5">Intra-Dialytic BP</th>
-                <th className="px-3.5 py-2.5">Kt/V</th>
-                <th className="px-3.5 py-2.5">Session Date</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                <th className="px-3.5 py-2.5 text-left font-medium">Patient</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Machine / Zone</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Dialyzer / Access</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Weights / UF</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Qb / Qd / Dur</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Intra-Dialytic BP</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Kt/V</th>
+                <th className="px-3.5 py-2.5 text-left font-medium">Session Date</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filtered.map((s: any) => {
                 const ktv = Number(s.ktvValue ?? 0);
                 return (
-                  <tr key={s.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+                  <tr key={s.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight">
                       <div className="font-medium text-slate-900 dark:text-slate-100">{s.patientName}</div>
                     </td>
@@ -263,6 +263,7 @@ export function DialysisPage() {
               })}
             </tbody>
           </table>
+          </div>
         )}
       </Card>
 
@@ -270,7 +271,7 @@ export function DialysisPage() {
         <QuickModal title="New Dialysis Session" onClose={() => setOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Patient *</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Patient *</label>
               <SearchableSelect
                 required
                 value={form.patientId}
@@ -280,35 +281,35 @@ export function DialysisPage() {
                 searchPlaceholder="Search patient name..."
               />
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Machine</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Machine</label>
                 <Select value={form.machineCode} onChange={(e) => setForm({ ...form, machineCode: e.target.value })}>
                   {DIALYSIS_MACHINES.map((m) => <option key={m} value={m}>{m}</option>)}
                 </Select>
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Zone</label><Select value={form.zone} onChange={(e) => setForm({ ...form, zone: e.target.value })}><option value="NEGATIVE">Negative</option><option value="POSITIVE">Positive (Isolation)</option></Select></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Kt/V</label><Input type="number" step="0.01" value={form.ktvValue} onChange={(e) => setForm({ ...form, ktvValue: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Zone</label><Select value={form.zone} onChange={(e) => setForm({ ...form, zone: e.target.value })}><option value="NEGATIVE">Negative</option><option value="POSITIVE">Positive (Isolation)</option></Select></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Kt/V</label><Input type="number" step="0.01" value={form.ktvValue} onChange={(e) => setForm({ ...form, ktvValue: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Dry Wt (kg)</label><Input type="number" step="0.1" value={form.dryWeightKg} onChange={(e) => setForm({ ...form, dryWeightKg: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Pre Wt (kg)</label><Input type="number" step="0.1" value={form.preWeightKg} onChange={(e) => setForm({ ...form, preWeightKg: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Post Wt (kg)</label><Input type="number" step="0.1" value={form.postWeightKg} onChange={(e) => setForm({ ...form, postWeightKg: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Dry Wt (kg)</label><Input type="number" step="0.1" value={form.dryWeightKg} onChange={(e) => setForm({ ...form, dryWeightKg: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Pre Wt (kg)</label><Input type="number" step="0.1" value={form.preWeightKg} onChange={(e) => setForm({ ...form, preWeightKg: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Post Wt (kg)</label><Input type="number" step="0.1" value={form.postWeightKg} onChange={(e) => setForm({ ...form, postWeightKg: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">UF (mL)</label><Input type="number" value={form.ufMl} onChange={(e) => setForm({ ...form, ufMl: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Qb (mL/min)</label><Input type="number" value={form.qbMlMin} onChange={(e) => setForm({ ...form, qbMlMin: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Qd (mL/min)</label><Input type="number" value={form.qdMlMin} onChange={(e) => setForm({ ...form, qdMlMin: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">UF (mL)</label><Input type="number" value={form.ufMl} onChange={(e) => setForm({ ...form, ufMl: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Qb (mL/min)</label><Input type="number" value={form.qbMlMin} onChange={(e) => setForm({ ...form, qbMlMin: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Qd (mL/min)</label><Input type="number" value={form.qdMlMin} onChange={(e) => setForm({ ...form, qdMlMin: e.target.value })} /></div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Dialyzer</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Dialyzer</label>
                 <Select value={form.dialyzer} onChange={(e) => setForm({ ...form, dialyzer: e.target.value })}>
                   {DIALYZERS.map((d) => <option key={d} value={d}>{d}</option>)}
                 </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Vascular Access</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Vascular Access</label>
                 <Select value={form.vascularAccess} onChange={(e) => setForm({ ...form, vascularAccess: e.target.value })}>
                   {VASCULAR_ACCESSES.map((a) => <option key={a} value={a}>{a}</option>)}
                 </Select>

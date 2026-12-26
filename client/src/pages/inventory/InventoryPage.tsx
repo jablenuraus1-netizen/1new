@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { AlertTriangle, Banknote, CalendarClock, PackageX, ShoppingCart, SlidersHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Input } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
@@ -292,12 +292,10 @@ export function InventoryPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Inventory Alerts</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-          Monitor low/out-of-stock deficits, near-expiry FEFO batches, and create reorder POs in one click.
-        </p>
-      </div>
+      <PageHeader
+        title="Inventory Alerts"
+        description="Monitor low/out-of-stock deficits, near-expiry FEFO batches, and create reorder POs in one click."
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <KpiCard
@@ -363,25 +361,31 @@ export function InventoryPage() {
         />
       </div>
 
-      <div className="inline-flex rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-1">
-        <button
-          type="button"
-          onClick={() => setTab('low')}
-          className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'low' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
-          }`}
-        >
-          Low &amp; Out-of-Stock ({lowStock.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('expiring')}
-          className={`px-4 py-1.5 text-xs font-semibold rounded-full transition ${
-            tab === 'expiring' ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950' : 'opacity-70'
-          }`}
-        >
-          Expiring Batches ({expiring.length})
-        </button>
+      <div className="overflow-x-auto max-w-full hms-scroll">
+        <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
+          <button
+            type="button"
+            onClick={() => setTab('low')}
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'low'
+                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            }`}
+          >
+            Low &amp; Out-of-Stock ({lowStock.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('expiring')}
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              tab === 'expiring'
+                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            }`}
+          >
+            Expiring Batches ({expiring.length})
+          </button>
+        </div>
       </div>
 
       {tab === 'low' ? (
@@ -431,7 +435,7 @@ export function InventoryPage() {
                 searchPlaceholder="Search supplier..."
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label className="block text-xs font-medium opacity-75 mb-1">Quantity *</label><Input required type="number" min={1} value={poForm.quantity} onChange={(e) => setPoForm({ ...poForm, quantity: e.target.value })} /></div>
               <div><label className="block text-xs font-medium opacity-75 mb-1">Unit Cost (৳) *</label><Input required type="number" step="0.01" min={0} value={poForm.unitCost} onChange={(e) => setPoForm({ ...poForm, unitCost: e.target.value })} /></div>
             </div>

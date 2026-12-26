@@ -3,10 +3,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Building2, Landmark, Pencil, Plus, Trash2, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
-import { Badge, Button, Input } from '../../components/ui/Primitives';
+import { Badge, Button, Input, PageHeader } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
-import { QuickModal } from '../../components/ui/QuickModal';
+import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtCurrency, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
 
@@ -193,18 +193,17 @@ export function DepartmentsPage() {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Departments</h1>
-          <p className="text-sm text-slate-500">
-            Clinical and operational units, department heads, budgets, cost centers, and assigned staff.
-          </p>
-        </div>
-        <Button onClick={() => { setEditing(null); setForm(EMPTY); setModalOpen(true); }}>
-          <Plus className="h-4 w-4" /> Add Department
-        </Button>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Human Resources"
+        title="Departments"
+        subtitle="Clinical and operational units, department heads, budgets, cost centers, and assigned staff."
+        actions={
+          <Button onClick={() => { setEditing(null); setForm(EMPTY); setModalOpen(true); }}>
+            <Plus className="h-4 w-4" /> Add Department
+          </Button>
+        }
+      />
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -313,19 +312,19 @@ export function DepartmentsPage() {
       {modalOpen && (
         <QuickModal title={editing ? `Edit Department — ${editing.code}` : 'Add Department'} onClose={() => setModalOpen(false)}>
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
-            <div className="grid grid-cols-2 gap-3">
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Code *</label><Input required value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Name *</label><Input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Code *</label><Input required value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Name *</label><Input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
             </div>
-            <div><label className="block text-xs font-medium text-slate-600 mb-1">Description</label><Input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
-            <div className="grid grid-cols-2 gap-3">
+            <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Description</label><Input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Head of Department</label>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Head of Department</label>
                 <SearchableSelect value={form.headId} onChange={(v) => setForm({ ...form, headId: v })} options={headOptions} placeholder="Select head..." searchPlaceholder="Search staff..." />
               </div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Annual Budget (৳)</label><Input type="number" min={0} value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Cost Center</label><Input value={form.costCenter} onChange={(e) => setForm({ ...form, costCenter: e.target.value })} placeholder="CC-CARD" /></div>
-              <div><label className="block text-xs font-medium text-slate-600 mb-1">Location</label><Input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="Wing A, Level 2" /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Annual Budget (৳)</label><Input type="number" min={0} value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Cost Center</label><Input value={form.costCenter} onChange={(e) => setForm({ ...form, costCenter: e.target.value })} placeholder="CC-CARD" /></div>
+              <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Location</label><Input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="Wing A, Level 2" /></div>
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>Cancel</Button>
@@ -364,17 +363,15 @@ export function DepartmentsPage() {
         </QuickModal>
       )}
 
-      {delTarget && (
-        <QuickModal title="Delete Department" onClose={() => setDelTarget(null)}>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            Delete department <strong>{delTarget.name}</strong>?
-          </p>
-          <div className="flex justify-end gap-2 pt-4">
-            <Button variant="secondary" onClick={() => setDelTarget(null)}>Cancel</Button>
-            <Button variant="danger" onClick={() => delMut.mutate(delTarget.id)}>Delete</Button>
-          </div>
-        </QuickModal>
-      )}
+      <ConfirmDialog
+        open={Boolean(delTarget)}
+        title="Delete Department"
+        message={delTarget ? `Delete department ${delTarget.name}?` : ''}
+        confirmLabel="Delete"
+        loading={delMut.isPending}
+        onCancel={() => setDelTarget(null)}
+        onConfirm={() => delTarget && delMut.mutate(delTarget.id)}
+      />
     </div>
   );
 }

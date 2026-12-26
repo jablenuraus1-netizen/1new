@@ -20,7 +20,7 @@ import { useAuthStore } from '../../store/auth.store';
 import { useFirebase } from '../../components/firebase/FirebaseProvider';
 import { apiFetch } from '../../lib/api';
 import { fmtDateTime, fmtEnum } from '../../lib/utils';
-import { Badge, Button, Card, Input, TableSkeleton } from '../../components/ui/Primitives';
+import { Badge, Button, Card, Input, PageHeader, TableSkeleton } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
@@ -321,12 +321,11 @@ export function ProfilePage() {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Profile &amp; Security</h1>
-        <p className="text-sm text-slate-500">
-          Manage your profile photo, contact details, email, password, two-factor authentication, and active sessions.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Account & Security"
+        title="Profile & Security"
+        subtitle="Manage your profile photo, contact details, email, password, two-factor authentication, and active sessions."
+      />
 
       {/* Account & Security Snapshot */}
       {(() => {
@@ -688,7 +687,7 @@ export function ProfilePage() {
                   {showConfirmPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-              {pwMismatch && <p className="mt-1 text-xs text-rose-600">Passwords do not match.</p>}
+              {pwMismatch && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">Passwords do not match.</p>}
             </div>
           </div>
           <div className="flex justify-end">
@@ -710,20 +709,20 @@ export function ProfilePage() {
         ) : sessions.length === 0 ? (
           <p className="text-sm text-slate-500">No session history recorded yet.</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px] ">
+          <div className="w-full overflow-x-auto hms-scroll">
+            <table className="w-full text-[13px] text-left">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
-                  <th className="px-3.5 py-2.5">Device / Client</th>
-                  <th className="px-3.5 py-2.5">Event</th>
-                  <th className="px-3.5 py-2.5">IP Address</th>
-                  <th className="px-3.5 py-2.5">Date &amp; Time</th>
-                  <th className="px-3.5 py-2.5">Session</th>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap">
+                  <th className="px-3.5 py-2.5 text-left font-medium">Device / Client</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Event</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">IP Address</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Date &amp; Time</th>
+                  <th className="px-3.5 py-2.5 text-left font-medium">Session</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {sessions.map((s) => (
-                  <tr key={s.id} className="border-b border-slate-200 dark:border-slate-800">
+                  <tr key={s.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 font-medium text-slate-900 dark:text-slate-100">{s.device}</td>
                     <td className="px-3.5 py-2.5">
                       <Badge tone={s.action === 'LOGIN' ? 'blue' : 'neutral'}>{fmtEnum(s.action)}</Badge>
