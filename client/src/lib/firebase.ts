@@ -9,6 +9,7 @@ import {
 import {
   collection,
   deleteDoc,
+  disableNetwork,
   doc,
   getDoc,
   getDocFromServer,
@@ -28,6 +29,7 @@ const configuredDatabaseId =
   (firebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId ||
   'ai-studio-lat1hp-4bb547e3-1bc0-4ddd-92a1-ff96a74a14ff';
 export const db = getFirestore(app, configuredDatabaseId);
+disableNetwork(db).catch(() => {});
 export const auth = getAuth(app);
 
 export const SCOPES = [
