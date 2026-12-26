@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { nextCode } from '../utils/codeGenerator';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { streamHospitalPdf } from '../services/pdf.service';
@@ -42,7 +43,7 @@ router.get('/', async (_req, res) => {
   return ok(res, rows);
 });
 
-router.post('/', async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'PHARMACIST', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const b = req.body ?? {};
   const name = String(b.name ?? '').trim();
   if (!name) return fail(res, 'Supplier name is required', 400);
@@ -67,7 +68,7 @@ router.post('/', async (req: AuthRequest, res) => {
   return ok(res, s, 201);
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN', 'PHARMACIST', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.supplier.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Supplier not found', 404);
@@ -89,7 +90,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.delete('/:id', async (req: AuthRequest, res) => {
+router.delete('/:id', requireRoles('ADMIN', 'PHARMACIST', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const poCount = await prisma.purchaseOrder.count({ where: { supplierId: id } });
   if (poCount > 0) {
@@ -120,7 +121,7 @@ router.get('/pos', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/pos', async (req: AuthRequest, res) => {
+router.post('/pos', requireRoles('ADMIN', 'PHARMACIST', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const { supplierId, items, expectedDate, notes } = req.body ?? {};
   if (!supplierId || !Array.isArray(items) || items.length === 0) {
     return fail(res, 'Supplier and at least one line item are required', 400);
@@ -165,7 +166,7 @@ router.post('/pos', async (req: AuthRequest, res) => {
   return ok(res, created, 201);
 });
 
-router.patch('/pos/:id', async (req: AuthRequest, res) => {
+router.patch('/pos/:id', requireRoles('ADMIN', 'PHARMACIST', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.purchaseOrder.findUnique({ where: { id }, include: { items: true } });
   if (!existing) return fail(res, 'Purchase order not found', 404);
@@ -206,7 +207,7 @@ router.patch('/pos/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.patch('/pos/:id/approve', async (req: AuthRequest, res) => {
+router.patch('/pos/:id/approve', requireRoles('ADMIN', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.purchaseOrder.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Purchase order not found', 404);
@@ -218,7 +219,7 @@ router.patch('/pos/:id/approve', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.patch('/pos/:id/cancel', async (req: AuthRequest, res) => {
+router.patch('/pos/:id/cancel', requireRoles('ADMIN', 'PHARMACIST', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.purchaseOrder.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Purchase order not found', 404);
@@ -230,7 +231,7 @@ router.patch('/pos/:id/cancel', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.patch('/pos/:id/receive', async (req: AuthRequest, res) => {
+router.patch('/pos/:id/receive', requireRoles('ADMIN', 'PHARMACIST', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.purchaseOrder.findUnique({ where: { id }, include: { items: true } });
   if (!existing) return fail(res, 'Purchase order not found', 404);

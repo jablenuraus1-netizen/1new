@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { validateBody } from '../middleware/validate.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
@@ -52,7 +53,7 @@ router.get('/', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/', validateBody(shiftSchema), async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'HR', 'NURSE'), validateBody(shiftSchema), async (req: AuthRequest, res) => {
   const date = new Date(req.body.date);
   date.setHours(0, 0, 0, 0);
   const endOfDay = new Date(date.getTime() + 86400000 - 1);
@@ -87,7 +88,7 @@ router.post('/', validateBody(shiftSchema), async (req: AuthRequest, res) => {
   return ok(res, created, 201);
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN', 'HR', 'NURSE'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.shift.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Shift not found', 404);
@@ -124,7 +125,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.delete('/:id', async (req: AuthRequest, res) => {
+router.delete('/:id', requireRoles('ADMIN', 'HR', 'NURSE'), async (req: AuthRequest, res) => {
   await prisma.shift.delete({ where: { id: String(req.params.id) } });
   await writeAudit(req, 'DELETE', 'Shift', String(req.params.id));
   return ok(res, { deleted: true });

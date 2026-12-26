@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { emitEvent } from '../services/socket.service';
@@ -45,7 +46,7 @@ router.get('/', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/', async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN'), async (req: AuthRequest, res) => {
   const { name, wardType, floor, capacity, dailyRate, initialBeds } = req.body;
   const wardName = String(name ?? '').trim();
   if (!wardName) return fail(res, 'Ward name is required', 400);
@@ -94,7 +95,7 @@ router.post('/', async (req: AuthRequest, res) => {
   return ok(res, ward, 201);
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.ward.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Ward not found', 404);
@@ -123,7 +124,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.delete('/:id', async (req: AuthRequest, res) => {
+router.delete('/:id', requireRoles('ADMIN'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const activeCount = await prisma.admission.count({
     where: { status: 'ADMITTED', bed: { wardId: id } },
@@ -140,7 +141,7 @@ router.delete('/:id', async (req: AuthRequest, res) => {
   return ok(res, { deleted: true });
 });
 
-router.post('/:id/beds', async (req: AuthRequest, res) => {
+router.post('/:id/beds', requireRoles('ADMIN'), async (req: AuthRequest, res) => {
   const wardId = String(req.params.id);
   const ward = await prisma.ward.findUnique({ where: { id: wardId }, include: { beds: true } });
   if (!ward) return fail(res, 'Ward not found', 404);
@@ -164,7 +165,7 @@ router.post('/:id/beds', async (req: AuthRequest, res) => {
   return ok(res, bed, 201);
 });
 
-router.delete('/beds/:id', async (req: AuthRequest, res) => {
+router.delete('/beds/:id', requireRoles('ADMIN'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const active = await prisma.admission.count({ where: { bedId: id, status: 'ADMITTED' } });
   if (active > 0) return fail(res, 'Cannot remove an occupied bed with an active admission', 409);
@@ -176,7 +177,7 @@ router.delete('/beds/:id', async (req: AuthRequest, res) => {
   return ok(res, { deleted: true });
 });
 
-router.patch('/beds/:id/status', async (req: AuthRequest, res) => {
+router.patch('/beds/:id/status', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const status = String(req.body.status ?? '');
   if (!['AVAILABLE', 'OCCUPIED', 'CLEANING', 'MAINTENANCE', 'RESERVED'].includes(status)) {
     return fail(res, 'Invalid bed status', 400);
@@ -187,7 +188,7 @@ router.patch('/beds/:id/status', async (req: AuthRequest, res) => {
   return ok(res, bed);
 });
 
-router.post('/beds/transfer', async (req: AuthRequest, res) => {
+router.post('/beds/transfer', requireRoles('ADMIN', 'DOCTOR', 'NURSE'), async (req: AuthRequest, res) => {
   const { admissionId, toBedId, reason } = req.body ?? {};
   if (!admissionId || !toBedId) return fail(res, 'Admission and destination bed are required', 400);
   const admission = await prisma.admission.findUnique({ where: { id: String(admissionId) }, include: { bed: true } });

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { nextCode } from '../utils/codeGenerator';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { normalizeText, sendDuplicate } from '../utils/duplicateCheck';
@@ -18,7 +19,7 @@ router.get('/medicines', async (_req, res) => {
   return ok(res, meds);
 });
 
-router.post('/medicines', async (req: AuthRequest, res) => {
+router.post('/medicines', requireRoles('ADMIN', 'PHARMACIST'), async (req: AuthRequest, res) => {
   const b = req.body ?? {};
   if (!String(b.name ?? '').trim()) return fail(res, 'Medicine name is required', 400);
   const code = String(b.code ?? '').trim().toUpperCase() || (await nextCode('MED'));
@@ -67,7 +68,7 @@ router.post('/medicines', async (req: AuthRequest, res) => {
   return ok(res, created, 201);
 });
 
-router.patch('/medicines/:id', async (req: AuthRequest, res) => {
+router.patch('/medicines/:id', requireRoles('ADMIN', 'PHARMACIST'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.medicine.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Medicine not found', 404);
@@ -92,7 +93,7 @@ router.patch('/medicines/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.delete('/medicines/:id', async (req: AuthRequest, res) => {
+router.delete('/medicines/:id', requireRoles('ADMIN', 'PHARMACIST'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   await prisma.medicine.update({ where: { id }, data: { deletedAt: new Date() } });
   await writeAudit(req, 'DELETE', 'Medicine', id);
@@ -108,7 +109,7 @@ router.get('/movements', async (_req, res) => {
   return ok(res, rows);
 });
 
-router.post('/batches', async (req: AuthRequest, res) => {
+router.post('/batches', requireRoles('ADMIN', 'PHARMACIST'), async (req: AuthRequest, res) => {
   const { medicineId, batchNumber, quantity, costPrice, expiryDate } = req.body;
   const qty = Number(quantity);
   if (!medicineId || !batchNumber || qty <= 0) return fail(res, 'Medicine, batch number, and positive quantity required', 400);
@@ -136,7 +137,7 @@ router.post('/batches', async (req: AuthRequest, res) => {
 });
 
 // FEFO Dispense: deduct earliest-expiring batches first
-router.post('/dispense', async (req: AuthRequest, res) => {
+router.post('/dispense', requireRoles('ADMIN', 'PHARMACIST'), async (req: AuthRequest, res) => {
   const { medicineId, quantity, notes, reference } = req.body ?? {};
   let remaining = Math.max(0, Number(quantity ?? 0));
   if (!medicineId || remaining <= 0) return fail(res, 'Medicine and positive quantity are required', 400);

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { validateBody } from '../middleware/validate.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
@@ -72,7 +73,7 @@ router.get('/export/csv', async (_req, res) => {
   );
 });
 
-router.post('/', validateBody(attendanceSchema), async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'HR'), validateBody(attendanceSchema), async (req: AuthRequest, res) => {
   const dt = new Date(req.body.date);
   dt.setUTCHours(0, 0, 0, 0);
   const isLeaveOrAbsent = ['LEAVE', 'ABSENT', 'HOLIDAY'].includes(req.body.status);
@@ -96,7 +97,7 @@ router.post('/', validateBody(attendanceSchema), async (req: AuthRequest, res) =
   return ok(res, record, 201);
 });
 
-router.post('/bulk', async (req: AuthRequest, res) => {
+router.post('/bulk', requireRoles('ADMIN', 'HR'), async (req: AuthRequest, res) => {
   const { date, status = 'PRESENT', departmentId, employeeIds } = req.body ?? {};
   const dt = date ? new Date(String(date)) : new Date();
   dt.setUTCHours(0, 0, 0, 0);
@@ -128,7 +129,7 @@ router.post('/bulk', async (req: AuthRequest, res) => {
   return ok(res, { count: emps.length, status });
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN', 'HR'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.attendance.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Attendance record not found', 404);
@@ -149,7 +150,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.delete('/:id', async (req: AuthRequest, res) => {
+router.delete('/:id', requireRoles('ADMIN', 'HR'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   await prisma.attendance.delete({ where: { id } });
   await writeAudit(req, 'DELETE', 'Attendance', id);

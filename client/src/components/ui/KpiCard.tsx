@@ -260,9 +260,9 @@ export function KpiCard({
   );
 
   const baseClass = cn(
-    'rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 sm:p-5 text-left flex flex-col justify-between h-full transition-all duration-150 shadow-[0_1px_3px_rgba(15,23,42,0.03)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.2)]',
+    'rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 sm:p-5 text-left flex flex-col justify-between h-full transition-colors duration-150',
     onClick &&
-      'group cursor-pointer hover:border-teal-400/80 dark:hover:border-teal-600 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500',
+      'group cursor-pointer hover:border-teal-400/80 dark:hover:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500',
     className,
   );
 

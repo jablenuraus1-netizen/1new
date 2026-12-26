@@ -219,8 +219,8 @@ export function DashboardPage() {
 
   const recentSparkPoints = useMemo(() => {
     const raw = (data?.flowSeries ?? []).slice(-10);
-    if (raw.length < 2) return [3, 4, 4, 6, 5, 7, 8];
-    return raw.map((d) => d.total + 1);
+    if (raw.length < 2) return [];
+    return raw.map((d) => d.total);
   }, [data?.flowSeries]);
 
   if (isLoading) {
@@ -251,11 +251,11 @@ export function DashboardPage() {
   }
 
   const k = data.kpis;
-  const freeBeds = k.freeBeds ?? Math.max(0, (k.totalBeds ?? 15) - (k.occupiedBeds ?? 0));
-  const totalBeds = k.totalBeds ?? 15;
+  const totalBeds = k.totalBeds ?? 0;
+  const freeBeds = k.freeBeds ?? Math.max(0, totalBeds - (k.occupiedBeds ?? 0));
   const icuPct = k.icuOccupancyPct ?? 0;
   const icuOcc = k.icuOccupied ?? 0;
-  const icuTot = k.icuTotal ?? 5;
+  const icuTot = k.icuTotal ?? 0;
   const pendingReports = k.pendingReports ?? k.pendingLabs + (k.pendingRadiology ?? 0);
 
   const occBeds = Math.max(0, totalBeds - freeBeds);
@@ -366,7 +366,6 @@ export function DashboardPage() {
       value: fmtNumber(pendingReports),
       subtitle: `${k.pendingLabs} lab · ${k.pendingRadiology ?? 0} rad`,
       meta: 'Pending sign-off',
-      spark: [5, 7, 6, 8, 6, 5, pendingReports],
       tone: 'aqua',
       icon: FlaskConical,
       to: '/lab',
@@ -383,7 +382,6 @@ export function DashboardPage() {
               ? `Gross ${fmtCurrency(grossRev, 0)} · -${fmtCurrency(refundedAmt, 0)} refund`
               : `All-time net ${fmtCurrency(k.totalRevenue)}`,
           meta: `All-time ${fmtCurrency(k.totalRevenue, 0)}`,
-          spark: [42, 48, 51, 56, 61, 64, Math.max(10, Math.round((k.todayRevenue ?? 0) / 100))],
           tone: 'lime',
           icon: Banknote,
           to: '/billing',
@@ -394,7 +392,6 @@ export function DashboardPage() {
           title: 'Available Doctors',
           value: fmtNumber(k.availableDoctors ?? k.activeStaff),
           subtitle: `${fmtNumber(k.activeStaff)} total active staff`,
-          spark: [6, 7, 7, 8, 8, 8, k.availableDoctors ?? 8],
           tone: 'lime',
           icon: Stethoscope,
           to: '/doctors',
@@ -416,7 +413,7 @@ export function DashboardPage() {
         <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-              <span className="font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+              <span className="font-semibold text-teal-700 dark:text-teal-400">
                 Hospital Command Center
               </span>
               <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">·</span>

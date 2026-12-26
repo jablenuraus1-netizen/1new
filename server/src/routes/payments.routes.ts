@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { nextCode } from '../utils/codeGenerator';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { emitEvent } from '../services/socket.service';
@@ -51,7 +52,7 @@ router.get('/', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/', async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'ACCOUNTANT', 'BILLING_CLERK', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const { invoiceId, amount, method = 'CASH', reference, paidAt, notes } = req.body ?? {};
   const inv = await prisma.invoice.findUnique({ where: { id: String(invoiceId) } });
   if (!inv) return fail(res, 'Invoice not found', 404);
@@ -92,7 +93,7 @@ router.post('/', async (req: AuthRequest, res) => {
   return ok(res, result, 201);
 });
 
-router.post('/:id/refund', async (req: AuthRequest, res) => {
+router.post('/:id/refund', requireRoles('ADMIN', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const payment = await prisma.payment.findUnique({ where: { id }, include: { refunds: true, invoice: true } });
   if (!payment) return fail(res, 'Payment not found', 404);

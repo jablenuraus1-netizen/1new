@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 
@@ -72,7 +73,7 @@ router.get('/expiring', async (req, res) => {
   return ok(res, rows);
 });
 
-router.post('/adjust', async (req: AuthRequest, res) => {
+router.post('/adjust', requireRoles('ADMIN', 'PHARMACIST', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const { medicineId, quantity, notes } = req.body;
   const qty = Number(quantity);
   if (!medicineId || !Number.isFinite(qty) || qty === 0) {

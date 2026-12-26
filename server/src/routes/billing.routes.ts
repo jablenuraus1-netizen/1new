@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { nextCode } from '../utils/codeGenerator';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { streamHospitalPdf } from '../services/pdf.service';
@@ -125,7 +126,7 @@ router.get('/invoices', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/invoices', async (req: AuthRequest, res) => {
+router.post('/invoices', requireRoles('ADMIN', 'ACCOUNTANT', 'BILLING_CLERK', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const {
     patientId,
     items,
@@ -238,7 +239,7 @@ router.post('/invoices', async (req: AuthRequest, res) => {
   return ok(res, inv, 201);
 });
 
-router.patch('/invoices/:id', async (req: AuthRequest, res) => {
+router.patch('/invoices/:id', requireRoles('ADMIN', 'ACCOUNTANT', 'BILLING_CLERK', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.invoice.findUnique({ where: { id }, include: { items: true } });
   if (!existing) return fail(res, 'Invoice not found', 404);
@@ -323,7 +324,7 @@ router.patch('/invoices/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.patch('/invoices/:id/void', async (req: AuthRequest, res) => {
+router.patch('/invoices/:id/void', requireRoles('ADMIN', 'ACCOUNTANT'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.invoice.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Invoice not found', 404);

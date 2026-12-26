@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 
 const router = Router();
@@ -69,7 +70,7 @@ router.get('/', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/', async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN'), async (req: AuthRequest, res) => {
   const plateNumber = String(req.body.plateNumber ?? '').trim().toUpperCase();
   if (!plateNumber) return fail(res, 'Plate number is required', 400);
   const exists = await prisma.ambulance.findUnique({ where: { plateNumber } });
@@ -96,7 +97,7 @@ router.post('/', async (req: AuthRequest, res) => {
   return ok(res, { ...created, ...meta }, 201);
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.ambulance.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Ambulance not found', 404);
@@ -134,7 +135,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   return ok(res, { ...updated, ...meta });
 });
 
-router.patch('/:id/status', async (req: AuthRequest, res) => {
+router.patch('/:id/status', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const status = String(req.body.status);
   const updated = await prisma.ambulance.update({ where: { id }, data: { status } });
@@ -147,7 +148,7 @@ router.patch('/:id/status', async (req: AuthRequest, res) => {
   return ok(res, { ...updated, ...meta });
 });
 
-router.delete('/:id', async (req: AuthRequest, res) => {
+router.delete('/:id', requireRoles('ADMIN'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   await prisma.ambulance.delete({ where: { id } });
   await prisma.setting.deleteMany({ where: { key: metaKey(id) } });

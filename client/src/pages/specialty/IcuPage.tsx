@@ -115,7 +115,7 @@ export function IcuPage() {
         label: r.patientName ? `${r.patientName.split(' ')[0]} (${fmtDateOnly(r.recordedAt).replace(/,\s*\d{4}$/, '')})` : fmtDateOnly(r.recordedAt),
         sofa: Number(r.sofaScore ?? 0),
         news2: Number(r.news2Score ?? 0),
-        spo2: Number(r.spo2 ?? 96),
+        spo2: r.spo2 != null ? Number(r.spo2) : null,
       }));
   }, [records]);
 
@@ -305,15 +305,15 @@ export function IcuPage() {
                           <div><Badge tone={newsTone(r.news2Score)}>NEWS2: {r.news2Score}</Badge></div>
                         </td>
                         <td className="px-3.5 py-2.5 text-xs whitespace-nowrap">
-                          <div>GCS: <strong>{r.gcs ?? 14}/15</strong></div>
-                          <div>SpO₂: <strong>{r.spo2 ?? 96}%</strong></div>
+                          <div>GCS: <strong>{r.gcs != null ? `${r.gcs}/15` : '—'}</strong></div>
+                          <div>SpO₂: <strong>{r.spo2 != null ? `${r.spo2}%` : '—'}</strong></div>
                         </td>
                         <td className="px-3.5 py-2.5 text-xs font-mono whitespace-nowrap">
-                          <div>pH {r.abgPh ?? '7.38'} · Lac {r.abgLactate ?? '1.2'}</div>
-                          <div className="text-slate-500">PaO₂ {r.abgPao2 ?? '84'} · PaCO₂ {r.abgPaco2 ?? '39'}</div>
+                          <div>pH {r.abgPh ?? '—'} · Lac {r.abgLactate ?? '—'}</div>
+                          <div className="text-slate-500">PaO₂ {r.abgPao2 ?? '—'} · PaCO₂ {r.abgPaco2 ?? '—'}</div>
                         </td>
                         <td className="px-3.5 py-2.5 text-xs max-w-[220px]">
-                          <div className="font-medium text-slate-800 dark:text-slate-200">{r.infusions ?? 'Maintenance IV NS 75 mL/hr'}</div>
+                          <div className="font-medium text-slate-800 dark:text-slate-200">{r.infusions ?? 'None documented'}</div>
                           {r.notes && <div className="text-slate-500 mt-0.5 break-words">{r.notes}</div>}
                         </td>
                         <td className="px-3.5 py-2.5 text-xs whitespace-nowrap">

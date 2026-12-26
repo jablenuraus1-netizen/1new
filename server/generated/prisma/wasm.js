@@ -1454,6 +1454,139 @@ exports.Prisma.HospitalProfileScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.TraineeScalarFieldEnum = {
+  id: 'id',
+  traineeCode: 'traineeCode',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  phone: 'phone',
+  gender: 'gender',
+  dateOfBirth: 'dateOfBirth',
+  address: 'address',
+  emergencyContact: 'emergencyContact',
+  avatarUrl: 'avatarUrl',
+  departmentId: 'departmentId',
+  trainingDesignation: 'trainingDesignation',
+  trainingProgram: 'trainingProgram',
+  supervisorId: 'supervisorId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  durationMonths: 'durationMonths',
+  stipend: 'stipend',
+  status: 'status',
+  completionDate: 'completionDate',
+  convertedEmployeeId: 'convertedEmployeeId',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+};
+
+exports.Prisma.TraineeAttendanceScalarFieldEnum = {
+  id: 'id',
+  traineeId: 'traineeId',
+  date: 'date',
+  status: 'status',
+  checkIn: 'checkIn',
+  checkOut: 'checkOut',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TraineeEvaluationScalarFieldEnum = {
+  id: 'id',
+  traineeId: 'traineeId',
+  evaluatorId: 'evaluatorId',
+  evaluatorName: 'evaluatorName',
+  evaluationDate: 'evaluationDate',
+  periodLabel: 'periodLabel',
+  technicalScore: 'technicalScore',
+  conductScore: 'conductScore',
+  attendanceScore: 'attendanceScore',
+  overallScore: 'overallScore',
+  rating: 'rating',
+  supervisorRemarks: 'supervisorRemarks',
+  recommendation: 'recommendation',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.TraineeDocumentScalarFieldEnum = {
+  id: 'id',
+  traineeId: 'traineeId',
+  title: 'title',
+  docType: 'docType',
+  fileUrl: 'fileUrl',
+  uploadedAt: 'uploadedAt'
+};
+
+exports.Prisma.HrDocumentTemplateScalarFieldEnum = {
+  id: 'id',
+  docType: 'docType',
+  category: 'category',
+  titleEn: 'titleEn',
+  titleBn: 'titleBn',
+  subjectEn: 'subjectEn',
+  subjectBn: 'subjectBn',
+  bodyEn: 'bodyEn',
+  bodyBn: 'bodyBn',
+  closingEn: 'closingEn',
+  closingBn: 'closingBn',
+  bilingualOrder: 'bilingualOrder',
+  requiresApproval: 'requiresApproval',
+  isActive: 'isActive',
+  version: 'version',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.HrDocumentScalarFieldEnum = {
+  id: 'id',
+  referenceNumber: 'referenceNumber',
+  docType: 'docType',
+  category: 'category',
+  recipientType: 'recipientType',
+  employeeId: 'employeeId',
+  traineeId: 'traineeId',
+  languageMode: 'languageMode',
+  bilingualOrder: 'bilingualOrder',
+  templateVersion: 'templateVersion',
+  localizeDigits: 'localizeDigits',
+  title: 'title',
+  subject: 'subject',
+  bodyContent: 'bodyContent',
+  closingContent: 'closingContent',
+  secondaryTitle: 'secondaryTitle',
+  secondarySubject: 'secondarySubject',
+  secondaryBody: 'secondaryBody',
+  secondaryClosing: 'secondaryClosing',
+  letterDate: 'letterDate',
+  effectiveDate: 'effectiveDate',
+  terminationDate: 'terminationDate',
+  lastWorkingDay: 'lastWorkingDay',
+  noticePeriod: 'noticePeriod',
+  reason: 'reason',
+  clearanceRequired: 'clearanceRequired',
+  clearanceStatus: 'clearanceStatus',
+  remarks: 'remarks',
+  authorizedSignatory: 'authorizedSignatory',
+  signatoryDesignation: 'signatoryDesignation',
+  status: 'status',
+  createdById: 'createdById',
+  createdByName: 'createdByName',
+  approvedById: 'approvedById',
+  approvedByName: 'approvedByName',
+  approvedAt: 'approvedAt',
+  issuedById: 'issuedById',
+  issuedByName: 'issuedByName',
+  issuedAt: 'issuedAt',
+  snapshotJson: 'snapshotJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1585,7 +1718,13 @@ exports.Prisma.ModelName = {
   Branch: 'Branch',
   TaxFiling: 'TaxFiling',
   DisasterRecoveryDrill: 'DisasterRecoveryDrill',
-  HospitalProfile: 'HospitalProfile'
+  HospitalProfile: 'HospitalProfile',
+  Trainee: 'Trainee',
+  TraineeAttendance: 'TraineeAttendance',
+  TraineeEvaluation: 'TraineeEvaluation',
+  TraineeDocument: 'TraineeDocument',
+  HrDocumentTemplate: 'HrDocumentTemplate',
+  HrDocument: 'HrDocument'
 };
 
 /**

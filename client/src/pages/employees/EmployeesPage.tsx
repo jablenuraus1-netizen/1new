@@ -442,9 +442,17 @@ export function EmployeesPage() {
               <div>
                 <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Employment Type</label>
                 <Select value={form.employmentType} onChange={(e) => setForm({ ...form, employmentType: e.target.value })}>
-                  <option value="CONTRACT">Contract</option>
-                  <option value="FULL_TIME">Full Time</option>
-                  <option value="PART_TIME">Part Time</option>
+                  <option value="PERMANENT">Permanent</option>
+                  <option value="CONTRACTUAL">Contractual</option>
+                  <option value="TEMPORARY">Temporary</option>
+                  <option value="PROBATIONARY">Probationary</option>
+                  <option value="TRAINEE">Trainee</option>
+                  <option value="INTERN">Intern</option>
+                  <option value="CONSULTANT">Consultant</option>
+                  <option value="OTHER">Other</option>
+                  <option value="FULL_TIME">Full Time (Legacy)</option>
+                  <option value="PART_TIME">Part Time (Legacy)</option>
+                  <option value="CONTRACT">Contract (Legacy)</option>
                 </Select>
               </div>
               <div><label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">License #</label><Input value={form.licenseNumber} onChange={(e) => setForm({ ...form, licenseNumber: e.target.value })} /></div>
@@ -521,6 +529,27 @@ export function EmployeesPage() {
                     </div>
                   ))}
                 </div>
+              </div>
+              <div className="border border-slate-200 dark:border-slate-800 rounded-xl p-3">
+                <div className="flex items-center justify-between mb-1.5">
+                  <p className="font-semibold uppercase text-slate-500">Generated HR Letters ({(profile.hrDocuments ?? []).length})</p>
+                  <a
+                    href={`#/hr-documents?tab=generator&recipientType=EMPLOYEE&employeeId=${profile.id}`}
+                    className="text-teal-700 dark:text-teal-400 font-semibold hover:underline"
+                  >
+                    + Generate Letter
+                  </a>
+                </div>
+                {(profile.hrDocuments ?? []).length === 0 ? (
+                  <p className="text-slate-400">No HR letters issued yet.</p>
+                ) : (
+                  (profile.hrDocuments ?? []).slice(0, 5).map((d: any) => (
+                    <div key={d.id} className="flex justify-between items-center py-1 border-b border-slate-200 dark:border-slate-800 last:border-0">
+                      <span><strong className="font-mono">{d.referenceNumber}</strong> · {d.title} ({d.languageMode})</span>
+                      <Badge tone={d.status === 'ISSUED' ? 'emerald' : 'amber'}>{fmtEnum(d.status)}</Badge>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           )}

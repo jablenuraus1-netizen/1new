@@ -31,7 +31,21 @@ export const employeeSchema = z.object({
   baseSalary: z.coerce.number().min(0).default(0),
   consultationFee: z.coerce.number().min(0).default(0),
   followUpFee: z.coerce.number().min(0).default(0),
-  employmentType: z.enum(['FULL_TIME', 'PART_TIME', 'CONTRACT']).default('FULL_TIME'),
+  employmentType: z
+    .enum([
+      'FULL_TIME',
+      'PART_TIME',
+      'CONTRACT',
+      'PERMANENT',
+      'CONTRACTUAL',
+      'TEMPORARY',
+      'PROBATIONARY',
+      'TRAINEE',
+      'INTERN',
+      'CONSULTANT',
+      'OTHER',
+    ])
+    .default('PERMANENT'),
   avatarUrl: z.string().max(2_000_000).optional().or(z.literal('')).nullable(),
 });
 

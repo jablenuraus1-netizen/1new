@@ -16,6 +16,8 @@ const AttendancePage = lazyNamed(() => import('./pages/attendance/AttendancePage
 const LeavesPage = lazyNamed(() => import('./pages/leaves/LeavesPage'), 'LeavesPage');
 const PayrollPage = lazyNamed(() => import('./pages/payroll/PayrollPage'), 'PayrollPage');
 const ShiftsPage = lazyNamed(() => import('./pages/shifts/ShiftsPage'), 'ShiftsPage');
+const TraineesPage = lazyNamed(() => import('./pages/hr/TraineesPage'), 'TraineesPage');
+const HrDocumentsPage = lazyNamed(() => import('./pages/hr/HrDocumentsPage'), 'HrDocumentsPage');
 const PatientsPage = lazyNamed(() => import('./pages/patients/PatientsPage'), 'PatientsPage');
 const AppointmentsPage = lazyNamed(() => import('./pages/appointments/AppointmentsPage'), 'AppointmentsPage');
 const DoctorsPage = lazyNamed(() => import('./pages/doctors/DoctorsPage'), 'DoctorsPage');
@@ -197,6 +199,8 @@ export default function App() {
             <Route path="/leaves" element={<LeavesPage />} />
             <Route path="/payroll" element={<PayrollPage />} />
             <Route path="/shifts" element={<ShiftsPage />} />
+            <Route path="/trainees" element={<RolePortalGuard roles={['ADMIN', 'HR']}><TraineesPage /></RolePortalGuard>} />
+            <Route path="/hr-documents" element={<RolePortalGuard roles={['ADMIN', 'HR']}><HrDocumentsPage /></RolePortalGuard>} />
             <Route path="/patients" element={<PatientsPage />} />
             <Route path="/appointments" element={<AppointmentsPage />} />
             <Route path="/doctors" element={<DoctorsPage />} />

@@ -38,6 +38,9 @@ import crudRoutes from './routes/crud.routes';
 import uploadsRoutes, { getCandidateUploadDirs } from './routes/uploads.routes';
 import portalsRoutes from './routes/portals.routes';
 import searchRoutes from './routes/search.routes';
+import traineesRoutes from './routes/trainees.routes';
+import hrDocumentsRoutes from './routes/hrDocuments.routes';
+import { getRegistryMetadata } from './utils/appRegistry';
 
 const uploadDirs = getCandidateUploadDirs();
 for (const dir of uploadDirs) {
@@ -80,41 +83,58 @@ for (const dir of uploadDirs) {
 }
 app.use('/api', apiLimiter);
 
-app.get('/api/health', (_req, res) => res.json({ success: true, data: { status: 'ok', phase: 5, modules: 86 } }));
+export const API_ROUTER_REGISTRY: ReadonlyArray<readonly [string, express.Router]> = [
+  ['/api/auth', authRoutes],
+  ['/api/dashboard', dashboardRoutes],
+  ['/api/employees', employeesRoutes],
+  ['/api/departments', departmentsRoutes],
+  ['/api/attendance', attendanceRoutes],
+  ['/api/leaves', leavesRoutes],
+  ['/api/payroll', payrollRoutes],
+  ['/api/shifts', shiftsRoutes],
+  ['/api/patients', patientsRoutes],
+  ['/api/appointments', appointmentsRoutes],
+  ['/api/emr', emrRoutes],
+  ['/api/prescriptions', prescriptionsRoutes],
+  ['/api/wards', wardsRoutes],
+  ['/api/admissions', admissionsRoutes],
+  ['/api/emergency', emergencyRoutes],
+  ['/api/ambulances', ambulancesRoutes],
+  ['/api/surgery', surgeryRoutes],
+  ['/api/lab', labRoutes],
+  ['/api/radiology', radiologyRoutes],
+  ['/api/pharmacy', pharmacyRoutes],
+  ['/api/inventory', inventoryRoutes],
+  ['/api/suppliers', suppliersRoutes],
+  ['/api/billing', billingRoutes],
+  ['/api/payments', paymentsRoutes],
+  ['/api/insurance', insuranceRoutes],
+  ['/api/system', systemRoutes],
+  ['/api/specialty', specialtyRoutes],
+  ['/api/ops', operationsRoutes],
+  ['/api/enterprise', enterpriseRoutes],
+  ['/api/crud', crudRoutes],
+  ['/api/uploads', uploadsRoutes],
+  ['/api/portals', portalsRoutes],
+  ['/api/search', searchRoutes],
+  ['/api/trainees', traineesRoutes],
+  ['/api/hr-documents', hrDocumentsRoutes],
+];
 
-app.use('/api/auth', authRoutes);
-app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/employees', employeesRoutes);
-app.use('/api/departments', departmentsRoutes);
-app.use('/api/attendance', attendanceRoutes);
-app.use('/api/leaves', leavesRoutes);
-app.use('/api/payroll', payrollRoutes);
-app.use('/api/shifts', shiftsRoutes);
-app.use('/api/patients', patientsRoutes);
-app.use('/api/appointments', appointmentsRoutes);
-app.use('/api/emr', emrRoutes);
-app.use('/api/prescriptions', prescriptionsRoutes);
-app.use('/api/wards', wardsRoutes);
-app.use('/api/admissions', admissionsRoutes);
-app.use('/api/emergency', emergencyRoutes);
-app.use('/api/ambulances', ambulancesRoutes);
-app.use('/api/surgery', surgeryRoutes);
-app.use('/api/lab', labRoutes);
-app.use('/api/radiology', radiologyRoutes);
-app.use('/api/pharmacy', pharmacyRoutes);
-app.use('/api/inventory', inventoryRoutes);
-app.use('/api/suppliers', suppliersRoutes);
-app.use('/api/billing', billingRoutes);
-app.use('/api/payments', paymentsRoutes);
-app.use('/api/insurance', insuranceRoutes);
-app.use('/api/system', systemRoutes);
-app.use('/api/specialty', specialtyRoutes);
-app.use('/api/ops', operationsRoutes);
-app.use('/api/enterprise', enterpriseRoutes);
-app.use('/api/crud', crudRoutes);
-app.use('/api/uploads', uploadsRoutes);
-app.use('/api/portals', portalsRoutes);
-app.use('/api/search', searchRoutes);
+app.get('/api/health', (_req, res) =>
+  res.json({
+    success: true,
+    data: {
+      status: 'ok',
+      phase: 5,
+      ...getRegistryMetadata(API_ROUTER_REGISTRY.length),
+    },
+  }),
+);
+
+for (const [mountPath, router] of API_ROUTER_REGISTRY) {
+  app.use(mountPath, router);
+}
 
 app.use('/api', (_req, res) => res.status(404).json({ success: false, data: null, error: 'API endpoint not found' }));
 

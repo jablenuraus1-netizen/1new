@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { mapPrismaError, normalizeText, sendDuplicate } from '../utils/duplicateCheck';
 
@@ -107,8 +108,84 @@ function coercePayload(raw: Record<string, unknown>) {
   return out;
 }
 
+const RESOURCE_WRITE_ROLES: Record<string, string[]> = {
+  // Clinical & specialty care
+  icuRecords: ['ADMIN', 'DOCTOR', 'NURSE'],
+  ventilatorLogs: ['ADMIN', 'DOCTOR', 'NURSE'],
+  nursingCarePlans: ['ADMIN', 'DOCTOR', 'NURSE'],
+  marRecords: ['ADMIN', 'DOCTOR', 'NURSE', 'PHARMACIST'],
+  dialysisSessions: ['ADMIN', 'DOCTOR', 'NURSE'],
+  chemoProtocols: ['ADMIN', 'DOCTOR', 'NURSE', 'PHARMACIST'],
+  pregnancyRecords: ['ADMIN', 'DOCTOR', 'NURSE'],
+  antenatalVisits: ['ADMIN', 'DOCTOR', 'NURSE'],
+  toothCharts: ['ADMIN', 'DOCTOR'],
+  eyeRecords: ['ADMIN', 'DOCTOR'],
+  physioSessions: ['ADMIN', 'DOCTOR', 'NURSE'],
+  dietOrders: ['ADMIN', 'DOCTOR', 'NURSE'],
+  endoscopyProcedures: ['ADMIN', 'DOCTOR', 'NURSE'],
+  cardiologyStudies: ['ADMIN', 'DOCTOR', 'NURSE'],
+  documents: ['ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'],
+  // Blood bank
+  bloodDonors: ['ADMIN', 'BLOOD_BANK_TECH', 'DOCTOR', 'NURSE'],
+  bloodUnits: ['ADMIN', 'BLOOD_BANK_TECH', 'DOCTOR', 'NURSE'],
+  crossmatches: ['ADMIN', 'BLOOD_BANK_TECH', 'DOCTOR', 'LAB_TECH'],
+  // Diagnostics / CSSD / Infection / Biomedical
+  qcSamples: ['ADMIN', 'LAB_TECH', 'QUALITY_OFFICER'],
+  cssdCycles: ['ADMIN', 'CSSD_TECH', 'NURSE'],
+  instrumentSets: ['ADMIN', 'CSSD_TECH', 'NURSE'],
+  infectionSurveillance: ['ADMIN', 'QUALITY_OFFICER', 'DOCTOR', 'NURSE'],
+  biomedicalAssets: ['ADMIN', 'QUALITY_OFFICER'],
+  deviceFeeds: ['ADMIN', 'DOCTOR', 'NURSE', 'LAB_TECH'],
+  // Finance & coding
+  drgCodes: ['ADMIN', 'ACCOUNTANT', 'BILLING_CLERK'],
+  budgets: ['ADMIN', 'ACCOUNTANT'],
+  fixedAssets: ['ADMIN', 'ACCOUNTANT'],
+  taxFilings: ['ADMIN', 'ACCOUNTANT'],
+  payerContracts: ['ADMIN', 'ACCOUNTANT', 'BILLING_CLERK'],
+  // Quality, governance & engagement
+  qualityIndicators: ['ADMIN', 'QUALITY_OFFICER'],
+  qualityAudits: ['ADMIN', 'QUALITY_OFFICER'],
+  capas: ['ADMIN', 'QUALITY_OFFICER'],
+  incidents: ['ADMIN', 'QUALITY_OFFICER', 'DOCTOR', 'NURSE'],
+  consents: ['ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST', 'QUALITY_OFFICER'],
+  grievances: ['ADMIN', 'QUALITY_OFFICER', 'RECEPTIONIST'],
+  feedback: ['ADMIN', 'QUALITY_OFFICER', 'RECEPTIONIST'],
+  clinicalAudits: ['ADMIN', 'QUALITY_OFFICER', 'DOCTOR'],
+  leads: ['ADMIN', 'RECEPTIONIST'],
+  campaigns: ['ADMIN'],
+  referrals: ['ADMIN', 'DOCTOR', 'RECEPTIONIST'],
+  healthPackages: ['ADMIN', 'ACCOUNTANT', 'RECEPTIONIST'],
+  // HR & credentialing
+  recruitments: ['ADMIN', 'HR'],
+  trainingRecords: ['ADMIN', 'HR'],
+  credentials: ['ADMIN', 'HR', 'QUALITY_OFFICER'],
+  privileges: ['ADMIN', 'HR', 'QUALITY_OFFICER'],
+  // Operations & facilities
+  mortuary: ['ADMIN', 'NURSE', 'DOCTOR'],
+  housekeepingTasks: ['ADMIN', 'NURSE'],
+  linenInventory: ['ADMIN', 'NURSE', 'CSSD_TECH'],
+  visitorLogs: ['ADMIN', 'RECEPTIONIST', 'NURSE'],
+  facilityWorkOrders: ['ADMIN'],
+  vehicles: ['ADMIN', 'RECEPTIONIST'],
+  cafeteriaMenu: ['ADMIN'],
+  parkingSlots: ['ADMIN', 'RECEPTIONIST'],
+  // Interop & platform
+  integrationEndpoints: ['ADMIN'],
+  hl7Messages: ['ADMIN'],
+  fhirResources: ['ADMIN'],
+  mpiMatches: ['ADMIN', 'RECEPTIONIST'],
+  branches: ['ADMIN'],
+  drDrills: ['ADMIN'],
+};
+
 const router = Router();
 router.use(authenticate);
+
+function requireResourceWrite(req: AuthRequest, res: any, next: any) {
+  const resource = String(req.params.resource ?? '');
+  const allowed = RESOURCE_WRITE_ROLES[resource] ?? ['ADMIN'];
+  return requireRoles(...allowed)(req, res, next);
+}
 
 function getDelegate(resource: string) {
   const name = MODEL_MAP[resource];
@@ -169,7 +246,7 @@ router.get('/:resource', async (req, res) => {
   }
 });
 
-router.post('/:resource', async (req: AuthRequest, res) => {
+router.post('/:resource', requireResourceWrite, async (req: AuthRequest, res) => {
   const resource = String(req.params.resource);
   const entry = getDelegate(resource);
   if (!entry) return fail(res, `Unknown resource: ${resource}`, 404);
@@ -217,7 +294,7 @@ router.post('/:resource', async (req: AuthRequest, res) => {
   }
 });
 
-router.patch('/:resource/:id', async (req: AuthRequest, res) => {
+router.patch('/:resource/:id', requireResourceWrite, async (req: AuthRequest, res) => {
   const entry = getDelegate(String(req.params.resource));
   if (!entry) return fail(res, `Unknown resource: ${String(req.params.resource)}`, 404);
   try {
@@ -234,7 +311,7 @@ router.patch('/:resource/:id', async (req: AuthRequest, res) => {
   }
 });
 
-router.delete('/:resource/:id', async (req: AuthRequest, res) => {
+router.delete('/:resource/:id', requireResourceWrite, async (req: AuthRequest, res) => {
   const entry = getDelegate(String(req.params.resource));
   if (!entry) return fail(res, `Unknown resource: ${String(req.params.resource)}`, 404);
   try {

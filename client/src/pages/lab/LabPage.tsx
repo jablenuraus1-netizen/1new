@@ -352,7 +352,7 @@ export function LabPage() {
           value={kpis.pending}
           icon={Clock}
           sparkData={kpis.pendingSpark}
-          subtitle={`${kpis.processing} active · ${kpis.ordered} queued`}
+          subtitle={`${kpis.processing} live · ${kpis.ordered} wait`}
           badge={
             kpis.statPending > 0
               ? { tone: 'critical', label: `${kpis.statPending} STAT` }

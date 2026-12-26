@@ -4,15 +4,13 @@ import { useQuery } from '@tanstack/react-query';
 import {
   Bell,
   ChevronRight,
-  Flame,
+  HeartPulse,
   Home,
   Moon,
   Search,
   Settings,
-  Shield,
   Siren,
   Sun,
-  User,
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { isNavItemActive, NAV_GROUPS, NAV_ITEMS } from '../../lib/constants';
@@ -90,8 +88,11 @@ export function TopBar() {
   const fullName = `${user?.firstName ?? ''} ${user?.lastName ?? ''}`.trim() || 'Clinical Admin';
   const primaryRole = user?.roles?.[0]?.replace(/_/g, ' ') ?? 'Medical Staff';
 
-  const emergencyCount = dashboardData?.kpis?.activeEmergency ?? 0;
-  const occupancyRate = dashboardData?.kpis?.occupancyRate ?? 80;
+  const emergencyCount = typeof dashboardData?.kpis?.activeEmergency === 'number' ? dashboardData.kpis.activeEmergency : 0;
+  const occupancyRate =
+    typeof dashboardData?.kpis?.occupancyRate === 'number' && Number.isFinite(dashboardData.kpis.occupancyRate)
+      ? dashboardData.kpis.occupancyRate
+      : null;
 
   return (
     <>
@@ -104,7 +105,9 @@ export function TopBar() {
               onClick={() => navigate('/')}
               className="md:hidden flex items-center gap-2 text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap"
             >
-              <span className="h-6 w-6 rounded bg-teal-600 text-white flex items-center justify-center text-xs font-black">E</span>
+              <span className="h-7 w-7 rounded-lg bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950 flex items-center justify-center shrink-0">
+                <HeartPulse className="h-4 w-4" />
+              </span>
               <span>Evercare HMS</span>
             </button>
 
@@ -136,12 +139,13 @@ export function TopBar() {
               </span>
             </nav>
 
-            {/* Quiet Real-time Hospital Status Tag */}
-            <div className="hidden 2xl:flex items-center gap-2 pl-3 ml-2 border-l border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-              <span>Campus Online</span>
-              <span className="text-slate-300 dark:text-slate-700">·</span>
-              <span className="tabular-nums">Census {occupancyRate}%</span>
-            </div>
+            {/* Real live census metric (shown only when returned by API) */}
+            {occupancyRate !== null && (
+              <div className="hidden 2xl:flex items-center gap-1.5 pl-3 ml-2 border-l border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 font-medium tabular-nums">
+                <span>Bed occupancy</span>
+                <span className="font-semibold text-slate-700 dark:text-slate-200">{occupancyRate}%</span>
+              </div>
+            )}
           </div>
 
           {/* Center: Universal Command Search Bar */}
@@ -236,7 +240,7 @@ export function TopBar() {
               </button>
             )}
 
-            <span className="hidden sm:block h-4 w-px bg-slate-200 dark:border-slate-800 mx-1" aria-hidden="true" />
+            <span className="hidden sm:block h-4 w-px bg-slate-200 dark:bg-slate-800 mx-1" aria-hidden="true" />
 
             {/* Executive User Card */}
             <button

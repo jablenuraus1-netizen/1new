@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { validateBody } from '../middleware/validate.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { emitEvent } from '../services/socket.service';
@@ -104,7 +105,7 @@ router.get('/check-conflict', async (req, res) => {
   return ok(res, result);
 });
 
-router.post('/', validateBody(appointmentSchema), async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), validateBody(appointmentSchema), async (req: AuthRequest, res) => {
   const scheduledAt = new Date(req.body.scheduledAt);
   const durationMin = Number(req.body.durationMin ?? 30) || 30;
   const conflicts = await findAppointmentConflicts({
@@ -153,7 +154,7 @@ router.post('/', validateBody(appointmentSchema), async (req: AuthRequest, res) 
   return ok(res, warning ? { ...created, warning } : created, 201);
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const current = await prisma.appointment.findUnique({ where: { id } });
   if (!current) return fail(res, 'Appointment not found', 404);
@@ -224,7 +225,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.patch('/:id/status', validateBody(appointmentStatusSchema), async (req: AuthRequest, res) => {
+router.patch('/:id/status', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), validateBody(appointmentStatusSchema), async (req: AuthRequest, res) => {
   const current = await prisma.appointment.findUnique({ where: { id: String(req.params.id) } });
   if (!current) return fail(res, 'Appointment not found', 404);
   const nextStatus = req.body.status as string;

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { validateBody } from '../middleware/validate.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
@@ -40,7 +41,7 @@ router.get('/', async (req, res) => {
   return ok(res, items);
 });
 
-router.post('/', validateBody(emrSchema), async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'DOCTOR', 'NURSE'), validateBody(emrSchema), async (req: AuthRequest, res) => {
   const created = await prisma.medicalRecord.create({
     data: { ...req.body, followUpDate: req.body.followUpDate ? new Date(req.body.followUpDate) : null },
   });

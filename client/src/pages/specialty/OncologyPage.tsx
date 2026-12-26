@@ -254,27 +254,33 @@ export function OncologyPage() {
                 const total = Math.max(1, Number(r.totalCycles ?? 6));
                 const pct = Math.min(100, Math.round((cycle / total) * 100));
                 const grade = Number(r.ctcaeGrade ?? 0);
-                const ancOk = Number(r.anc ?? 2.4) >= 1.5;
-                const pltOk = Number(r.platelets ?? 195) >= 100;
-                const altOk = Number(r.alt ?? 28) <= 120;
-                const biliOk = Number(r.bilirubin ?? 0.8) <= 1.5;
+                const ancOk = r.anc != null ? Number(r.anc) >= 1.5 : true;
+                const pltOk = r.platelets != null ? Number(r.platelets) >= 100 : true;
+                const altOk = r.alt != null ? Number(r.alt) <= 120 : true;
+                const biliOk = r.bilirubin != null ? Number(r.bilirubin) <= 1.5 : true;
+                const computedDose =
+                  r.calculatedDoseMg != null
+                    ? r.calculatedDoseMg
+                    : r.bsaM2 != null && r.doseMgPerM2 != null
+                      ? Math.round(Number(r.bsaM2) * Number(r.doseMgPerM2))
+                      : null;
                 return (
                   <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight">
                       <div className="font-medium text-slate-900 dark:text-slate-100">{r.patientName}</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">{r.infusionChair ?? 'Chair A-01'}</div>
+                      <div className="text-[11px] text-slate-500 mt-0.5">{r.infusionChair ?? '—'}</div>
                     </td>
                     <td className="px-3.5 py-2.5 max-w-[145px] leading-tight">
-                      <div className="font-medium text-slate-800 dark:text-slate-200">{r.diagnosis ?? 'Solid Tumor Protocol'}</div>
-                      <div className="text-[10px] font-mono text-slate-500 mt-0.5">{r.tnmStage ?? 'Stage II'}</div>
+                      <div className="font-medium text-slate-800 dark:text-slate-200">{r.diagnosis ?? '—'}</div>
+                      <div className="text-[10px] font-mono text-slate-500 mt-0.5">{r.tnmStage ?? '—'}</div>
                     </td>
                     <td className="px-3.5 py-2.5 text-[11px] leading-tight">
                       <div className="font-semibold text-xs text-slate-900 dark:text-slate-100">{r.regimen}</div>
                       <div className="font-mono text-slate-600 dark:text-slate-300 mt-0.5">
-                        BSA {r.bsaM2 ? Number(r.bsaM2).toFixed(2) : '1.78'} · {r.doseMgPerM2 ?? 85} mg/m²
+                        BSA {r.bsaM2 != null ? Number(r.bsaM2).toFixed(2) : '—'} · {r.doseMgPerM2 != null ? `${r.doseMgPerM2} mg/m²` : '—'}
                       </div>
                       <div className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-                        Total: {r.calculatedDoseMg ?? Math.round((r.bsaM2 ?? 1.78) * (r.doseMgPerM2 ?? 85))} mg
+                        Total: {computedDose != null ? `${computedDose} mg` : '—'}
                       </div>
                     </td>
                     <td className="px-3.5 py-2.5 min-w-[105px]">

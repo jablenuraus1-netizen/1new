@@ -2,10 +2,20 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 
 const router = Router();
 router.use(authenticate);
+router.use((req, res, next) => {
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+    return requireRoles(
+      'ADMIN', 'DOCTOR', 'NURSE', 'BLOOD_BANK_TECH',
+      'PHARMACIST', 'LAB_TECH', 'RADIOLOGIST',
+    )(req, res, next);
+  }
+  return next();
+});
 
 // Helpers for additive metadata in Setting (group: 'META')
 async function getMetaMap<T>(prefix: string, ids: string[]): Promise<Map<string, T>> {

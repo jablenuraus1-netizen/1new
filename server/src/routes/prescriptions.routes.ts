@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { validateBody } from '../middleware/validate.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { streamHospitalPdf } from '../services/pdf.service';
@@ -116,7 +117,7 @@ router.post('/check-interactions', async (req, res) => {
   return ok(res, { warnings: detectInteractionsByName(names, matched) });
 });
 
-router.post('/', validateBody(prescriptionSchema), async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'DOCTOR'), validateBody(prescriptionSchema), async (req: AuthRequest, res) => {
   const { patientId, doctorId, medicalRecordId, notes, items } = req.body;
   const created = await prisma.prescription.create({
     data: {
@@ -129,7 +130,7 @@ router.post('/', validateBody(prescriptionSchema), async (req: AuthRequest, res)
   return ok(res, created, 201);
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN', 'DOCTOR'), async (req: AuthRequest, res) => {
   const existing = await prisma.prescription.findUnique({ where: { id: String(req.params.id) }, include: { items: true } });
   if (!existing) return fail(res, 'Prescription not found', 404);
   const { notes, items, status } = req.body ?? {};
@@ -163,7 +164,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.patch('/:id/dispense', async (req: AuthRequest, res) => {
+router.patch('/:id/dispense', requireRoles('ADMIN', 'DOCTOR', 'PHARMACIST'), async (req: AuthRequest, res) => {
   const existing = await prisma.prescription.findUnique({ where: { id: String(req.params.id) } });
   if (!existing) return fail(res, 'Prescription not found', 404);
   if (existing.status === 'DISPENSED') return fail(res, 'Already dispensed', 409);
@@ -176,7 +177,7 @@ router.patch('/:id/dispense', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.patch('/:id/cancel', async (req: AuthRequest, res) => {
+router.patch('/:id/cancel', requireRoles('ADMIN', 'DOCTOR'), async (req: AuthRequest, res) => {
   const existing = await prisma.prescription.findUnique({ where: { id: String(req.params.id) } });
   if (!existing) return fail(res, 'Prescription not found', 404);
   const updated = await prisma.prescription.update({
@@ -187,7 +188,7 @@ router.patch('/:id/cancel', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.post('/:id/refill', async (req: AuthRequest, res) => {
+router.post('/:id/refill', requireRoles('ADMIN', 'DOCTOR'), async (req: AuthRequest, res) => {
   const existing = await prisma.prescription.findUnique({
     where: { id: String(req.params.id) },
     include: { items: true },

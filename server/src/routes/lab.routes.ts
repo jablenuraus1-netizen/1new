@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { nextCode } from '../utils/codeGenerator';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { emitEvent } from '../services/socket.service';
@@ -39,7 +40,7 @@ router.get('/orders', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/orders', async (req: AuthRequest, res) => {
+router.post('/orders', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'LAB_TECH'), async (req: AuthRequest, res) => {
   const orderCode = await nextCode('LAB');
   const testIds = (req.body.testIds ?? []) as string[];
   if (testIds.length === 0) return fail(res, 'Select at least one lab test', 400);
@@ -62,7 +63,7 @@ router.post('/orders', async (req: AuthRequest, res) => {
   return ok(res, created, 201);
 });
 
-router.patch('/orders/:id/result', async (req: AuthRequest, res) => {
+router.patch('/orders/:id/result', requireRoles('ADMIN', 'DOCTOR', 'LAB_TECH'), async (req: AuthRequest, res) => {
   const orderId = String(req.params.id);
   const { itemId, result, isAbnormal, notes, results } = req.body ?? {};
   if (Array.isArray(results) && results.length > 0) {

@@ -12,12 +12,12 @@ export default {
           'teal-soft': '#CCFBF1',
         },
         canvas: {
-          light: '#F4F6F9',
-          dark: '#0B1120',
+          light: '#F8FAFC',
+          dark: '#090E1A',
         },
         surface: {
           light: '#FFFFFF',
-          dark: '#111827',
+          dark: '#0F172A',
         },
         kpi: {
           butter: '#FEF3C7',
@@ -32,6 +32,7 @@ export default {
       fontFamily: {
         sans: [
           'Plus Jakarta Sans',
+          'Noto Sans Bengali',
           'ui-sans-serif',
           'system-ui',
           '-apple-system',

@@ -3,6 +3,7 @@ import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { nextCode } from '../utils/codeGenerator';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { validateBody } from '../middleware/validate.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { streamHospitalPdf } from '../services/pdf.service';
@@ -225,7 +226,7 @@ router.get('/:id', async (req: AuthRequest, res) => {
   return ok(res, patient);
 });
 
-router.post('/', validateBody(patientSchema), async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), validateBody(patientSchema), async (req: AuthRequest, res) => {
   const cleanStr = (v: unknown) => {
     const s = String(v ?? '').trim();
     return s || null;
@@ -289,7 +290,7 @@ router.post('/', validateBody(patientSchema), async (req: AuthRequest, res) => {
   }
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const before = await prisma.patient.findUnique({ where: { id } });
   if (!before) return fail(res, 'Patient not found', 404);
@@ -351,7 +352,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   }
 });
 
-router.post('/:id/restore', async (req: AuthRequest, res) => {
+router.post('/:id/restore', requireRoles('ADMIN'), async (req: AuthRequest, res) => {
   const updated = await prisma.patient.update({
     where: { id: String(req.params.id) },
     data: { deletedAt: null, isActive: true },
@@ -360,7 +361,7 @@ router.post('/:id/restore', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.post('/:id/allergies', async (req: AuthRequest, res) => {
+router.post('/:id/allergies', requireRoles('ADMIN', 'DOCTOR', 'NURSE'), async (req: AuthRequest, res) => {
   const { allergen, reaction, severity = 'MODERATE' } = req.body ?? {};
   if (!String(allergen ?? '').trim()) return fail(res, 'Allergen is required', 400);
   const created = await prisma.allergy.create({
@@ -375,7 +376,7 @@ router.post('/:id/allergies', async (req: AuthRequest, res) => {
   return ok(res, created, 201);
 });
 
-router.patch('/:id/allergies/:allergyId', async (req: AuthRequest, res) => {
+router.patch('/:id/allergies/:allergyId', requireRoles('ADMIN', 'DOCTOR', 'NURSE'), async (req: AuthRequest, res) => {
   const { allergen, reaction, severity } = req.body ?? {};
   const updated = await prisma.allergy.update({
     where: { id: String(req.params.allergyId) },
@@ -388,12 +389,12 @@ router.patch('/:id/allergies/:allergyId', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.delete('/:id/allergies/:allergyId', async (req: AuthRequest, res) => {
+router.delete('/:id/allergies/:allergyId', requireRoles('ADMIN', 'DOCTOR', 'NURSE'), async (req: AuthRequest, res) => {
   await prisma.allergy.delete({ where: { id: String(req.params.allergyId) } });
   return ok(res, { deleted: true });
 });
 
-router.post('/:id/vitals', async (req: AuthRequest, res) => {
+router.post('/:id/vitals', requireRoles('ADMIN', 'DOCTOR', 'NURSE'), async (req: AuthRequest, res) => {
   const b = req.body ?? {};
   const toNum = (v: unknown) => (v === '' || v === null || v === undefined ? null : Number(v));
   const created = await prisma.vital.create({
@@ -414,7 +415,7 @@ router.post('/:id/vitals', async (req: AuthRequest, res) => {
   return ok(res, created, 201);
 });
 
-router.post('/:id/insurances', async (req: AuthRequest, res) => {
+router.post('/:id/insurances', requireRoles('ADMIN', 'ACCOUNTANT', 'BILLING_CLERK', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const { providerId, policyNumber, groupNumber, coveragePct = 80, validFrom, validUntil, isPrimary = true } = req.body ?? {};
   if (!providerId || !String(policyNumber ?? '').trim()) {
     return fail(res, 'Provider and policy number are required', 400);
@@ -439,7 +440,7 @@ router.post('/:id/insurances', async (req: AuthRequest, res) => {
   return ok(res, created, 201);
 });
 
-router.patch('/:id/insurances/:insId', async (req: AuthRequest, res) => {
+router.patch('/:id/insurances/:insId', requireRoles('ADMIN', 'ACCOUNTANT', 'BILLING_CLERK', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const { providerId, policyNumber, groupNumber, coveragePct, validFrom, validUntil, isPrimary } = req.body ?? {};
   const updated = await prisma.patientInsurance.update({
     where: { id: String(req.params.insId) },
@@ -457,7 +458,7 @@ router.patch('/:id/insurances/:insId', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.post('/:id/documents', async (req: AuthRequest, res) => {
+router.post('/:id/documents', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const { title, category = 'GENERAL', fileUrl = '#', mimeType } = req.body ?? {};
   if (!String(title ?? '').trim()) return fail(res, 'Document title is required', 400);
   const created = await prisma.document.create({
@@ -489,7 +490,7 @@ router.get('/:id/id-card', async (req, res) => {
   });
 });
 
-router.delete('/:id', async (req: AuthRequest, res) => {
+router.delete('/:id', requireRoles('ADMIN'), async (req: AuthRequest, res) => {
   await prisma.patient.update({ where: { id: String(req.params.id) }, data: { deletedAt: new Date(), isActive: false } });
   await writeAudit(req, 'DELETE', 'Patient', String(req.params.id));
   return ok(res, { deleted: true });

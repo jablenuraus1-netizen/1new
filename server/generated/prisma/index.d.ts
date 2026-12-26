@@ -613,6 +613,36 @@ export type DisasterRecoveryDrill = $Result.DefaultSelection<Prisma.$DisasterRec
  * 
  */
 export type HospitalProfile = $Result.DefaultSelection<Prisma.$HospitalProfilePayload>
+/**
+ * Model Trainee
+ * 
+ */
+export type Trainee = $Result.DefaultSelection<Prisma.$TraineePayload>
+/**
+ * Model TraineeAttendance
+ * 
+ */
+export type TraineeAttendance = $Result.DefaultSelection<Prisma.$TraineeAttendancePayload>
+/**
+ * Model TraineeEvaluation
+ * 
+ */
+export type TraineeEvaluation = $Result.DefaultSelection<Prisma.$TraineeEvaluationPayload>
+/**
+ * Model TraineeDocument
+ * 
+ */
+export type TraineeDocument = $Result.DefaultSelection<Prisma.$TraineeDocumentPayload>
+/**
+ * Model HrDocumentTemplate
+ * 
+ */
+export type HrDocumentTemplate = $Result.DefaultSelection<Prisma.$HrDocumentTemplatePayload>
+/**
+ * Model HrDocument
+ * 
+ */
+export type HrDocument = $Result.DefaultSelection<Prisma.$HrDocumentPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1936,6 +1966,66 @@ export class PrismaClient<
     * ```
     */
   get hospitalProfile(): Prisma.HospitalProfileDelegate<ExtArgs>;
+
+  /**
+   * `prisma.trainee`: Exposes CRUD operations for the **Trainee** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Trainees
+    * const trainees = await prisma.trainee.findMany()
+    * ```
+    */
+  get trainee(): Prisma.TraineeDelegate<ExtArgs>;
+
+  /**
+   * `prisma.traineeAttendance`: Exposes CRUD operations for the **TraineeAttendance** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TraineeAttendances
+    * const traineeAttendances = await prisma.traineeAttendance.findMany()
+    * ```
+    */
+  get traineeAttendance(): Prisma.TraineeAttendanceDelegate<ExtArgs>;
+
+  /**
+   * `prisma.traineeEvaluation`: Exposes CRUD operations for the **TraineeEvaluation** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TraineeEvaluations
+    * const traineeEvaluations = await prisma.traineeEvaluation.findMany()
+    * ```
+    */
+  get traineeEvaluation(): Prisma.TraineeEvaluationDelegate<ExtArgs>;
+
+  /**
+   * `prisma.traineeDocument`: Exposes CRUD operations for the **TraineeDocument** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TraineeDocuments
+    * const traineeDocuments = await prisma.traineeDocument.findMany()
+    * ```
+    */
+  get traineeDocument(): Prisma.TraineeDocumentDelegate<ExtArgs>;
+
+  /**
+   * `prisma.hrDocumentTemplate`: Exposes CRUD operations for the **HrDocumentTemplate** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HrDocumentTemplates
+    * const hrDocumentTemplates = await prisma.hrDocumentTemplate.findMany()
+    * ```
+    */
+  get hrDocumentTemplate(): Prisma.HrDocumentTemplateDelegate<ExtArgs>;
+
+  /**
+   * `prisma.hrDocument`: Exposes CRUD operations for the **HrDocument** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HrDocuments
+    * const hrDocuments = await prisma.hrDocument.findMany()
+    * ```
+    */
+  get hrDocument(): Prisma.HrDocumentDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -2496,7 +2586,13 @@ export namespace Prisma {
     Branch: 'Branch',
     TaxFiling: 'TaxFiling',
     DisasterRecoveryDrill: 'DisasterRecoveryDrill',
-    HospitalProfile: 'HospitalProfile'
+    HospitalProfile: 'HospitalProfile',
+    Trainee: 'Trainee',
+    TraineeAttendance: 'TraineeAttendance',
+    TraineeEvaluation: 'TraineeEvaluation',
+    TraineeDocument: 'TraineeDocument',
+    HrDocumentTemplate: 'HrDocumentTemplate',
+    HrDocument: 'HrDocument'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2512,7 +2608,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "auditLog" | "department" | "employee" | "employeeDocument" | "attendance" | "leaveRequest" | "leaveBalance" | "shift" | "payroll" | "performanceReview" | "recruitment" | "trainingRecord" | "patient" | "patientAccount" | "patientVisit" | "appointment" | "medicalRecord" | "prescription" | "prescriptionItem" | "vital" | "allergy" | "diagnosis" | "consent" | "patientInsurance" | "document" | "ward" | "bed" | "admission" | "bedTransfer" | "emergencyCase" | "ambulance" | "operatingTheater" | "surgery" | "surgeryTeam" | "labTest" | "labOrder" | "labOrderItem" | "radiologyOrder" | "imagingStudy" | "specimen" | "qCSample" | "medicine" | "medicineBatch" | "supplier" | "purchaseOrder" | "purchaseOrderItem" | "stockMovement" | "invoice" | "invoiceItem" | "payment" | "refund" | "insuranceProvider" | "insuranceClaim" | "payerContract" | "fixedAsset" | "budget" | "qualityIndicator" | "qualityAudit" | "cAPA" | "incident" | "grievance" | "feedback" | "clinicalAudit" | "integrationEndpoint" | "hL7Message" | "fHIRResource" | "mPI_Match" | "deviceFeed" | "iCURecord" | "ventilatorLog" | "dialysisSession" | "chemoProtocol" | "pregnancyRecord" | "antenatalVisit" | "toothChart" | "eyeRecord" | "physioSession" | "dietOrder" | "bloodDonor" | "bloodUnit" | "crossmatch" | "endoscopyProcedure" | "cardiologyStudy" | "nursingCarePlan" | "mARRecord" | "cSSDCycle" | "instrumentSet" | "infectionSurveillance" | "biomedicalAsset" | "dRGCode" | "mortuary" | "housekeepingTask" | "linenInventory" | "visitorLog" | "facilityWorkOrder" | "vehicle" | "cafeteriaMenu" | "parkingSlot" | "lead" | "referral" | "campaign" | "healthPackage" | "notification" | "message" | "announcement" | "setting" | "report" | "queue" | "backupLog" | "credential" | "privilege" | "branch" | "taxFiling" | "disasterRecoveryDrill" | "hospitalProfile"
+      modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "auditLog" | "department" | "employee" | "employeeDocument" | "attendance" | "leaveRequest" | "leaveBalance" | "shift" | "payroll" | "performanceReview" | "recruitment" | "trainingRecord" | "patient" | "patientAccount" | "patientVisit" | "appointment" | "medicalRecord" | "prescription" | "prescriptionItem" | "vital" | "allergy" | "diagnosis" | "consent" | "patientInsurance" | "document" | "ward" | "bed" | "admission" | "bedTransfer" | "emergencyCase" | "ambulance" | "operatingTheater" | "surgery" | "surgeryTeam" | "labTest" | "labOrder" | "labOrderItem" | "radiologyOrder" | "imagingStudy" | "specimen" | "qCSample" | "medicine" | "medicineBatch" | "supplier" | "purchaseOrder" | "purchaseOrderItem" | "stockMovement" | "invoice" | "invoiceItem" | "payment" | "refund" | "insuranceProvider" | "insuranceClaim" | "payerContract" | "fixedAsset" | "budget" | "qualityIndicator" | "qualityAudit" | "cAPA" | "incident" | "grievance" | "feedback" | "clinicalAudit" | "integrationEndpoint" | "hL7Message" | "fHIRResource" | "mPI_Match" | "deviceFeed" | "iCURecord" | "ventilatorLog" | "dialysisSession" | "chemoProtocol" | "pregnancyRecord" | "antenatalVisit" | "toothChart" | "eyeRecord" | "physioSession" | "dietOrder" | "bloodDonor" | "bloodUnit" | "crossmatch" | "endoscopyProcedure" | "cardiologyStudy" | "nursingCarePlan" | "mARRecord" | "cSSDCycle" | "instrumentSet" | "infectionSurveillance" | "biomedicalAsset" | "dRGCode" | "mortuary" | "housekeepingTask" | "linenInventory" | "visitorLog" | "facilityWorkOrder" | "vehicle" | "cafeteriaMenu" | "parkingSlot" | "lead" | "referral" | "campaign" | "healthPackage" | "notification" | "message" | "announcement" | "setting" | "report" | "queue" | "backupLog" | "credential" | "privilege" | "branch" | "taxFiling" | "disasterRecoveryDrill" | "hospitalProfile" | "trainee" | "traineeAttendance" | "traineeEvaluation" | "traineeDocument" | "hrDocumentTemplate" | "hrDocument"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -10916,6 +11012,426 @@ export namespace Prisma {
           }
         }
       }
+      Trainee: {
+        payload: Prisma.$TraineePayload<ExtArgs>
+        fields: Prisma.TraineeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TraineeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TraineeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineePayload>
+          }
+          findFirst: {
+            args: Prisma.TraineeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TraineeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineePayload>
+          }
+          findMany: {
+            args: Prisma.TraineeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineePayload>[]
+          }
+          create: {
+            args: Prisma.TraineeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineePayload>
+          }
+          createMany: {
+            args: Prisma.TraineeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TraineeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineePayload>[]
+          }
+          delete: {
+            args: Prisma.TraineeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineePayload>
+          }
+          update: {
+            args: Prisma.TraineeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineePayload>
+          }
+          deleteMany: {
+            args: Prisma.TraineeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TraineeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TraineeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineePayload>
+          }
+          aggregate: {
+            args: Prisma.TraineeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTrainee>
+          }
+          groupBy: {
+            args: Prisma.TraineeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TraineeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TraineeCountArgs<ExtArgs>
+            result: $Utils.Optional<TraineeCountAggregateOutputType> | number
+          }
+        }
+      }
+      TraineeAttendance: {
+        payload: Prisma.$TraineeAttendancePayload<ExtArgs>
+        fields: Prisma.TraineeAttendanceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TraineeAttendanceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeAttendancePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TraineeAttendanceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeAttendancePayload>
+          }
+          findFirst: {
+            args: Prisma.TraineeAttendanceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeAttendancePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TraineeAttendanceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeAttendancePayload>
+          }
+          findMany: {
+            args: Prisma.TraineeAttendanceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeAttendancePayload>[]
+          }
+          create: {
+            args: Prisma.TraineeAttendanceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeAttendancePayload>
+          }
+          createMany: {
+            args: Prisma.TraineeAttendanceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TraineeAttendanceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeAttendancePayload>[]
+          }
+          delete: {
+            args: Prisma.TraineeAttendanceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeAttendancePayload>
+          }
+          update: {
+            args: Prisma.TraineeAttendanceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeAttendancePayload>
+          }
+          deleteMany: {
+            args: Prisma.TraineeAttendanceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TraineeAttendanceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TraineeAttendanceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeAttendancePayload>
+          }
+          aggregate: {
+            args: Prisma.TraineeAttendanceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTraineeAttendance>
+          }
+          groupBy: {
+            args: Prisma.TraineeAttendanceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TraineeAttendanceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TraineeAttendanceCountArgs<ExtArgs>
+            result: $Utils.Optional<TraineeAttendanceCountAggregateOutputType> | number
+          }
+        }
+      }
+      TraineeEvaluation: {
+        payload: Prisma.$TraineeEvaluationPayload<ExtArgs>
+        fields: Prisma.TraineeEvaluationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TraineeEvaluationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeEvaluationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TraineeEvaluationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeEvaluationPayload>
+          }
+          findFirst: {
+            args: Prisma.TraineeEvaluationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeEvaluationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TraineeEvaluationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeEvaluationPayload>
+          }
+          findMany: {
+            args: Prisma.TraineeEvaluationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeEvaluationPayload>[]
+          }
+          create: {
+            args: Prisma.TraineeEvaluationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeEvaluationPayload>
+          }
+          createMany: {
+            args: Prisma.TraineeEvaluationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TraineeEvaluationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeEvaluationPayload>[]
+          }
+          delete: {
+            args: Prisma.TraineeEvaluationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeEvaluationPayload>
+          }
+          update: {
+            args: Prisma.TraineeEvaluationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeEvaluationPayload>
+          }
+          deleteMany: {
+            args: Prisma.TraineeEvaluationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TraineeEvaluationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TraineeEvaluationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeEvaluationPayload>
+          }
+          aggregate: {
+            args: Prisma.TraineeEvaluationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTraineeEvaluation>
+          }
+          groupBy: {
+            args: Prisma.TraineeEvaluationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TraineeEvaluationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TraineeEvaluationCountArgs<ExtArgs>
+            result: $Utils.Optional<TraineeEvaluationCountAggregateOutputType> | number
+          }
+        }
+      }
+      TraineeDocument: {
+        payload: Prisma.$TraineeDocumentPayload<ExtArgs>
+        fields: Prisma.TraineeDocumentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TraineeDocumentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeDocumentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TraineeDocumentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeDocumentPayload>
+          }
+          findFirst: {
+            args: Prisma.TraineeDocumentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeDocumentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TraineeDocumentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeDocumentPayload>
+          }
+          findMany: {
+            args: Prisma.TraineeDocumentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeDocumentPayload>[]
+          }
+          create: {
+            args: Prisma.TraineeDocumentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeDocumentPayload>
+          }
+          createMany: {
+            args: Prisma.TraineeDocumentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TraineeDocumentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeDocumentPayload>[]
+          }
+          delete: {
+            args: Prisma.TraineeDocumentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeDocumentPayload>
+          }
+          update: {
+            args: Prisma.TraineeDocumentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeDocumentPayload>
+          }
+          deleteMany: {
+            args: Prisma.TraineeDocumentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TraineeDocumentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TraineeDocumentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TraineeDocumentPayload>
+          }
+          aggregate: {
+            args: Prisma.TraineeDocumentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTraineeDocument>
+          }
+          groupBy: {
+            args: Prisma.TraineeDocumentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TraineeDocumentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TraineeDocumentCountArgs<ExtArgs>
+            result: $Utils.Optional<TraineeDocumentCountAggregateOutputType> | number
+          }
+        }
+      }
+      HrDocumentTemplate: {
+        payload: Prisma.$HrDocumentTemplatePayload<ExtArgs>
+        fields: Prisma.HrDocumentTemplateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HrDocumentTemplateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentTemplatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HrDocumentTemplateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentTemplatePayload>
+          }
+          findFirst: {
+            args: Prisma.HrDocumentTemplateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentTemplatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HrDocumentTemplateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentTemplatePayload>
+          }
+          findMany: {
+            args: Prisma.HrDocumentTemplateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentTemplatePayload>[]
+          }
+          create: {
+            args: Prisma.HrDocumentTemplateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentTemplatePayload>
+          }
+          createMany: {
+            args: Prisma.HrDocumentTemplateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HrDocumentTemplateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentTemplatePayload>[]
+          }
+          delete: {
+            args: Prisma.HrDocumentTemplateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentTemplatePayload>
+          }
+          update: {
+            args: Prisma.HrDocumentTemplateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentTemplatePayload>
+          }
+          deleteMany: {
+            args: Prisma.HrDocumentTemplateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HrDocumentTemplateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.HrDocumentTemplateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentTemplatePayload>
+          }
+          aggregate: {
+            args: Prisma.HrDocumentTemplateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHrDocumentTemplate>
+          }
+          groupBy: {
+            args: Prisma.HrDocumentTemplateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HrDocumentTemplateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HrDocumentTemplateCountArgs<ExtArgs>
+            result: $Utils.Optional<HrDocumentTemplateCountAggregateOutputType> | number
+          }
+        }
+      }
+      HrDocument: {
+        payload: Prisma.$HrDocumentPayload<ExtArgs>
+        fields: Prisma.HrDocumentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HrDocumentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HrDocumentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentPayload>
+          }
+          findFirst: {
+            args: Prisma.HrDocumentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HrDocumentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentPayload>
+          }
+          findMany: {
+            args: Prisma.HrDocumentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentPayload>[]
+          }
+          create: {
+            args: Prisma.HrDocumentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentPayload>
+          }
+          createMany: {
+            args: Prisma.HrDocumentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HrDocumentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentPayload>[]
+          }
+          delete: {
+            args: Prisma.HrDocumentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentPayload>
+          }
+          update: {
+            args: Prisma.HrDocumentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentPayload>
+          }
+          deleteMany: {
+            args: Prisma.HrDocumentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HrDocumentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.HrDocumentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HrDocumentPayload>
+          }
+          aggregate: {
+            args: Prisma.HrDocumentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHrDocument>
+          }
+          groupBy: {
+            args: Prisma.HrDocumentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HrDocumentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HrDocumentCountArgs<ExtArgs>
+            result: $Utils.Optional<HrDocumentCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -11216,11 +11732,13 @@ export namespace Prisma {
 
   export type DepartmentCountOutputType = {
     employees: number
+    trainees: number
     budgets: number
   }
 
   export type DepartmentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employees?: boolean | DepartmentCountOutputTypeCountEmployeesArgs
+    trainees?: boolean | DepartmentCountOutputTypeCountTraineesArgs
     budgets?: boolean | DepartmentCountOutputTypeCountBudgetsArgs
   }
 
@@ -11240,6 +11758,13 @@ export namespace Prisma {
    */
   export type DepartmentCountOutputTypeCountEmployeesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EmployeeWhereInput
+  }
+
+  /**
+   * DepartmentCountOutputType without action
+   */
+  export type DepartmentCountOutputTypeCountTraineesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TraineeWhereInput
   }
 
   /**
@@ -11269,6 +11794,9 @@ export namespace Prisma {
     credentials: number
     privileges: number
     documents: number
+    supervisedTrainees: number
+    traineeEvaluations: number
+    hrDocuments: number
   }
 
   export type EmployeeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11286,6 +11814,9 @@ export namespace Prisma {
     credentials?: boolean | EmployeeCountOutputTypeCountCredentialsArgs
     privileges?: boolean | EmployeeCountOutputTypeCountPrivilegesArgs
     documents?: boolean | EmployeeCountOutputTypeCountDocumentsArgs
+    supervisedTrainees?: boolean | EmployeeCountOutputTypeCountSupervisedTraineesArgs
+    traineeEvaluations?: boolean | EmployeeCountOutputTypeCountTraineeEvaluationsArgs
+    hrDocuments?: boolean | EmployeeCountOutputTypeCountHrDocumentsArgs
   }
 
   // Custom InputTypes
@@ -11395,6 +11926,27 @@ export namespace Prisma {
    */
   export type EmployeeCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EmployeeDocumentWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountSupervisedTraineesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TraineeWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountTraineeEvaluationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TraineeEvaluationWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountHrDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HrDocumentWhereInput
   }
 
 
@@ -12187,6 +12739,64 @@ export namespace Prisma {
    */
   export type BranchCountOutputTypeCountPatientsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PatientWhereInput
+  }
+
+
+  /**
+   * Count Type TraineeCountOutputType
+   */
+
+  export type TraineeCountOutputType = {
+    attendances: number
+    evaluations: number
+    documents: number
+    hrDocuments: number
+  }
+
+  export type TraineeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    attendances?: boolean | TraineeCountOutputTypeCountAttendancesArgs
+    evaluations?: boolean | TraineeCountOutputTypeCountEvaluationsArgs
+    documents?: boolean | TraineeCountOutputTypeCountDocumentsArgs
+    hrDocuments?: boolean | TraineeCountOutputTypeCountHrDocumentsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TraineeCountOutputType without action
+   */
+  export type TraineeCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeCountOutputType
+     */
+    select?: TraineeCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TraineeCountOutputType without action
+   */
+  export type TraineeCountOutputTypeCountAttendancesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TraineeAttendanceWhereInput
+  }
+
+  /**
+   * TraineeCountOutputType without action
+   */
+  export type TraineeCountOutputTypeCountEvaluationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TraineeEvaluationWhereInput
+  }
+
+  /**
+   * TraineeCountOutputType without action
+   */
+  export type TraineeCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TraineeDocumentWhereInput
+  }
+
+  /**
+   * TraineeCountOutputType without action
+   */
+  export type TraineeCountOutputTypeCountHrDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HrDocumentWhereInput
   }
 
 
@@ -18499,6 +19109,7 @@ export namespace Prisma {
     updatedAt?: boolean
     deletedAt?: boolean
     employees?: boolean | Department$employeesArgs<ExtArgs>
+    trainees?: boolean | Department$traineesArgs<ExtArgs>
     budgets?: boolean | Department$budgetsArgs<ExtArgs>
     branch?: boolean | Department$branchArgs<ExtArgs>
     _count?: boolean | DepartmentCountOutputTypeDefaultArgs<ExtArgs>
@@ -18535,6 +19146,7 @@ export namespace Prisma {
 
   export type DepartmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employees?: boolean | Department$employeesArgs<ExtArgs>
+    trainees?: boolean | Department$traineesArgs<ExtArgs>
     budgets?: boolean | Department$budgetsArgs<ExtArgs>
     branch?: boolean | Department$branchArgs<ExtArgs>
     _count?: boolean | DepartmentCountOutputTypeDefaultArgs<ExtArgs>
@@ -18547,6 +19159,7 @@ export namespace Prisma {
     name: "Department"
     objects: {
       employees: Prisma.$EmployeePayload<ExtArgs>[]
+      trainees: Prisma.$TraineePayload<ExtArgs>[]
       budgets: Prisma.$BudgetPayload<ExtArgs>[]
       branch: Prisma.$BranchPayload<ExtArgs> | null
     }
@@ -18927,6 +19540,7 @@ export namespace Prisma {
   export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     employees<T extends Department$employeesArgs<ExtArgs> = {}>(args?: Subset<T, Department$employeesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findMany"> | Null>
+    trainees<T extends Department$traineesArgs<ExtArgs> = {}>(args?: Subset<T, Department$traineesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findMany"> | Null>
     budgets<T extends Department$budgetsArgs<ExtArgs> = {}>(args?: Subset<T, Department$budgetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BudgetPayload<ExtArgs>, T, "findMany"> | Null>
     branch<T extends Department$branchArgs<ExtArgs> = {}>(args?: Subset<T, Department$branchArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
@@ -19302,6 +19916,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EmployeeScalarFieldEnum | EmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * Department.trainees
+   */
+  export type Department$traineesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    where?: TraineeWhereInput
+    orderBy?: TraineeOrderByWithRelationInput | TraineeOrderByWithRelationInput[]
+    cursor?: TraineeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TraineeScalarFieldEnum | TraineeScalarFieldEnum[]
   }
 
   /**
@@ -19777,6 +20411,9 @@ export namespace Prisma {
     credentials?: boolean | Employee$credentialsArgs<ExtArgs>
     privileges?: boolean | Employee$privilegesArgs<ExtArgs>
     documents?: boolean | Employee$documentsArgs<ExtArgs>
+    supervisedTrainees?: boolean | Employee$supervisedTraineesArgs<ExtArgs>
+    traineeEvaluations?: boolean | Employee$traineeEvaluationsArgs<ExtArgs>
+    hrDocuments?: boolean | Employee$hrDocumentsArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employee"]>
 
@@ -19867,6 +20504,9 @@ export namespace Prisma {
     credentials?: boolean | Employee$credentialsArgs<ExtArgs>
     privileges?: boolean | Employee$privilegesArgs<ExtArgs>
     documents?: boolean | Employee$documentsArgs<ExtArgs>
+    supervisedTrainees?: boolean | Employee$supervisedTraineesArgs<ExtArgs>
+    traineeEvaluations?: boolean | Employee$traineeEvaluationsArgs<ExtArgs>
+    hrDocuments?: boolean | Employee$hrDocumentsArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type EmployeeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19895,6 +20535,9 @@ export namespace Prisma {
       credentials: Prisma.$CredentialPayload<ExtArgs>[]
       privileges: Prisma.$PrivilegePayload<ExtArgs>[]
       documents: Prisma.$EmployeeDocumentPayload<ExtArgs>[]
+      supervisedTrainees: Prisma.$TraineePayload<ExtArgs>[]
+      traineeEvaluations: Prisma.$TraineeEvaluationPayload<ExtArgs>[]
+      hrDocuments: Prisma.$HrDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -20308,6 +20951,9 @@ export namespace Prisma {
     credentials<T extends Employee$credentialsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$credentialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CredentialPayload<ExtArgs>, T, "findMany"> | Null>
     privileges<T extends Employee$privilegesArgs<ExtArgs> = {}>(args?: Subset<T, Employee$privilegesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PrivilegePayload<ExtArgs>, T, "findMany"> | Null>
     documents<T extends Employee$documentsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeeDocumentPayload<ExtArgs>, T, "findMany"> | Null>
+    supervisedTrainees<T extends Employee$supervisedTraineesArgs<ExtArgs> = {}>(args?: Subset<T, Employee$supervisedTraineesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findMany"> | Null>
+    traineeEvaluations<T extends Employee$traineeEvaluationsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$traineeEvaluationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "findMany"> | Null>
+    hrDocuments<T extends Employee$hrDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$hrDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -21005,6 +21651,66 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EmployeeDocumentScalarFieldEnum | EmployeeDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.supervisedTrainees
+   */
+  export type Employee$supervisedTraineesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    where?: TraineeWhereInput
+    orderBy?: TraineeOrderByWithRelationInput | TraineeOrderByWithRelationInput[]
+    cursor?: TraineeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TraineeScalarFieldEnum | TraineeScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.traineeEvaluations
+   */
+  export type Employee$traineeEvaluationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    where?: TraineeEvaluationWhereInput
+    orderBy?: TraineeEvaluationOrderByWithRelationInput | TraineeEvaluationOrderByWithRelationInput[]
+    cursor?: TraineeEvaluationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TraineeEvaluationScalarFieldEnum | TraineeEvaluationScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.hrDocuments
+   */
+  export type Employee$hrDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    where?: HrDocumentWhereInput
+    orderBy?: HrDocumentOrderByWithRelationInput | HrDocumentOrderByWithRelationInput[]
+    cursor?: HrDocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HrDocumentScalarFieldEnum | HrDocumentScalarFieldEnum[]
   }
 
   /**
@@ -129190,6 +129896,6900 @@ export namespace Prisma {
 
 
   /**
+   * Model Trainee
+   */
+
+  export type AggregateTrainee = {
+    _count: TraineeCountAggregateOutputType | null
+    _avg: TraineeAvgAggregateOutputType | null
+    _sum: TraineeSumAggregateOutputType | null
+    _min: TraineeMinAggregateOutputType | null
+    _max: TraineeMaxAggregateOutputType | null
+  }
+
+  export type TraineeAvgAggregateOutputType = {
+    durationMonths: number | null
+    stipend: number | null
+  }
+
+  export type TraineeSumAggregateOutputType = {
+    durationMonths: number | null
+    stipend: number | null
+  }
+
+  export type TraineeMinAggregateOutputType = {
+    id: string | null
+    traineeCode: string | null
+    firstName: string | null
+    lastName: string | null
+    email: string | null
+    phone: string | null
+    gender: string | null
+    dateOfBirth: Date | null
+    address: string | null
+    emergencyContact: string | null
+    avatarUrl: string | null
+    departmentId: string | null
+    trainingDesignation: string | null
+    trainingProgram: string | null
+    supervisorId: string | null
+    startDate: Date | null
+    endDate: Date | null
+    durationMonths: number | null
+    stipend: number | null
+    status: string | null
+    completionDate: Date | null
+    convertedEmployeeId: string | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type TraineeMaxAggregateOutputType = {
+    id: string | null
+    traineeCode: string | null
+    firstName: string | null
+    lastName: string | null
+    email: string | null
+    phone: string | null
+    gender: string | null
+    dateOfBirth: Date | null
+    address: string | null
+    emergencyContact: string | null
+    avatarUrl: string | null
+    departmentId: string | null
+    trainingDesignation: string | null
+    trainingProgram: string | null
+    supervisorId: string | null
+    startDate: Date | null
+    endDate: Date | null
+    durationMonths: number | null
+    stipend: number | null
+    status: string | null
+    completionDate: Date | null
+    convertedEmployeeId: string | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type TraineeCountAggregateOutputType = {
+    id: number
+    traineeCode: number
+    firstName: number
+    lastName: number
+    email: number
+    phone: number
+    gender: number
+    dateOfBirth: number
+    address: number
+    emergencyContact: number
+    avatarUrl: number
+    departmentId: number
+    trainingDesignation: number
+    trainingProgram: number
+    supervisorId: number
+    startDate: number
+    endDate: number
+    durationMonths: number
+    stipend: number
+    status: number
+    completionDate: number
+    convertedEmployeeId: number
+    notes: number
+    createdAt: number
+    updatedAt: number
+    deletedAt: number
+    _all: number
+  }
+
+
+  export type TraineeAvgAggregateInputType = {
+    durationMonths?: true
+    stipend?: true
+  }
+
+  export type TraineeSumAggregateInputType = {
+    durationMonths?: true
+    stipend?: true
+  }
+
+  export type TraineeMinAggregateInputType = {
+    id?: true
+    traineeCode?: true
+    firstName?: true
+    lastName?: true
+    email?: true
+    phone?: true
+    gender?: true
+    dateOfBirth?: true
+    address?: true
+    emergencyContact?: true
+    avatarUrl?: true
+    departmentId?: true
+    trainingDesignation?: true
+    trainingProgram?: true
+    supervisorId?: true
+    startDate?: true
+    endDate?: true
+    durationMonths?: true
+    stipend?: true
+    status?: true
+    completionDate?: true
+    convertedEmployeeId?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type TraineeMaxAggregateInputType = {
+    id?: true
+    traineeCode?: true
+    firstName?: true
+    lastName?: true
+    email?: true
+    phone?: true
+    gender?: true
+    dateOfBirth?: true
+    address?: true
+    emergencyContact?: true
+    avatarUrl?: true
+    departmentId?: true
+    trainingDesignation?: true
+    trainingProgram?: true
+    supervisorId?: true
+    startDate?: true
+    endDate?: true
+    durationMonths?: true
+    stipend?: true
+    status?: true
+    completionDate?: true
+    convertedEmployeeId?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type TraineeCountAggregateInputType = {
+    id?: true
+    traineeCode?: true
+    firstName?: true
+    lastName?: true
+    email?: true
+    phone?: true
+    gender?: true
+    dateOfBirth?: true
+    address?: true
+    emergencyContact?: true
+    avatarUrl?: true
+    departmentId?: true
+    trainingDesignation?: true
+    trainingProgram?: true
+    supervisorId?: true
+    startDate?: true
+    endDate?: true
+    durationMonths?: true
+    stipend?: true
+    status?: true
+    completionDate?: true
+    convertedEmployeeId?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+    _all?: true
+  }
+
+  export type TraineeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Trainee to aggregate.
+     */
+    where?: TraineeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Trainees to fetch.
+     */
+    orderBy?: TraineeOrderByWithRelationInput | TraineeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TraineeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Trainees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Trainees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Trainees
+    **/
+    _count?: true | TraineeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TraineeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TraineeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TraineeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TraineeMaxAggregateInputType
+  }
+
+  export type GetTraineeAggregateType<T extends TraineeAggregateArgs> = {
+        [P in keyof T & keyof AggregateTrainee]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTrainee[P]>
+      : GetScalarType<T[P], AggregateTrainee[P]>
+  }
+
+
+
+
+  export type TraineeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TraineeWhereInput
+    orderBy?: TraineeOrderByWithAggregationInput | TraineeOrderByWithAggregationInput[]
+    by: TraineeScalarFieldEnum[] | TraineeScalarFieldEnum
+    having?: TraineeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TraineeCountAggregateInputType | true
+    _avg?: TraineeAvgAggregateInputType
+    _sum?: TraineeSumAggregateInputType
+    _min?: TraineeMinAggregateInputType
+    _max?: TraineeMaxAggregateInputType
+  }
+
+  export type TraineeGroupByOutputType = {
+    id: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender: string
+    dateOfBirth: Date | null
+    address: string | null
+    emergencyContact: string | null
+    avatarUrl: string | null
+    departmentId: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    supervisorId: string | null
+    startDate: Date
+    endDate: Date | null
+    durationMonths: number
+    stipend: number
+    status: string
+    completionDate: Date | null
+    convertedEmployeeId: string | null
+    notes: string | null
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
+    _count: TraineeCountAggregateOutputType | null
+    _avg: TraineeAvgAggregateOutputType | null
+    _sum: TraineeSumAggregateOutputType | null
+    _min: TraineeMinAggregateOutputType | null
+    _max: TraineeMaxAggregateOutputType | null
+  }
+
+  type GetTraineeGroupByPayload<T extends TraineeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TraineeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TraineeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TraineeGroupByOutputType[P]>
+            : GetScalarType<T[P], TraineeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TraineeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    traineeCode?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    email?: boolean
+    phone?: boolean
+    gender?: boolean
+    dateOfBirth?: boolean
+    address?: boolean
+    emergencyContact?: boolean
+    avatarUrl?: boolean
+    departmentId?: boolean
+    trainingDesignation?: boolean
+    trainingProgram?: boolean
+    supervisorId?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    durationMonths?: boolean
+    stipend?: boolean
+    status?: boolean
+    completionDate?: boolean
+    convertedEmployeeId?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    department?: boolean | Trainee$departmentArgs<ExtArgs>
+    supervisor?: boolean | Trainee$supervisorArgs<ExtArgs>
+    attendances?: boolean | Trainee$attendancesArgs<ExtArgs>
+    evaluations?: boolean | Trainee$evaluationsArgs<ExtArgs>
+    documents?: boolean | Trainee$documentsArgs<ExtArgs>
+    hrDocuments?: boolean | Trainee$hrDocumentsArgs<ExtArgs>
+    _count?: boolean | TraineeCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["trainee"]>
+
+  export type TraineeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    traineeCode?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    email?: boolean
+    phone?: boolean
+    gender?: boolean
+    dateOfBirth?: boolean
+    address?: boolean
+    emergencyContact?: boolean
+    avatarUrl?: boolean
+    departmentId?: boolean
+    trainingDesignation?: boolean
+    trainingProgram?: boolean
+    supervisorId?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    durationMonths?: boolean
+    stipend?: boolean
+    status?: boolean
+    completionDate?: boolean
+    convertedEmployeeId?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    department?: boolean | Trainee$departmentArgs<ExtArgs>
+    supervisor?: boolean | Trainee$supervisorArgs<ExtArgs>
+  }, ExtArgs["result"]["trainee"]>
+
+  export type TraineeSelectScalar = {
+    id?: boolean
+    traineeCode?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    email?: boolean
+    phone?: boolean
+    gender?: boolean
+    dateOfBirth?: boolean
+    address?: boolean
+    emergencyContact?: boolean
+    avatarUrl?: boolean
+    departmentId?: boolean
+    trainingDesignation?: boolean
+    trainingProgram?: boolean
+    supervisorId?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    durationMonths?: boolean
+    stipend?: boolean
+    status?: boolean
+    completionDate?: boolean
+    convertedEmployeeId?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+  }
+
+  export type TraineeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    department?: boolean | Trainee$departmentArgs<ExtArgs>
+    supervisor?: boolean | Trainee$supervisorArgs<ExtArgs>
+    attendances?: boolean | Trainee$attendancesArgs<ExtArgs>
+    evaluations?: boolean | Trainee$evaluationsArgs<ExtArgs>
+    documents?: boolean | Trainee$documentsArgs<ExtArgs>
+    hrDocuments?: boolean | Trainee$hrDocumentsArgs<ExtArgs>
+    _count?: boolean | TraineeCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TraineeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    department?: boolean | Trainee$departmentArgs<ExtArgs>
+    supervisor?: boolean | Trainee$supervisorArgs<ExtArgs>
+  }
+
+  export type $TraineePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Trainee"
+    objects: {
+      department: Prisma.$DepartmentPayload<ExtArgs> | null
+      supervisor: Prisma.$EmployeePayload<ExtArgs> | null
+      attendances: Prisma.$TraineeAttendancePayload<ExtArgs>[]
+      evaluations: Prisma.$TraineeEvaluationPayload<ExtArgs>[]
+      documents: Prisma.$TraineeDocumentPayload<ExtArgs>[]
+      hrDocuments: Prisma.$HrDocumentPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      traineeCode: string
+      firstName: string
+      lastName: string
+      email: string
+      phone: string
+      gender: string
+      dateOfBirth: Date | null
+      address: string | null
+      emergencyContact: string | null
+      avatarUrl: string | null
+      departmentId: string | null
+      trainingDesignation: string
+      trainingProgram: string
+      supervisorId: string | null
+      startDate: Date
+      endDate: Date | null
+      durationMonths: number
+      stipend: number
+      status: string
+      completionDate: Date | null
+      convertedEmployeeId: string | null
+      notes: string | null
+      createdAt: Date
+      updatedAt: Date
+      deletedAt: Date | null
+    }, ExtArgs["result"]["trainee"]>
+    composites: {}
+  }
+
+  type TraineeGetPayload<S extends boolean | null | undefined | TraineeDefaultArgs> = $Result.GetResult<Prisma.$TraineePayload, S>
+
+  type TraineeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<TraineeFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: TraineeCountAggregateInputType | true
+    }
+
+  export interface TraineeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Trainee'], meta: { name: 'Trainee' } }
+    /**
+     * Find zero or one Trainee that matches the filter.
+     * @param {TraineeFindUniqueArgs} args - Arguments to find a Trainee
+     * @example
+     * // Get one Trainee
+     * const trainee = await prisma.trainee.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TraineeFindUniqueArgs>(args: SelectSubset<T, TraineeFindUniqueArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Trainee that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {TraineeFindUniqueOrThrowArgs} args - Arguments to find a Trainee
+     * @example
+     * // Get one Trainee
+     * const trainee = await prisma.trainee.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TraineeFindUniqueOrThrowArgs>(args: SelectSubset<T, TraineeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Trainee that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeFindFirstArgs} args - Arguments to find a Trainee
+     * @example
+     * // Get one Trainee
+     * const trainee = await prisma.trainee.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TraineeFindFirstArgs>(args?: SelectSubset<T, TraineeFindFirstArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Trainee that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeFindFirstOrThrowArgs} args - Arguments to find a Trainee
+     * @example
+     * // Get one Trainee
+     * const trainee = await prisma.trainee.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TraineeFindFirstOrThrowArgs>(args?: SelectSubset<T, TraineeFindFirstOrThrowArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Trainees that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Trainees
+     * const trainees = await prisma.trainee.findMany()
+     * 
+     * // Get first 10 Trainees
+     * const trainees = await prisma.trainee.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const traineeWithIdOnly = await prisma.trainee.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TraineeFindManyArgs>(args?: SelectSubset<T, TraineeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Trainee.
+     * @param {TraineeCreateArgs} args - Arguments to create a Trainee.
+     * @example
+     * // Create one Trainee
+     * const Trainee = await prisma.trainee.create({
+     *   data: {
+     *     // ... data to create a Trainee
+     *   }
+     * })
+     * 
+     */
+    create<T extends TraineeCreateArgs>(args: SelectSubset<T, TraineeCreateArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Trainees.
+     * @param {TraineeCreateManyArgs} args - Arguments to create many Trainees.
+     * @example
+     * // Create many Trainees
+     * const trainee = await prisma.trainee.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TraineeCreateManyArgs>(args?: SelectSubset<T, TraineeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Trainees and returns the data saved in the database.
+     * @param {TraineeCreateManyAndReturnArgs} args - Arguments to create many Trainees.
+     * @example
+     * // Create many Trainees
+     * const trainee = await prisma.trainee.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Trainees and only return the `id`
+     * const traineeWithIdOnly = await prisma.trainee.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TraineeCreateManyAndReturnArgs>(args?: SelectSubset<T, TraineeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Trainee.
+     * @param {TraineeDeleteArgs} args - Arguments to delete one Trainee.
+     * @example
+     * // Delete one Trainee
+     * const Trainee = await prisma.trainee.delete({
+     *   where: {
+     *     // ... filter to delete one Trainee
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TraineeDeleteArgs>(args: SelectSubset<T, TraineeDeleteArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Trainee.
+     * @param {TraineeUpdateArgs} args - Arguments to update one Trainee.
+     * @example
+     * // Update one Trainee
+     * const trainee = await prisma.trainee.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TraineeUpdateArgs>(args: SelectSubset<T, TraineeUpdateArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Trainees.
+     * @param {TraineeDeleteManyArgs} args - Arguments to filter Trainees to delete.
+     * @example
+     * // Delete a few Trainees
+     * const { count } = await prisma.trainee.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TraineeDeleteManyArgs>(args?: SelectSubset<T, TraineeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Trainees.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Trainees
+     * const trainee = await prisma.trainee.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TraineeUpdateManyArgs>(args: SelectSubset<T, TraineeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Trainee.
+     * @param {TraineeUpsertArgs} args - Arguments to update or create a Trainee.
+     * @example
+     * // Update or create a Trainee
+     * const trainee = await prisma.trainee.upsert({
+     *   create: {
+     *     // ... data to create a Trainee
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Trainee we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TraineeUpsertArgs>(args: SelectSubset<T, TraineeUpsertArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Trainees.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeCountArgs} args - Arguments to filter Trainees to count.
+     * @example
+     * // Count the number of Trainees
+     * const count = await prisma.trainee.count({
+     *   where: {
+     *     // ... the filter for the Trainees we want to count
+     *   }
+     * })
+    **/
+    count<T extends TraineeCountArgs>(
+      args?: Subset<T, TraineeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TraineeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Trainee.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TraineeAggregateArgs>(args: Subset<T, TraineeAggregateArgs>): Prisma.PrismaPromise<GetTraineeAggregateType<T>>
+
+    /**
+     * Group by Trainee.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TraineeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TraineeGroupByArgs['orderBy'] }
+        : { orderBy?: TraineeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TraineeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTraineeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Trainee model
+   */
+  readonly fields: TraineeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Trainee.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TraineeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    department<T extends Trainee$departmentArgs<ExtArgs> = {}>(args?: Subset<T, Trainee$departmentArgs<ExtArgs>>): Prisma__DepartmentClient<$Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    supervisor<T extends Trainee$supervisorArgs<ExtArgs> = {}>(args?: Subset<T, Trainee$supervisorArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    attendances<T extends Trainee$attendancesArgs<ExtArgs> = {}>(args?: Subset<T, Trainee$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "findMany"> | Null>
+    evaluations<T extends Trainee$evaluationsArgs<ExtArgs> = {}>(args?: Subset<T, Trainee$evaluationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "findMany"> | Null>
+    documents<T extends Trainee$documentsArgs<ExtArgs> = {}>(args?: Subset<T, Trainee$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "findMany"> | Null>
+    hrDocuments<T extends Trainee$hrDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, Trainee$hrDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Trainee model
+   */ 
+  interface TraineeFieldRefs {
+    readonly id: FieldRef<"Trainee", 'String'>
+    readonly traineeCode: FieldRef<"Trainee", 'String'>
+    readonly firstName: FieldRef<"Trainee", 'String'>
+    readonly lastName: FieldRef<"Trainee", 'String'>
+    readonly email: FieldRef<"Trainee", 'String'>
+    readonly phone: FieldRef<"Trainee", 'String'>
+    readonly gender: FieldRef<"Trainee", 'String'>
+    readonly dateOfBirth: FieldRef<"Trainee", 'DateTime'>
+    readonly address: FieldRef<"Trainee", 'String'>
+    readonly emergencyContact: FieldRef<"Trainee", 'String'>
+    readonly avatarUrl: FieldRef<"Trainee", 'String'>
+    readonly departmentId: FieldRef<"Trainee", 'String'>
+    readonly trainingDesignation: FieldRef<"Trainee", 'String'>
+    readonly trainingProgram: FieldRef<"Trainee", 'String'>
+    readonly supervisorId: FieldRef<"Trainee", 'String'>
+    readonly startDate: FieldRef<"Trainee", 'DateTime'>
+    readonly endDate: FieldRef<"Trainee", 'DateTime'>
+    readonly durationMonths: FieldRef<"Trainee", 'Int'>
+    readonly stipend: FieldRef<"Trainee", 'Float'>
+    readonly status: FieldRef<"Trainee", 'String'>
+    readonly completionDate: FieldRef<"Trainee", 'DateTime'>
+    readonly convertedEmployeeId: FieldRef<"Trainee", 'String'>
+    readonly notes: FieldRef<"Trainee", 'String'>
+    readonly createdAt: FieldRef<"Trainee", 'DateTime'>
+    readonly updatedAt: FieldRef<"Trainee", 'DateTime'>
+    readonly deletedAt: FieldRef<"Trainee", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Trainee findUnique
+   */
+  export type TraineeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    /**
+     * Filter, which Trainee to fetch.
+     */
+    where: TraineeWhereUniqueInput
+  }
+
+  /**
+   * Trainee findUniqueOrThrow
+   */
+  export type TraineeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    /**
+     * Filter, which Trainee to fetch.
+     */
+    where: TraineeWhereUniqueInput
+  }
+
+  /**
+   * Trainee findFirst
+   */
+  export type TraineeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    /**
+     * Filter, which Trainee to fetch.
+     */
+    where?: TraineeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Trainees to fetch.
+     */
+    orderBy?: TraineeOrderByWithRelationInput | TraineeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Trainees.
+     */
+    cursor?: TraineeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Trainees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Trainees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Trainees.
+     */
+    distinct?: TraineeScalarFieldEnum | TraineeScalarFieldEnum[]
+  }
+
+  /**
+   * Trainee findFirstOrThrow
+   */
+  export type TraineeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    /**
+     * Filter, which Trainee to fetch.
+     */
+    where?: TraineeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Trainees to fetch.
+     */
+    orderBy?: TraineeOrderByWithRelationInput | TraineeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Trainees.
+     */
+    cursor?: TraineeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Trainees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Trainees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Trainees.
+     */
+    distinct?: TraineeScalarFieldEnum | TraineeScalarFieldEnum[]
+  }
+
+  /**
+   * Trainee findMany
+   */
+  export type TraineeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    /**
+     * Filter, which Trainees to fetch.
+     */
+    where?: TraineeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Trainees to fetch.
+     */
+    orderBy?: TraineeOrderByWithRelationInput | TraineeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Trainees.
+     */
+    cursor?: TraineeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Trainees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Trainees.
+     */
+    skip?: number
+    distinct?: TraineeScalarFieldEnum | TraineeScalarFieldEnum[]
+  }
+
+  /**
+   * Trainee create
+   */
+  export type TraineeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Trainee.
+     */
+    data: XOR<TraineeCreateInput, TraineeUncheckedCreateInput>
+  }
+
+  /**
+   * Trainee createMany
+   */
+  export type TraineeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Trainees.
+     */
+    data: TraineeCreateManyInput | TraineeCreateManyInput[]
+  }
+
+  /**
+   * Trainee createManyAndReturn
+   */
+  export type TraineeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Trainees.
+     */
+    data: TraineeCreateManyInput | TraineeCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Trainee update
+   */
+  export type TraineeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Trainee.
+     */
+    data: XOR<TraineeUpdateInput, TraineeUncheckedUpdateInput>
+    /**
+     * Choose, which Trainee to update.
+     */
+    where: TraineeWhereUniqueInput
+  }
+
+  /**
+   * Trainee updateMany
+   */
+  export type TraineeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Trainees.
+     */
+    data: XOR<TraineeUpdateManyMutationInput, TraineeUncheckedUpdateManyInput>
+    /**
+     * Filter which Trainees to update
+     */
+    where?: TraineeWhereInput
+  }
+
+  /**
+   * Trainee upsert
+   */
+  export type TraineeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Trainee to update in case it exists.
+     */
+    where: TraineeWhereUniqueInput
+    /**
+     * In case the Trainee found by the `where` argument doesn't exist, create a new Trainee with this data.
+     */
+    create: XOR<TraineeCreateInput, TraineeUncheckedCreateInput>
+    /**
+     * In case the Trainee was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TraineeUpdateInput, TraineeUncheckedUpdateInput>
+  }
+
+  /**
+   * Trainee delete
+   */
+  export type TraineeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    /**
+     * Filter which Trainee to delete.
+     */
+    where: TraineeWhereUniqueInput
+  }
+
+  /**
+   * Trainee deleteMany
+   */
+  export type TraineeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Trainees to delete
+     */
+    where?: TraineeWhereInput
+  }
+
+  /**
+   * Trainee.department
+   */
+  export type Trainee$departmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Department
+     */
+    select?: DepartmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DepartmentInclude<ExtArgs> | null
+    where?: DepartmentWhereInput
+  }
+
+  /**
+   * Trainee.supervisor
+   */
+  export type Trainee$supervisorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    where?: EmployeeWhereInput
+  }
+
+  /**
+   * Trainee.attendances
+   */
+  export type Trainee$attendancesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+    where?: TraineeAttendanceWhereInput
+    orderBy?: TraineeAttendanceOrderByWithRelationInput | TraineeAttendanceOrderByWithRelationInput[]
+    cursor?: TraineeAttendanceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TraineeAttendanceScalarFieldEnum | TraineeAttendanceScalarFieldEnum[]
+  }
+
+  /**
+   * Trainee.evaluations
+   */
+  export type Trainee$evaluationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    where?: TraineeEvaluationWhereInput
+    orderBy?: TraineeEvaluationOrderByWithRelationInput | TraineeEvaluationOrderByWithRelationInput[]
+    cursor?: TraineeEvaluationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TraineeEvaluationScalarFieldEnum | TraineeEvaluationScalarFieldEnum[]
+  }
+
+  /**
+   * Trainee.documents
+   */
+  export type Trainee$documentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+    where?: TraineeDocumentWhereInput
+    orderBy?: TraineeDocumentOrderByWithRelationInput | TraineeDocumentOrderByWithRelationInput[]
+    cursor?: TraineeDocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TraineeDocumentScalarFieldEnum | TraineeDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * Trainee.hrDocuments
+   */
+  export type Trainee$hrDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    where?: HrDocumentWhereInput
+    orderBy?: HrDocumentOrderByWithRelationInput | HrDocumentOrderByWithRelationInput[]
+    cursor?: HrDocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HrDocumentScalarFieldEnum | HrDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * Trainee without action
+   */
+  export type TraineeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TraineeAttendance
+   */
+
+  export type AggregateTraineeAttendance = {
+    _count: TraineeAttendanceCountAggregateOutputType | null
+    _min: TraineeAttendanceMinAggregateOutputType | null
+    _max: TraineeAttendanceMaxAggregateOutputType | null
+  }
+
+  export type TraineeAttendanceMinAggregateOutputType = {
+    id: string | null
+    traineeId: string | null
+    date: Date | null
+    status: string | null
+    checkIn: Date | null
+    checkOut: Date | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TraineeAttendanceMaxAggregateOutputType = {
+    id: string | null
+    traineeId: string | null
+    date: Date | null
+    status: string | null
+    checkIn: Date | null
+    checkOut: Date | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TraineeAttendanceCountAggregateOutputType = {
+    id: number
+    traineeId: number
+    date: number
+    status: number
+    checkIn: number
+    checkOut: number
+    notes: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TraineeAttendanceMinAggregateInputType = {
+    id?: true
+    traineeId?: true
+    date?: true
+    status?: true
+    checkIn?: true
+    checkOut?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TraineeAttendanceMaxAggregateInputType = {
+    id?: true
+    traineeId?: true
+    date?: true
+    status?: true
+    checkIn?: true
+    checkOut?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TraineeAttendanceCountAggregateInputType = {
+    id?: true
+    traineeId?: true
+    date?: true
+    status?: true
+    checkIn?: true
+    checkOut?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TraineeAttendanceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TraineeAttendance to aggregate.
+     */
+    where?: TraineeAttendanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeAttendances to fetch.
+     */
+    orderBy?: TraineeAttendanceOrderByWithRelationInput | TraineeAttendanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TraineeAttendanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeAttendances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeAttendances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TraineeAttendances
+    **/
+    _count?: true | TraineeAttendanceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TraineeAttendanceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TraineeAttendanceMaxAggregateInputType
+  }
+
+  export type GetTraineeAttendanceAggregateType<T extends TraineeAttendanceAggregateArgs> = {
+        [P in keyof T & keyof AggregateTraineeAttendance]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTraineeAttendance[P]>
+      : GetScalarType<T[P], AggregateTraineeAttendance[P]>
+  }
+
+
+
+
+  export type TraineeAttendanceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TraineeAttendanceWhereInput
+    orderBy?: TraineeAttendanceOrderByWithAggregationInput | TraineeAttendanceOrderByWithAggregationInput[]
+    by: TraineeAttendanceScalarFieldEnum[] | TraineeAttendanceScalarFieldEnum
+    having?: TraineeAttendanceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TraineeAttendanceCountAggregateInputType | true
+    _min?: TraineeAttendanceMinAggregateInputType
+    _max?: TraineeAttendanceMaxAggregateInputType
+  }
+
+  export type TraineeAttendanceGroupByOutputType = {
+    id: string
+    traineeId: string
+    date: Date
+    status: string
+    checkIn: Date | null
+    checkOut: Date | null
+    notes: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: TraineeAttendanceCountAggregateOutputType | null
+    _min: TraineeAttendanceMinAggregateOutputType | null
+    _max: TraineeAttendanceMaxAggregateOutputType | null
+  }
+
+  type GetTraineeAttendanceGroupByPayload<T extends TraineeAttendanceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TraineeAttendanceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TraineeAttendanceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TraineeAttendanceGroupByOutputType[P]>
+            : GetScalarType<T[P], TraineeAttendanceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TraineeAttendanceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    traineeId?: boolean
+    date?: boolean
+    status?: boolean
+    checkIn?: boolean
+    checkOut?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["traineeAttendance"]>
+
+  export type TraineeAttendanceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    traineeId?: boolean
+    date?: boolean
+    status?: boolean
+    checkIn?: boolean
+    checkOut?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["traineeAttendance"]>
+
+  export type TraineeAttendanceSelectScalar = {
+    id?: boolean
+    traineeId?: boolean
+    date?: boolean
+    status?: boolean
+    checkIn?: boolean
+    checkOut?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TraineeAttendanceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+  }
+  export type TraineeAttendanceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+  }
+
+  export type $TraineeAttendancePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TraineeAttendance"
+    objects: {
+      trainee: Prisma.$TraineePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      traineeId: string
+      date: Date
+      status: string
+      checkIn: Date | null
+      checkOut: Date | null
+      notes: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["traineeAttendance"]>
+    composites: {}
+  }
+
+  type TraineeAttendanceGetPayload<S extends boolean | null | undefined | TraineeAttendanceDefaultArgs> = $Result.GetResult<Prisma.$TraineeAttendancePayload, S>
+
+  type TraineeAttendanceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<TraineeAttendanceFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: TraineeAttendanceCountAggregateInputType | true
+    }
+
+  export interface TraineeAttendanceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TraineeAttendance'], meta: { name: 'TraineeAttendance' } }
+    /**
+     * Find zero or one TraineeAttendance that matches the filter.
+     * @param {TraineeAttendanceFindUniqueArgs} args - Arguments to find a TraineeAttendance
+     * @example
+     * // Get one TraineeAttendance
+     * const traineeAttendance = await prisma.traineeAttendance.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TraineeAttendanceFindUniqueArgs>(args: SelectSubset<T, TraineeAttendanceFindUniqueArgs<ExtArgs>>): Prisma__TraineeAttendanceClient<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one TraineeAttendance that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {TraineeAttendanceFindUniqueOrThrowArgs} args - Arguments to find a TraineeAttendance
+     * @example
+     * // Get one TraineeAttendance
+     * const traineeAttendance = await prisma.traineeAttendance.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TraineeAttendanceFindUniqueOrThrowArgs>(args: SelectSubset<T, TraineeAttendanceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TraineeAttendanceClient<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first TraineeAttendance that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeAttendanceFindFirstArgs} args - Arguments to find a TraineeAttendance
+     * @example
+     * // Get one TraineeAttendance
+     * const traineeAttendance = await prisma.traineeAttendance.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TraineeAttendanceFindFirstArgs>(args?: SelectSubset<T, TraineeAttendanceFindFirstArgs<ExtArgs>>): Prisma__TraineeAttendanceClient<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first TraineeAttendance that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeAttendanceFindFirstOrThrowArgs} args - Arguments to find a TraineeAttendance
+     * @example
+     * // Get one TraineeAttendance
+     * const traineeAttendance = await prisma.traineeAttendance.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TraineeAttendanceFindFirstOrThrowArgs>(args?: SelectSubset<T, TraineeAttendanceFindFirstOrThrowArgs<ExtArgs>>): Prisma__TraineeAttendanceClient<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more TraineeAttendances that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeAttendanceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TraineeAttendances
+     * const traineeAttendances = await prisma.traineeAttendance.findMany()
+     * 
+     * // Get first 10 TraineeAttendances
+     * const traineeAttendances = await prisma.traineeAttendance.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const traineeAttendanceWithIdOnly = await prisma.traineeAttendance.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TraineeAttendanceFindManyArgs>(args?: SelectSubset<T, TraineeAttendanceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a TraineeAttendance.
+     * @param {TraineeAttendanceCreateArgs} args - Arguments to create a TraineeAttendance.
+     * @example
+     * // Create one TraineeAttendance
+     * const TraineeAttendance = await prisma.traineeAttendance.create({
+     *   data: {
+     *     // ... data to create a TraineeAttendance
+     *   }
+     * })
+     * 
+     */
+    create<T extends TraineeAttendanceCreateArgs>(args: SelectSubset<T, TraineeAttendanceCreateArgs<ExtArgs>>): Prisma__TraineeAttendanceClient<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many TraineeAttendances.
+     * @param {TraineeAttendanceCreateManyArgs} args - Arguments to create many TraineeAttendances.
+     * @example
+     * // Create many TraineeAttendances
+     * const traineeAttendance = await prisma.traineeAttendance.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TraineeAttendanceCreateManyArgs>(args?: SelectSubset<T, TraineeAttendanceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TraineeAttendances and returns the data saved in the database.
+     * @param {TraineeAttendanceCreateManyAndReturnArgs} args - Arguments to create many TraineeAttendances.
+     * @example
+     * // Create many TraineeAttendances
+     * const traineeAttendance = await prisma.traineeAttendance.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TraineeAttendances and only return the `id`
+     * const traineeAttendanceWithIdOnly = await prisma.traineeAttendance.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TraineeAttendanceCreateManyAndReturnArgs>(args?: SelectSubset<T, TraineeAttendanceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a TraineeAttendance.
+     * @param {TraineeAttendanceDeleteArgs} args - Arguments to delete one TraineeAttendance.
+     * @example
+     * // Delete one TraineeAttendance
+     * const TraineeAttendance = await prisma.traineeAttendance.delete({
+     *   where: {
+     *     // ... filter to delete one TraineeAttendance
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TraineeAttendanceDeleteArgs>(args: SelectSubset<T, TraineeAttendanceDeleteArgs<ExtArgs>>): Prisma__TraineeAttendanceClient<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one TraineeAttendance.
+     * @param {TraineeAttendanceUpdateArgs} args - Arguments to update one TraineeAttendance.
+     * @example
+     * // Update one TraineeAttendance
+     * const traineeAttendance = await prisma.traineeAttendance.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TraineeAttendanceUpdateArgs>(args: SelectSubset<T, TraineeAttendanceUpdateArgs<ExtArgs>>): Prisma__TraineeAttendanceClient<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more TraineeAttendances.
+     * @param {TraineeAttendanceDeleteManyArgs} args - Arguments to filter TraineeAttendances to delete.
+     * @example
+     * // Delete a few TraineeAttendances
+     * const { count } = await prisma.traineeAttendance.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TraineeAttendanceDeleteManyArgs>(args?: SelectSubset<T, TraineeAttendanceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TraineeAttendances.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeAttendanceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TraineeAttendances
+     * const traineeAttendance = await prisma.traineeAttendance.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TraineeAttendanceUpdateManyArgs>(args: SelectSubset<T, TraineeAttendanceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one TraineeAttendance.
+     * @param {TraineeAttendanceUpsertArgs} args - Arguments to update or create a TraineeAttendance.
+     * @example
+     * // Update or create a TraineeAttendance
+     * const traineeAttendance = await prisma.traineeAttendance.upsert({
+     *   create: {
+     *     // ... data to create a TraineeAttendance
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TraineeAttendance we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TraineeAttendanceUpsertArgs>(args: SelectSubset<T, TraineeAttendanceUpsertArgs<ExtArgs>>): Prisma__TraineeAttendanceClient<$Result.GetResult<Prisma.$TraineeAttendancePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of TraineeAttendances.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeAttendanceCountArgs} args - Arguments to filter TraineeAttendances to count.
+     * @example
+     * // Count the number of TraineeAttendances
+     * const count = await prisma.traineeAttendance.count({
+     *   where: {
+     *     // ... the filter for the TraineeAttendances we want to count
+     *   }
+     * })
+    **/
+    count<T extends TraineeAttendanceCountArgs>(
+      args?: Subset<T, TraineeAttendanceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TraineeAttendanceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TraineeAttendance.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeAttendanceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TraineeAttendanceAggregateArgs>(args: Subset<T, TraineeAttendanceAggregateArgs>): Prisma.PrismaPromise<GetTraineeAttendanceAggregateType<T>>
+
+    /**
+     * Group by TraineeAttendance.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeAttendanceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TraineeAttendanceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TraineeAttendanceGroupByArgs['orderBy'] }
+        : { orderBy?: TraineeAttendanceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TraineeAttendanceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTraineeAttendanceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TraineeAttendance model
+   */
+  readonly fields: TraineeAttendanceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TraineeAttendance.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TraineeAttendanceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    trainee<T extends TraineeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TraineeDefaultArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TraineeAttendance model
+   */ 
+  interface TraineeAttendanceFieldRefs {
+    readonly id: FieldRef<"TraineeAttendance", 'String'>
+    readonly traineeId: FieldRef<"TraineeAttendance", 'String'>
+    readonly date: FieldRef<"TraineeAttendance", 'DateTime'>
+    readonly status: FieldRef<"TraineeAttendance", 'String'>
+    readonly checkIn: FieldRef<"TraineeAttendance", 'DateTime'>
+    readonly checkOut: FieldRef<"TraineeAttendance", 'DateTime'>
+    readonly notes: FieldRef<"TraineeAttendance", 'String'>
+    readonly createdAt: FieldRef<"TraineeAttendance", 'DateTime'>
+    readonly updatedAt: FieldRef<"TraineeAttendance", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TraineeAttendance findUnique
+   */
+  export type TraineeAttendanceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeAttendance to fetch.
+     */
+    where: TraineeAttendanceWhereUniqueInput
+  }
+
+  /**
+   * TraineeAttendance findUniqueOrThrow
+   */
+  export type TraineeAttendanceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeAttendance to fetch.
+     */
+    where: TraineeAttendanceWhereUniqueInput
+  }
+
+  /**
+   * TraineeAttendance findFirst
+   */
+  export type TraineeAttendanceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeAttendance to fetch.
+     */
+    where?: TraineeAttendanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeAttendances to fetch.
+     */
+    orderBy?: TraineeAttendanceOrderByWithRelationInput | TraineeAttendanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TraineeAttendances.
+     */
+    cursor?: TraineeAttendanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeAttendances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeAttendances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TraineeAttendances.
+     */
+    distinct?: TraineeAttendanceScalarFieldEnum | TraineeAttendanceScalarFieldEnum[]
+  }
+
+  /**
+   * TraineeAttendance findFirstOrThrow
+   */
+  export type TraineeAttendanceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeAttendance to fetch.
+     */
+    where?: TraineeAttendanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeAttendances to fetch.
+     */
+    orderBy?: TraineeAttendanceOrderByWithRelationInput | TraineeAttendanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TraineeAttendances.
+     */
+    cursor?: TraineeAttendanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeAttendances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeAttendances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TraineeAttendances.
+     */
+    distinct?: TraineeAttendanceScalarFieldEnum | TraineeAttendanceScalarFieldEnum[]
+  }
+
+  /**
+   * TraineeAttendance findMany
+   */
+  export type TraineeAttendanceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeAttendances to fetch.
+     */
+    where?: TraineeAttendanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeAttendances to fetch.
+     */
+    orderBy?: TraineeAttendanceOrderByWithRelationInput | TraineeAttendanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TraineeAttendances.
+     */
+    cursor?: TraineeAttendanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeAttendances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeAttendances.
+     */
+    skip?: number
+    distinct?: TraineeAttendanceScalarFieldEnum | TraineeAttendanceScalarFieldEnum[]
+  }
+
+  /**
+   * TraineeAttendance create
+   */
+  export type TraineeAttendanceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TraineeAttendance.
+     */
+    data: XOR<TraineeAttendanceCreateInput, TraineeAttendanceUncheckedCreateInput>
+  }
+
+  /**
+   * TraineeAttendance createMany
+   */
+  export type TraineeAttendanceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TraineeAttendances.
+     */
+    data: TraineeAttendanceCreateManyInput | TraineeAttendanceCreateManyInput[]
+  }
+
+  /**
+   * TraineeAttendance createManyAndReturn
+   */
+  export type TraineeAttendanceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many TraineeAttendances.
+     */
+    data: TraineeAttendanceCreateManyInput | TraineeAttendanceCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TraineeAttendance update
+   */
+  export type TraineeAttendanceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TraineeAttendance.
+     */
+    data: XOR<TraineeAttendanceUpdateInput, TraineeAttendanceUncheckedUpdateInput>
+    /**
+     * Choose, which TraineeAttendance to update.
+     */
+    where: TraineeAttendanceWhereUniqueInput
+  }
+
+  /**
+   * TraineeAttendance updateMany
+   */
+  export type TraineeAttendanceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TraineeAttendances.
+     */
+    data: XOR<TraineeAttendanceUpdateManyMutationInput, TraineeAttendanceUncheckedUpdateManyInput>
+    /**
+     * Filter which TraineeAttendances to update
+     */
+    where?: TraineeAttendanceWhereInput
+  }
+
+  /**
+   * TraineeAttendance upsert
+   */
+  export type TraineeAttendanceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TraineeAttendance to update in case it exists.
+     */
+    where: TraineeAttendanceWhereUniqueInput
+    /**
+     * In case the TraineeAttendance found by the `where` argument doesn't exist, create a new TraineeAttendance with this data.
+     */
+    create: XOR<TraineeAttendanceCreateInput, TraineeAttendanceUncheckedCreateInput>
+    /**
+     * In case the TraineeAttendance was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TraineeAttendanceUpdateInput, TraineeAttendanceUncheckedUpdateInput>
+  }
+
+  /**
+   * TraineeAttendance delete
+   */
+  export type TraineeAttendanceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+    /**
+     * Filter which TraineeAttendance to delete.
+     */
+    where: TraineeAttendanceWhereUniqueInput
+  }
+
+  /**
+   * TraineeAttendance deleteMany
+   */
+  export type TraineeAttendanceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TraineeAttendances to delete
+     */
+    where?: TraineeAttendanceWhereInput
+  }
+
+  /**
+   * TraineeAttendance without action
+   */
+  export type TraineeAttendanceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeAttendance
+     */
+    select?: TraineeAttendanceSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeAttendanceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TraineeEvaluation
+   */
+
+  export type AggregateTraineeEvaluation = {
+    _count: TraineeEvaluationCountAggregateOutputType | null
+    _avg: TraineeEvaluationAvgAggregateOutputType | null
+    _sum: TraineeEvaluationSumAggregateOutputType | null
+    _min: TraineeEvaluationMinAggregateOutputType | null
+    _max: TraineeEvaluationMaxAggregateOutputType | null
+  }
+
+  export type TraineeEvaluationAvgAggregateOutputType = {
+    technicalScore: number | null
+    conductScore: number | null
+    attendanceScore: number | null
+    overallScore: number | null
+  }
+
+  export type TraineeEvaluationSumAggregateOutputType = {
+    technicalScore: number | null
+    conductScore: number | null
+    attendanceScore: number | null
+    overallScore: number | null
+  }
+
+  export type TraineeEvaluationMinAggregateOutputType = {
+    id: string | null
+    traineeId: string | null
+    evaluatorId: string | null
+    evaluatorName: string | null
+    evaluationDate: Date | null
+    periodLabel: string | null
+    technicalScore: number | null
+    conductScore: number | null
+    attendanceScore: number | null
+    overallScore: number | null
+    rating: string | null
+    supervisorRemarks: string | null
+    recommendation: string | null
+    createdAt: Date | null
+  }
+
+  export type TraineeEvaluationMaxAggregateOutputType = {
+    id: string | null
+    traineeId: string | null
+    evaluatorId: string | null
+    evaluatorName: string | null
+    evaluationDate: Date | null
+    periodLabel: string | null
+    technicalScore: number | null
+    conductScore: number | null
+    attendanceScore: number | null
+    overallScore: number | null
+    rating: string | null
+    supervisorRemarks: string | null
+    recommendation: string | null
+    createdAt: Date | null
+  }
+
+  export type TraineeEvaluationCountAggregateOutputType = {
+    id: number
+    traineeId: number
+    evaluatorId: number
+    evaluatorName: number
+    evaluationDate: number
+    periodLabel: number
+    technicalScore: number
+    conductScore: number
+    attendanceScore: number
+    overallScore: number
+    rating: number
+    supervisorRemarks: number
+    recommendation: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type TraineeEvaluationAvgAggregateInputType = {
+    technicalScore?: true
+    conductScore?: true
+    attendanceScore?: true
+    overallScore?: true
+  }
+
+  export type TraineeEvaluationSumAggregateInputType = {
+    technicalScore?: true
+    conductScore?: true
+    attendanceScore?: true
+    overallScore?: true
+  }
+
+  export type TraineeEvaluationMinAggregateInputType = {
+    id?: true
+    traineeId?: true
+    evaluatorId?: true
+    evaluatorName?: true
+    evaluationDate?: true
+    periodLabel?: true
+    technicalScore?: true
+    conductScore?: true
+    attendanceScore?: true
+    overallScore?: true
+    rating?: true
+    supervisorRemarks?: true
+    recommendation?: true
+    createdAt?: true
+  }
+
+  export type TraineeEvaluationMaxAggregateInputType = {
+    id?: true
+    traineeId?: true
+    evaluatorId?: true
+    evaluatorName?: true
+    evaluationDate?: true
+    periodLabel?: true
+    technicalScore?: true
+    conductScore?: true
+    attendanceScore?: true
+    overallScore?: true
+    rating?: true
+    supervisorRemarks?: true
+    recommendation?: true
+    createdAt?: true
+  }
+
+  export type TraineeEvaluationCountAggregateInputType = {
+    id?: true
+    traineeId?: true
+    evaluatorId?: true
+    evaluatorName?: true
+    evaluationDate?: true
+    periodLabel?: true
+    technicalScore?: true
+    conductScore?: true
+    attendanceScore?: true
+    overallScore?: true
+    rating?: true
+    supervisorRemarks?: true
+    recommendation?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type TraineeEvaluationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TraineeEvaluation to aggregate.
+     */
+    where?: TraineeEvaluationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeEvaluations to fetch.
+     */
+    orderBy?: TraineeEvaluationOrderByWithRelationInput | TraineeEvaluationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TraineeEvaluationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeEvaluations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeEvaluations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TraineeEvaluations
+    **/
+    _count?: true | TraineeEvaluationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TraineeEvaluationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TraineeEvaluationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TraineeEvaluationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TraineeEvaluationMaxAggregateInputType
+  }
+
+  export type GetTraineeEvaluationAggregateType<T extends TraineeEvaluationAggregateArgs> = {
+        [P in keyof T & keyof AggregateTraineeEvaluation]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTraineeEvaluation[P]>
+      : GetScalarType<T[P], AggregateTraineeEvaluation[P]>
+  }
+
+
+
+
+  export type TraineeEvaluationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TraineeEvaluationWhereInput
+    orderBy?: TraineeEvaluationOrderByWithAggregationInput | TraineeEvaluationOrderByWithAggregationInput[]
+    by: TraineeEvaluationScalarFieldEnum[] | TraineeEvaluationScalarFieldEnum
+    having?: TraineeEvaluationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TraineeEvaluationCountAggregateInputType | true
+    _avg?: TraineeEvaluationAvgAggregateInputType
+    _sum?: TraineeEvaluationSumAggregateInputType
+    _min?: TraineeEvaluationMinAggregateInputType
+    _max?: TraineeEvaluationMaxAggregateInputType
+  }
+
+  export type TraineeEvaluationGroupByOutputType = {
+    id: string
+    traineeId: string
+    evaluatorId: string | null
+    evaluatorName: string
+    evaluationDate: Date
+    periodLabel: string
+    technicalScore: number
+    conductScore: number
+    attendanceScore: number
+    overallScore: number
+    rating: string
+    supervisorRemarks: string | null
+    recommendation: string
+    createdAt: Date
+    _count: TraineeEvaluationCountAggregateOutputType | null
+    _avg: TraineeEvaluationAvgAggregateOutputType | null
+    _sum: TraineeEvaluationSumAggregateOutputType | null
+    _min: TraineeEvaluationMinAggregateOutputType | null
+    _max: TraineeEvaluationMaxAggregateOutputType | null
+  }
+
+  type GetTraineeEvaluationGroupByPayload<T extends TraineeEvaluationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TraineeEvaluationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TraineeEvaluationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TraineeEvaluationGroupByOutputType[P]>
+            : GetScalarType<T[P], TraineeEvaluationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TraineeEvaluationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    traineeId?: boolean
+    evaluatorId?: boolean
+    evaluatorName?: boolean
+    evaluationDate?: boolean
+    periodLabel?: boolean
+    technicalScore?: boolean
+    conductScore?: boolean
+    attendanceScore?: boolean
+    overallScore?: boolean
+    rating?: boolean
+    supervisorRemarks?: boolean
+    recommendation?: boolean
+    createdAt?: boolean
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+    evaluator?: boolean | TraineeEvaluation$evaluatorArgs<ExtArgs>
+  }, ExtArgs["result"]["traineeEvaluation"]>
+
+  export type TraineeEvaluationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    traineeId?: boolean
+    evaluatorId?: boolean
+    evaluatorName?: boolean
+    evaluationDate?: boolean
+    periodLabel?: boolean
+    technicalScore?: boolean
+    conductScore?: boolean
+    attendanceScore?: boolean
+    overallScore?: boolean
+    rating?: boolean
+    supervisorRemarks?: boolean
+    recommendation?: boolean
+    createdAt?: boolean
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+    evaluator?: boolean | TraineeEvaluation$evaluatorArgs<ExtArgs>
+  }, ExtArgs["result"]["traineeEvaluation"]>
+
+  export type TraineeEvaluationSelectScalar = {
+    id?: boolean
+    traineeId?: boolean
+    evaluatorId?: boolean
+    evaluatorName?: boolean
+    evaluationDate?: boolean
+    periodLabel?: boolean
+    technicalScore?: boolean
+    conductScore?: boolean
+    attendanceScore?: boolean
+    overallScore?: boolean
+    rating?: boolean
+    supervisorRemarks?: boolean
+    recommendation?: boolean
+    createdAt?: boolean
+  }
+
+  export type TraineeEvaluationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+    evaluator?: boolean | TraineeEvaluation$evaluatorArgs<ExtArgs>
+  }
+  export type TraineeEvaluationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+    evaluator?: boolean | TraineeEvaluation$evaluatorArgs<ExtArgs>
+  }
+
+  export type $TraineeEvaluationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TraineeEvaluation"
+    objects: {
+      trainee: Prisma.$TraineePayload<ExtArgs>
+      evaluator: Prisma.$EmployeePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      traineeId: string
+      evaluatorId: string | null
+      evaluatorName: string
+      evaluationDate: Date
+      periodLabel: string
+      technicalScore: number
+      conductScore: number
+      attendanceScore: number
+      overallScore: number
+      rating: string
+      supervisorRemarks: string | null
+      recommendation: string
+      createdAt: Date
+    }, ExtArgs["result"]["traineeEvaluation"]>
+    composites: {}
+  }
+
+  type TraineeEvaluationGetPayload<S extends boolean | null | undefined | TraineeEvaluationDefaultArgs> = $Result.GetResult<Prisma.$TraineeEvaluationPayload, S>
+
+  type TraineeEvaluationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<TraineeEvaluationFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: TraineeEvaluationCountAggregateInputType | true
+    }
+
+  export interface TraineeEvaluationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TraineeEvaluation'], meta: { name: 'TraineeEvaluation' } }
+    /**
+     * Find zero or one TraineeEvaluation that matches the filter.
+     * @param {TraineeEvaluationFindUniqueArgs} args - Arguments to find a TraineeEvaluation
+     * @example
+     * // Get one TraineeEvaluation
+     * const traineeEvaluation = await prisma.traineeEvaluation.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TraineeEvaluationFindUniqueArgs>(args: SelectSubset<T, TraineeEvaluationFindUniqueArgs<ExtArgs>>): Prisma__TraineeEvaluationClient<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one TraineeEvaluation that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {TraineeEvaluationFindUniqueOrThrowArgs} args - Arguments to find a TraineeEvaluation
+     * @example
+     * // Get one TraineeEvaluation
+     * const traineeEvaluation = await prisma.traineeEvaluation.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TraineeEvaluationFindUniqueOrThrowArgs>(args: SelectSubset<T, TraineeEvaluationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TraineeEvaluationClient<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first TraineeEvaluation that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeEvaluationFindFirstArgs} args - Arguments to find a TraineeEvaluation
+     * @example
+     * // Get one TraineeEvaluation
+     * const traineeEvaluation = await prisma.traineeEvaluation.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TraineeEvaluationFindFirstArgs>(args?: SelectSubset<T, TraineeEvaluationFindFirstArgs<ExtArgs>>): Prisma__TraineeEvaluationClient<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first TraineeEvaluation that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeEvaluationFindFirstOrThrowArgs} args - Arguments to find a TraineeEvaluation
+     * @example
+     * // Get one TraineeEvaluation
+     * const traineeEvaluation = await prisma.traineeEvaluation.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TraineeEvaluationFindFirstOrThrowArgs>(args?: SelectSubset<T, TraineeEvaluationFindFirstOrThrowArgs<ExtArgs>>): Prisma__TraineeEvaluationClient<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more TraineeEvaluations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeEvaluationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TraineeEvaluations
+     * const traineeEvaluations = await prisma.traineeEvaluation.findMany()
+     * 
+     * // Get first 10 TraineeEvaluations
+     * const traineeEvaluations = await prisma.traineeEvaluation.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const traineeEvaluationWithIdOnly = await prisma.traineeEvaluation.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TraineeEvaluationFindManyArgs>(args?: SelectSubset<T, TraineeEvaluationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a TraineeEvaluation.
+     * @param {TraineeEvaluationCreateArgs} args - Arguments to create a TraineeEvaluation.
+     * @example
+     * // Create one TraineeEvaluation
+     * const TraineeEvaluation = await prisma.traineeEvaluation.create({
+     *   data: {
+     *     // ... data to create a TraineeEvaluation
+     *   }
+     * })
+     * 
+     */
+    create<T extends TraineeEvaluationCreateArgs>(args: SelectSubset<T, TraineeEvaluationCreateArgs<ExtArgs>>): Prisma__TraineeEvaluationClient<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many TraineeEvaluations.
+     * @param {TraineeEvaluationCreateManyArgs} args - Arguments to create many TraineeEvaluations.
+     * @example
+     * // Create many TraineeEvaluations
+     * const traineeEvaluation = await prisma.traineeEvaluation.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TraineeEvaluationCreateManyArgs>(args?: SelectSubset<T, TraineeEvaluationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TraineeEvaluations and returns the data saved in the database.
+     * @param {TraineeEvaluationCreateManyAndReturnArgs} args - Arguments to create many TraineeEvaluations.
+     * @example
+     * // Create many TraineeEvaluations
+     * const traineeEvaluation = await prisma.traineeEvaluation.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TraineeEvaluations and only return the `id`
+     * const traineeEvaluationWithIdOnly = await prisma.traineeEvaluation.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TraineeEvaluationCreateManyAndReturnArgs>(args?: SelectSubset<T, TraineeEvaluationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a TraineeEvaluation.
+     * @param {TraineeEvaluationDeleteArgs} args - Arguments to delete one TraineeEvaluation.
+     * @example
+     * // Delete one TraineeEvaluation
+     * const TraineeEvaluation = await prisma.traineeEvaluation.delete({
+     *   where: {
+     *     // ... filter to delete one TraineeEvaluation
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TraineeEvaluationDeleteArgs>(args: SelectSubset<T, TraineeEvaluationDeleteArgs<ExtArgs>>): Prisma__TraineeEvaluationClient<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one TraineeEvaluation.
+     * @param {TraineeEvaluationUpdateArgs} args - Arguments to update one TraineeEvaluation.
+     * @example
+     * // Update one TraineeEvaluation
+     * const traineeEvaluation = await prisma.traineeEvaluation.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TraineeEvaluationUpdateArgs>(args: SelectSubset<T, TraineeEvaluationUpdateArgs<ExtArgs>>): Prisma__TraineeEvaluationClient<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more TraineeEvaluations.
+     * @param {TraineeEvaluationDeleteManyArgs} args - Arguments to filter TraineeEvaluations to delete.
+     * @example
+     * // Delete a few TraineeEvaluations
+     * const { count } = await prisma.traineeEvaluation.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TraineeEvaluationDeleteManyArgs>(args?: SelectSubset<T, TraineeEvaluationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TraineeEvaluations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeEvaluationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TraineeEvaluations
+     * const traineeEvaluation = await prisma.traineeEvaluation.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TraineeEvaluationUpdateManyArgs>(args: SelectSubset<T, TraineeEvaluationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one TraineeEvaluation.
+     * @param {TraineeEvaluationUpsertArgs} args - Arguments to update or create a TraineeEvaluation.
+     * @example
+     * // Update or create a TraineeEvaluation
+     * const traineeEvaluation = await prisma.traineeEvaluation.upsert({
+     *   create: {
+     *     // ... data to create a TraineeEvaluation
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TraineeEvaluation we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TraineeEvaluationUpsertArgs>(args: SelectSubset<T, TraineeEvaluationUpsertArgs<ExtArgs>>): Prisma__TraineeEvaluationClient<$Result.GetResult<Prisma.$TraineeEvaluationPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of TraineeEvaluations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeEvaluationCountArgs} args - Arguments to filter TraineeEvaluations to count.
+     * @example
+     * // Count the number of TraineeEvaluations
+     * const count = await prisma.traineeEvaluation.count({
+     *   where: {
+     *     // ... the filter for the TraineeEvaluations we want to count
+     *   }
+     * })
+    **/
+    count<T extends TraineeEvaluationCountArgs>(
+      args?: Subset<T, TraineeEvaluationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TraineeEvaluationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TraineeEvaluation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeEvaluationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TraineeEvaluationAggregateArgs>(args: Subset<T, TraineeEvaluationAggregateArgs>): Prisma.PrismaPromise<GetTraineeEvaluationAggregateType<T>>
+
+    /**
+     * Group by TraineeEvaluation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeEvaluationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TraineeEvaluationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TraineeEvaluationGroupByArgs['orderBy'] }
+        : { orderBy?: TraineeEvaluationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TraineeEvaluationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTraineeEvaluationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TraineeEvaluation model
+   */
+  readonly fields: TraineeEvaluationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TraineeEvaluation.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TraineeEvaluationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    trainee<T extends TraineeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TraineeDefaultArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    evaluator<T extends TraineeEvaluation$evaluatorArgs<ExtArgs> = {}>(args?: Subset<T, TraineeEvaluation$evaluatorArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TraineeEvaluation model
+   */ 
+  interface TraineeEvaluationFieldRefs {
+    readonly id: FieldRef<"TraineeEvaluation", 'String'>
+    readonly traineeId: FieldRef<"TraineeEvaluation", 'String'>
+    readonly evaluatorId: FieldRef<"TraineeEvaluation", 'String'>
+    readonly evaluatorName: FieldRef<"TraineeEvaluation", 'String'>
+    readonly evaluationDate: FieldRef<"TraineeEvaluation", 'DateTime'>
+    readonly periodLabel: FieldRef<"TraineeEvaluation", 'String'>
+    readonly technicalScore: FieldRef<"TraineeEvaluation", 'Int'>
+    readonly conductScore: FieldRef<"TraineeEvaluation", 'Int'>
+    readonly attendanceScore: FieldRef<"TraineeEvaluation", 'Int'>
+    readonly overallScore: FieldRef<"TraineeEvaluation", 'Int'>
+    readonly rating: FieldRef<"TraineeEvaluation", 'String'>
+    readonly supervisorRemarks: FieldRef<"TraineeEvaluation", 'String'>
+    readonly recommendation: FieldRef<"TraineeEvaluation", 'String'>
+    readonly createdAt: FieldRef<"TraineeEvaluation", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TraineeEvaluation findUnique
+   */
+  export type TraineeEvaluationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeEvaluation to fetch.
+     */
+    where: TraineeEvaluationWhereUniqueInput
+  }
+
+  /**
+   * TraineeEvaluation findUniqueOrThrow
+   */
+  export type TraineeEvaluationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeEvaluation to fetch.
+     */
+    where: TraineeEvaluationWhereUniqueInput
+  }
+
+  /**
+   * TraineeEvaluation findFirst
+   */
+  export type TraineeEvaluationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeEvaluation to fetch.
+     */
+    where?: TraineeEvaluationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeEvaluations to fetch.
+     */
+    orderBy?: TraineeEvaluationOrderByWithRelationInput | TraineeEvaluationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TraineeEvaluations.
+     */
+    cursor?: TraineeEvaluationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeEvaluations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeEvaluations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TraineeEvaluations.
+     */
+    distinct?: TraineeEvaluationScalarFieldEnum | TraineeEvaluationScalarFieldEnum[]
+  }
+
+  /**
+   * TraineeEvaluation findFirstOrThrow
+   */
+  export type TraineeEvaluationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeEvaluation to fetch.
+     */
+    where?: TraineeEvaluationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeEvaluations to fetch.
+     */
+    orderBy?: TraineeEvaluationOrderByWithRelationInput | TraineeEvaluationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TraineeEvaluations.
+     */
+    cursor?: TraineeEvaluationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeEvaluations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeEvaluations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TraineeEvaluations.
+     */
+    distinct?: TraineeEvaluationScalarFieldEnum | TraineeEvaluationScalarFieldEnum[]
+  }
+
+  /**
+   * TraineeEvaluation findMany
+   */
+  export type TraineeEvaluationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeEvaluations to fetch.
+     */
+    where?: TraineeEvaluationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeEvaluations to fetch.
+     */
+    orderBy?: TraineeEvaluationOrderByWithRelationInput | TraineeEvaluationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TraineeEvaluations.
+     */
+    cursor?: TraineeEvaluationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeEvaluations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeEvaluations.
+     */
+    skip?: number
+    distinct?: TraineeEvaluationScalarFieldEnum | TraineeEvaluationScalarFieldEnum[]
+  }
+
+  /**
+   * TraineeEvaluation create
+   */
+  export type TraineeEvaluationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TraineeEvaluation.
+     */
+    data: XOR<TraineeEvaluationCreateInput, TraineeEvaluationUncheckedCreateInput>
+  }
+
+  /**
+   * TraineeEvaluation createMany
+   */
+  export type TraineeEvaluationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TraineeEvaluations.
+     */
+    data: TraineeEvaluationCreateManyInput | TraineeEvaluationCreateManyInput[]
+  }
+
+  /**
+   * TraineeEvaluation createManyAndReturn
+   */
+  export type TraineeEvaluationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many TraineeEvaluations.
+     */
+    data: TraineeEvaluationCreateManyInput | TraineeEvaluationCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TraineeEvaluation update
+   */
+  export type TraineeEvaluationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TraineeEvaluation.
+     */
+    data: XOR<TraineeEvaluationUpdateInput, TraineeEvaluationUncheckedUpdateInput>
+    /**
+     * Choose, which TraineeEvaluation to update.
+     */
+    where: TraineeEvaluationWhereUniqueInput
+  }
+
+  /**
+   * TraineeEvaluation updateMany
+   */
+  export type TraineeEvaluationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TraineeEvaluations.
+     */
+    data: XOR<TraineeEvaluationUpdateManyMutationInput, TraineeEvaluationUncheckedUpdateManyInput>
+    /**
+     * Filter which TraineeEvaluations to update
+     */
+    where?: TraineeEvaluationWhereInput
+  }
+
+  /**
+   * TraineeEvaluation upsert
+   */
+  export type TraineeEvaluationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TraineeEvaluation to update in case it exists.
+     */
+    where: TraineeEvaluationWhereUniqueInput
+    /**
+     * In case the TraineeEvaluation found by the `where` argument doesn't exist, create a new TraineeEvaluation with this data.
+     */
+    create: XOR<TraineeEvaluationCreateInput, TraineeEvaluationUncheckedCreateInput>
+    /**
+     * In case the TraineeEvaluation was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TraineeEvaluationUpdateInput, TraineeEvaluationUncheckedUpdateInput>
+  }
+
+  /**
+   * TraineeEvaluation delete
+   */
+  export type TraineeEvaluationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+    /**
+     * Filter which TraineeEvaluation to delete.
+     */
+    where: TraineeEvaluationWhereUniqueInput
+  }
+
+  /**
+   * TraineeEvaluation deleteMany
+   */
+  export type TraineeEvaluationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TraineeEvaluations to delete
+     */
+    where?: TraineeEvaluationWhereInput
+  }
+
+  /**
+   * TraineeEvaluation.evaluator
+   */
+  export type TraineeEvaluation$evaluatorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    where?: EmployeeWhereInput
+  }
+
+  /**
+   * TraineeEvaluation without action
+   */
+  export type TraineeEvaluationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeEvaluation
+     */
+    select?: TraineeEvaluationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeEvaluationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TraineeDocument
+   */
+
+  export type AggregateTraineeDocument = {
+    _count: TraineeDocumentCountAggregateOutputType | null
+    _min: TraineeDocumentMinAggregateOutputType | null
+    _max: TraineeDocumentMaxAggregateOutputType | null
+  }
+
+  export type TraineeDocumentMinAggregateOutputType = {
+    id: string | null
+    traineeId: string | null
+    title: string | null
+    docType: string | null
+    fileUrl: string | null
+    uploadedAt: Date | null
+  }
+
+  export type TraineeDocumentMaxAggregateOutputType = {
+    id: string | null
+    traineeId: string | null
+    title: string | null
+    docType: string | null
+    fileUrl: string | null
+    uploadedAt: Date | null
+  }
+
+  export type TraineeDocumentCountAggregateOutputType = {
+    id: number
+    traineeId: number
+    title: number
+    docType: number
+    fileUrl: number
+    uploadedAt: number
+    _all: number
+  }
+
+
+  export type TraineeDocumentMinAggregateInputType = {
+    id?: true
+    traineeId?: true
+    title?: true
+    docType?: true
+    fileUrl?: true
+    uploadedAt?: true
+  }
+
+  export type TraineeDocumentMaxAggregateInputType = {
+    id?: true
+    traineeId?: true
+    title?: true
+    docType?: true
+    fileUrl?: true
+    uploadedAt?: true
+  }
+
+  export type TraineeDocumentCountAggregateInputType = {
+    id?: true
+    traineeId?: true
+    title?: true
+    docType?: true
+    fileUrl?: true
+    uploadedAt?: true
+    _all?: true
+  }
+
+  export type TraineeDocumentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TraineeDocument to aggregate.
+     */
+    where?: TraineeDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeDocuments to fetch.
+     */
+    orderBy?: TraineeDocumentOrderByWithRelationInput | TraineeDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TraineeDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TraineeDocuments
+    **/
+    _count?: true | TraineeDocumentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TraineeDocumentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TraineeDocumentMaxAggregateInputType
+  }
+
+  export type GetTraineeDocumentAggregateType<T extends TraineeDocumentAggregateArgs> = {
+        [P in keyof T & keyof AggregateTraineeDocument]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTraineeDocument[P]>
+      : GetScalarType<T[P], AggregateTraineeDocument[P]>
+  }
+
+
+
+
+  export type TraineeDocumentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TraineeDocumentWhereInput
+    orderBy?: TraineeDocumentOrderByWithAggregationInput | TraineeDocumentOrderByWithAggregationInput[]
+    by: TraineeDocumentScalarFieldEnum[] | TraineeDocumentScalarFieldEnum
+    having?: TraineeDocumentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TraineeDocumentCountAggregateInputType | true
+    _min?: TraineeDocumentMinAggregateInputType
+    _max?: TraineeDocumentMaxAggregateInputType
+  }
+
+  export type TraineeDocumentGroupByOutputType = {
+    id: string
+    traineeId: string
+    title: string
+    docType: string
+    fileUrl: string
+    uploadedAt: Date
+    _count: TraineeDocumentCountAggregateOutputType | null
+    _min: TraineeDocumentMinAggregateOutputType | null
+    _max: TraineeDocumentMaxAggregateOutputType | null
+  }
+
+  type GetTraineeDocumentGroupByPayload<T extends TraineeDocumentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TraineeDocumentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TraineeDocumentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TraineeDocumentGroupByOutputType[P]>
+            : GetScalarType<T[P], TraineeDocumentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TraineeDocumentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    traineeId?: boolean
+    title?: boolean
+    docType?: boolean
+    fileUrl?: boolean
+    uploadedAt?: boolean
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["traineeDocument"]>
+
+  export type TraineeDocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    traineeId?: boolean
+    title?: boolean
+    docType?: boolean
+    fileUrl?: boolean
+    uploadedAt?: boolean
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["traineeDocument"]>
+
+  export type TraineeDocumentSelectScalar = {
+    id?: boolean
+    traineeId?: boolean
+    title?: boolean
+    docType?: boolean
+    fileUrl?: boolean
+    uploadedAt?: boolean
+  }
+
+  export type TraineeDocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+  }
+  export type TraineeDocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    trainee?: boolean | TraineeDefaultArgs<ExtArgs>
+  }
+
+  export type $TraineeDocumentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TraineeDocument"
+    objects: {
+      trainee: Prisma.$TraineePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      traineeId: string
+      title: string
+      docType: string
+      fileUrl: string
+      uploadedAt: Date
+    }, ExtArgs["result"]["traineeDocument"]>
+    composites: {}
+  }
+
+  type TraineeDocumentGetPayload<S extends boolean | null | undefined | TraineeDocumentDefaultArgs> = $Result.GetResult<Prisma.$TraineeDocumentPayload, S>
+
+  type TraineeDocumentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<TraineeDocumentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: TraineeDocumentCountAggregateInputType | true
+    }
+
+  export interface TraineeDocumentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TraineeDocument'], meta: { name: 'TraineeDocument' } }
+    /**
+     * Find zero or one TraineeDocument that matches the filter.
+     * @param {TraineeDocumentFindUniqueArgs} args - Arguments to find a TraineeDocument
+     * @example
+     * // Get one TraineeDocument
+     * const traineeDocument = await prisma.traineeDocument.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TraineeDocumentFindUniqueArgs>(args: SelectSubset<T, TraineeDocumentFindUniqueArgs<ExtArgs>>): Prisma__TraineeDocumentClient<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one TraineeDocument that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {TraineeDocumentFindUniqueOrThrowArgs} args - Arguments to find a TraineeDocument
+     * @example
+     * // Get one TraineeDocument
+     * const traineeDocument = await prisma.traineeDocument.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TraineeDocumentFindUniqueOrThrowArgs>(args: SelectSubset<T, TraineeDocumentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TraineeDocumentClient<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first TraineeDocument that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeDocumentFindFirstArgs} args - Arguments to find a TraineeDocument
+     * @example
+     * // Get one TraineeDocument
+     * const traineeDocument = await prisma.traineeDocument.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TraineeDocumentFindFirstArgs>(args?: SelectSubset<T, TraineeDocumentFindFirstArgs<ExtArgs>>): Prisma__TraineeDocumentClient<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first TraineeDocument that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeDocumentFindFirstOrThrowArgs} args - Arguments to find a TraineeDocument
+     * @example
+     * // Get one TraineeDocument
+     * const traineeDocument = await prisma.traineeDocument.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TraineeDocumentFindFirstOrThrowArgs>(args?: SelectSubset<T, TraineeDocumentFindFirstOrThrowArgs<ExtArgs>>): Prisma__TraineeDocumentClient<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more TraineeDocuments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeDocumentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TraineeDocuments
+     * const traineeDocuments = await prisma.traineeDocument.findMany()
+     * 
+     * // Get first 10 TraineeDocuments
+     * const traineeDocuments = await prisma.traineeDocument.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const traineeDocumentWithIdOnly = await prisma.traineeDocument.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TraineeDocumentFindManyArgs>(args?: SelectSubset<T, TraineeDocumentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a TraineeDocument.
+     * @param {TraineeDocumentCreateArgs} args - Arguments to create a TraineeDocument.
+     * @example
+     * // Create one TraineeDocument
+     * const TraineeDocument = await prisma.traineeDocument.create({
+     *   data: {
+     *     // ... data to create a TraineeDocument
+     *   }
+     * })
+     * 
+     */
+    create<T extends TraineeDocumentCreateArgs>(args: SelectSubset<T, TraineeDocumentCreateArgs<ExtArgs>>): Prisma__TraineeDocumentClient<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many TraineeDocuments.
+     * @param {TraineeDocumentCreateManyArgs} args - Arguments to create many TraineeDocuments.
+     * @example
+     * // Create many TraineeDocuments
+     * const traineeDocument = await prisma.traineeDocument.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TraineeDocumentCreateManyArgs>(args?: SelectSubset<T, TraineeDocumentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TraineeDocuments and returns the data saved in the database.
+     * @param {TraineeDocumentCreateManyAndReturnArgs} args - Arguments to create many TraineeDocuments.
+     * @example
+     * // Create many TraineeDocuments
+     * const traineeDocument = await prisma.traineeDocument.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TraineeDocuments and only return the `id`
+     * const traineeDocumentWithIdOnly = await prisma.traineeDocument.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TraineeDocumentCreateManyAndReturnArgs>(args?: SelectSubset<T, TraineeDocumentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a TraineeDocument.
+     * @param {TraineeDocumentDeleteArgs} args - Arguments to delete one TraineeDocument.
+     * @example
+     * // Delete one TraineeDocument
+     * const TraineeDocument = await prisma.traineeDocument.delete({
+     *   where: {
+     *     // ... filter to delete one TraineeDocument
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TraineeDocumentDeleteArgs>(args: SelectSubset<T, TraineeDocumentDeleteArgs<ExtArgs>>): Prisma__TraineeDocumentClient<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one TraineeDocument.
+     * @param {TraineeDocumentUpdateArgs} args - Arguments to update one TraineeDocument.
+     * @example
+     * // Update one TraineeDocument
+     * const traineeDocument = await prisma.traineeDocument.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TraineeDocumentUpdateArgs>(args: SelectSubset<T, TraineeDocumentUpdateArgs<ExtArgs>>): Prisma__TraineeDocumentClient<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more TraineeDocuments.
+     * @param {TraineeDocumentDeleteManyArgs} args - Arguments to filter TraineeDocuments to delete.
+     * @example
+     * // Delete a few TraineeDocuments
+     * const { count } = await prisma.traineeDocument.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TraineeDocumentDeleteManyArgs>(args?: SelectSubset<T, TraineeDocumentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TraineeDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeDocumentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TraineeDocuments
+     * const traineeDocument = await prisma.traineeDocument.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TraineeDocumentUpdateManyArgs>(args: SelectSubset<T, TraineeDocumentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one TraineeDocument.
+     * @param {TraineeDocumentUpsertArgs} args - Arguments to update or create a TraineeDocument.
+     * @example
+     * // Update or create a TraineeDocument
+     * const traineeDocument = await prisma.traineeDocument.upsert({
+     *   create: {
+     *     // ... data to create a TraineeDocument
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TraineeDocument we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TraineeDocumentUpsertArgs>(args: SelectSubset<T, TraineeDocumentUpsertArgs<ExtArgs>>): Prisma__TraineeDocumentClient<$Result.GetResult<Prisma.$TraineeDocumentPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of TraineeDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeDocumentCountArgs} args - Arguments to filter TraineeDocuments to count.
+     * @example
+     * // Count the number of TraineeDocuments
+     * const count = await prisma.traineeDocument.count({
+     *   where: {
+     *     // ... the filter for the TraineeDocuments we want to count
+     *   }
+     * })
+    **/
+    count<T extends TraineeDocumentCountArgs>(
+      args?: Subset<T, TraineeDocumentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TraineeDocumentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TraineeDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeDocumentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TraineeDocumentAggregateArgs>(args: Subset<T, TraineeDocumentAggregateArgs>): Prisma.PrismaPromise<GetTraineeDocumentAggregateType<T>>
+
+    /**
+     * Group by TraineeDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TraineeDocumentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TraineeDocumentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TraineeDocumentGroupByArgs['orderBy'] }
+        : { orderBy?: TraineeDocumentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TraineeDocumentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTraineeDocumentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TraineeDocument model
+   */
+  readonly fields: TraineeDocumentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TraineeDocument.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TraineeDocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    trainee<T extends TraineeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TraineeDefaultArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TraineeDocument model
+   */ 
+  interface TraineeDocumentFieldRefs {
+    readonly id: FieldRef<"TraineeDocument", 'String'>
+    readonly traineeId: FieldRef<"TraineeDocument", 'String'>
+    readonly title: FieldRef<"TraineeDocument", 'String'>
+    readonly docType: FieldRef<"TraineeDocument", 'String'>
+    readonly fileUrl: FieldRef<"TraineeDocument", 'String'>
+    readonly uploadedAt: FieldRef<"TraineeDocument", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TraineeDocument findUnique
+   */
+  export type TraineeDocumentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeDocument to fetch.
+     */
+    where: TraineeDocumentWhereUniqueInput
+  }
+
+  /**
+   * TraineeDocument findUniqueOrThrow
+   */
+  export type TraineeDocumentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeDocument to fetch.
+     */
+    where: TraineeDocumentWhereUniqueInput
+  }
+
+  /**
+   * TraineeDocument findFirst
+   */
+  export type TraineeDocumentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeDocument to fetch.
+     */
+    where?: TraineeDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeDocuments to fetch.
+     */
+    orderBy?: TraineeDocumentOrderByWithRelationInput | TraineeDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TraineeDocuments.
+     */
+    cursor?: TraineeDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TraineeDocuments.
+     */
+    distinct?: TraineeDocumentScalarFieldEnum | TraineeDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * TraineeDocument findFirstOrThrow
+   */
+  export type TraineeDocumentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeDocument to fetch.
+     */
+    where?: TraineeDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeDocuments to fetch.
+     */
+    orderBy?: TraineeDocumentOrderByWithRelationInput | TraineeDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TraineeDocuments.
+     */
+    cursor?: TraineeDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TraineeDocuments.
+     */
+    distinct?: TraineeDocumentScalarFieldEnum | TraineeDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * TraineeDocument findMany
+   */
+  export type TraineeDocumentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which TraineeDocuments to fetch.
+     */
+    where?: TraineeDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TraineeDocuments to fetch.
+     */
+    orderBy?: TraineeDocumentOrderByWithRelationInput | TraineeDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TraineeDocuments.
+     */
+    cursor?: TraineeDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TraineeDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TraineeDocuments.
+     */
+    skip?: number
+    distinct?: TraineeDocumentScalarFieldEnum | TraineeDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * TraineeDocument create
+   */
+  export type TraineeDocumentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TraineeDocument.
+     */
+    data: XOR<TraineeDocumentCreateInput, TraineeDocumentUncheckedCreateInput>
+  }
+
+  /**
+   * TraineeDocument createMany
+   */
+  export type TraineeDocumentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TraineeDocuments.
+     */
+    data: TraineeDocumentCreateManyInput | TraineeDocumentCreateManyInput[]
+  }
+
+  /**
+   * TraineeDocument createManyAndReturn
+   */
+  export type TraineeDocumentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many TraineeDocuments.
+     */
+    data: TraineeDocumentCreateManyInput | TraineeDocumentCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TraineeDocument update
+   */
+  export type TraineeDocumentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TraineeDocument.
+     */
+    data: XOR<TraineeDocumentUpdateInput, TraineeDocumentUncheckedUpdateInput>
+    /**
+     * Choose, which TraineeDocument to update.
+     */
+    where: TraineeDocumentWhereUniqueInput
+  }
+
+  /**
+   * TraineeDocument updateMany
+   */
+  export type TraineeDocumentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TraineeDocuments.
+     */
+    data: XOR<TraineeDocumentUpdateManyMutationInput, TraineeDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which TraineeDocuments to update
+     */
+    where?: TraineeDocumentWhereInput
+  }
+
+  /**
+   * TraineeDocument upsert
+   */
+  export type TraineeDocumentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TraineeDocument to update in case it exists.
+     */
+    where: TraineeDocumentWhereUniqueInput
+    /**
+     * In case the TraineeDocument found by the `where` argument doesn't exist, create a new TraineeDocument with this data.
+     */
+    create: XOR<TraineeDocumentCreateInput, TraineeDocumentUncheckedCreateInput>
+    /**
+     * In case the TraineeDocument was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TraineeDocumentUpdateInput, TraineeDocumentUncheckedUpdateInput>
+  }
+
+  /**
+   * TraineeDocument delete
+   */
+  export type TraineeDocumentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+    /**
+     * Filter which TraineeDocument to delete.
+     */
+    where: TraineeDocumentWhereUniqueInput
+  }
+
+  /**
+   * TraineeDocument deleteMany
+   */
+  export type TraineeDocumentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TraineeDocuments to delete
+     */
+    where?: TraineeDocumentWhereInput
+  }
+
+  /**
+   * TraineeDocument without action
+   */
+  export type TraineeDocumentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TraineeDocument
+     */
+    select?: TraineeDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeDocumentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model HrDocumentTemplate
+   */
+
+  export type AggregateHrDocumentTemplate = {
+    _count: HrDocumentTemplateCountAggregateOutputType | null
+    _avg: HrDocumentTemplateAvgAggregateOutputType | null
+    _sum: HrDocumentTemplateSumAggregateOutputType | null
+    _min: HrDocumentTemplateMinAggregateOutputType | null
+    _max: HrDocumentTemplateMaxAggregateOutputType | null
+  }
+
+  export type HrDocumentTemplateAvgAggregateOutputType = {
+    version: number | null
+  }
+
+  export type HrDocumentTemplateSumAggregateOutputType = {
+    version: number | null
+  }
+
+  export type HrDocumentTemplateMinAggregateOutputType = {
+    id: string | null
+    docType: string | null
+    category: string | null
+    titleEn: string | null
+    titleBn: string | null
+    subjectEn: string | null
+    subjectBn: string | null
+    bodyEn: string | null
+    bodyBn: string | null
+    closingEn: string | null
+    closingBn: string | null
+    bilingualOrder: string | null
+    requiresApproval: boolean | null
+    isActive: boolean | null
+    version: number | null
+    updatedById: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HrDocumentTemplateMaxAggregateOutputType = {
+    id: string | null
+    docType: string | null
+    category: string | null
+    titleEn: string | null
+    titleBn: string | null
+    subjectEn: string | null
+    subjectBn: string | null
+    bodyEn: string | null
+    bodyBn: string | null
+    closingEn: string | null
+    closingBn: string | null
+    bilingualOrder: string | null
+    requiresApproval: boolean | null
+    isActive: boolean | null
+    version: number | null
+    updatedById: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HrDocumentTemplateCountAggregateOutputType = {
+    id: number
+    docType: number
+    category: number
+    titleEn: number
+    titleBn: number
+    subjectEn: number
+    subjectBn: number
+    bodyEn: number
+    bodyBn: number
+    closingEn: number
+    closingBn: number
+    bilingualOrder: number
+    requiresApproval: number
+    isActive: number
+    version: number
+    updatedById: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type HrDocumentTemplateAvgAggregateInputType = {
+    version?: true
+  }
+
+  export type HrDocumentTemplateSumAggregateInputType = {
+    version?: true
+  }
+
+  export type HrDocumentTemplateMinAggregateInputType = {
+    id?: true
+    docType?: true
+    category?: true
+    titleEn?: true
+    titleBn?: true
+    subjectEn?: true
+    subjectBn?: true
+    bodyEn?: true
+    bodyBn?: true
+    closingEn?: true
+    closingBn?: true
+    bilingualOrder?: true
+    requiresApproval?: true
+    isActive?: true
+    version?: true
+    updatedById?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HrDocumentTemplateMaxAggregateInputType = {
+    id?: true
+    docType?: true
+    category?: true
+    titleEn?: true
+    titleBn?: true
+    subjectEn?: true
+    subjectBn?: true
+    bodyEn?: true
+    bodyBn?: true
+    closingEn?: true
+    closingBn?: true
+    bilingualOrder?: true
+    requiresApproval?: true
+    isActive?: true
+    version?: true
+    updatedById?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HrDocumentTemplateCountAggregateInputType = {
+    id?: true
+    docType?: true
+    category?: true
+    titleEn?: true
+    titleBn?: true
+    subjectEn?: true
+    subjectBn?: true
+    bodyEn?: true
+    bodyBn?: true
+    closingEn?: true
+    closingBn?: true
+    bilingualOrder?: true
+    requiresApproval?: true
+    isActive?: true
+    version?: true
+    updatedById?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type HrDocumentTemplateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HrDocumentTemplate to aggregate.
+     */
+    where?: HrDocumentTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HrDocumentTemplates to fetch.
+     */
+    orderBy?: HrDocumentTemplateOrderByWithRelationInput | HrDocumentTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HrDocumentTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HrDocumentTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HrDocumentTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HrDocumentTemplates
+    **/
+    _count?: true | HrDocumentTemplateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: HrDocumentTemplateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: HrDocumentTemplateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HrDocumentTemplateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HrDocumentTemplateMaxAggregateInputType
+  }
+
+  export type GetHrDocumentTemplateAggregateType<T extends HrDocumentTemplateAggregateArgs> = {
+        [P in keyof T & keyof AggregateHrDocumentTemplate]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHrDocumentTemplate[P]>
+      : GetScalarType<T[P], AggregateHrDocumentTemplate[P]>
+  }
+
+
+
+
+  export type HrDocumentTemplateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HrDocumentTemplateWhereInput
+    orderBy?: HrDocumentTemplateOrderByWithAggregationInput | HrDocumentTemplateOrderByWithAggregationInput[]
+    by: HrDocumentTemplateScalarFieldEnum[] | HrDocumentTemplateScalarFieldEnum
+    having?: HrDocumentTemplateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HrDocumentTemplateCountAggregateInputType | true
+    _avg?: HrDocumentTemplateAvgAggregateInputType
+    _sum?: HrDocumentTemplateSumAggregateInputType
+    _min?: HrDocumentTemplateMinAggregateInputType
+    _max?: HrDocumentTemplateMaxAggregateInputType
+  }
+
+  export type HrDocumentTemplateGroupByOutputType = {
+    id: string
+    docType: string
+    category: string
+    titleEn: string
+    titleBn: string
+    subjectEn: string
+    subjectBn: string
+    bodyEn: string
+    bodyBn: string
+    closingEn: string
+    closingBn: string
+    bilingualOrder: string
+    requiresApproval: boolean
+    isActive: boolean
+    version: number
+    updatedById: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: HrDocumentTemplateCountAggregateOutputType | null
+    _avg: HrDocumentTemplateAvgAggregateOutputType | null
+    _sum: HrDocumentTemplateSumAggregateOutputType | null
+    _min: HrDocumentTemplateMinAggregateOutputType | null
+    _max: HrDocumentTemplateMaxAggregateOutputType | null
+  }
+
+  type GetHrDocumentTemplateGroupByPayload<T extends HrDocumentTemplateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HrDocumentTemplateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HrDocumentTemplateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HrDocumentTemplateGroupByOutputType[P]>
+            : GetScalarType<T[P], HrDocumentTemplateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HrDocumentTemplateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    docType?: boolean
+    category?: boolean
+    titleEn?: boolean
+    titleBn?: boolean
+    subjectEn?: boolean
+    subjectBn?: boolean
+    bodyEn?: boolean
+    bodyBn?: boolean
+    closingEn?: boolean
+    closingBn?: boolean
+    bilingualOrder?: boolean
+    requiresApproval?: boolean
+    isActive?: boolean
+    version?: boolean
+    updatedById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["hrDocumentTemplate"]>
+
+  export type HrDocumentTemplateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    docType?: boolean
+    category?: boolean
+    titleEn?: boolean
+    titleBn?: boolean
+    subjectEn?: boolean
+    subjectBn?: boolean
+    bodyEn?: boolean
+    bodyBn?: boolean
+    closingEn?: boolean
+    closingBn?: boolean
+    bilingualOrder?: boolean
+    requiresApproval?: boolean
+    isActive?: boolean
+    version?: boolean
+    updatedById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["hrDocumentTemplate"]>
+
+  export type HrDocumentTemplateSelectScalar = {
+    id?: boolean
+    docType?: boolean
+    category?: boolean
+    titleEn?: boolean
+    titleBn?: boolean
+    subjectEn?: boolean
+    subjectBn?: boolean
+    bodyEn?: boolean
+    bodyBn?: boolean
+    closingEn?: boolean
+    closingBn?: boolean
+    bilingualOrder?: boolean
+    requiresApproval?: boolean
+    isActive?: boolean
+    version?: boolean
+    updatedById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $HrDocumentTemplatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HrDocumentTemplate"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      docType: string
+      category: string
+      titleEn: string
+      titleBn: string
+      subjectEn: string
+      subjectBn: string
+      bodyEn: string
+      bodyBn: string
+      closingEn: string
+      closingBn: string
+      bilingualOrder: string
+      requiresApproval: boolean
+      isActive: boolean
+      version: number
+      updatedById: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["hrDocumentTemplate"]>
+    composites: {}
+  }
+
+  type HrDocumentTemplateGetPayload<S extends boolean | null | undefined | HrDocumentTemplateDefaultArgs> = $Result.GetResult<Prisma.$HrDocumentTemplatePayload, S>
+
+  type HrDocumentTemplateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<HrDocumentTemplateFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: HrDocumentTemplateCountAggregateInputType | true
+    }
+
+  export interface HrDocumentTemplateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HrDocumentTemplate'], meta: { name: 'HrDocumentTemplate' } }
+    /**
+     * Find zero or one HrDocumentTemplate that matches the filter.
+     * @param {HrDocumentTemplateFindUniqueArgs} args - Arguments to find a HrDocumentTemplate
+     * @example
+     * // Get one HrDocumentTemplate
+     * const hrDocumentTemplate = await prisma.hrDocumentTemplate.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HrDocumentTemplateFindUniqueArgs>(args: SelectSubset<T, HrDocumentTemplateFindUniqueArgs<ExtArgs>>): Prisma__HrDocumentTemplateClient<$Result.GetResult<Prisma.$HrDocumentTemplatePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one HrDocumentTemplate that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {HrDocumentTemplateFindUniqueOrThrowArgs} args - Arguments to find a HrDocumentTemplate
+     * @example
+     * // Get one HrDocumentTemplate
+     * const hrDocumentTemplate = await prisma.hrDocumentTemplate.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HrDocumentTemplateFindUniqueOrThrowArgs>(args: SelectSubset<T, HrDocumentTemplateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HrDocumentTemplateClient<$Result.GetResult<Prisma.$HrDocumentTemplatePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first HrDocumentTemplate that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentTemplateFindFirstArgs} args - Arguments to find a HrDocumentTemplate
+     * @example
+     * // Get one HrDocumentTemplate
+     * const hrDocumentTemplate = await prisma.hrDocumentTemplate.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HrDocumentTemplateFindFirstArgs>(args?: SelectSubset<T, HrDocumentTemplateFindFirstArgs<ExtArgs>>): Prisma__HrDocumentTemplateClient<$Result.GetResult<Prisma.$HrDocumentTemplatePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first HrDocumentTemplate that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentTemplateFindFirstOrThrowArgs} args - Arguments to find a HrDocumentTemplate
+     * @example
+     * // Get one HrDocumentTemplate
+     * const hrDocumentTemplate = await prisma.hrDocumentTemplate.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HrDocumentTemplateFindFirstOrThrowArgs>(args?: SelectSubset<T, HrDocumentTemplateFindFirstOrThrowArgs<ExtArgs>>): Prisma__HrDocumentTemplateClient<$Result.GetResult<Prisma.$HrDocumentTemplatePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more HrDocumentTemplates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentTemplateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HrDocumentTemplates
+     * const hrDocumentTemplates = await prisma.hrDocumentTemplate.findMany()
+     * 
+     * // Get first 10 HrDocumentTemplates
+     * const hrDocumentTemplates = await prisma.hrDocumentTemplate.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const hrDocumentTemplateWithIdOnly = await prisma.hrDocumentTemplate.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HrDocumentTemplateFindManyArgs>(args?: SelectSubset<T, HrDocumentTemplateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HrDocumentTemplatePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a HrDocumentTemplate.
+     * @param {HrDocumentTemplateCreateArgs} args - Arguments to create a HrDocumentTemplate.
+     * @example
+     * // Create one HrDocumentTemplate
+     * const HrDocumentTemplate = await prisma.hrDocumentTemplate.create({
+     *   data: {
+     *     // ... data to create a HrDocumentTemplate
+     *   }
+     * })
+     * 
+     */
+    create<T extends HrDocumentTemplateCreateArgs>(args: SelectSubset<T, HrDocumentTemplateCreateArgs<ExtArgs>>): Prisma__HrDocumentTemplateClient<$Result.GetResult<Prisma.$HrDocumentTemplatePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many HrDocumentTemplates.
+     * @param {HrDocumentTemplateCreateManyArgs} args - Arguments to create many HrDocumentTemplates.
+     * @example
+     * // Create many HrDocumentTemplates
+     * const hrDocumentTemplate = await prisma.hrDocumentTemplate.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HrDocumentTemplateCreateManyArgs>(args?: SelectSubset<T, HrDocumentTemplateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HrDocumentTemplates and returns the data saved in the database.
+     * @param {HrDocumentTemplateCreateManyAndReturnArgs} args - Arguments to create many HrDocumentTemplates.
+     * @example
+     * // Create many HrDocumentTemplates
+     * const hrDocumentTemplate = await prisma.hrDocumentTemplate.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HrDocumentTemplates and only return the `id`
+     * const hrDocumentTemplateWithIdOnly = await prisma.hrDocumentTemplate.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HrDocumentTemplateCreateManyAndReturnArgs>(args?: SelectSubset<T, HrDocumentTemplateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HrDocumentTemplatePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a HrDocumentTemplate.
+     * @param {HrDocumentTemplateDeleteArgs} args - Arguments to delete one HrDocumentTemplate.
+     * @example
+     * // Delete one HrDocumentTemplate
+     * const HrDocumentTemplate = await prisma.hrDocumentTemplate.delete({
+     *   where: {
+     *     // ... filter to delete one HrDocumentTemplate
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HrDocumentTemplateDeleteArgs>(args: SelectSubset<T, HrDocumentTemplateDeleteArgs<ExtArgs>>): Prisma__HrDocumentTemplateClient<$Result.GetResult<Prisma.$HrDocumentTemplatePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one HrDocumentTemplate.
+     * @param {HrDocumentTemplateUpdateArgs} args - Arguments to update one HrDocumentTemplate.
+     * @example
+     * // Update one HrDocumentTemplate
+     * const hrDocumentTemplate = await prisma.hrDocumentTemplate.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HrDocumentTemplateUpdateArgs>(args: SelectSubset<T, HrDocumentTemplateUpdateArgs<ExtArgs>>): Prisma__HrDocumentTemplateClient<$Result.GetResult<Prisma.$HrDocumentTemplatePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more HrDocumentTemplates.
+     * @param {HrDocumentTemplateDeleteManyArgs} args - Arguments to filter HrDocumentTemplates to delete.
+     * @example
+     * // Delete a few HrDocumentTemplates
+     * const { count } = await prisma.hrDocumentTemplate.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HrDocumentTemplateDeleteManyArgs>(args?: SelectSubset<T, HrDocumentTemplateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HrDocumentTemplates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentTemplateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HrDocumentTemplates
+     * const hrDocumentTemplate = await prisma.hrDocumentTemplate.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HrDocumentTemplateUpdateManyArgs>(args: SelectSubset<T, HrDocumentTemplateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one HrDocumentTemplate.
+     * @param {HrDocumentTemplateUpsertArgs} args - Arguments to update or create a HrDocumentTemplate.
+     * @example
+     * // Update or create a HrDocumentTemplate
+     * const hrDocumentTemplate = await prisma.hrDocumentTemplate.upsert({
+     *   create: {
+     *     // ... data to create a HrDocumentTemplate
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HrDocumentTemplate we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HrDocumentTemplateUpsertArgs>(args: SelectSubset<T, HrDocumentTemplateUpsertArgs<ExtArgs>>): Prisma__HrDocumentTemplateClient<$Result.GetResult<Prisma.$HrDocumentTemplatePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of HrDocumentTemplates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentTemplateCountArgs} args - Arguments to filter HrDocumentTemplates to count.
+     * @example
+     * // Count the number of HrDocumentTemplates
+     * const count = await prisma.hrDocumentTemplate.count({
+     *   where: {
+     *     // ... the filter for the HrDocumentTemplates we want to count
+     *   }
+     * })
+    **/
+    count<T extends HrDocumentTemplateCountArgs>(
+      args?: Subset<T, HrDocumentTemplateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HrDocumentTemplateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HrDocumentTemplate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentTemplateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HrDocumentTemplateAggregateArgs>(args: Subset<T, HrDocumentTemplateAggregateArgs>): Prisma.PrismaPromise<GetHrDocumentTemplateAggregateType<T>>
+
+    /**
+     * Group by HrDocumentTemplate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentTemplateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HrDocumentTemplateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HrDocumentTemplateGroupByArgs['orderBy'] }
+        : { orderBy?: HrDocumentTemplateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HrDocumentTemplateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHrDocumentTemplateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HrDocumentTemplate model
+   */
+  readonly fields: HrDocumentTemplateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HrDocumentTemplate.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HrDocumentTemplateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HrDocumentTemplate model
+   */ 
+  interface HrDocumentTemplateFieldRefs {
+    readonly id: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly docType: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly category: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly titleEn: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly titleBn: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly subjectEn: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly subjectBn: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly bodyEn: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly bodyBn: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly closingEn: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly closingBn: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly bilingualOrder: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly requiresApproval: FieldRef<"HrDocumentTemplate", 'Boolean'>
+    readonly isActive: FieldRef<"HrDocumentTemplate", 'Boolean'>
+    readonly version: FieldRef<"HrDocumentTemplate", 'Int'>
+    readonly updatedById: FieldRef<"HrDocumentTemplate", 'String'>
+    readonly createdAt: FieldRef<"HrDocumentTemplate", 'DateTime'>
+    readonly updatedAt: FieldRef<"HrDocumentTemplate", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HrDocumentTemplate findUnique
+   */
+  export type HrDocumentTemplateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which HrDocumentTemplate to fetch.
+     */
+    where: HrDocumentTemplateWhereUniqueInput
+  }
+
+  /**
+   * HrDocumentTemplate findUniqueOrThrow
+   */
+  export type HrDocumentTemplateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which HrDocumentTemplate to fetch.
+     */
+    where: HrDocumentTemplateWhereUniqueInput
+  }
+
+  /**
+   * HrDocumentTemplate findFirst
+   */
+  export type HrDocumentTemplateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which HrDocumentTemplate to fetch.
+     */
+    where?: HrDocumentTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HrDocumentTemplates to fetch.
+     */
+    orderBy?: HrDocumentTemplateOrderByWithRelationInput | HrDocumentTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HrDocumentTemplates.
+     */
+    cursor?: HrDocumentTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HrDocumentTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HrDocumentTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HrDocumentTemplates.
+     */
+    distinct?: HrDocumentTemplateScalarFieldEnum | HrDocumentTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * HrDocumentTemplate findFirstOrThrow
+   */
+  export type HrDocumentTemplateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which HrDocumentTemplate to fetch.
+     */
+    where?: HrDocumentTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HrDocumentTemplates to fetch.
+     */
+    orderBy?: HrDocumentTemplateOrderByWithRelationInput | HrDocumentTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HrDocumentTemplates.
+     */
+    cursor?: HrDocumentTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HrDocumentTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HrDocumentTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HrDocumentTemplates.
+     */
+    distinct?: HrDocumentTemplateScalarFieldEnum | HrDocumentTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * HrDocumentTemplate findMany
+   */
+  export type HrDocumentTemplateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which HrDocumentTemplates to fetch.
+     */
+    where?: HrDocumentTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HrDocumentTemplates to fetch.
+     */
+    orderBy?: HrDocumentTemplateOrderByWithRelationInput | HrDocumentTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HrDocumentTemplates.
+     */
+    cursor?: HrDocumentTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HrDocumentTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HrDocumentTemplates.
+     */
+    skip?: number
+    distinct?: HrDocumentTemplateScalarFieldEnum | HrDocumentTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * HrDocumentTemplate create
+   */
+  export type HrDocumentTemplateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelect<ExtArgs> | null
+    /**
+     * The data needed to create a HrDocumentTemplate.
+     */
+    data: XOR<HrDocumentTemplateCreateInput, HrDocumentTemplateUncheckedCreateInput>
+  }
+
+  /**
+   * HrDocumentTemplate createMany
+   */
+  export type HrDocumentTemplateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HrDocumentTemplates.
+     */
+    data: HrDocumentTemplateCreateManyInput | HrDocumentTemplateCreateManyInput[]
+  }
+
+  /**
+   * HrDocumentTemplate createManyAndReturn
+   */
+  export type HrDocumentTemplateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many HrDocumentTemplates.
+     */
+    data: HrDocumentTemplateCreateManyInput | HrDocumentTemplateCreateManyInput[]
+  }
+
+  /**
+   * HrDocumentTemplate update
+   */
+  export type HrDocumentTemplateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelect<ExtArgs> | null
+    /**
+     * The data needed to update a HrDocumentTemplate.
+     */
+    data: XOR<HrDocumentTemplateUpdateInput, HrDocumentTemplateUncheckedUpdateInput>
+    /**
+     * Choose, which HrDocumentTemplate to update.
+     */
+    where: HrDocumentTemplateWhereUniqueInput
+  }
+
+  /**
+   * HrDocumentTemplate updateMany
+   */
+  export type HrDocumentTemplateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HrDocumentTemplates.
+     */
+    data: XOR<HrDocumentTemplateUpdateManyMutationInput, HrDocumentTemplateUncheckedUpdateManyInput>
+    /**
+     * Filter which HrDocumentTemplates to update
+     */
+    where?: HrDocumentTemplateWhereInput
+  }
+
+  /**
+   * HrDocumentTemplate upsert
+   */
+  export type HrDocumentTemplateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelect<ExtArgs> | null
+    /**
+     * The filter to search for the HrDocumentTemplate to update in case it exists.
+     */
+    where: HrDocumentTemplateWhereUniqueInput
+    /**
+     * In case the HrDocumentTemplate found by the `where` argument doesn't exist, create a new HrDocumentTemplate with this data.
+     */
+    create: XOR<HrDocumentTemplateCreateInput, HrDocumentTemplateUncheckedCreateInput>
+    /**
+     * In case the HrDocumentTemplate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HrDocumentTemplateUpdateInput, HrDocumentTemplateUncheckedUpdateInput>
+  }
+
+  /**
+   * HrDocumentTemplate delete
+   */
+  export type HrDocumentTemplateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelect<ExtArgs> | null
+    /**
+     * Filter which HrDocumentTemplate to delete.
+     */
+    where: HrDocumentTemplateWhereUniqueInput
+  }
+
+  /**
+   * HrDocumentTemplate deleteMany
+   */
+  export type HrDocumentTemplateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HrDocumentTemplates to delete
+     */
+    where?: HrDocumentTemplateWhereInput
+  }
+
+  /**
+   * HrDocumentTemplate without action
+   */
+  export type HrDocumentTemplateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocumentTemplate
+     */
+    select?: HrDocumentTemplateSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model HrDocument
+   */
+
+  export type AggregateHrDocument = {
+    _count: HrDocumentCountAggregateOutputType | null
+    _avg: HrDocumentAvgAggregateOutputType | null
+    _sum: HrDocumentSumAggregateOutputType | null
+    _min: HrDocumentMinAggregateOutputType | null
+    _max: HrDocumentMaxAggregateOutputType | null
+  }
+
+  export type HrDocumentAvgAggregateOutputType = {
+    templateVersion: number | null
+  }
+
+  export type HrDocumentSumAggregateOutputType = {
+    templateVersion: number | null
+  }
+
+  export type HrDocumentMinAggregateOutputType = {
+    id: string | null
+    referenceNumber: string | null
+    docType: string | null
+    category: string | null
+    recipientType: string | null
+    employeeId: string | null
+    traineeId: string | null
+    languageMode: string | null
+    bilingualOrder: string | null
+    templateVersion: number | null
+    localizeDigits: boolean | null
+    title: string | null
+    subject: string | null
+    bodyContent: string | null
+    closingContent: string | null
+    secondaryTitle: string | null
+    secondarySubject: string | null
+    secondaryBody: string | null
+    secondaryClosing: string | null
+    letterDate: Date | null
+    effectiveDate: Date | null
+    terminationDate: Date | null
+    lastWorkingDay: Date | null
+    noticePeriod: string | null
+    reason: string | null
+    clearanceRequired: boolean | null
+    clearanceStatus: string | null
+    remarks: string | null
+    authorizedSignatory: string | null
+    signatoryDesignation: string | null
+    status: string | null
+    createdById: string | null
+    createdByName: string | null
+    approvedById: string | null
+    approvedByName: string | null
+    approvedAt: Date | null
+    issuedById: string | null
+    issuedByName: string | null
+    issuedAt: Date | null
+    snapshotJson: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HrDocumentMaxAggregateOutputType = {
+    id: string | null
+    referenceNumber: string | null
+    docType: string | null
+    category: string | null
+    recipientType: string | null
+    employeeId: string | null
+    traineeId: string | null
+    languageMode: string | null
+    bilingualOrder: string | null
+    templateVersion: number | null
+    localizeDigits: boolean | null
+    title: string | null
+    subject: string | null
+    bodyContent: string | null
+    closingContent: string | null
+    secondaryTitle: string | null
+    secondarySubject: string | null
+    secondaryBody: string | null
+    secondaryClosing: string | null
+    letterDate: Date | null
+    effectiveDate: Date | null
+    terminationDate: Date | null
+    lastWorkingDay: Date | null
+    noticePeriod: string | null
+    reason: string | null
+    clearanceRequired: boolean | null
+    clearanceStatus: string | null
+    remarks: string | null
+    authorizedSignatory: string | null
+    signatoryDesignation: string | null
+    status: string | null
+    createdById: string | null
+    createdByName: string | null
+    approvedById: string | null
+    approvedByName: string | null
+    approvedAt: Date | null
+    issuedById: string | null
+    issuedByName: string | null
+    issuedAt: Date | null
+    snapshotJson: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HrDocumentCountAggregateOutputType = {
+    id: number
+    referenceNumber: number
+    docType: number
+    category: number
+    recipientType: number
+    employeeId: number
+    traineeId: number
+    languageMode: number
+    bilingualOrder: number
+    templateVersion: number
+    localizeDigits: number
+    title: number
+    subject: number
+    bodyContent: number
+    closingContent: number
+    secondaryTitle: number
+    secondarySubject: number
+    secondaryBody: number
+    secondaryClosing: number
+    letterDate: number
+    effectiveDate: number
+    terminationDate: number
+    lastWorkingDay: number
+    noticePeriod: number
+    reason: number
+    clearanceRequired: number
+    clearanceStatus: number
+    remarks: number
+    authorizedSignatory: number
+    signatoryDesignation: number
+    status: number
+    createdById: number
+    createdByName: number
+    approvedById: number
+    approvedByName: number
+    approvedAt: number
+    issuedById: number
+    issuedByName: number
+    issuedAt: number
+    snapshotJson: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type HrDocumentAvgAggregateInputType = {
+    templateVersion?: true
+  }
+
+  export type HrDocumentSumAggregateInputType = {
+    templateVersion?: true
+  }
+
+  export type HrDocumentMinAggregateInputType = {
+    id?: true
+    referenceNumber?: true
+    docType?: true
+    category?: true
+    recipientType?: true
+    employeeId?: true
+    traineeId?: true
+    languageMode?: true
+    bilingualOrder?: true
+    templateVersion?: true
+    localizeDigits?: true
+    title?: true
+    subject?: true
+    bodyContent?: true
+    closingContent?: true
+    secondaryTitle?: true
+    secondarySubject?: true
+    secondaryBody?: true
+    secondaryClosing?: true
+    letterDate?: true
+    effectiveDate?: true
+    terminationDate?: true
+    lastWorkingDay?: true
+    noticePeriod?: true
+    reason?: true
+    clearanceRequired?: true
+    clearanceStatus?: true
+    remarks?: true
+    authorizedSignatory?: true
+    signatoryDesignation?: true
+    status?: true
+    createdById?: true
+    createdByName?: true
+    approvedById?: true
+    approvedByName?: true
+    approvedAt?: true
+    issuedById?: true
+    issuedByName?: true
+    issuedAt?: true
+    snapshotJson?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HrDocumentMaxAggregateInputType = {
+    id?: true
+    referenceNumber?: true
+    docType?: true
+    category?: true
+    recipientType?: true
+    employeeId?: true
+    traineeId?: true
+    languageMode?: true
+    bilingualOrder?: true
+    templateVersion?: true
+    localizeDigits?: true
+    title?: true
+    subject?: true
+    bodyContent?: true
+    closingContent?: true
+    secondaryTitle?: true
+    secondarySubject?: true
+    secondaryBody?: true
+    secondaryClosing?: true
+    letterDate?: true
+    effectiveDate?: true
+    terminationDate?: true
+    lastWorkingDay?: true
+    noticePeriod?: true
+    reason?: true
+    clearanceRequired?: true
+    clearanceStatus?: true
+    remarks?: true
+    authorizedSignatory?: true
+    signatoryDesignation?: true
+    status?: true
+    createdById?: true
+    createdByName?: true
+    approvedById?: true
+    approvedByName?: true
+    approvedAt?: true
+    issuedById?: true
+    issuedByName?: true
+    issuedAt?: true
+    snapshotJson?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HrDocumentCountAggregateInputType = {
+    id?: true
+    referenceNumber?: true
+    docType?: true
+    category?: true
+    recipientType?: true
+    employeeId?: true
+    traineeId?: true
+    languageMode?: true
+    bilingualOrder?: true
+    templateVersion?: true
+    localizeDigits?: true
+    title?: true
+    subject?: true
+    bodyContent?: true
+    closingContent?: true
+    secondaryTitle?: true
+    secondarySubject?: true
+    secondaryBody?: true
+    secondaryClosing?: true
+    letterDate?: true
+    effectiveDate?: true
+    terminationDate?: true
+    lastWorkingDay?: true
+    noticePeriod?: true
+    reason?: true
+    clearanceRequired?: true
+    clearanceStatus?: true
+    remarks?: true
+    authorizedSignatory?: true
+    signatoryDesignation?: true
+    status?: true
+    createdById?: true
+    createdByName?: true
+    approvedById?: true
+    approvedByName?: true
+    approvedAt?: true
+    issuedById?: true
+    issuedByName?: true
+    issuedAt?: true
+    snapshotJson?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type HrDocumentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HrDocument to aggregate.
+     */
+    where?: HrDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HrDocuments to fetch.
+     */
+    orderBy?: HrDocumentOrderByWithRelationInput | HrDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HrDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HrDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HrDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HrDocuments
+    **/
+    _count?: true | HrDocumentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: HrDocumentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: HrDocumentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HrDocumentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HrDocumentMaxAggregateInputType
+  }
+
+  export type GetHrDocumentAggregateType<T extends HrDocumentAggregateArgs> = {
+        [P in keyof T & keyof AggregateHrDocument]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHrDocument[P]>
+      : GetScalarType<T[P], AggregateHrDocument[P]>
+  }
+
+
+
+
+  export type HrDocumentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HrDocumentWhereInput
+    orderBy?: HrDocumentOrderByWithAggregationInput | HrDocumentOrderByWithAggregationInput[]
+    by: HrDocumentScalarFieldEnum[] | HrDocumentScalarFieldEnum
+    having?: HrDocumentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HrDocumentCountAggregateInputType | true
+    _avg?: HrDocumentAvgAggregateInputType
+    _sum?: HrDocumentSumAggregateInputType
+    _min?: HrDocumentMinAggregateInputType
+    _max?: HrDocumentMaxAggregateInputType
+  }
+
+  export type HrDocumentGroupByOutputType = {
+    id: string
+    referenceNumber: string
+    docType: string
+    category: string
+    recipientType: string
+    employeeId: string | null
+    traineeId: string | null
+    languageMode: string
+    bilingualOrder: string
+    templateVersion: number
+    localizeDigits: boolean
+    title: string
+    subject: string
+    bodyContent: string
+    closingContent: string
+    secondaryTitle: string | null
+    secondarySubject: string | null
+    secondaryBody: string | null
+    secondaryClosing: string | null
+    letterDate: Date
+    effectiveDate: Date | null
+    terminationDate: Date | null
+    lastWorkingDay: Date | null
+    noticePeriod: string | null
+    reason: string | null
+    clearanceRequired: boolean
+    clearanceStatus: string
+    remarks: string | null
+    authorizedSignatory: string
+    signatoryDesignation: string
+    status: string
+    createdById: string | null
+    createdByName: string | null
+    approvedById: string | null
+    approvedByName: string | null
+    approvedAt: Date | null
+    issuedById: string | null
+    issuedByName: string | null
+    issuedAt: Date | null
+    snapshotJson: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: HrDocumentCountAggregateOutputType | null
+    _avg: HrDocumentAvgAggregateOutputType | null
+    _sum: HrDocumentSumAggregateOutputType | null
+    _min: HrDocumentMinAggregateOutputType | null
+    _max: HrDocumentMaxAggregateOutputType | null
+  }
+
+  type GetHrDocumentGroupByPayload<T extends HrDocumentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HrDocumentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HrDocumentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HrDocumentGroupByOutputType[P]>
+            : GetScalarType<T[P], HrDocumentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HrDocumentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    referenceNumber?: boolean
+    docType?: boolean
+    category?: boolean
+    recipientType?: boolean
+    employeeId?: boolean
+    traineeId?: boolean
+    languageMode?: boolean
+    bilingualOrder?: boolean
+    templateVersion?: boolean
+    localizeDigits?: boolean
+    title?: boolean
+    subject?: boolean
+    bodyContent?: boolean
+    closingContent?: boolean
+    secondaryTitle?: boolean
+    secondarySubject?: boolean
+    secondaryBody?: boolean
+    secondaryClosing?: boolean
+    letterDate?: boolean
+    effectiveDate?: boolean
+    terminationDate?: boolean
+    lastWorkingDay?: boolean
+    noticePeriod?: boolean
+    reason?: boolean
+    clearanceRequired?: boolean
+    clearanceStatus?: boolean
+    remarks?: boolean
+    authorizedSignatory?: boolean
+    signatoryDesignation?: boolean
+    status?: boolean
+    createdById?: boolean
+    createdByName?: boolean
+    approvedById?: boolean
+    approvedByName?: boolean
+    approvedAt?: boolean
+    issuedById?: boolean
+    issuedByName?: boolean
+    issuedAt?: boolean
+    snapshotJson?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employee?: boolean | HrDocument$employeeArgs<ExtArgs>
+    trainee?: boolean | HrDocument$traineeArgs<ExtArgs>
+  }, ExtArgs["result"]["hrDocument"]>
+
+  export type HrDocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    referenceNumber?: boolean
+    docType?: boolean
+    category?: boolean
+    recipientType?: boolean
+    employeeId?: boolean
+    traineeId?: boolean
+    languageMode?: boolean
+    bilingualOrder?: boolean
+    templateVersion?: boolean
+    localizeDigits?: boolean
+    title?: boolean
+    subject?: boolean
+    bodyContent?: boolean
+    closingContent?: boolean
+    secondaryTitle?: boolean
+    secondarySubject?: boolean
+    secondaryBody?: boolean
+    secondaryClosing?: boolean
+    letterDate?: boolean
+    effectiveDate?: boolean
+    terminationDate?: boolean
+    lastWorkingDay?: boolean
+    noticePeriod?: boolean
+    reason?: boolean
+    clearanceRequired?: boolean
+    clearanceStatus?: boolean
+    remarks?: boolean
+    authorizedSignatory?: boolean
+    signatoryDesignation?: boolean
+    status?: boolean
+    createdById?: boolean
+    createdByName?: boolean
+    approvedById?: boolean
+    approvedByName?: boolean
+    approvedAt?: boolean
+    issuedById?: boolean
+    issuedByName?: boolean
+    issuedAt?: boolean
+    snapshotJson?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employee?: boolean | HrDocument$employeeArgs<ExtArgs>
+    trainee?: boolean | HrDocument$traineeArgs<ExtArgs>
+  }, ExtArgs["result"]["hrDocument"]>
+
+  export type HrDocumentSelectScalar = {
+    id?: boolean
+    referenceNumber?: boolean
+    docType?: boolean
+    category?: boolean
+    recipientType?: boolean
+    employeeId?: boolean
+    traineeId?: boolean
+    languageMode?: boolean
+    bilingualOrder?: boolean
+    templateVersion?: boolean
+    localizeDigits?: boolean
+    title?: boolean
+    subject?: boolean
+    bodyContent?: boolean
+    closingContent?: boolean
+    secondaryTitle?: boolean
+    secondarySubject?: boolean
+    secondaryBody?: boolean
+    secondaryClosing?: boolean
+    letterDate?: boolean
+    effectiveDate?: boolean
+    terminationDate?: boolean
+    lastWorkingDay?: boolean
+    noticePeriod?: boolean
+    reason?: boolean
+    clearanceRequired?: boolean
+    clearanceStatus?: boolean
+    remarks?: boolean
+    authorizedSignatory?: boolean
+    signatoryDesignation?: boolean
+    status?: boolean
+    createdById?: boolean
+    createdByName?: boolean
+    approvedById?: boolean
+    approvedByName?: boolean
+    approvedAt?: boolean
+    issuedById?: boolean
+    issuedByName?: boolean
+    issuedAt?: boolean
+    snapshotJson?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type HrDocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | HrDocument$employeeArgs<ExtArgs>
+    trainee?: boolean | HrDocument$traineeArgs<ExtArgs>
+  }
+  export type HrDocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | HrDocument$employeeArgs<ExtArgs>
+    trainee?: boolean | HrDocument$traineeArgs<ExtArgs>
+  }
+
+  export type $HrDocumentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HrDocument"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs> | null
+      trainee: Prisma.$TraineePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      referenceNumber: string
+      docType: string
+      category: string
+      recipientType: string
+      employeeId: string | null
+      traineeId: string | null
+      languageMode: string
+      bilingualOrder: string
+      templateVersion: number
+      localizeDigits: boolean
+      title: string
+      subject: string
+      bodyContent: string
+      closingContent: string
+      secondaryTitle: string | null
+      secondarySubject: string | null
+      secondaryBody: string | null
+      secondaryClosing: string | null
+      letterDate: Date
+      effectiveDate: Date | null
+      terminationDate: Date | null
+      lastWorkingDay: Date | null
+      noticePeriod: string | null
+      reason: string | null
+      clearanceRequired: boolean
+      clearanceStatus: string
+      remarks: string | null
+      authorizedSignatory: string
+      signatoryDesignation: string
+      status: string
+      createdById: string | null
+      createdByName: string | null
+      approvedById: string | null
+      approvedByName: string | null
+      approvedAt: Date | null
+      issuedById: string | null
+      issuedByName: string | null
+      issuedAt: Date | null
+      snapshotJson: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["hrDocument"]>
+    composites: {}
+  }
+
+  type HrDocumentGetPayload<S extends boolean | null | undefined | HrDocumentDefaultArgs> = $Result.GetResult<Prisma.$HrDocumentPayload, S>
+
+  type HrDocumentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<HrDocumentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: HrDocumentCountAggregateInputType | true
+    }
+
+  export interface HrDocumentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HrDocument'], meta: { name: 'HrDocument' } }
+    /**
+     * Find zero or one HrDocument that matches the filter.
+     * @param {HrDocumentFindUniqueArgs} args - Arguments to find a HrDocument
+     * @example
+     * // Get one HrDocument
+     * const hrDocument = await prisma.hrDocument.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HrDocumentFindUniqueArgs>(args: SelectSubset<T, HrDocumentFindUniqueArgs<ExtArgs>>): Prisma__HrDocumentClient<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one HrDocument that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {HrDocumentFindUniqueOrThrowArgs} args - Arguments to find a HrDocument
+     * @example
+     * // Get one HrDocument
+     * const hrDocument = await prisma.hrDocument.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HrDocumentFindUniqueOrThrowArgs>(args: SelectSubset<T, HrDocumentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HrDocumentClient<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first HrDocument that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentFindFirstArgs} args - Arguments to find a HrDocument
+     * @example
+     * // Get one HrDocument
+     * const hrDocument = await prisma.hrDocument.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HrDocumentFindFirstArgs>(args?: SelectSubset<T, HrDocumentFindFirstArgs<ExtArgs>>): Prisma__HrDocumentClient<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first HrDocument that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentFindFirstOrThrowArgs} args - Arguments to find a HrDocument
+     * @example
+     * // Get one HrDocument
+     * const hrDocument = await prisma.hrDocument.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HrDocumentFindFirstOrThrowArgs>(args?: SelectSubset<T, HrDocumentFindFirstOrThrowArgs<ExtArgs>>): Prisma__HrDocumentClient<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more HrDocuments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HrDocuments
+     * const hrDocuments = await prisma.hrDocument.findMany()
+     * 
+     * // Get first 10 HrDocuments
+     * const hrDocuments = await prisma.hrDocument.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const hrDocumentWithIdOnly = await prisma.hrDocument.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HrDocumentFindManyArgs>(args?: SelectSubset<T, HrDocumentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a HrDocument.
+     * @param {HrDocumentCreateArgs} args - Arguments to create a HrDocument.
+     * @example
+     * // Create one HrDocument
+     * const HrDocument = await prisma.hrDocument.create({
+     *   data: {
+     *     // ... data to create a HrDocument
+     *   }
+     * })
+     * 
+     */
+    create<T extends HrDocumentCreateArgs>(args: SelectSubset<T, HrDocumentCreateArgs<ExtArgs>>): Prisma__HrDocumentClient<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many HrDocuments.
+     * @param {HrDocumentCreateManyArgs} args - Arguments to create many HrDocuments.
+     * @example
+     * // Create many HrDocuments
+     * const hrDocument = await prisma.hrDocument.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HrDocumentCreateManyArgs>(args?: SelectSubset<T, HrDocumentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HrDocuments and returns the data saved in the database.
+     * @param {HrDocumentCreateManyAndReturnArgs} args - Arguments to create many HrDocuments.
+     * @example
+     * // Create many HrDocuments
+     * const hrDocument = await prisma.hrDocument.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HrDocuments and only return the `id`
+     * const hrDocumentWithIdOnly = await prisma.hrDocument.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HrDocumentCreateManyAndReturnArgs>(args?: SelectSubset<T, HrDocumentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a HrDocument.
+     * @param {HrDocumentDeleteArgs} args - Arguments to delete one HrDocument.
+     * @example
+     * // Delete one HrDocument
+     * const HrDocument = await prisma.hrDocument.delete({
+     *   where: {
+     *     // ... filter to delete one HrDocument
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HrDocumentDeleteArgs>(args: SelectSubset<T, HrDocumentDeleteArgs<ExtArgs>>): Prisma__HrDocumentClient<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one HrDocument.
+     * @param {HrDocumentUpdateArgs} args - Arguments to update one HrDocument.
+     * @example
+     * // Update one HrDocument
+     * const hrDocument = await prisma.hrDocument.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HrDocumentUpdateArgs>(args: SelectSubset<T, HrDocumentUpdateArgs<ExtArgs>>): Prisma__HrDocumentClient<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more HrDocuments.
+     * @param {HrDocumentDeleteManyArgs} args - Arguments to filter HrDocuments to delete.
+     * @example
+     * // Delete a few HrDocuments
+     * const { count } = await prisma.hrDocument.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HrDocumentDeleteManyArgs>(args?: SelectSubset<T, HrDocumentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HrDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HrDocuments
+     * const hrDocument = await prisma.hrDocument.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HrDocumentUpdateManyArgs>(args: SelectSubset<T, HrDocumentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one HrDocument.
+     * @param {HrDocumentUpsertArgs} args - Arguments to update or create a HrDocument.
+     * @example
+     * // Update or create a HrDocument
+     * const hrDocument = await prisma.hrDocument.upsert({
+     *   create: {
+     *     // ... data to create a HrDocument
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HrDocument we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HrDocumentUpsertArgs>(args: SelectSubset<T, HrDocumentUpsertArgs<ExtArgs>>): Prisma__HrDocumentClient<$Result.GetResult<Prisma.$HrDocumentPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of HrDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentCountArgs} args - Arguments to filter HrDocuments to count.
+     * @example
+     * // Count the number of HrDocuments
+     * const count = await prisma.hrDocument.count({
+     *   where: {
+     *     // ... the filter for the HrDocuments we want to count
+     *   }
+     * })
+    **/
+    count<T extends HrDocumentCountArgs>(
+      args?: Subset<T, HrDocumentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HrDocumentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HrDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HrDocumentAggregateArgs>(args: Subset<T, HrDocumentAggregateArgs>): Prisma.PrismaPromise<GetHrDocumentAggregateType<T>>
+
+    /**
+     * Group by HrDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HrDocumentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HrDocumentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HrDocumentGroupByArgs['orderBy'] }
+        : { orderBy?: HrDocumentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HrDocumentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHrDocumentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HrDocument model
+   */
+  readonly fields: HrDocumentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HrDocument.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HrDocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends HrDocument$employeeArgs<ExtArgs> = {}>(args?: Subset<T, HrDocument$employeeArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    trainee<T extends HrDocument$traineeArgs<ExtArgs> = {}>(args?: Subset<T, HrDocument$traineeArgs<ExtArgs>>): Prisma__TraineeClient<$Result.GetResult<Prisma.$TraineePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HrDocument model
+   */ 
+  interface HrDocumentFieldRefs {
+    readonly id: FieldRef<"HrDocument", 'String'>
+    readonly referenceNumber: FieldRef<"HrDocument", 'String'>
+    readonly docType: FieldRef<"HrDocument", 'String'>
+    readonly category: FieldRef<"HrDocument", 'String'>
+    readonly recipientType: FieldRef<"HrDocument", 'String'>
+    readonly employeeId: FieldRef<"HrDocument", 'String'>
+    readonly traineeId: FieldRef<"HrDocument", 'String'>
+    readonly languageMode: FieldRef<"HrDocument", 'String'>
+    readonly bilingualOrder: FieldRef<"HrDocument", 'String'>
+    readonly templateVersion: FieldRef<"HrDocument", 'Int'>
+    readonly localizeDigits: FieldRef<"HrDocument", 'Boolean'>
+    readonly title: FieldRef<"HrDocument", 'String'>
+    readonly subject: FieldRef<"HrDocument", 'String'>
+    readonly bodyContent: FieldRef<"HrDocument", 'String'>
+    readonly closingContent: FieldRef<"HrDocument", 'String'>
+    readonly secondaryTitle: FieldRef<"HrDocument", 'String'>
+    readonly secondarySubject: FieldRef<"HrDocument", 'String'>
+    readonly secondaryBody: FieldRef<"HrDocument", 'String'>
+    readonly secondaryClosing: FieldRef<"HrDocument", 'String'>
+    readonly letterDate: FieldRef<"HrDocument", 'DateTime'>
+    readonly effectiveDate: FieldRef<"HrDocument", 'DateTime'>
+    readonly terminationDate: FieldRef<"HrDocument", 'DateTime'>
+    readonly lastWorkingDay: FieldRef<"HrDocument", 'DateTime'>
+    readonly noticePeriod: FieldRef<"HrDocument", 'String'>
+    readonly reason: FieldRef<"HrDocument", 'String'>
+    readonly clearanceRequired: FieldRef<"HrDocument", 'Boolean'>
+    readonly clearanceStatus: FieldRef<"HrDocument", 'String'>
+    readonly remarks: FieldRef<"HrDocument", 'String'>
+    readonly authorizedSignatory: FieldRef<"HrDocument", 'String'>
+    readonly signatoryDesignation: FieldRef<"HrDocument", 'String'>
+    readonly status: FieldRef<"HrDocument", 'String'>
+    readonly createdById: FieldRef<"HrDocument", 'String'>
+    readonly createdByName: FieldRef<"HrDocument", 'String'>
+    readonly approvedById: FieldRef<"HrDocument", 'String'>
+    readonly approvedByName: FieldRef<"HrDocument", 'String'>
+    readonly approvedAt: FieldRef<"HrDocument", 'DateTime'>
+    readonly issuedById: FieldRef<"HrDocument", 'String'>
+    readonly issuedByName: FieldRef<"HrDocument", 'String'>
+    readonly issuedAt: FieldRef<"HrDocument", 'DateTime'>
+    readonly snapshotJson: FieldRef<"HrDocument", 'String'>
+    readonly createdAt: FieldRef<"HrDocument", 'DateTime'>
+    readonly updatedAt: FieldRef<"HrDocument", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HrDocument findUnique
+   */
+  export type HrDocumentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which HrDocument to fetch.
+     */
+    where: HrDocumentWhereUniqueInput
+  }
+
+  /**
+   * HrDocument findUniqueOrThrow
+   */
+  export type HrDocumentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which HrDocument to fetch.
+     */
+    where: HrDocumentWhereUniqueInput
+  }
+
+  /**
+   * HrDocument findFirst
+   */
+  export type HrDocumentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which HrDocument to fetch.
+     */
+    where?: HrDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HrDocuments to fetch.
+     */
+    orderBy?: HrDocumentOrderByWithRelationInput | HrDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HrDocuments.
+     */
+    cursor?: HrDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HrDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HrDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HrDocuments.
+     */
+    distinct?: HrDocumentScalarFieldEnum | HrDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * HrDocument findFirstOrThrow
+   */
+  export type HrDocumentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which HrDocument to fetch.
+     */
+    where?: HrDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HrDocuments to fetch.
+     */
+    orderBy?: HrDocumentOrderByWithRelationInput | HrDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HrDocuments.
+     */
+    cursor?: HrDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HrDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HrDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HrDocuments.
+     */
+    distinct?: HrDocumentScalarFieldEnum | HrDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * HrDocument findMany
+   */
+  export type HrDocumentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which HrDocuments to fetch.
+     */
+    where?: HrDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HrDocuments to fetch.
+     */
+    orderBy?: HrDocumentOrderByWithRelationInput | HrDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HrDocuments.
+     */
+    cursor?: HrDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HrDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HrDocuments.
+     */
+    skip?: number
+    distinct?: HrDocumentScalarFieldEnum | HrDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * HrDocument create
+   */
+  export type HrDocumentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a HrDocument.
+     */
+    data: XOR<HrDocumentCreateInput, HrDocumentUncheckedCreateInput>
+  }
+
+  /**
+   * HrDocument createMany
+   */
+  export type HrDocumentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HrDocuments.
+     */
+    data: HrDocumentCreateManyInput | HrDocumentCreateManyInput[]
+  }
+
+  /**
+   * HrDocument createManyAndReturn
+   */
+  export type HrDocumentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many HrDocuments.
+     */
+    data: HrDocumentCreateManyInput | HrDocumentCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HrDocument update
+   */
+  export type HrDocumentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a HrDocument.
+     */
+    data: XOR<HrDocumentUpdateInput, HrDocumentUncheckedUpdateInput>
+    /**
+     * Choose, which HrDocument to update.
+     */
+    where: HrDocumentWhereUniqueInput
+  }
+
+  /**
+   * HrDocument updateMany
+   */
+  export type HrDocumentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HrDocuments.
+     */
+    data: XOR<HrDocumentUpdateManyMutationInput, HrDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which HrDocuments to update
+     */
+    where?: HrDocumentWhereInput
+  }
+
+  /**
+   * HrDocument upsert
+   */
+  export type HrDocumentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the HrDocument to update in case it exists.
+     */
+    where: HrDocumentWhereUniqueInput
+    /**
+     * In case the HrDocument found by the `where` argument doesn't exist, create a new HrDocument with this data.
+     */
+    create: XOR<HrDocumentCreateInput, HrDocumentUncheckedCreateInput>
+    /**
+     * In case the HrDocument was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HrDocumentUpdateInput, HrDocumentUncheckedUpdateInput>
+  }
+
+  /**
+   * HrDocument delete
+   */
+  export type HrDocumentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+    /**
+     * Filter which HrDocument to delete.
+     */
+    where: HrDocumentWhereUniqueInput
+  }
+
+  /**
+   * HrDocument deleteMany
+   */
+  export type HrDocumentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HrDocuments to delete
+     */
+    where?: HrDocumentWhereInput
+  }
+
+  /**
+   * HrDocument.employee
+   */
+  export type HrDocument$employeeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    where?: EmployeeWhereInput
+  }
+
+  /**
+   * HrDocument.trainee
+   */
+  export type HrDocument$traineeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Trainee
+     */
+    select?: TraineeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TraineeInclude<ExtArgs> | null
+    where?: TraineeWhereInput
+  }
+
+  /**
+   * HrDocument without action
+   */
+  export type HrDocumentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HrDocument
+     */
+    select?: HrDocumentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HrDocumentInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -130895,6 +138495,157 @@ export namespace Prisma {
   export type HospitalProfileScalarFieldEnum = (typeof HospitalProfileScalarFieldEnum)[keyof typeof HospitalProfileScalarFieldEnum]
 
 
+  export const TraineeScalarFieldEnum: {
+    id: 'id',
+    traineeCode: 'traineeCode',
+    firstName: 'firstName',
+    lastName: 'lastName',
+    email: 'email',
+    phone: 'phone',
+    gender: 'gender',
+    dateOfBirth: 'dateOfBirth',
+    address: 'address',
+    emergencyContact: 'emergencyContact',
+    avatarUrl: 'avatarUrl',
+    departmentId: 'departmentId',
+    trainingDesignation: 'trainingDesignation',
+    trainingProgram: 'trainingProgram',
+    supervisorId: 'supervisorId',
+    startDate: 'startDate',
+    endDate: 'endDate',
+    durationMonths: 'durationMonths',
+    stipend: 'stipend',
+    status: 'status',
+    completionDate: 'completionDate',
+    convertedEmployeeId: 'convertedEmployeeId',
+    notes: 'notes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+  };
+
+  export type TraineeScalarFieldEnum = (typeof TraineeScalarFieldEnum)[keyof typeof TraineeScalarFieldEnum]
+
+
+  export const TraineeAttendanceScalarFieldEnum: {
+    id: 'id',
+    traineeId: 'traineeId',
+    date: 'date',
+    status: 'status',
+    checkIn: 'checkIn',
+    checkOut: 'checkOut',
+    notes: 'notes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TraineeAttendanceScalarFieldEnum = (typeof TraineeAttendanceScalarFieldEnum)[keyof typeof TraineeAttendanceScalarFieldEnum]
+
+
+  export const TraineeEvaluationScalarFieldEnum: {
+    id: 'id',
+    traineeId: 'traineeId',
+    evaluatorId: 'evaluatorId',
+    evaluatorName: 'evaluatorName',
+    evaluationDate: 'evaluationDate',
+    periodLabel: 'periodLabel',
+    technicalScore: 'technicalScore',
+    conductScore: 'conductScore',
+    attendanceScore: 'attendanceScore',
+    overallScore: 'overallScore',
+    rating: 'rating',
+    supervisorRemarks: 'supervisorRemarks',
+    recommendation: 'recommendation',
+    createdAt: 'createdAt'
+  };
+
+  export type TraineeEvaluationScalarFieldEnum = (typeof TraineeEvaluationScalarFieldEnum)[keyof typeof TraineeEvaluationScalarFieldEnum]
+
+
+  export const TraineeDocumentScalarFieldEnum: {
+    id: 'id',
+    traineeId: 'traineeId',
+    title: 'title',
+    docType: 'docType',
+    fileUrl: 'fileUrl',
+    uploadedAt: 'uploadedAt'
+  };
+
+  export type TraineeDocumentScalarFieldEnum = (typeof TraineeDocumentScalarFieldEnum)[keyof typeof TraineeDocumentScalarFieldEnum]
+
+
+  export const HrDocumentTemplateScalarFieldEnum: {
+    id: 'id',
+    docType: 'docType',
+    category: 'category',
+    titleEn: 'titleEn',
+    titleBn: 'titleBn',
+    subjectEn: 'subjectEn',
+    subjectBn: 'subjectBn',
+    bodyEn: 'bodyEn',
+    bodyBn: 'bodyBn',
+    closingEn: 'closingEn',
+    closingBn: 'closingBn',
+    bilingualOrder: 'bilingualOrder',
+    requiresApproval: 'requiresApproval',
+    isActive: 'isActive',
+    version: 'version',
+    updatedById: 'updatedById',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type HrDocumentTemplateScalarFieldEnum = (typeof HrDocumentTemplateScalarFieldEnum)[keyof typeof HrDocumentTemplateScalarFieldEnum]
+
+
+  export const HrDocumentScalarFieldEnum: {
+    id: 'id',
+    referenceNumber: 'referenceNumber',
+    docType: 'docType',
+    category: 'category',
+    recipientType: 'recipientType',
+    employeeId: 'employeeId',
+    traineeId: 'traineeId',
+    languageMode: 'languageMode',
+    bilingualOrder: 'bilingualOrder',
+    templateVersion: 'templateVersion',
+    localizeDigits: 'localizeDigits',
+    title: 'title',
+    subject: 'subject',
+    bodyContent: 'bodyContent',
+    closingContent: 'closingContent',
+    secondaryTitle: 'secondaryTitle',
+    secondarySubject: 'secondarySubject',
+    secondaryBody: 'secondaryBody',
+    secondaryClosing: 'secondaryClosing',
+    letterDate: 'letterDate',
+    effectiveDate: 'effectiveDate',
+    terminationDate: 'terminationDate',
+    lastWorkingDay: 'lastWorkingDay',
+    noticePeriod: 'noticePeriod',
+    reason: 'reason',
+    clearanceRequired: 'clearanceRequired',
+    clearanceStatus: 'clearanceStatus',
+    remarks: 'remarks',
+    authorizedSignatory: 'authorizedSignatory',
+    signatoryDesignation: 'signatoryDesignation',
+    status: 'status',
+    createdById: 'createdById',
+    createdByName: 'createdByName',
+    approvedById: 'approvedById',
+    approvedByName: 'approvedByName',
+    approvedAt: 'approvedAt',
+    issuedById: 'issuedById',
+    issuedByName: 'issuedByName',
+    issuedAt: 'issuedAt',
+    snapshotJson: 'snapshotJson',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type HrDocumentScalarFieldEnum = (typeof HrDocumentScalarFieldEnum)[keyof typeof HrDocumentScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -131422,6 +139173,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Department"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Department"> | Date | string | null
     employees?: EmployeeListRelationFilter
+    trainees?: TraineeListRelationFilter
     budgets?: BudgetListRelationFilter
     branch?: XOR<BranchNullableRelationFilter, BranchWhereInput> | null
   }
@@ -131439,6 +139191,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
     employees?: EmployeeOrderByRelationAggregateInput
+    trainees?: TraineeOrderByRelationAggregateInput
     budgets?: BudgetOrderByRelationAggregateInput
     branch?: BranchOrderByWithRelationInput
   }
@@ -131459,6 +139212,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Department"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Department"> | Date | string | null
     employees?: EmployeeListRelationFilter
+    trainees?: TraineeListRelationFilter
     budgets?: BudgetListRelationFilter
     branch?: XOR<BranchNullableRelationFilter, BranchWhereInput> | null
   }, "id" | "code" | "name">
@@ -131550,6 +139304,9 @@ export namespace Prisma {
     credentials?: CredentialListRelationFilter
     privileges?: PrivilegeListRelationFilter
     documents?: EmployeeDocumentListRelationFilter
+    supervisedTrainees?: TraineeListRelationFilter
+    traineeEvaluations?: TraineeEvaluationListRelationFilter
+    hrDocuments?: HrDocumentListRelationFilter
   }
 
   export type EmployeeOrderByWithRelationInput = {
@@ -131600,6 +139357,9 @@ export namespace Prisma {
     credentials?: CredentialOrderByRelationAggregateInput
     privileges?: PrivilegeOrderByRelationAggregateInput
     documents?: EmployeeDocumentOrderByRelationAggregateInput
+    supervisedTrainees?: TraineeOrderByRelationAggregateInput
+    traineeEvaluations?: TraineeEvaluationOrderByRelationAggregateInput
+    hrDocuments?: HrDocumentOrderByRelationAggregateInput
   }
 
   export type EmployeeWhereUniqueInput = Prisma.AtLeast<{
@@ -131653,6 +139413,9 @@ export namespace Prisma {
     credentials?: CredentialListRelationFilter
     privileges?: PrivilegeListRelationFilter
     documents?: EmployeeDocumentListRelationFilter
+    supervisedTrainees?: TraineeListRelationFilter
+    traineeEvaluations?: TraineeEvaluationListRelationFilter
+    hrDocuments?: HrDocumentListRelationFilter
   }, "id" | "employeeCode" | "userId" | "email">
 
   export type EmployeeOrderByWithAggregationInput = {
@@ -139610,6 +147373,788 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"HospitalProfile"> | Date | string
   }
 
+  export type TraineeWhereInput = {
+    AND?: TraineeWhereInput | TraineeWhereInput[]
+    OR?: TraineeWhereInput[]
+    NOT?: TraineeWhereInput | TraineeWhereInput[]
+    id?: StringFilter<"Trainee"> | string
+    traineeCode?: StringFilter<"Trainee"> | string
+    firstName?: StringFilter<"Trainee"> | string
+    lastName?: StringFilter<"Trainee"> | string
+    email?: StringFilter<"Trainee"> | string
+    phone?: StringFilter<"Trainee"> | string
+    gender?: StringFilter<"Trainee"> | string
+    dateOfBirth?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    address?: StringNullableFilter<"Trainee"> | string | null
+    emergencyContact?: StringNullableFilter<"Trainee"> | string | null
+    avatarUrl?: StringNullableFilter<"Trainee"> | string | null
+    departmentId?: StringNullableFilter<"Trainee"> | string | null
+    trainingDesignation?: StringFilter<"Trainee"> | string
+    trainingProgram?: StringFilter<"Trainee"> | string
+    supervisorId?: StringNullableFilter<"Trainee"> | string | null
+    startDate?: DateTimeFilter<"Trainee"> | Date | string
+    endDate?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    durationMonths?: IntFilter<"Trainee"> | number
+    stipend?: FloatFilter<"Trainee"> | number
+    status?: StringFilter<"Trainee"> | string
+    completionDate?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    convertedEmployeeId?: StringNullableFilter<"Trainee"> | string | null
+    notes?: StringNullableFilter<"Trainee"> | string | null
+    createdAt?: DateTimeFilter<"Trainee"> | Date | string
+    updatedAt?: DateTimeFilter<"Trainee"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    department?: XOR<DepartmentNullableRelationFilter, DepartmentWhereInput> | null
+    supervisor?: XOR<EmployeeNullableRelationFilter, EmployeeWhereInput> | null
+    attendances?: TraineeAttendanceListRelationFilter
+    evaluations?: TraineeEvaluationListRelationFilter
+    documents?: TraineeDocumentListRelationFilter
+    hrDocuments?: HrDocumentListRelationFilter
+  }
+
+  export type TraineeOrderByWithRelationInput = {
+    id?: SortOrder
+    traineeCode?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    gender?: SortOrder
+    dateOfBirth?: SortOrderInput | SortOrder
+    address?: SortOrderInput | SortOrder
+    emergencyContact?: SortOrderInput | SortOrder
+    avatarUrl?: SortOrderInput | SortOrder
+    departmentId?: SortOrderInput | SortOrder
+    trainingDesignation?: SortOrder
+    trainingProgram?: SortOrder
+    supervisorId?: SortOrderInput | SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrderInput | SortOrder
+    durationMonths?: SortOrder
+    stipend?: SortOrder
+    status?: SortOrder
+    completionDate?: SortOrderInput | SortOrder
+    convertedEmployeeId?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    department?: DepartmentOrderByWithRelationInput
+    supervisor?: EmployeeOrderByWithRelationInput
+    attendances?: TraineeAttendanceOrderByRelationAggregateInput
+    evaluations?: TraineeEvaluationOrderByRelationAggregateInput
+    documents?: TraineeDocumentOrderByRelationAggregateInput
+    hrDocuments?: HrDocumentOrderByRelationAggregateInput
+  }
+
+  export type TraineeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    traineeCode?: string
+    email?: string
+    AND?: TraineeWhereInput | TraineeWhereInput[]
+    OR?: TraineeWhereInput[]
+    NOT?: TraineeWhereInput | TraineeWhereInput[]
+    firstName?: StringFilter<"Trainee"> | string
+    lastName?: StringFilter<"Trainee"> | string
+    phone?: StringFilter<"Trainee"> | string
+    gender?: StringFilter<"Trainee"> | string
+    dateOfBirth?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    address?: StringNullableFilter<"Trainee"> | string | null
+    emergencyContact?: StringNullableFilter<"Trainee"> | string | null
+    avatarUrl?: StringNullableFilter<"Trainee"> | string | null
+    departmentId?: StringNullableFilter<"Trainee"> | string | null
+    trainingDesignation?: StringFilter<"Trainee"> | string
+    trainingProgram?: StringFilter<"Trainee"> | string
+    supervisorId?: StringNullableFilter<"Trainee"> | string | null
+    startDate?: DateTimeFilter<"Trainee"> | Date | string
+    endDate?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    durationMonths?: IntFilter<"Trainee"> | number
+    stipend?: FloatFilter<"Trainee"> | number
+    status?: StringFilter<"Trainee"> | string
+    completionDate?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    convertedEmployeeId?: StringNullableFilter<"Trainee"> | string | null
+    notes?: StringNullableFilter<"Trainee"> | string | null
+    createdAt?: DateTimeFilter<"Trainee"> | Date | string
+    updatedAt?: DateTimeFilter<"Trainee"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    department?: XOR<DepartmentNullableRelationFilter, DepartmentWhereInput> | null
+    supervisor?: XOR<EmployeeNullableRelationFilter, EmployeeWhereInput> | null
+    attendances?: TraineeAttendanceListRelationFilter
+    evaluations?: TraineeEvaluationListRelationFilter
+    documents?: TraineeDocumentListRelationFilter
+    hrDocuments?: HrDocumentListRelationFilter
+  }, "id" | "traineeCode" | "email">
+
+  export type TraineeOrderByWithAggregationInput = {
+    id?: SortOrder
+    traineeCode?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    gender?: SortOrder
+    dateOfBirth?: SortOrderInput | SortOrder
+    address?: SortOrderInput | SortOrder
+    emergencyContact?: SortOrderInput | SortOrder
+    avatarUrl?: SortOrderInput | SortOrder
+    departmentId?: SortOrderInput | SortOrder
+    trainingDesignation?: SortOrder
+    trainingProgram?: SortOrder
+    supervisorId?: SortOrderInput | SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrderInput | SortOrder
+    durationMonths?: SortOrder
+    stipend?: SortOrder
+    status?: SortOrder
+    completionDate?: SortOrderInput | SortOrder
+    convertedEmployeeId?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    _count?: TraineeCountOrderByAggregateInput
+    _avg?: TraineeAvgOrderByAggregateInput
+    _max?: TraineeMaxOrderByAggregateInput
+    _min?: TraineeMinOrderByAggregateInput
+    _sum?: TraineeSumOrderByAggregateInput
+  }
+
+  export type TraineeScalarWhereWithAggregatesInput = {
+    AND?: TraineeScalarWhereWithAggregatesInput | TraineeScalarWhereWithAggregatesInput[]
+    OR?: TraineeScalarWhereWithAggregatesInput[]
+    NOT?: TraineeScalarWhereWithAggregatesInput | TraineeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Trainee"> | string
+    traineeCode?: StringWithAggregatesFilter<"Trainee"> | string
+    firstName?: StringWithAggregatesFilter<"Trainee"> | string
+    lastName?: StringWithAggregatesFilter<"Trainee"> | string
+    email?: StringWithAggregatesFilter<"Trainee"> | string
+    phone?: StringWithAggregatesFilter<"Trainee"> | string
+    gender?: StringWithAggregatesFilter<"Trainee"> | string
+    dateOfBirth?: DateTimeNullableWithAggregatesFilter<"Trainee"> | Date | string | null
+    address?: StringNullableWithAggregatesFilter<"Trainee"> | string | null
+    emergencyContact?: StringNullableWithAggregatesFilter<"Trainee"> | string | null
+    avatarUrl?: StringNullableWithAggregatesFilter<"Trainee"> | string | null
+    departmentId?: StringNullableWithAggregatesFilter<"Trainee"> | string | null
+    trainingDesignation?: StringWithAggregatesFilter<"Trainee"> | string
+    trainingProgram?: StringWithAggregatesFilter<"Trainee"> | string
+    supervisorId?: StringNullableWithAggregatesFilter<"Trainee"> | string | null
+    startDate?: DateTimeWithAggregatesFilter<"Trainee"> | Date | string
+    endDate?: DateTimeNullableWithAggregatesFilter<"Trainee"> | Date | string | null
+    durationMonths?: IntWithAggregatesFilter<"Trainee"> | number
+    stipend?: FloatWithAggregatesFilter<"Trainee"> | number
+    status?: StringWithAggregatesFilter<"Trainee"> | string
+    completionDate?: DateTimeNullableWithAggregatesFilter<"Trainee"> | Date | string | null
+    convertedEmployeeId?: StringNullableWithAggregatesFilter<"Trainee"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"Trainee"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Trainee"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Trainee"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"Trainee"> | Date | string | null
+  }
+
+  export type TraineeAttendanceWhereInput = {
+    AND?: TraineeAttendanceWhereInput | TraineeAttendanceWhereInput[]
+    OR?: TraineeAttendanceWhereInput[]
+    NOT?: TraineeAttendanceWhereInput | TraineeAttendanceWhereInput[]
+    id?: StringFilter<"TraineeAttendance"> | string
+    traineeId?: StringFilter<"TraineeAttendance"> | string
+    date?: DateTimeFilter<"TraineeAttendance"> | Date | string
+    status?: StringFilter<"TraineeAttendance"> | string
+    checkIn?: DateTimeNullableFilter<"TraineeAttendance"> | Date | string | null
+    checkOut?: DateTimeNullableFilter<"TraineeAttendance"> | Date | string | null
+    notes?: StringNullableFilter<"TraineeAttendance"> | string | null
+    createdAt?: DateTimeFilter<"TraineeAttendance"> | Date | string
+    updatedAt?: DateTimeFilter<"TraineeAttendance"> | Date | string
+    trainee?: XOR<TraineeRelationFilter, TraineeWhereInput>
+  }
+
+  export type TraineeAttendanceOrderByWithRelationInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    checkIn?: SortOrderInput | SortOrder
+    checkOut?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    trainee?: TraineeOrderByWithRelationInput
+  }
+
+  export type TraineeAttendanceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    traineeId_date?: TraineeAttendanceTraineeIdDateCompoundUniqueInput
+    AND?: TraineeAttendanceWhereInput | TraineeAttendanceWhereInput[]
+    OR?: TraineeAttendanceWhereInput[]
+    NOT?: TraineeAttendanceWhereInput | TraineeAttendanceWhereInput[]
+    traineeId?: StringFilter<"TraineeAttendance"> | string
+    date?: DateTimeFilter<"TraineeAttendance"> | Date | string
+    status?: StringFilter<"TraineeAttendance"> | string
+    checkIn?: DateTimeNullableFilter<"TraineeAttendance"> | Date | string | null
+    checkOut?: DateTimeNullableFilter<"TraineeAttendance"> | Date | string | null
+    notes?: StringNullableFilter<"TraineeAttendance"> | string | null
+    createdAt?: DateTimeFilter<"TraineeAttendance"> | Date | string
+    updatedAt?: DateTimeFilter<"TraineeAttendance"> | Date | string
+    trainee?: XOR<TraineeRelationFilter, TraineeWhereInput>
+  }, "id" | "traineeId_date">
+
+  export type TraineeAttendanceOrderByWithAggregationInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    checkIn?: SortOrderInput | SortOrder
+    checkOut?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TraineeAttendanceCountOrderByAggregateInput
+    _max?: TraineeAttendanceMaxOrderByAggregateInput
+    _min?: TraineeAttendanceMinOrderByAggregateInput
+  }
+
+  export type TraineeAttendanceScalarWhereWithAggregatesInput = {
+    AND?: TraineeAttendanceScalarWhereWithAggregatesInput | TraineeAttendanceScalarWhereWithAggregatesInput[]
+    OR?: TraineeAttendanceScalarWhereWithAggregatesInput[]
+    NOT?: TraineeAttendanceScalarWhereWithAggregatesInput | TraineeAttendanceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TraineeAttendance"> | string
+    traineeId?: StringWithAggregatesFilter<"TraineeAttendance"> | string
+    date?: DateTimeWithAggregatesFilter<"TraineeAttendance"> | Date | string
+    status?: StringWithAggregatesFilter<"TraineeAttendance"> | string
+    checkIn?: DateTimeNullableWithAggregatesFilter<"TraineeAttendance"> | Date | string | null
+    checkOut?: DateTimeNullableWithAggregatesFilter<"TraineeAttendance"> | Date | string | null
+    notes?: StringNullableWithAggregatesFilter<"TraineeAttendance"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"TraineeAttendance"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TraineeAttendance"> | Date | string
+  }
+
+  export type TraineeEvaluationWhereInput = {
+    AND?: TraineeEvaluationWhereInput | TraineeEvaluationWhereInput[]
+    OR?: TraineeEvaluationWhereInput[]
+    NOT?: TraineeEvaluationWhereInput | TraineeEvaluationWhereInput[]
+    id?: StringFilter<"TraineeEvaluation"> | string
+    traineeId?: StringFilter<"TraineeEvaluation"> | string
+    evaluatorId?: StringNullableFilter<"TraineeEvaluation"> | string | null
+    evaluatorName?: StringFilter<"TraineeEvaluation"> | string
+    evaluationDate?: DateTimeFilter<"TraineeEvaluation"> | Date | string
+    periodLabel?: StringFilter<"TraineeEvaluation"> | string
+    technicalScore?: IntFilter<"TraineeEvaluation"> | number
+    conductScore?: IntFilter<"TraineeEvaluation"> | number
+    attendanceScore?: IntFilter<"TraineeEvaluation"> | number
+    overallScore?: IntFilter<"TraineeEvaluation"> | number
+    rating?: StringFilter<"TraineeEvaluation"> | string
+    supervisorRemarks?: StringNullableFilter<"TraineeEvaluation"> | string | null
+    recommendation?: StringFilter<"TraineeEvaluation"> | string
+    createdAt?: DateTimeFilter<"TraineeEvaluation"> | Date | string
+    trainee?: XOR<TraineeRelationFilter, TraineeWhereInput>
+    evaluator?: XOR<EmployeeNullableRelationFilter, EmployeeWhereInput> | null
+  }
+
+  export type TraineeEvaluationOrderByWithRelationInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    evaluatorId?: SortOrderInput | SortOrder
+    evaluatorName?: SortOrder
+    evaluationDate?: SortOrder
+    periodLabel?: SortOrder
+    technicalScore?: SortOrder
+    conductScore?: SortOrder
+    attendanceScore?: SortOrder
+    overallScore?: SortOrder
+    rating?: SortOrder
+    supervisorRemarks?: SortOrderInput | SortOrder
+    recommendation?: SortOrder
+    createdAt?: SortOrder
+    trainee?: TraineeOrderByWithRelationInput
+    evaluator?: EmployeeOrderByWithRelationInput
+  }
+
+  export type TraineeEvaluationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TraineeEvaluationWhereInput | TraineeEvaluationWhereInput[]
+    OR?: TraineeEvaluationWhereInput[]
+    NOT?: TraineeEvaluationWhereInput | TraineeEvaluationWhereInput[]
+    traineeId?: StringFilter<"TraineeEvaluation"> | string
+    evaluatorId?: StringNullableFilter<"TraineeEvaluation"> | string | null
+    evaluatorName?: StringFilter<"TraineeEvaluation"> | string
+    evaluationDate?: DateTimeFilter<"TraineeEvaluation"> | Date | string
+    periodLabel?: StringFilter<"TraineeEvaluation"> | string
+    technicalScore?: IntFilter<"TraineeEvaluation"> | number
+    conductScore?: IntFilter<"TraineeEvaluation"> | number
+    attendanceScore?: IntFilter<"TraineeEvaluation"> | number
+    overallScore?: IntFilter<"TraineeEvaluation"> | number
+    rating?: StringFilter<"TraineeEvaluation"> | string
+    supervisorRemarks?: StringNullableFilter<"TraineeEvaluation"> | string | null
+    recommendation?: StringFilter<"TraineeEvaluation"> | string
+    createdAt?: DateTimeFilter<"TraineeEvaluation"> | Date | string
+    trainee?: XOR<TraineeRelationFilter, TraineeWhereInput>
+    evaluator?: XOR<EmployeeNullableRelationFilter, EmployeeWhereInput> | null
+  }, "id">
+
+  export type TraineeEvaluationOrderByWithAggregationInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    evaluatorId?: SortOrderInput | SortOrder
+    evaluatorName?: SortOrder
+    evaluationDate?: SortOrder
+    periodLabel?: SortOrder
+    technicalScore?: SortOrder
+    conductScore?: SortOrder
+    attendanceScore?: SortOrder
+    overallScore?: SortOrder
+    rating?: SortOrder
+    supervisorRemarks?: SortOrderInput | SortOrder
+    recommendation?: SortOrder
+    createdAt?: SortOrder
+    _count?: TraineeEvaluationCountOrderByAggregateInput
+    _avg?: TraineeEvaluationAvgOrderByAggregateInput
+    _max?: TraineeEvaluationMaxOrderByAggregateInput
+    _min?: TraineeEvaluationMinOrderByAggregateInput
+    _sum?: TraineeEvaluationSumOrderByAggregateInput
+  }
+
+  export type TraineeEvaluationScalarWhereWithAggregatesInput = {
+    AND?: TraineeEvaluationScalarWhereWithAggregatesInput | TraineeEvaluationScalarWhereWithAggregatesInput[]
+    OR?: TraineeEvaluationScalarWhereWithAggregatesInput[]
+    NOT?: TraineeEvaluationScalarWhereWithAggregatesInput | TraineeEvaluationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TraineeEvaluation"> | string
+    traineeId?: StringWithAggregatesFilter<"TraineeEvaluation"> | string
+    evaluatorId?: StringNullableWithAggregatesFilter<"TraineeEvaluation"> | string | null
+    evaluatorName?: StringWithAggregatesFilter<"TraineeEvaluation"> | string
+    evaluationDate?: DateTimeWithAggregatesFilter<"TraineeEvaluation"> | Date | string
+    periodLabel?: StringWithAggregatesFilter<"TraineeEvaluation"> | string
+    technicalScore?: IntWithAggregatesFilter<"TraineeEvaluation"> | number
+    conductScore?: IntWithAggregatesFilter<"TraineeEvaluation"> | number
+    attendanceScore?: IntWithAggregatesFilter<"TraineeEvaluation"> | number
+    overallScore?: IntWithAggregatesFilter<"TraineeEvaluation"> | number
+    rating?: StringWithAggregatesFilter<"TraineeEvaluation"> | string
+    supervisorRemarks?: StringNullableWithAggregatesFilter<"TraineeEvaluation"> | string | null
+    recommendation?: StringWithAggregatesFilter<"TraineeEvaluation"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"TraineeEvaluation"> | Date | string
+  }
+
+  export type TraineeDocumentWhereInput = {
+    AND?: TraineeDocumentWhereInput | TraineeDocumentWhereInput[]
+    OR?: TraineeDocumentWhereInput[]
+    NOT?: TraineeDocumentWhereInput | TraineeDocumentWhereInput[]
+    id?: StringFilter<"TraineeDocument"> | string
+    traineeId?: StringFilter<"TraineeDocument"> | string
+    title?: StringFilter<"TraineeDocument"> | string
+    docType?: StringFilter<"TraineeDocument"> | string
+    fileUrl?: StringFilter<"TraineeDocument"> | string
+    uploadedAt?: DateTimeFilter<"TraineeDocument"> | Date | string
+    trainee?: XOR<TraineeRelationFilter, TraineeWhereInput>
+  }
+
+  export type TraineeDocumentOrderByWithRelationInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    title?: SortOrder
+    docType?: SortOrder
+    fileUrl?: SortOrder
+    uploadedAt?: SortOrder
+    trainee?: TraineeOrderByWithRelationInput
+  }
+
+  export type TraineeDocumentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TraineeDocumentWhereInput | TraineeDocumentWhereInput[]
+    OR?: TraineeDocumentWhereInput[]
+    NOT?: TraineeDocumentWhereInput | TraineeDocumentWhereInput[]
+    traineeId?: StringFilter<"TraineeDocument"> | string
+    title?: StringFilter<"TraineeDocument"> | string
+    docType?: StringFilter<"TraineeDocument"> | string
+    fileUrl?: StringFilter<"TraineeDocument"> | string
+    uploadedAt?: DateTimeFilter<"TraineeDocument"> | Date | string
+    trainee?: XOR<TraineeRelationFilter, TraineeWhereInput>
+  }, "id">
+
+  export type TraineeDocumentOrderByWithAggregationInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    title?: SortOrder
+    docType?: SortOrder
+    fileUrl?: SortOrder
+    uploadedAt?: SortOrder
+    _count?: TraineeDocumentCountOrderByAggregateInput
+    _max?: TraineeDocumentMaxOrderByAggregateInput
+    _min?: TraineeDocumentMinOrderByAggregateInput
+  }
+
+  export type TraineeDocumentScalarWhereWithAggregatesInput = {
+    AND?: TraineeDocumentScalarWhereWithAggregatesInput | TraineeDocumentScalarWhereWithAggregatesInput[]
+    OR?: TraineeDocumentScalarWhereWithAggregatesInput[]
+    NOT?: TraineeDocumentScalarWhereWithAggregatesInput | TraineeDocumentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TraineeDocument"> | string
+    traineeId?: StringWithAggregatesFilter<"TraineeDocument"> | string
+    title?: StringWithAggregatesFilter<"TraineeDocument"> | string
+    docType?: StringWithAggregatesFilter<"TraineeDocument"> | string
+    fileUrl?: StringWithAggregatesFilter<"TraineeDocument"> | string
+    uploadedAt?: DateTimeWithAggregatesFilter<"TraineeDocument"> | Date | string
+  }
+
+  export type HrDocumentTemplateWhereInput = {
+    AND?: HrDocumentTemplateWhereInput | HrDocumentTemplateWhereInput[]
+    OR?: HrDocumentTemplateWhereInput[]
+    NOT?: HrDocumentTemplateWhereInput | HrDocumentTemplateWhereInput[]
+    id?: StringFilter<"HrDocumentTemplate"> | string
+    docType?: StringFilter<"HrDocumentTemplate"> | string
+    category?: StringFilter<"HrDocumentTemplate"> | string
+    titleEn?: StringFilter<"HrDocumentTemplate"> | string
+    titleBn?: StringFilter<"HrDocumentTemplate"> | string
+    subjectEn?: StringFilter<"HrDocumentTemplate"> | string
+    subjectBn?: StringFilter<"HrDocumentTemplate"> | string
+    bodyEn?: StringFilter<"HrDocumentTemplate"> | string
+    bodyBn?: StringFilter<"HrDocumentTemplate"> | string
+    closingEn?: StringFilter<"HrDocumentTemplate"> | string
+    closingBn?: StringFilter<"HrDocumentTemplate"> | string
+    bilingualOrder?: StringFilter<"HrDocumentTemplate"> | string
+    requiresApproval?: BoolFilter<"HrDocumentTemplate"> | boolean
+    isActive?: BoolFilter<"HrDocumentTemplate"> | boolean
+    version?: IntFilter<"HrDocumentTemplate"> | number
+    updatedById?: StringNullableFilter<"HrDocumentTemplate"> | string | null
+    createdAt?: DateTimeFilter<"HrDocumentTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"HrDocumentTemplate"> | Date | string
+  }
+
+  export type HrDocumentTemplateOrderByWithRelationInput = {
+    id?: SortOrder
+    docType?: SortOrder
+    category?: SortOrder
+    titleEn?: SortOrder
+    titleBn?: SortOrder
+    subjectEn?: SortOrder
+    subjectBn?: SortOrder
+    bodyEn?: SortOrder
+    bodyBn?: SortOrder
+    closingEn?: SortOrder
+    closingBn?: SortOrder
+    bilingualOrder?: SortOrder
+    requiresApproval?: SortOrder
+    isActive?: SortOrder
+    version?: SortOrder
+    updatedById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HrDocumentTemplateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    docType?: string
+    AND?: HrDocumentTemplateWhereInput | HrDocumentTemplateWhereInput[]
+    OR?: HrDocumentTemplateWhereInput[]
+    NOT?: HrDocumentTemplateWhereInput | HrDocumentTemplateWhereInput[]
+    category?: StringFilter<"HrDocumentTemplate"> | string
+    titleEn?: StringFilter<"HrDocumentTemplate"> | string
+    titleBn?: StringFilter<"HrDocumentTemplate"> | string
+    subjectEn?: StringFilter<"HrDocumentTemplate"> | string
+    subjectBn?: StringFilter<"HrDocumentTemplate"> | string
+    bodyEn?: StringFilter<"HrDocumentTemplate"> | string
+    bodyBn?: StringFilter<"HrDocumentTemplate"> | string
+    closingEn?: StringFilter<"HrDocumentTemplate"> | string
+    closingBn?: StringFilter<"HrDocumentTemplate"> | string
+    bilingualOrder?: StringFilter<"HrDocumentTemplate"> | string
+    requiresApproval?: BoolFilter<"HrDocumentTemplate"> | boolean
+    isActive?: BoolFilter<"HrDocumentTemplate"> | boolean
+    version?: IntFilter<"HrDocumentTemplate"> | number
+    updatedById?: StringNullableFilter<"HrDocumentTemplate"> | string | null
+    createdAt?: DateTimeFilter<"HrDocumentTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"HrDocumentTemplate"> | Date | string
+  }, "id" | "docType">
+
+  export type HrDocumentTemplateOrderByWithAggregationInput = {
+    id?: SortOrder
+    docType?: SortOrder
+    category?: SortOrder
+    titleEn?: SortOrder
+    titleBn?: SortOrder
+    subjectEn?: SortOrder
+    subjectBn?: SortOrder
+    bodyEn?: SortOrder
+    bodyBn?: SortOrder
+    closingEn?: SortOrder
+    closingBn?: SortOrder
+    bilingualOrder?: SortOrder
+    requiresApproval?: SortOrder
+    isActive?: SortOrder
+    version?: SortOrder
+    updatedById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: HrDocumentTemplateCountOrderByAggregateInput
+    _avg?: HrDocumentTemplateAvgOrderByAggregateInput
+    _max?: HrDocumentTemplateMaxOrderByAggregateInput
+    _min?: HrDocumentTemplateMinOrderByAggregateInput
+    _sum?: HrDocumentTemplateSumOrderByAggregateInput
+  }
+
+  export type HrDocumentTemplateScalarWhereWithAggregatesInput = {
+    AND?: HrDocumentTemplateScalarWhereWithAggregatesInput | HrDocumentTemplateScalarWhereWithAggregatesInput[]
+    OR?: HrDocumentTemplateScalarWhereWithAggregatesInput[]
+    NOT?: HrDocumentTemplateScalarWhereWithAggregatesInput | HrDocumentTemplateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    docType?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    category?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    titleEn?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    titleBn?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    subjectEn?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    subjectBn?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    bodyEn?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    bodyBn?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    closingEn?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    closingBn?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    bilingualOrder?: StringWithAggregatesFilter<"HrDocumentTemplate"> | string
+    requiresApproval?: BoolWithAggregatesFilter<"HrDocumentTemplate"> | boolean
+    isActive?: BoolWithAggregatesFilter<"HrDocumentTemplate"> | boolean
+    version?: IntWithAggregatesFilter<"HrDocumentTemplate"> | number
+    updatedById?: StringNullableWithAggregatesFilter<"HrDocumentTemplate"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"HrDocumentTemplate"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"HrDocumentTemplate"> | Date | string
+  }
+
+  export type HrDocumentWhereInput = {
+    AND?: HrDocumentWhereInput | HrDocumentWhereInput[]
+    OR?: HrDocumentWhereInput[]
+    NOT?: HrDocumentWhereInput | HrDocumentWhereInput[]
+    id?: StringFilter<"HrDocument"> | string
+    referenceNumber?: StringFilter<"HrDocument"> | string
+    docType?: StringFilter<"HrDocument"> | string
+    category?: StringFilter<"HrDocument"> | string
+    recipientType?: StringFilter<"HrDocument"> | string
+    employeeId?: StringNullableFilter<"HrDocument"> | string | null
+    traineeId?: StringNullableFilter<"HrDocument"> | string | null
+    languageMode?: StringFilter<"HrDocument"> | string
+    bilingualOrder?: StringFilter<"HrDocument"> | string
+    templateVersion?: IntFilter<"HrDocument"> | number
+    localizeDigits?: BoolFilter<"HrDocument"> | boolean
+    title?: StringFilter<"HrDocument"> | string
+    subject?: StringFilter<"HrDocument"> | string
+    bodyContent?: StringFilter<"HrDocument"> | string
+    closingContent?: StringFilter<"HrDocument"> | string
+    secondaryTitle?: StringNullableFilter<"HrDocument"> | string | null
+    secondarySubject?: StringNullableFilter<"HrDocument"> | string | null
+    secondaryBody?: StringNullableFilter<"HrDocument"> | string | null
+    secondaryClosing?: StringNullableFilter<"HrDocument"> | string | null
+    letterDate?: DateTimeFilter<"HrDocument"> | Date | string
+    effectiveDate?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    terminationDate?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    lastWorkingDay?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    noticePeriod?: StringNullableFilter<"HrDocument"> | string | null
+    reason?: StringNullableFilter<"HrDocument"> | string | null
+    clearanceRequired?: BoolFilter<"HrDocument"> | boolean
+    clearanceStatus?: StringFilter<"HrDocument"> | string
+    remarks?: StringNullableFilter<"HrDocument"> | string | null
+    authorizedSignatory?: StringFilter<"HrDocument"> | string
+    signatoryDesignation?: StringFilter<"HrDocument"> | string
+    status?: StringFilter<"HrDocument"> | string
+    createdById?: StringNullableFilter<"HrDocument"> | string | null
+    createdByName?: StringNullableFilter<"HrDocument"> | string | null
+    approvedById?: StringNullableFilter<"HrDocument"> | string | null
+    approvedByName?: StringNullableFilter<"HrDocument"> | string | null
+    approvedAt?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    issuedById?: StringNullableFilter<"HrDocument"> | string | null
+    issuedByName?: StringNullableFilter<"HrDocument"> | string | null
+    issuedAt?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    snapshotJson?: StringNullableFilter<"HrDocument"> | string | null
+    createdAt?: DateTimeFilter<"HrDocument"> | Date | string
+    updatedAt?: DateTimeFilter<"HrDocument"> | Date | string
+    employee?: XOR<EmployeeNullableRelationFilter, EmployeeWhereInput> | null
+    trainee?: XOR<TraineeNullableRelationFilter, TraineeWhereInput> | null
+  }
+
+  export type HrDocumentOrderByWithRelationInput = {
+    id?: SortOrder
+    referenceNumber?: SortOrder
+    docType?: SortOrder
+    category?: SortOrder
+    recipientType?: SortOrder
+    employeeId?: SortOrderInput | SortOrder
+    traineeId?: SortOrderInput | SortOrder
+    languageMode?: SortOrder
+    bilingualOrder?: SortOrder
+    templateVersion?: SortOrder
+    localizeDigits?: SortOrder
+    title?: SortOrder
+    subject?: SortOrder
+    bodyContent?: SortOrder
+    closingContent?: SortOrder
+    secondaryTitle?: SortOrderInput | SortOrder
+    secondarySubject?: SortOrderInput | SortOrder
+    secondaryBody?: SortOrderInput | SortOrder
+    secondaryClosing?: SortOrderInput | SortOrder
+    letterDate?: SortOrder
+    effectiveDate?: SortOrderInput | SortOrder
+    terminationDate?: SortOrderInput | SortOrder
+    lastWorkingDay?: SortOrderInput | SortOrder
+    noticePeriod?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    clearanceRequired?: SortOrder
+    clearanceStatus?: SortOrder
+    remarks?: SortOrderInput | SortOrder
+    authorizedSignatory?: SortOrder
+    signatoryDesignation?: SortOrder
+    status?: SortOrder
+    createdById?: SortOrderInput | SortOrder
+    createdByName?: SortOrderInput | SortOrder
+    approvedById?: SortOrderInput | SortOrder
+    approvedByName?: SortOrderInput | SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    issuedById?: SortOrderInput | SortOrder
+    issuedByName?: SortOrderInput | SortOrder
+    issuedAt?: SortOrderInput | SortOrder
+    snapshotJson?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    trainee?: TraineeOrderByWithRelationInput
+  }
+
+  export type HrDocumentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    referenceNumber?: string
+    AND?: HrDocumentWhereInput | HrDocumentWhereInput[]
+    OR?: HrDocumentWhereInput[]
+    NOT?: HrDocumentWhereInput | HrDocumentWhereInput[]
+    docType?: StringFilter<"HrDocument"> | string
+    category?: StringFilter<"HrDocument"> | string
+    recipientType?: StringFilter<"HrDocument"> | string
+    employeeId?: StringNullableFilter<"HrDocument"> | string | null
+    traineeId?: StringNullableFilter<"HrDocument"> | string | null
+    languageMode?: StringFilter<"HrDocument"> | string
+    bilingualOrder?: StringFilter<"HrDocument"> | string
+    templateVersion?: IntFilter<"HrDocument"> | number
+    localizeDigits?: BoolFilter<"HrDocument"> | boolean
+    title?: StringFilter<"HrDocument"> | string
+    subject?: StringFilter<"HrDocument"> | string
+    bodyContent?: StringFilter<"HrDocument"> | string
+    closingContent?: StringFilter<"HrDocument"> | string
+    secondaryTitle?: StringNullableFilter<"HrDocument"> | string | null
+    secondarySubject?: StringNullableFilter<"HrDocument"> | string | null
+    secondaryBody?: StringNullableFilter<"HrDocument"> | string | null
+    secondaryClosing?: StringNullableFilter<"HrDocument"> | string | null
+    letterDate?: DateTimeFilter<"HrDocument"> | Date | string
+    effectiveDate?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    terminationDate?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    lastWorkingDay?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    noticePeriod?: StringNullableFilter<"HrDocument"> | string | null
+    reason?: StringNullableFilter<"HrDocument"> | string | null
+    clearanceRequired?: BoolFilter<"HrDocument"> | boolean
+    clearanceStatus?: StringFilter<"HrDocument"> | string
+    remarks?: StringNullableFilter<"HrDocument"> | string | null
+    authorizedSignatory?: StringFilter<"HrDocument"> | string
+    signatoryDesignation?: StringFilter<"HrDocument"> | string
+    status?: StringFilter<"HrDocument"> | string
+    createdById?: StringNullableFilter<"HrDocument"> | string | null
+    createdByName?: StringNullableFilter<"HrDocument"> | string | null
+    approvedById?: StringNullableFilter<"HrDocument"> | string | null
+    approvedByName?: StringNullableFilter<"HrDocument"> | string | null
+    approvedAt?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    issuedById?: StringNullableFilter<"HrDocument"> | string | null
+    issuedByName?: StringNullableFilter<"HrDocument"> | string | null
+    issuedAt?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    snapshotJson?: StringNullableFilter<"HrDocument"> | string | null
+    createdAt?: DateTimeFilter<"HrDocument"> | Date | string
+    updatedAt?: DateTimeFilter<"HrDocument"> | Date | string
+    employee?: XOR<EmployeeNullableRelationFilter, EmployeeWhereInput> | null
+    trainee?: XOR<TraineeNullableRelationFilter, TraineeWhereInput> | null
+  }, "id" | "referenceNumber">
+
+  export type HrDocumentOrderByWithAggregationInput = {
+    id?: SortOrder
+    referenceNumber?: SortOrder
+    docType?: SortOrder
+    category?: SortOrder
+    recipientType?: SortOrder
+    employeeId?: SortOrderInput | SortOrder
+    traineeId?: SortOrderInput | SortOrder
+    languageMode?: SortOrder
+    bilingualOrder?: SortOrder
+    templateVersion?: SortOrder
+    localizeDigits?: SortOrder
+    title?: SortOrder
+    subject?: SortOrder
+    bodyContent?: SortOrder
+    closingContent?: SortOrder
+    secondaryTitle?: SortOrderInput | SortOrder
+    secondarySubject?: SortOrderInput | SortOrder
+    secondaryBody?: SortOrderInput | SortOrder
+    secondaryClosing?: SortOrderInput | SortOrder
+    letterDate?: SortOrder
+    effectiveDate?: SortOrderInput | SortOrder
+    terminationDate?: SortOrderInput | SortOrder
+    lastWorkingDay?: SortOrderInput | SortOrder
+    noticePeriod?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    clearanceRequired?: SortOrder
+    clearanceStatus?: SortOrder
+    remarks?: SortOrderInput | SortOrder
+    authorizedSignatory?: SortOrder
+    signatoryDesignation?: SortOrder
+    status?: SortOrder
+    createdById?: SortOrderInput | SortOrder
+    createdByName?: SortOrderInput | SortOrder
+    approvedById?: SortOrderInput | SortOrder
+    approvedByName?: SortOrderInput | SortOrder
+    approvedAt?: SortOrderInput | SortOrder
+    issuedById?: SortOrderInput | SortOrder
+    issuedByName?: SortOrderInput | SortOrder
+    issuedAt?: SortOrderInput | SortOrder
+    snapshotJson?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: HrDocumentCountOrderByAggregateInput
+    _avg?: HrDocumentAvgOrderByAggregateInput
+    _max?: HrDocumentMaxOrderByAggregateInput
+    _min?: HrDocumentMinOrderByAggregateInput
+    _sum?: HrDocumentSumOrderByAggregateInput
+  }
+
+  export type HrDocumentScalarWhereWithAggregatesInput = {
+    AND?: HrDocumentScalarWhereWithAggregatesInput | HrDocumentScalarWhereWithAggregatesInput[]
+    OR?: HrDocumentScalarWhereWithAggregatesInput[]
+    NOT?: HrDocumentScalarWhereWithAggregatesInput | HrDocumentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"HrDocument"> | string
+    referenceNumber?: StringWithAggregatesFilter<"HrDocument"> | string
+    docType?: StringWithAggregatesFilter<"HrDocument"> | string
+    category?: StringWithAggregatesFilter<"HrDocument"> | string
+    recipientType?: StringWithAggregatesFilter<"HrDocument"> | string
+    employeeId?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    traineeId?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    languageMode?: StringWithAggregatesFilter<"HrDocument"> | string
+    bilingualOrder?: StringWithAggregatesFilter<"HrDocument"> | string
+    templateVersion?: IntWithAggregatesFilter<"HrDocument"> | number
+    localizeDigits?: BoolWithAggregatesFilter<"HrDocument"> | boolean
+    title?: StringWithAggregatesFilter<"HrDocument"> | string
+    subject?: StringWithAggregatesFilter<"HrDocument"> | string
+    bodyContent?: StringWithAggregatesFilter<"HrDocument"> | string
+    closingContent?: StringWithAggregatesFilter<"HrDocument"> | string
+    secondaryTitle?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    secondarySubject?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    secondaryBody?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    secondaryClosing?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    letterDate?: DateTimeWithAggregatesFilter<"HrDocument"> | Date | string
+    effectiveDate?: DateTimeNullableWithAggregatesFilter<"HrDocument"> | Date | string | null
+    terminationDate?: DateTimeNullableWithAggregatesFilter<"HrDocument"> | Date | string | null
+    lastWorkingDay?: DateTimeNullableWithAggregatesFilter<"HrDocument"> | Date | string | null
+    noticePeriod?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    reason?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    clearanceRequired?: BoolWithAggregatesFilter<"HrDocument"> | boolean
+    clearanceStatus?: StringWithAggregatesFilter<"HrDocument"> | string
+    remarks?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    authorizedSignatory?: StringWithAggregatesFilter<"HrDocument"> | string
+    signatoryDesignation?: StringWithAggregatesFilter<"HrDocument"> | string
+    status?: StringWithAggregatesFilter<"HrDocument"> | string
+    createdById?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    createdByName?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    approvedById?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    approvedByName?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    approvedAt?: DateTimeNullableWithAggregatesFilter<"HrDocument"> | Date | string | null
+    issuedById?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    issuedByName?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    issuedAt?: DateTimeNullableWithAggregatesFilter<"HrDocument"> | Date | string | null
+    snapshotJson?: StringNullableWithAggregatesFilter<"HrDocument"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"HrDocument"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"HrDocument"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     email: string
@@ -140118,6 +148663,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     employees?: EmployeeCreateNestedManyWithoutDepartmentInput
+    trainees?: TraineeCreateNestedManyWithoutDepartmentInput
     budgets?: BudgetCreateNestedManyWithoutDepartmentInput
     branch?: BranchCreateNestedOneWithoutDepartmentsInput
   }
@@ -140135,6 +148681,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     employees?: EmployeeUncheckedCreateNestedManyWithoutDepartmentInput
+    trainees?: TraineeUncheckedCreateNestedManyWithoutDepartmentInput
     budgets?: BudgetUncheckedCreateNestedManyWithoutDepartmentInput
   }
 
@@ -140150,6 +148697,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUpdateManyWithoutDepartmentNestedInput
+    trainees?: TraineeUpdateManyWithoutDepartmentNestedInput
     budgets?: BudgetUpdateManyWithoutDepartmentNestedInput
     branch?: BranchUpdateOneWithoutDepartmentsNestedInput
   }
@@ -140167,6 +148715,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
+    trainees?: TraineeUncheckedUpdateManyWithoutDepartmentNestedInput
     budgets?: BudgetUncheckedUpdateManyWithoutDepartmentNestedInput
   }
 
@@ -140256,6 +148805,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateInput = {
@@ -140303,6 +148855,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUpdateInput = {
@@ -140350,6 +148905,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateInput = {
@@ -140397,6 +148955,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateManyInput = {
@@ -149168,6 +157729,945 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TraineeCreateInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    department?: DepartmentCreateNestedOneWithoutTraineesInput
+    supervisor?: EmployeeCreateNestedOneWithoutSupervisedTraineesInput
+    attendances?: TraineeAttendanceCreateNestedManyWithoutTraineeInput
+    evaluations?: TraineeEvaluationCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeUncheckedCreateInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    departmentId?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    supervisorId?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    attendances?: TraineeAttendanceUncheckedCreateNestedManyWithoutTraineeInput
+    evaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentUncheckedCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    department?: DepartmentUpdateOneWithoutTraineesNestedInput
+    supervisor?: EmployeeUpdateOneWithoutSupervisedTraineesNestedInput
+    attendances?: TraineeAttendanceUpdateManyWithoutTraineeNestedInput
+    evaluations?: TraineeEvaluationUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attendances?: TraineeAttendanceUncheckedUpdateManyWithoutTraineeNestedInput
+    evaluations?: TraineeEvaluationUncheckedUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeCreateManyInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    departmentId?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    supervisorId?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type TraineeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TraineeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TraineeAttendanceCreateInput = {
+    id?: string
+    date: Date | string
+    status?: string
+    checkIn?: Date | string | null
+    checkOut?: Date | string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    trainee: TraineeCreateNestedOneWithoutAttendancesInput
+  }
+
+  export type TraineeAttendanceUncheckedCreateInput = {
+    id?: string
+    traineeId: string
+    date: Date | string
+    status?: string
+    checkIn?: Date | string | null
+    checkOut?: Date | string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TraineeAttendanceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    checkIn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trainee?: TraineeUpdateOneRequiredWithoutAttendancesNestedInput
+  }
+
+  export type TraineeAttendanceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    checkIn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeAttendanceCreateManyInput = {
+    id?: string
+    traineeId: string
+    date: Date | string
+    status?: string
+    checkIn?: Date | string | null
+    checkOut?: Date | string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TraineeAttendanceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    checkIn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeAttendanceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    checkIn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeEvaluationCreateInput = {
+    id?: string
+    evaluatorName: string
+    evaluationDate?: Date | string
+    periodLabel: string
+    technicalScore?: number
+    conductScore?: number
+    attendanceScore?: number
+    overallScore?: number
+    rating?: string
+    supervisorRemarks?: string | null
+    recommendation?: string
+    createdAt?: Date | string
+    trainee: TraineeCreateNestedOneWithoutEvaluationsInput
+    evaluator?: EmployeeCreateNestedOneWithoutTraineeEvaluationsInput
+  }
+
+  export type TraineeEvaluationUncheckedCreateInput = {
+    id?: string
+    traineeId: string
+    evaluatorId?: string | null
+    evaluatorName: string
+    evaluationDate?: Date | string
+    periodLabel: string
+    technicalScore?: number
+    conductScore?: number
+    attendanceScore?: number
+    overallScore?: number
+    rating?: string
+    supervisorRemarks?: string | null
+    recommendation?: string
+    createdAt?: Date | string
+  }
+
+  export type TraineeEvaluationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    evaluatorName?: StringFieldUpdateOperationsInput | string
+    evaluationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    technicalScore?: IntFieldUpdateOperationsInput | number
+    conductScore?: IntFieldUpdateOperationsInput | number
+    attendanceScore?: IntFieldUpdateOperationsInput | number
+    overallScore?: IntFieldUpdateOperationsInput | number
+    rating?: StringFieldUpdateOperationsInput | string
+    supervisorRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trainee?: TraineeUpdateOneRequiredWithoutEvaluationsNestedInput
+    evaluator?: EmployeeUpdateOneWithoutTraineeEvaluationsNestedInput
+  }
+
+  export type TraineeEvaluationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeId?: StringFieldUpdateOperationsInput | string
+    evaluatorId?: NullableStringFieldUpdateOperationsInput | string | null
+    evaluatorName?: StringFieldUpdateOperationsInput | string
+    evaluationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    technicalScore?: IntFieldUpdateOperationsInput | number
+    conductScore?: IntFieldUpdateOperationsInput | number
+    attendanceScore?: IntFieldUpdateOperationsInput | number
+    overallScore?: IntFieldUpdateOperationsInput | number
+    rating?: StringFieldUpdateOperationsInput | string
+    supervisorRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeEvaluationCreateManyInput = {
+    id?: string
+    traineeId: string
+    evaluatorId?: string | null
+    evaluatorName: string
+    evaluationDate?: Date | string
+    periodLabel: string
+    technicalScore?: number
+    conductScore?: number
+    attendanceScore?: number
+    overallScore?: number
+    rating?: string
+    supervisorRemarks?: string | null
+    recommendation?: string
+    createdAt?: Date | string
+  }
+
+  export type TraineeEvaluationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    evaluatorName?: StringFieldUpdateOperationsInput | string
+    evaluationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    technicalScore?: IntFieldUpdateOperationsInput | number
+    conductScore?: IntFieldUpdateOperationsInput | number
+    attendanceScore?: IntFieldUpdateOperationsInput | number
+    overallScore?: IntFieldUpdateOperationsInput | number
+    rating?: StringFieldUpdateOperationsInput | string
+    supervisorRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeEvaluationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeId?: StringFieldUpdateOperationsInput | string
+    evaluatorId?: NullableStringFieldUpdateOperationsInput | string | null
+    evaluatorName?: StringFieldUpdateOperationsInput | string
+    evaluationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    technicalScore?: IntFieldUpdateOperationsInput | number
+    conductScore?: IntFieldUpdateOperationsInput | number
+    attendanceScore?: IntFieldUpdateOperationsInput | number
+    overallScore?: IntFieldUpdateOperationsInput | number
+    rating?: StringFieldUpdateOperationsInput | string
+    supervisorRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeDocumentCreateInput = {
+    id?: string
+    title: string
+    docType: string
+    fileUrl: string
+    uploadedAt?: Date | string
+    trainee: TraineeCreateNestedOneWithoutDocumentsInput
+  }
+
+  export type TraineeDocumentUncheckedCreateInput = {
+    id?: string
+    traineeId: string
+    title: string
+    docType: string
+    fileUrl: string
+    uploadedAt?: Date | string
+  }
+
+  export type TraineeDocumentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trainee?: TraineeUpdateOneRequiredWithoutDocumentsNestedInput
+  }
+
+  export type TraineeDocumentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeDocumentCreateManyInput = {
+    id?: string
+    traineeId: string
+    title: string
+    docType: string
+    fileUrl: string
+    uploadedAt?: Date | string
+  }
+
+  export type TraineeDocumentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeDocumentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentTemplateCreateInput = {
+    id?: string
+    docType: string
+    category?: string
+    titleEn: string
+    titleBn: string
+    subjectEn: string
+    subjectBn: string
+    bodyEn: string
+    bodyBn: string
+    closingEn: string
+    closingBn: string
+    bilingualOrder?: string
+    requiresApproval?: boolean
+    isActive?: boolean
+    version?: number
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HrDocumentTemplateUncheckedCreateInput = {
+    id?: string
+    docType: string
+    category?: string
+    titleEn: string
+    titleBn: string
+    subjectEn: string
+    subjectBn: string
+    bodyEn: string
+    bodyBn: string
+    closingEn: string
+    closingBn: string
+    bilingualOrder?: string
+    requiresApproval?: boolean
+    isActive?: boolean
+    version?: number
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HrDocumentTemplateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    titleEn?: StringFieldUpdateOperationsInput | string
+    titleBn?: StringFieldUpdateOperationsInput | string
+    subjectEn?: StringFieldUpdateOperationsInput | string
+    subjectBn?: StringFieldUpdateOperationsInput | string
+    bodyEn?: StringFieldUpdateOperationsInput | string
+    bodyBn?: StringFieldUpdateOperationsInput | string
+    closingEn?: StringFieldUpdateOperationsInput | string
+    closingBn?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    requiresApproval?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentTemplateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    titleEn?: StringFieldUpdateOperationsInput | string
+    titleBn?: StringFieldUpdateOperationsInput | string
+    subjectEn?: StringFieldUpdateOperationsInput | string
+    subjectBn?: StringFieldUpdateOperationsInput | string
+    bodyEn?: StringFieldUpdateOperationsInput | string
+    bodyBn?: StringFieldUpdateOperationsInput | string
+    closingEn?: StringFieldUpdateOperationsInput | string
+    closingBn?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    requiresApproval?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentTemplateCreateManyInput = {
+    id?: string
+    docType: string
+    category?: string
+    titleEn: string
+    titleBn: string
+    subjectEn: string
+    subjectBn: string
+    bodyEn: string
+    bodyBn: string
+    closingEn: string
+    closingBn: string
+    bilingualOrder?: string
+    requiresApproval?: boolean
+    isActive?: boolean
+    version?: number
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HrDocumentTemplateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    titleEn?: StringFieldUpdateOperationsInput | string
+    titleBn?: StringFieldUpdateOperationsInput | string
+    subjectEn?: StringFieldUpdateOperationsInput | string
+    subjectBn?: StringFieldUpdateOperationsInput | string
+    bodyEn?: StringFieldUpdateOperationsInput | string
+    bodyBn?: StringFieldUpdateOperationsInput | string
+    closingEn?: StringFieldUpdateOperationsInput | string
+    closingBn?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    requiresApproval?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentTemplateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    titleEn?: StringFieldUpdateOperationsInput | string
+    titleBn?: StringFieldUpdateOperationsInput | string
+    subjectEn?: StringFieldUpdateOperationsInput | string
+    subjectBn?: StringFieldUpdateOperationsInput | string
+    bodyEn?: StringFieldUpdateOperationsInput | string
+    bodyBn?: StringFieldUpdateOperationsInput | string
+    closingEn?: StringFieldUpdateOperationsInput | string
+    closingBn?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    requiresApproval?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    version?: IntFieldUpdateOperationsInput | number
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentCreateInput = {
+    id?: string
+    referenceNumber: string
+    docType: string
+    category?: string
+    recipientType?: string
+    languageMode?: string
+    bilingualOrder?: string
+    templateVersion?: number
+    localizeDigits?: boolean
+    title: string
+    subject: string
+    bodyContent: string
+    closingContent: string
+    secondaryTitle?: string | null
+    secondarySubject?: string | null
+    secondaryBody?: string | null
+    secondaryClosing?: string | null
+    letterDate?: Date | string
+    effectiveDate?: Date | string | null
+    terminationDate?: Date | string | null
+    lastWorkingDay?: Date | string | null
+    noticePeriod?: string | null
+    reason?: string | null
+    clearanceRequired?: boolean
+    clearanceStatus?: string
+    remarks?: string | null
+    authorizedSignatory: string
+    signatoryDesignation?: string
+    status?: string
+    createdById?: string | null
+    createdByName?: string | null
+    approvedById?: string | null
+    approvedByName?: string | null
+    approvedAt?: Date | string | null
+    issuedById?: string | null
+    issuedByName?: string | null
+    issuedAt?: Date | string | null
+    snapshotJson?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employee?: EmployeeCreateNestedOneWithoutHrDocumentsInput
+    trainee?: TraineeCreateNestedOneWithoutHrDocumentsInput
+  }
+
+  export type HrDocumentUncheckedCreateInput = {
+    id?: string
+    referenceNumber: string
+    docType: string
+    category?: string
+    recipientType?: string
+    employeeId?: string | null
+    traineeId?: string | null
+    languageMode?: string
+    bilingualOrder?: string
+    templateVersion?: number
+    localizeDigits?: boolean
+    title: string
+    subject: string
+    bodyContent: string
+    closingContent: string
+    secondaryTitle?: string | null
+    secondarySubject?: string | null
+    secondaryBody?: string | null
+    secondaryClosing?: string | null
+    letterDate?: Date | string
+    effectiveDate?: Date | string | null
+    terminationDate?: Date | string | null
+    lastWorkingDay?: Date | string | null
+    noticePeriod?: string | null
+    reason?: string | null
+    clearanceRequired?: boolean
+    clearanceStatus?: string
+    remarks?: string | null
+    authorizedSignatory: string
+    signatoryDesignation?: string
+    status?: string
+    createdById?: string | null
+    createdByName?: string | null
+    approvedById?: string | null
+    approvedByName?: string | null
+    approvedAt?: Date | string | null
+    issuedById?: string | null
+    issuedByName?: string | null
+    issuedAt?: Date | string | null
+    snapshotJson?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HrDocumentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    recipientType?: StringFieldUpdateOperationsInput | string
+    languageMode?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    templateVersion?: IntFieldUpdateOperationsInput | number
+    localizeDigits?: BoolFieldUpdateOperationsInput | boolean
+    title?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    bodyContent?: StringFieldUpdateOperationsInput | string
+    closingContent?: StringFieldUpdateOperationsInput | string
+    secondaryTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    secondarySubject?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryBody?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryClosing?: NullableStringFieldUpdateOperationsInput | string | null
+    letterDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastWorkingDay?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noticePeriod?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    clearanceRequired?: BoolFieldUpdateOperationsInput | boolean
+    clearanceStatus?: StringFieldUpdateOperationsInput | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    authorizedSignatory?: StringFieldUpdateOperationsInput | string
+    signatoryDesignation?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    issuedById?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    snapshotJson?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneWithoutHrDocumentsNestedInput
+    trainee?: TraineeUpdateOneWithoutHrDocumentsNestedInput
+  }
+
+  export type HrDocumentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    recipientType?: StringFieldUpdateOperationsInput | string
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    traineeId?: NullableStringFieldUpdateOperationsInput | string | null
+    languageMode?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    templateVersion?: IntFieldUpdateOperationsInput | number
+    localizeDigits?: BoolFieldUpdateOperationsInput | boolean
+    title?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    bodyContent?: StringFieldUpdateOperationsInput | string
+    closingContent?: StringFieldUpdateOperationsInput | string
+    secondaryTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    secondarySubject?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryBody?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryClosing?: NullableStringFieldUpdateOperationsInput | string | null
+    letterDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastWorkingDay?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noticePeriod?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    clearanceRequired?: BoolFieldUpdateOperationsInput | boolean
+    clearanceStatus?: StringFieldUpdateOperationsInput | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    authorizedSignatory?: StringFieldUpdateOperationsInput | string
+    signatoryDesignation?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    issuedById?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    snapshotJson?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentCreateManyInput = {
+    id?: string
+    referenceNumber: string
+    docType: string
+    category?: string
+    recipientType?: string
+    employeeId?: string | null
+    traineeId?: string | null
+    languageMode?: string
+    bilingualOrder?: string
+    templateVersion?: number
+    localizeDigits?: boolean
+    title: string
+    subject: string
+    bodyContent: string
+    closingContent: string
+    secondaryTitle?: string | null
+    secondarySubject?: string | null
+    secondaryBody?: string | null
+    secondaryClosing?: string | null
+    letterDate?: Date | string
+    effectiveDate?: Date | string | null
+    terminationDate?: Date | string | null
+    lastWorkingDay?: Date | string | null
+    noticePeriod?: string | null
+    reason?: string | null
+    clearanceRequired?: boolean
+    clearanceStatus?: string
+    remarks?: string | null
+    authorizedSignatory: string
+    signatoryDesignation?: string
+    status?: string
+    createdById?: string | null
+    createdByName?: string | null
+    approvedById?: string | null
+    approvedByName?: string | null
+    approvedAt?: Date | string | null
+    issuedById?: string | null
+    issuedByName?: string | null
+    issuedAt?: Date | string | null
+    snapshotJson?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HrDocumentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    recipientType?: StringFieldUpdateOperationsInput | string
+    languageMode?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    templateVersion?: IntFieldUpdateOperationsInput | number
+    localizeDigits?: BoolFieldUpdateOperationsInput | boolean
+    title?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    bodyContent?: StringFieldUpdateOperationsInput | string
+    closingContent?: StringFieldUpdateOperationsInput | string
+    secondaryTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    secondarySubject?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryBody?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryClosing?: NullableStringFieldUpdateOperationsInput | string | null
+    letterDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastWorkingDay?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noticePeriod?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    clearanceRequired?: BoolFieldUpdateOperationsInput | boolean
+    clearanceStatus?: StringFieldUpdateOperationsInput | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    authorizedSignatory?: StringFieldUpdateOperationsInput | string
+    signatoryDesignation?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    issuedById?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    snapshotJson?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    recipientType?: StringFieldUpdateOperationsInput | string
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    traineeId?: NullableStringFieldUpdateOperationsInput | string | null
+    languageMode?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    templateVersion?: IntFieldUpdateOperationsInput | number
+    localizeDigits?: BoolFieldUpdateOperationsInput | boolean
+    title?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    bodyContent?: StringFieldUpdateOperationsInput | string
+    closingContent?: StringFieldUpdateOperationsInput | string
+    secondaryTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    secondarySubject?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryBody?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryClosing?: NullableStringFieldUpdateOperationsInput | string | null
+    letterDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastWorkingDay?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noticePeriod?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    clearanceRequired?: BoolFieldUpdateOperationsInput | boolean
+    clearanceStatus?: StringFieldUpdateOperationsInput | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    authorizedSignatory?: StringFieldUpdateOperationsInput | string
+    signatoryDesignation?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    issuedById?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    snapshotJson?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -149608,6 +159108,12 @@ export namespace Prisma {
     none?: EmployeeWhereInput
   }
 
+  export type TraineeListRelationFilter = {
+    every?: TraineeWhereInput
+    some?: TraineeWhereInput
+    none?: TraineeWhereInput
+  }
+
   export type BudgetListRelationFilter = {
     every?: BudgetWhereInput
     some?: BudgetWhereInput
@@ -149615,6 +159121,10 @@ export namespace Prisma {
   }
 
   export type EmployeeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TraineeOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -149771,6 +159281,18 @@ export namespace Prisma {
     none?: EmployeeDocumentWhereInput
   }
 
+  export type TraineeEvaluationListRelationFilter = {
+    every?: TraineeEvaluationWhereInput
+    some?: TraineeEvaluationWhereInput
+    none?: TraineeEvaluationWhereInput
+  }
+
+  export type HrDocumentListRelationFilter = {
+    every?: HrDocumentWhereInput
+    some?: HrDocumentWhereInput
+    none?: HrDocumentWhereInput
+  }
+
   export type AttendanceOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -149820,6 +159342,14 @@ export namespace Prisma {
   }
 
   export type EmployeeDocumentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TraineeEvaluationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type HrDocumentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -154655,6 +164185,480 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type TraineeAttendanceListRelationFilter = {
+    every?: TraineeAttendanceWhereInput
+    some?: TraineeAttendanceWhereInput
+    none?: TraineeAttendanceWhereInput
+  }
+
+  export type TraineeDocumentListRelationFilter = {
+    every?: TraineeDocumentWhereInput
+    some?: TraineeDocumentWhereInput
+    none?: TraineeDocumentWhereInput
+  }
+
+  export type TraineeAttendanceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TraineeDocumentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TraineeCountOrderByAggregateInput = {
+    id?: SortOrder
+    traineeCode?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    gender?: SortOrder
+    dateOfBirth?: SortOrder
+    address?: SortOrder
+    emergencyContact?: SortOrder
+    avatarUrl?: SortOrder
+    departmentId?: SortOrder
+    trainingDesignation?: SortOrder
+    trainingProgram?: SortOrder
+    supervisorId?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    durationMonths?: SortOrder
+    stipend?: SortOrder
+    status?: SortOrder
+    completionDate?: SortOrder
+    convertedEmployeeId?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type TraineeAvgOrderByAggregateInput = {
+    durationMonths?: SortOrder
+    stipend?: SortOrder
+  }
+
+  export type TraineeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    traineeCode?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    gender?: SortOrder
+    dateOfBirth?: SortOrder
+    address?: SortOrder
+    emergencyContact?: SortOrder
+    avatarUrl?: SortOrder
+    departmentId?: SortOrder
+    trainingDesignation?: SortOrder
+    trainingProgram?: SortOrder
+    supervisorId?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    durationMonths?: SortOrder
+    stipend?: SortOrder
+    status?: SortOrder
+    completionDate?: SortOrder
+    convertedEmployeeId?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type TraineeMinOrderByAggregateInput = {
+    id?: SortOrder
+    traineeCode?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    gender?: SortOrder
+    dateOfBirth?: SortOrder
+    address?: SortOrder
+    emergencyContact?: SortOrder
+    avatarUrl?: SortOrder
+    departmentId?: SortOrder
+    trainingDesignation?: SortOrder
+    trainingProgram?: SortOrder
+    supervisorId?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    durationMonths?: SortOrder
+    stipend?: SortOrder
+    status?: SortOrder
+    completionDate?: SortOrder
+    convertedEmployeeId?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type TraineeSumOrderByAggregateInput = {
+    durationMonths?: SortOrder
+    stipend?: SortOrder
+  }
+
+  export type TraineeRelationFilter = {
+    is?: TraineeWhereInput
+    isNot?: TraineeWhereInput
+  }
+
+  export type TraineeAttendanceTraineeIdDateCompoundUniqueInput = {
+    traineeId: string
+    date: Date | string
+  }
+
+  export type TraineeAttendanceCountOrderByAggregateInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    checkIn?: SortOrder
+    checkOut?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TraineeAttendanceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    checkIn?: SortOrder
+    checkOut?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TraineeAttendanceMinOrderByAggregateInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    checkIn?: SortOrder
+    checkOut?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TraineeEvaluationCountOrderByAggregateInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    evaluatorId?: SortOrder
+    evaluatorName?: SortOrder
+    evaluationDate?: SortOrder
+    periodLabel?: SortOrder
+    technicalScore?: SortOrder
+    conductScore?: SortOrder
+    attendanceScore?: SortOrder
+    overallScore?: SortOrder
+    rating?: SortOrder
+    supervisorRemarks?: SortOrder
+    recommendation?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TraineeEvaluationAvgOrderByAggregateInput = {
+    technicalScore?: SortOrder
+    conductScore?: SortOrder
+    attendanceScore?: SortOrder
+    overallScore?: SortOrder
+  }
+
+  export type TraineeEvaluationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    evaluatorId?: SortOrder
+    evaluatorName?: SortOrder
+    evaluationDate?: SortOrder
+    periodLabel?: SortOrder
+    technicalScore?: SortOrder
+    conductScore?: SortOrder
+    attendanceScore?: SortOrder
+    overallScore?: SortOrder
+    rating?: SortOrder
+    supervisorRemarks?: SortOrder
+    recommendation?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TraineeEvaluationMinOrderByAggregateInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    evaluatorId?: SortOrder
+    evaluatorName?: SortOrder
+    evaluationDate?: SortOrder
+    periodLabel?: SortOrder
+    technicalScore?: SortOrder
+    conductScore?: SortOrder
+    attendanceScore?: SortOrder
+    overallScore?: SortOrder
+    rating?: SortOrder
+    supervisorRemarks?: SortOrder
+    recommendation?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TraineeEvaluationSumOrderByAggregateInput = {
+    technicalScore?: SortOrder
+    conductScore?: SortOrder
+    attendanceScore?: SortOrder
+    overallScore?: SortOrder
+  }
+
+  export type TraineeDocumentCountOrderByAggregateInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    title?: SortOrder
+    docType?: SortOrder
+    fileUrl?: SortOrder
+    uploadedAt?: SortOrder
+  }
+
+  export type TraineeDocumentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    title?: SortOrder
+    docType?: SortOrder
+    fileUrl?: SortOrder
+    uploadedAt?: SortOrder
+  }
+
+  export type TraineeDocumentMinOrderByAggregateInput = {
+    id?: SortOrder
+    traineeId?: SortOrder
+    title?: SortOrder
+    docType?: SortOrder
+    fileUrl?: SortOrder
+    uploadedAt?: SortOrder
+  }
+
+  export type HrDocumentTemplateCountOrderByAggregateInput = {
+    id?: SortOrder
+    docType?: SortOrder
+    category?: SortOrder
+    titleEn?: SortOrder
+    titleBn?: SortOrder
+    subjectEn?: SortOrder
+    subjectBn?: SortOrder
+    bodyEn?: SortOrder
+    bodyBn?: SortOrder
+    closingEn?: SortOrder
+    closingBn?: SortOrder
+    bilingualOrder?: SortOrder
+    requiresApproval?: SortOrder
+    isActive?: SortOrder
+    version?: SortOrder
+    updatedById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HrDocumentTemplateAvgOrderByAggregateInput = {
+    version?: SortOrder
+  }
+
+  export type HrDocumentTemplateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    docType?: SortOrder
+    category?: SortOrder
+    titleEn?: SortOrder
+    titleBn?: SortOrder
+    subjectEn?: SortOrder
+    subjectBn?: SortOrder
+    bodyEn?: SortOrder
+    bodyBn?: SortOrder
+    closingEn?: SortOrder
+    closingBn?: SortOrder
+    bilingualOrder?: SortOrder
+    requiresApproval?: SortOrder
+    isActive?: SortOrder
+    version?: SortOrder
+    updatedById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HrDocumentTemplateMinOrderByAggregateInput = {
+    id?: SortOrder
+    docType?: SortOrder
+    category?: SortOrder
+    titleEn?: SortOrder
+    titleBn?: SortOrder
+    subjectEn?: SortOrder
+    subjectBn?: SortOrder
+    bodyEn?: SortOrder
+    bodyBn?: SortOrder
+    closingEn?: SortOrder
+    closingBn?: SortOrder
+    bilingualOrder?: SortOrder
+    requiresApproval?: SortOrder
+    isActive?: SortOrder
+    version?: SortOrder
+    updatedById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HrDocumentTemplateSumOrderByAggregateInput = {
+    version?: SortOrder
+  }
+
+  export type TraineeNullableRelationFilter = {
+    is?: TraineeWhereInput | null
+    isNot?: TraineeWhereInput | null
+  }
+
+  export type HrDocumentCountOrderByAggregateInput = {
+    id?: SortOrder
+    referenceNumber?: SortOrder
+    docType?: SortOrder
+    category?: SortOrder
+    recipientType?: SortOrder
+    employeeId?: SortOrder
+    traineeId?: SortOrder
+    languageMode?: SortOrder
+    bilingualOrder?: SortOrder
+    templateVersion?: SortOrder
+    localizeDigits?: SortOrder
+    title?: SortOrder
+    subject?: SortOrder
+    bodyContent?: SortOrder
+    closingContent?: SortOrder
+    secondaryTitle?: SortOrder
+    secondarySubject?: SortOrder
+    secondaryBody?: SortOrder
+    secondaryClosing?: SortOrder
+    letterDate?: SortOrder
+    effectiveDate?: SortOrder
+    terminationDate?: SortOrder
+    lastWorkingDay?: SortOrder
+    noticePeriod?: SortOrder
+    reason?: SortOrder
+    clearanceRequired?: SortOrder
+    clearanceStatus?: SortOrder
+    remarks?: SortOrder
+    authorizedSignatory?: SortOrder
+    signatoryDesignation?: SortOrder
+    status?: SortOrder
+    createdById?: SortOrder
+    createdByName?: SortOrder
+    approvedById?: SortOrder
+    approvedByName?: SortOrder
+    approvedAt?: SortOrder
+    issuedById?: SortOrder
+    issuedByName?: SortOrder
+    issuedAt?: SortOrder
+    snapshotJson?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HrDocumentAvgOrderByAggregateInput = {
+    templateVersion?: SortOrder
+  }
+
+  export type HrDocumentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    referenceNumber?: SortOrder
+    docType?: SortOrder
+    category?: SortOrder
+    recipientType?: SortOrder
+    employeeId?: SortOrder
+    traineeId?: SortOrder
+    languageMode?: SortOrder
+    bilingualOrder?: SortOrder
+    templateVersion?: SortOrder
+    localizeDigits?: SortOrder
+    title?: SortOrder
+    subject?: SortOrder
+    bodyContent?: SortOrder
+    closingContent?: SortOrder
+    secondaryTitle?: SortOrder
+    secondarySubject?: SortOrder
+    secondaryBody?: SortOrder
+    secondaryClosing?: SortOrder
+    letterDate?: SortOrder
+    effectiveDate?: SortOrder
+    terminationDate?: SortOrder
+    lastWorkingDay?: SortOrder
+    noticePeriod?: SortOrder
+    reason?: SortOrder
+    clearanceRequired?: SortOrder
+    clearanceStatus?: SortOrder
+    remarks?: SortOrder
+    authorizedSignatory?: SortOrder
+    signatoryDesignation?: SortOrder
+    status?: SortOrder
+    createdById?: SortOrder
+    createdByName?: SortOrder
+    approvedById?: SortOrder
+    approvedByName?: SortOrder
+    approvedAt?: SortOrder
+    issuedById?: SortOrder
+    issuedByName?: SortOrder
+    issuedAt?: SortOrder
+    snapshotJson?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HrDocumentMinOrderByAggregateInput = {
+    id?: SortOrder
+    referenceNumber?: SortOrder
+    docType?: SortOrder
+    category?: SortOrder
+    recipientType?: SortOrder
+    employeeId?: SortOrder
+    traineeId?: SortOrder
+    languageMode?: SortOrder
+    bilingualOrder?: SortOrder
+    templateVersion?: SortOrder
+    localizeDigits?: SortOrder
+    title?: SortOrder
+    subject?: SortOrder
+    bodyContent?: SortOrder
+    closingContent?: SortOrder
+    secondaryTitle?: SortOrder
+    secondarySubject?: SortOrder
+    secondaryBody?: SortOrder
+    secondaryClosing?: SortOrder
+    letterDate?: SortOrder
+    effectiveDate?: SortOrder
+    terminationDate?: SortOrder
+    lastWorkingDay?: SortOrder
+    noticePeriod?: SortOrder
+    reason?: SortOrder
+    clearanceRequired?: SortOrder
+    clearanceStatus?: SortOrder
+    remarks?: SortOrder
+    authorizedSignatory?: SortOrder
+    signatoryDesignation?: SortOrder
+    status?: SortOrder
+    createdById?: SortOrder
+    createdByName?: SortOrder
+    approvedById?: SortOrder
+    approvedByName?: SortOrder
+    approvedAt?: SortOrder
+    issuedById?: SortOrder
+    issuedByName?: SortOrder
+    issuedAt?: SortOrder
+    snapshotJson?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HrDocumentSumOrderByAggregateInput = {
+    templateVersion?: SortOrder
+  }
+
   export type UserRoleCreateNestedManyWithoutUserInput = {
     create?: XOR<UserRoleCreateWithoutUserInput, UserRoleUncheckedCreateWithoutUserInput> | UserRoleCreateWithoutUserInput[] | UserRoleUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserRoleCreateOrConnectWithoutUserInput | UserRoleCreateOrConnectWithoutUserInput[]
@@ -155170,6 +165174,13 @@ export namespace Prisma {
     connect?: EmployeeWhereUniqueInput | EmployeeWhereUniqueInput[]
   }
 
+  export type TraineeCreateNestedManyWithoutDepartmentInput = {
+    create?: XOR<TraineeCreateWithoutDepartmentInput, TraineeUncheckedCreateWithoutDepartmentInput> | TraineeCreateWithoutDepartmentInput[] | TraineeUncheckedCreateWithoutDepartmentInput[]
+    connectOrCreate?: TraineeCreateOrConnectWithoutDepartmentInput | TraineeCreateOrConnectWithoutDepartmentInput[]
+    createMany?: TraineeCreateManyDepartmentInputEnvelope
+    connect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+  }
+
   export type BudgetCreateNestedManyWithoutDepartmentInput = {
     create?: XOR<BudgetCreateWithoutDepartmentInput, BudgetUncheckedCreateWithoutDepartmentInput> | BudgetCreateWithoutDepartmentInput[] | BudgetUncheckedCreateWithoutDepartmentInput[]
     connectOrCreate?: BudgetCreateOrConnectWithoutDepartmentInput | BudgetCreateOrConnectWithoutDepartmentInput[]
@@ -155188,6 +165199,13 @@ export namespace Prisma {
     connectOrCreate?: EmployeeCreateOrConnectWithoutDepartmentInput | EmployeeCreateOrConnectWithoutDepartmentInput[]
     createMany?: EmployeeCreateManyDepartmentInputEnvelope
     connect?: EmployeeWhereUniqueInput | EmployeeWhereUniqueInput[]
+  }
+
+  export type TraineeUncheckedCreateNestedManyWithoutDepartmentInput = {
+    create?: XOR<TraineeCreateWithoutDepartmentInput, TraineeUncheckedCreateWithoutDepartmentInput> | TraineeCreateWithoutDepartmentInput[] | TraineeUncheckedCreateWithoutDepartmentInput[]
+    connectOrCreate?: TraineeCreateOrConnectWithoutDepartmentInput | TraineeCreateOrConnectWithoutDepartmentInput[]
+    createMany?: TraineeCreateManyDepartmentInputEnvelope
+    connect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
   }
 
   export type BudgetUncheckedCreateNestedManyWithoutDepartmentInput = {
@@ -155217,6 +165235,20 @@ export namespace Prisma {
     update?: EmployeeUpdateWithWhereUniqueWithoutDepartmentInput | EmployeeUpdateWithWhereUniqueWithoutDepartmentInput[]
     updateMany?: EmployeeUpdateManyWithWhereWithoutDepartmentInput | EmployeeUpdateManyWithWhereWithoutDepartmentInput[]
     deleteMany?: EmployeeScalarWhereInput | EmployeeScalarWhereInput[]
+  }
+
+  export type TraineeUpdateManyWithoutDepartmentNestedInput = {
+    create?: XOR<TraineeCreateWithoutDepartmentInput, TraineeUncheckedCreateWithoutDepartmentInput> | TraineeCreateWithoutDepartmentInput[] | TraineeUncheckedCreateWithoutDepartmentInput[]
+    connectOrCreate?: TraineeCreateOrConnectWithoutDepartmentInput | TraineeCreateOrConnectWithoutDepartmentInput[]
+    upsert?: TraineeUpsertWithWhereUniqueWithoutDepartmentInput | TraineeUpsertWithWhereUniqueWithoutDepartmentInput[]
+    createMany?: TraineeCreateManyDepartmentInputEnvelope
+    set?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    disconnect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    delete?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    connect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    update?: TraineeUpdateWithWhereUniqueWithoutDepartmentInput | TraineeUpdateWithWhereUniqueWithoutDepartmentInput[]
+    updateMany?: TraineeUpdateManyWithWhereWithoutDepartmentInput | TraineeUpdateManyWithWhereWithoutDepartmentInput[]
+    deleteMany?: TraineeScalarWhereInput | TraineeScalarWhereInput[]
   }
 
   export type BudgetUpdateManyWithoutDepartmentNestedInput = {
@@ -155255,6 +165287,20 @@ export namespace Prisma {
     update?: EmployeeUpdateWithWhereUniqueWithoutDepartmentInput | EmployeeUpdateWithWhereUniqueWithoutDepartmentInput[]
     updateMany?: EmployeeUpdateManyWithWhereWithoutDepartmentInput | EmployeeUpdateManyWithWhereWithoutDepartmentInput[]
     deleteMany?: EmployeeScalarWhereInput | EmployeeScalarWhereInput[]
+  }
+
+  export type TraineeUncheckedUpdateManyWithoutDepartmentNestedInput = {
+    create?: XOR<TraineeCreateWithoutDepartmentInput, TraineeUncheckedCreateWithoutDepartmentInput> | TraineeCreateWithoutDepartmentInput[] | TraineeUncheckedCreateWithoutDepartmentInput[]
+    connectOrCreate?: TraineeCreateOrConnectWithoutDepartmentInput | TraineeCreateOrConnectWithoutDepartmentInput[]
+    upsert?: TraineeUpsertWithWhereUniqueWithoutDepartmentInput | TraineeUpsertWithWhereUniqueWithoutDepartmentInput[]
+    createMany?: TraineeCreateManyDepartmentInputEnvelope
+    set?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    disconnect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    delete?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    connect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    update?: TraineeUpdateWithWhereUniqueWithoutDepartmentInput | TraineeUpdateWithWhereUniqueWithoutDepartmentInput[]
+    updateMany?: TraineeUpdateManyWithWhereWithoutDepartmentInput | TraineeUpdateManyWithWhereWithoutDepartmentInput[]
+    deleteMany?: TraineeScalarWhereInput | TraineeScalarWhereInput[]
   }
 
   export type BudgetUncheckedUpdateManyWithoutDepartmentNestedInput = {
@@ -155387,6 +165433,27 @@ export namespace Prisma {
     connect?: EmployeeDocumentWhereUniqueInput | EmployeeDocumentWhereUniqueInput[]
   }
 
+  export type TraineeCreateNestedManyWithoutSupervisorInput = {
+    create?: XOR<TraineeCreateWithoutSupervisorInput, TraineeUncheckedCreateWithoutSupervisorInput> | TraineeCreateWithoutSupervisorInput[] | TraineeUncheckedCreateWithoutSupervisorInput[]
+    connectOrCreate?: TraineeCreateOrConnectWithoutSupervisorInput | TraineeCreateOrConnectWithoutSupervisorInput[]
+    createMany?: TraineeCreateManySupervisorInputEnvelope
+    connect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+  }
+
+  export type TraineeEvaluationCreateNestedManyWithoutEvaluatorInput = {
+    create?: XOR<TraineeEvaluationCreateWithoutEvaluatorInput, TraineeEvaluationUncheckedCreateWithoutEvaluatorInput> | TraineeEvaluationCreateWithoutEvaluatorInput[] | TraineeEvaluationUncheckedCreateWithoutEvaluatorInput[]
+    connectOrCreate?: TraineeEvaluationCreateOrConnectWithoutEvaluatorInput | TraineeEvaluationCreateOrConnectWithoutEvaluatorInput[]
+    createMany?: TraineeEvaluationCreateManyEvaluatorInputEnvelope
+    connect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+  }
+
+  export type HrDocumentCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<HrDocumentCreateWithoutEmployeeInput, HrDocumentUncheckedCreateWithoutEmployeeInput> | HrDocumentCreateWithoutEmployeeInput[] | HrDocumentUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: HrDocumentCreateOrConnectWithoutEmployeeInput | HrDocumentCreateOrConnectWithoutEmployeeInput[]
+    createMany?: HrDocumentCreateManyEmployeeInputEnvelope
+    connect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+  }
+
   export type EmployeeUncheckedCreateNestedManyWithoutManagerInput = {
     create?: XOR<EmployeeCreateWithoutManagerInput, EmployeeUncheckedCreateWithoutManagerInput> | EmployeeCreateWithoutManagerInput[] | EmployeeUncheckedCreateWithoutManagerInput[]
     connectOrCreate?: EmployeeCreateOrConnectWithoutManagerInput | EmployeeCreateOrConnectWithoutManagerInput[]
@@ -155483,6 +165550,27 @@ export namespace Prisma {
     connectOrCreate?: EmployeeDocumentCreateOrConnectWithoutEmployeeInput | EmployeeDocumentCreateOrConnectWithoutEmployeeInput[]
     createMany?: EmployeeDocumentCreateManyEmployeeInputEnvelope
     connect?: EmployeeDocumentWhereUniqueInput | EmployeeDocumentWhereUniqueInput[]
+  }
+
+  export type TraineeUncheckedCreateNestedManyWithoutSupervisorInput = {
+    create?: XOR<TraineeCreateWithoutSupervisorInput, TraineeUncheckedCreateWithoutSupervisorInput> | TraineeCreateWithoutSupervisorInput[] | TraineeUncheckedCreateWithoutSupervisorInput[]
+    connectOrCreate?: TraineeCreateOrConnectWithoutSupervisorInput | TraineeCreateOrConnectWithoutSupervisorInput[]
+    createMany?: TraineeCreateManySupervisorInputEnvelope
+    connect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+  }
+
+  export type TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput = {
+    create?: XOR<TraineeEvaluationCreateWithoutEvaluatorInput, TraineeEvaluationUncheckedCreateWithoutEvaluatorInput> | TraineeEvaluationCreateWithoutEvaluatorInput[] | TraineeEvaluationUncheckedCreateWithoutEvaluatorInput[]
+    connectOrCreate?: TraineeEvaluationCreateOrConnectWithoutEvaluatorInput | TraineeEvaluationCreateOrConnectWithoutEvaluatorInput[]
+    createMany?: TraineeEvaluationCreateManyEvaluatorInputEnvelope
+    connect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+  }
+
+  export type HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<HrDocumentCreateWithoutEmployeeInput, HrDocumentUncheckedCreateWithoutEmployeeInput> | HrDocumentCreateWithoutEmployeeInput[] | HrDocumentUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: HrDocumentCreateOrConnectWithoutEmployeeInput | HrDocumentCreateOrConnectWithoutEmployeeInput[]
+    createMany?: HrDocumentCreateManyEmployeeInputEnvelope
+    connect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
   }
 
   export type UserUpdateOneWithoutEmployeeNestedInput = {
@@ -155711,6 +165799,48 @@ export namespace Prisma {
     deleteMany?: EmployeeDocumentScalarWhereInput | EmployeeDocumentScalarWhereInput[]
   }
 
+  export type TraineeUpdateManyWithoutSupervisorNestedInput = {
+    create?: XOR<TraineeCreateWithoutSupervisorInput, TraineeUncheckedCreateWithoutSupervisorInput> | TraineeCreateWithoutSupervisorInput[] | TraineeUncheckedCreateWithoutSupervisorInput[]
+    connectOrCreate?: TraineeCreateOrConnectWithoutSupervisorInput | TraineeCreateOrConnectWithoutSupervisorInput[]
+    upsert?: TraineeUpsertWithWhereUniqueWithoutSupervisorInput | TraineeUpsertWithWhereUniqueWithoutSupervisorInput[]
+    createMany?: TraineeCreateManySupervisorInputEnvelope
+    set?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    disconnect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    delete?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    connect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    update?: TraineeUpdateWithWhereUniqueWithoutSupervisorInput | TraineeUpdateWithWhereUniqueWithoutSupervisorInput[]
+    updateMany?: TraineeUpdateManyWithWhereWithoutSupervisorInput | TraineeUpdateManyWithWhereWithoutSupervisorInput[]
+    deleteMany?: TraineeScalarWhereInput | TraineeScalarWhereInput[]
+  }
+
+  export type TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput = {
+    create?: XOR<TraineeEvaluationCreateWithoutEvaluatorInput, TraineeEvaluationUncheckedCreateWithoutEvaluatorInput> | TraineeEvaluationCreateWithoutEvaluatorInput[] | TraineeEvaluationUncheckedCreateWithoutEvaluatorInput[]
+    connectOrCreate?: TraineeEvaluationCreateOrConnectWithoutEvaluatorInput | TraineeEvaluationCreateOrConnectWithoutEvaluatorInput[]
+    upsert?: TraineeEvaluationUpsertWithWhereUniqueWithoutEvaluatorInput | TraineeEvaluationUpsertWithWhereUniqueWithoutEvaluatorInput[]
+    createMany?: TraineeEvaluationCreateManyEvaluatorInputEnvelope
+    set?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    disconnect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    delete?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    connect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    update?: TraineeEvaluationUpdateWithWhereUniqueWithoutEvaluatorInput | TraineeEvaluationUpdateWithWhereUniqueWithoutEvaluatorInput[]
+    updateMany?: TraineeEvaluationUpdateManyWithWhereWithoutEvaluatorInput | TraineeEvaluationUpdateManyWithWhereWithoutEvaluatorInput[]
+    deleteMany?: TraineeEvaluationScalarWhereInput | TraineeEvaluationScalarWhereInput[]
+  }
+
+  export type HrDocumentUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<HrDocumentCreateWithoutEmployeeInput, HrDocumentUncheckedCreateWithoutEmployeeInput> | HrDocumentCreateWithoutEmployeeInput[] | HrDocumentUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: HrDocumentCreateOrConnectWithoutEmployeeInput | HrDocumentCreateOrConnectWithoutEmployeeInput[]
+    upsert?: HrDocumentUpsertWithWhereUniqueWithoutEmployeeInput | HrDocumentUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: HrDocumentCreateManyEmployeeInputEnvelope
+    set?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    disconnect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    delete?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    connect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    update?: HrDocumentUpdateWithWhereUniqueWithoutEmployeeInput | HrDocumentUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: HrDocumentUpdateManyWithWhereWithoutEmployeeInput | HrDocumentUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: HrDocumentScalarWhereInput | HrDocumentScalarWhereInput[]
+  }
+
   export type EmployeeUncheckedUpdateManyWithoutManagerNestedInput = {
     create?: XOR<EmployeeCreateWithoutManagerInput, EmployeeUncheckedCreateWithoutManagerInput> | EmployeeCreateWithoutManagerInput[] | EmployeeUncheckedCreateWithoutManagerInput[]
     connectOrCreate?: EmployeeCreateOrConnectWithoutManagerInput | EmployeeCreateOrConnectWithoutManagerInput[]
@@ -155905,6 +166035,48 @@ export namespace Prisma {
     update?: EmployeeDocumentUpdateWithWhereUniqueWithoutEmployeeInput | EmployeeDocumentUpdateWithWhereUniqueWithoutEmployeeInput[]
     updateMany?: EmployeeDocumentUpdateManyWithWhereWithoutEmployeeInput | EmployeeDocumentUpdateManyWithWhereWithoutEmployeeInput[]
     deleteMany?: EmployeeDocumentScalarWhereInput | EmployeeDocumentScalarWhereInput[]
+  }
+
+  export type TraineeUncheckedUpdateManyWithoutSupervisorNestedInput = {
+    create?: XOR<TraineeCreateWithoutSupervisorInput, TraineeUncheckedCreateWithoutSupervisorInput> | TraineeCreateWithoutSupervisorInput[] | TraineeUncheckedCreateWithoutSupervisorInput[]
+    connectOrCreate?: TraineeCreateOrConnectWithoutSupervisorInput | TraineeCreateOrConnectWithoutSupervisorInput[]
+    upsert?: TraineeUpsertWithWhereUniqueWithoutSupervisorInput | TraineeUpsertWithWhereUniqueWithoutSupervisorInput[]
+    createMany?: TraineeCreateManySupervisorInputEnvelope
+    set?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    disconnect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    delete?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    connect?: TraineeWhereUniqueInput | TraineeWhereUniqueInput[]
+    update?: TraineeUpdateWithWhereUniqueWithoutSupervisorInput | TraineeUpdateWithWhereUniqueWithoutSupervisorInput[]
+    updateMany?: TraineeUpdateManyWithWhereWithoutSupervisorInput | TraineeUpdateManyWithWhereWithoutSupervisorInput[]
+    deleteMany?: TraineeScalarWhereInput | TraineeScalarWhereInput[]
+  }
+
+  export type TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput = {
+    create?: XOR<TraineeEvaluationCreateWithoutEvaluatorInput, TraineeEvaluationUncheckedCreateWithoutEvaluatorInput> | TraineeEvaluationCreateWithoutEvaluatorInput[] | TraineeEvaluationUncheckedCreateWithoutEvaluatorInput[]
+    connectOrCreate?: TraineeEvaluationCreateOrConnectWithoutEvaluatorInput | TraineeEvaluationCreateOrConnectWithoutEvaluatorInput[]
+    upsert?: TraineeEvaluationUpsertWithWhereUniqueWithoutEvaluatorInput | TraineeEvaluationUpsertWithWhereUniqueWithoutEvaluatorInput[]
+    createMany?: TraineeEvaluationCreateManyEvaluatorInputEnvelope
+    set?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    disconnect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    delete?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    connect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    update?: TraineeEvaluationUpdateWithWhereUniqueWithoutEvaluatorInput | TraineeEvaluationUpdateWithWhereUniqueWithoutEvaluatorInput[]
+    updateMany?: TraineeEvaluationUpdateManyWithWhereWithoutEvaluatorInput | TraineeEvaluationUpdateManyWithWhereWithoutEvaluatorInput[]
+    deleteMany?: TraineeEvaluationScalarWhereInput | TraineeEvaluationScalarWhereInput[]
+  }
+
+  export type HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<HrDocumentCreateWithoutEmployeeInput, HrDocumentUncheckedCreateWithoutEmployeeInput> | HrDocumentCreateWithoutEmployeeInput[] | HrDocumentUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: HrDocumentCreateOrConnectWithoutEmployeeInput | HrDocumentCreateOrConnectWithoutEmployeeInput[]
+    upsert?: HrDocumentUpsertWithWhereUniqueWithoutEmployeeInput | HrDocumentUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: HrDocumentCreateManyEmployeeInputEnvelope
+    set?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    disconnect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    delete?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    connect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    update?: HrDocumentUpdateWithWhereUniqueWithoutEmployeeInput | HrDocumentUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: HrDocumentUpdateManyWithWhereWithoutEmployeeInput | HrDocumentUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: HrDocumentScalarWhereInput | HrDocumentScalarWhereInput[]
   }
 
   export type EmployeeCreateNestedOneWithoutDocumentsInput = {
@@ -158675,6 +168847,296 @@ export namespace Prisma {
     deleteMany?: PatientScalarWhereInput | PatientScalarWhereInput[]
   }
 
+  export type DepartmentCreateNestedOneWithoutTraineesInput = {
+    create?: XOR<DepartmentCreateWithoutTraineesInput, DepartmentUncheckedCreateWithoutTraineesInput>
+    connectOrCreate?: DepartmentCreateOrConnectWithoutTraineesInput
+    connect?: DepartmentWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutSupervisedTraineesInput = {
+    create?: XOR<EmployeeCreateWithoutSupervisedTraineesInput, EmployeeUncheckedCreateWithoutSupervisedTraineesInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutSupervisedTraineesInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type TraineeAttendanceCreateNestedManyWithoutTraineeInput = {
+    create?: XOR<TraineeAttendanceCreateWithoutTraineeInput, TraineeAttendanceUncheckedCreateWithoutTraineeInput> | TraineeAttendanceCreateWithoutTraineeInput[] | TraineeAttendanceUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeAttendanceCreateOrConnectWithoutTraineeInput | TraineeAttendanceCreateOrConnectWithoutTraineeInput[]
+    createMany?: TraineeAttendanceCreateManyTraineeInputEnvelope
+    connect?: TraineeAttendanceWhereUniqueInput | TraineeAttendanceWhereUniqueInput[]
+  }
+
+  export type TraineeEvaluationCreateNestedManyWithoutTraineeInput = {
+    create?: XOR<TraineeEvaluationCreateWithoutTraineeInput, TraineeEvaluationUncheckedCreateWithoutTraineeInput> | TraineeEvaluationCreateWithoutTraineeInput[] | TraineeEvaluationUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeEvaluationCreateOrConnectWithoutTraineeInput | TraineeEvaluationCreateOrConnectWithoutTraineeInput[]
+    createMany?: TraineeEvaluationCreateManyTraineeInputEnvelope
+    connect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+  }
+
+  export type TraineeDocumentCreateNestedManyWithoutTraineeInput = {
+    create?: XOR<TraineeDocumentCreateWithoutTraineeInput, TraineeDocumentUncheckedCreateWithoutTraineeInput> | TraineeDocumentCreateWithoutTraineeInput[] | TraineeDocumentUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeDocumentCreateOrConnectWithoutTraineeInput | TraineeDocumentCreateOrConnectWithoutTraineeInput[]
+    createMany?: TraineeDocumentCreateManyTraineeInputEnvelope
+    connect?: TraineeDocumentWhereUniqueInput | TraineeDocumentWhereUniqueInput[]
+  }
+
+  export type HrDocumentCreateNestedManyWithoutTraineeInput = {
+    create?: XOR<HrDocumentCreateWithoutTraineeInput, HrDocumentUncheckedCreateWithoutTraineeInput> | HrDocumentCreateWithoutTraineeInput[] | HrDocumentUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: HrDocumentCreateOrConnectWithoutTraineeInput | HrDocumentCreateOrConnectWithoutTraineeInput[]
+    createMany?: HrDocumentCreateManyTraineeInputEnvelope
+    connect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+  }
+
+  export type TraineeAttendanceUncheckedCreateNestedManyWithoutTraineeInput = {
+    create?: XOR<TraineeAttendanceCreateWithoutTraineeInput, TraineeAttendanceUncheckedCreateWithoutTraineeInput> | TraineeAttendanceCreateWithoutTraineeInput[] | TraineeAttendanceUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeAttendanceCreateOrConnectWithoutTraineeInput | TraineeAttendanceCreateOrConnectWithoutTraineeInput[]
+    createMany?: TraineeAttendanceCreateManyTraineeInputEnvelope
+    connect?: TraineeAttendanceWhereUniqueInput | TraineeAttendanceWhereUniqueInput[]
+  }
+
+  export type TraineeEvaluationUncheckedCreateNestedManyWithoutTraineeInput = {
+    create?: XOR<TraineeEvaluationCreateWithoutTraineeInput, TraineeEvaluationUncheckedCreateWithoutTraineeInput> | TraineeEvaluationCreateWithoutTraineeInput[] | TraineeEvaluationUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeEvaluationCreateOrConnectWithoutTraineeInput | TraineeEvaluationCreateOrConnectWithoutTraineeInput[]
+    createMany?: TraineeEvaluationCreateManyTraineeInputEnvelope
+    connect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+  }
+
+  export type TraineeDocumentUncheckedCreateNestedManyWithoutTraineeInput = {
+    create?: XOR<TraineeDocumentCreateWithoutTraineeInput, TraineeDocumentUncheckedCreateWithoutTraineeInput> | TraineeDocumentCreateWithoutTraineeInput[] | TraineeDocumentUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeDocumentCreateOrConnectWithoutTraineeInput | TraineeDocumentCreateOrConnectWithoutTraineeInput[]
+    createMany?: TraineeDocumentCreateManyTraineeInputEnvelope
+    connect?: TraineeDocumentWhereUniqueInput | TraineeDocumentWhereUniqueInput[]
+  }
+
+  export type HrDocumentUncheckedCreateNestedManyWithoutTraineeInput = {
+    create?: XOR<HrDocumentCreateWithoutTraineeInput, HrDocumentUncheckedCreateWithoutTraineeInput> | HrDocumentCreateWithoutTraineeInput[] | HrDocumentUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: HrDocumentCreateOrConnectWithoutTraineeInput | HrDocumentCreateOrConnectWithoutTraineeInput[]
+    createMany?: HrDocumentCreateManyTraineeInputEnvelope
+    connect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+  }
+
+  export type DepartmentUpdateOneWithoutTraineesNestedInput = {
+    create?: XOR<DepartmentCreateWithoutTraineesInput, DepartmentUncheckedCreateWithoutTraineesInput>
+    connectOrCreate?: DepartmentCreateOrConnectWithoutTraineesInput
+    upsert?: DepartmentUpsertWithoutTraineesInput
+    disconnect?: DepartmentWhereInput | boolean
+    delete?: DepartmentWhereInput | boolean
+    connect?: DepartmentWhereUniqueInput
+    update?: XOR<XOR<DepartmentUpdateToOneWithWhereWithoutTraineesInput, DepartmentUpdateWithoutTraineesInput>, DepartmentUncheckedUpdateWithoutTraineesInput>
+  }
+
+  export type EmployeeUpdateOneWithoutSupervisedTraineesNestedInput = {
+    create?: XOR<EmployeeCreateWithoutSupervisedTraineesInput, EmployeeUncheckedCreateWithoutSupervisedTraineesInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutSupervisedTraineesInput
+    upsert?: EmployeeUpsertWithoutSupervisedTraineesInput
+    disconnect?: EmployeeWhereInput | boolean
+    delete?: EmployeeWhereInput | boolean
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutSupervisedTraineesInput, EmployeeUpdateWithoutSupervisedTraineesInput>, EmployeeUncheckedUpdateWithoutSupervisedTraineesInput>
+  }
+
+  export type TraineeAttendanceUpdateManyWithoutTraineeNestedInput = {
+    create?: XOR<TraineeAttendanceCreateWithoutTraineeInput, TraineeAttendanceUncheckedCreateWithoutTraineeInput> | TraineeAttendanceCreateWithoutTraineeInput[] | TraineeAttendanceUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeAttendanceCreateOrConnectWithoutTraineeInput | TraineeAttendanceCreateOrConnectWithoutTraineeInput[]
+    upsert?: TraineeAttendanceUpsertWithWhereUniqueWithoutTraineeInput | TraineeAttendanceUpsertWithWhereUniqueWithoutTraineeInput[]
+    createMany?: TraineeAttendanceCreateManyTraineeInputEnvelope
+    set?: TraineeAttendanceWhereUniqueInput | TraineeAttendanceWhereUniqueInput[]
+    disconnect?: TraineeAttendanceWhereUniqueInput | TraineeAttendanceWhereUniqueInput[]
+    delete?: TraineeAttendanceWhereUniqueInput | TraineeAttendanceWhereUniqueInput[]
+    connect?: TraineeAttendanceWhereUniqueInput | TraineeAttendanceWhereUniqueInput[]
+    update?: TraineeAttendanceUpdateWithWhereUniqueWithoutTraineeInput | TraineeAttendanceUpdateWithWhereUniqueWithoutTraineeInput[]
+    updateMany?: TraineeAttendanceUpdateManyWithWhereWithoutTraineeInput | TraineeAttendanceUpdateManyWithWhereWithoutTraineeInput[]
+    deleteMany?: TraineeAttendanceScalarWhereInput | TraineeAttendanceScalarWhereInput[]
+  }
+
+  export type TraineeEvaluationUpdateManyWithoutTraineeNestedInput = {
+    create?: XOR<TraineeEvaluationCreateWithoutTraineeInput, TraineeEvaluationUncheckedCreateWithoutTraineeInput> | TraineeEvaluationCreateWithoutTraineeInput[] | TraineeEvaluationUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeEvaluationCreateOrConnectWithoutTraineeInput | TraineeEvaluationCreateOrConnectWithoutTraineeInput[]
+    upsert?: TraineeEvaluationUpsertWithWhereUniqueWithoutTraineeInput | TraineeEvaluationUpsertWithWhereUniqueWithoutTraineeInput[]
+    createMany?: TraineeEvaluationCreateManyTraineeInputEnvelope
+    set?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    disconnect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    delete?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    connect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    update?: TraineeEvaluationUpdateWithWhereUniqueWithoutTraineeInput | TraineeEvaluationUpdateWithWhereUniqueWithoutTraineeInput[]
+    updateMany?: TraineeEvaluationUpdateManyWithWhereWithoutTraineeInput | TraineeEvaluationUpdateManyWithWhereWithoutTraineeInput[]
+    deleteMany?: TraineeEvaluationScalarWhereInput | TraineeEvaluationScalarWhereInput[]
+  }
+
+  export type TraineeDocumentUpdateManyWithoutTraineeNestedInput = {
+    create?: XOR<TraineeDocumentCreateWithoutTraineeInput, TraineeDocumentUncheckedCreateWithoutTraineeInput> | TraineeDocumentCreateWithoutTraineeInput[] | TraineeDocumentUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeDocumentCreateOrConnectWithoutTraineeInput | TraineeDocumentCreateOrConnectWithoutTraineeInput[]
+    upsert?: TraineeDocumentUpsertWithWhereUniqueWithoutTraineeInput | TraineeDocumentUpsertWithWhereUniqueWithoutTraineeInput[]
+    createMany?: TraineeDocumentCreateManyTraineeInputEnvelope
+    set?: TraineeDocumentWhereUniqueInput | TraineeDocumentWhereUniqueInput[]
+    disconnect?: TraineeDocumentWhereUniqueInput | TraineeDocumentWhereUniqueInput[]
+    delete?: TraineeDocumentWhereUniqueInput | TraineeDocumentWhereUniqueInput[]
+    connect?: TraineeDocumentWhereUniqueInput | TraineeDocumentWhereUniqueInput[]
+    update?: TraineeDocumentUpdateWithWhereUniqueWithoutTraineeInput | TraineeDocumentUpdateWithWhereUniqueWithoutTraineeInput[]
+    updateMany?: TraineeDocumentUpdateManyWithWhereWithoutTraineeInput | TraineeDocumentUpdateManyWithWhereWithoutTraineeInput[]
+    deleteMany?: TraineeDocumentScalarWhereInput | TraineeDocumentScalarWhereInput[]
+  }
+
+  export type HrDocumentUpdateManyWithoutTraineeNestedInput = {
+    create?: XOR<HrDocumentCreateWithoutTraineeInput, HrDocumentUncheckedCreateWithoutTraineeInput> | HrDocumentCreateWithoutTraineeInput[] | HrDocumentUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: HrDocumentCreateOrConnectWithoutTraineeInput | HrDocumentCreateOrConnectWithoutTraineeInput[]
+    upsert?: HrDocumentUpsertWithWhereUniqueWithoutTraineeInput | HrDocumentUpsertWithWhereUniqueWithoutTraineeInput[]
+    createMany?: HrDocumentCreateManyTraineeInputEnvelope
+    set?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    disconnect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    delete?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    connect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    update?: HrDocumentUpdateWithWhereUniqueWithoutTraineeInput | HrDocumentUpdateWithWhereUniqueWithoutTraineeInput[]
+    updateMany?: HrDocumentUpdateManyWithWhereWithoutTraineeInput | HrDocumentUpdateManyWithWhereWithoutTraineeInput[]
+    deleteMany?: HrDocumentScalarWhereInput | HrDocumentScalarWhereInput[]
+  }
+
+  export type TraineeAttendanceUncheckedUpdateManyWithoutTraineeNestedInput = {
+    create?: XOR<TraineeAttendanceCreateWithoutTraineeInput, TraineeAttendanceUncheckedCreateWithoutTraineeInput> | TraineeAttendanceCreateWithoutTraineeInput[] | TraineeAttendanceUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeAttendanceCreateOrConnectWithoutTraineeInput | TraineeAttendanceCreateOrConnectWithoutTraineeInput[]
+    upsert?: TraineeAttendanceUpsertWithWhereUniqueWithoutTraineeInput | TraineeAttendanceUpsertWithWhereUniqueWithoutTraineeInput[]
+    createMany?: TraineeAttendanceCreateManyTraineeInputEnvelope
+    set?: TraineeAttendanceWhereUniqueInput | TraineeAttendanceWhereUniqueInput[]
+    disconnect?: TraineeAttendanceWhereUniqueInput | TraineeAttendanceWhereUniqueInput[]
+    delete?: TraineeAttendanceWhereUniqueInput | TraineeAttendanceWhereUniqueInput[]
+    connect?: TraineeAttendanceWhereUniqueInput | TraineeAttendanceWhereUniqueInput[]
+    update?: TraineeAttendanceUpdateWithWhereUniqueWithoutTraineeInput | TraineeAttendanceUpdateWithWhereUniqueWithoutTraineeInput[]
+    updateMany?: TraineeAttendanceUpdateManyWithWhereWithoutTraineeInput | TraineeAttendanceUpdateManyWithWhereWithoutTraineeInput[]
+    deleteMany?: TraineeAttendanceScalarWhereInput | TraineeAttendanceScalarWhereInput[]
+  }
+
+  export type TraineeEvaluationUncheckedUpdateManyWithoutTraineeNestedInput = {
+    create?: XOR<TraineeEvaluationCreateWithoutTraineeInput, TraineeEvaluationUncheckedCreateWithoutTraineeInput> | TraineeEvaluationCreateWithoutTraineeInput[] | TraineeEvaluationUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeEvaluationCreateOrConnectWithoutTraineeInput | TraineeEvaluationCreateOrConnectWithoutTraineeInput[]
+    upsert?: TraineeEvaluationUpsertWithWhereUniqueWithoutTraineeInput | TraineeEvaluationUpsertWithWhereUniqueWithoutTraineeInput[]
+    createMany?: TraineeEvaluationCreateManyTraineeInputEnvelope
+    set?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    disconnect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    delete?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    connect?: TraineeEvaluationWhereUniqueInput | TraineeEvaluationWhereUniqueInput[]
+    update?: TraineeEvaluationUpdateWithWhereUniqueWithoutTraineeInput | TraineeEvaluationUpdateWithWhereUniqueWithoutTraineeInput[]
+    updateMany?: TraineeEvaluationUpdateManyWithWhereWithoutTraineeInput | TraineeEvaluationUpdateManyWithWhereWithoutTraineeInput[]
+    deleteMany?: TraineeEvaluationScalarWhereInput | TraineeEvaluationScalarWhereInput[]
+  }
+
+  export type TraineeDocumentUncheckedUpdateManyWithoutTraineeNestedInput = {
+    create?: XOR<TraineeDocumentCreateWithoutTraineeInput, TraineeDocumentUncheckedCreateWithoutTraineeInput> | TraineeDocumentCreateWithoutTraineeInput[] | TraineeDocumentUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: TraineeDocumentCreateOrConnectWithoutTraineeInput | TraineeDocumentCreateOrConnectWithoutTraineeInput[]
+    upsert?: TraineeDocumentUpsertWithWhereUniqueWithoutTraineeInput | TraineeDocumentUpsertWithWhereUniqueWithoutTraineeInput[]
+    createMany?: TraineeDocumentCreateManyTraineeInputEnvelope
+    set?: TraineeDocumentWhereUniqueInput | TraineeDocumentWhereUniqueInput[]
+    disconnect?: TraineeDocumentWhereUniqueInput | TraineeDocumentWhereUniqueInput[]
+    delete?: TraineeDocumentWhereUniqueInput | TraineeDocumentWhereUniqueInput[]
+    connect?: TraineeDocumentWhereUniqueInput | TraineeDocumentWhereUniqueInput[]
+    update?: TraineeDocumentUpdateWithWhereUniqueWithoutTraineeInput | TraineeDocumentUpdateWithWhereUniqueWithoutTraineeInput[]
+    updateMany?: TraineeDocumentUpdateManyWithWhereWithoutTraineeInput | TraineeDocumentUpdateManyWithWhereWithoutTraineeInput[]
+    deleteMany?: TraineeDocumentScalarWhereInput | TraineeDocumentScalarWhereInput[]
+  }
+
+  export type HrDocumentUncheckedUpdateManyWithoutTraineeNestedInput = {
+    create?: XOR<HrDocumentCreateWithoutTraineeInput, HrDocumentUncheckedCreateWithoutTraineeInput> | HrDocumentCreateWithoutTraineeInput[] | HrDocumentUncheckedCreateWithoutTraineeInput[]
+    connectOrCreate?: HrDocumentCreateOrConnectWithoutTraineeInput | HrDocumentCreateOrConnectWithoutTraineeInput[]
+    upsert?: HrDocumentUpsertWithWhereUniqueWithoutTraineeInput | HrDocumentUpsertWithWhereUniqueWithoutTraineeInput[]
+    createMany?: HrDocumentCreateManyTraineeInputEnvelope
+    set?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    disconnect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    delete?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    connect?: HrDocumentWhereUniqueInput | HrDocumentWhereUniqueInput[]
+    update?: HrDocumentUpdateWithWhereUniqueWithoutTraineeInput | HrDocumentUpdateWithWhereUniqueWithoutTraineeInput[]
+    updateMany?: HrDocumentUpdateManyWithWhereWithoutTraineeInput | HrDocumentUpdateManyWithWhereWithoutTraineeInput[]
+    deleteMany?: HrDocumentScalarWhereInput | HrDocumentScalarWhereInput[]
+  }
+
+  export type TraineeCreateNestedOneWithoutAttendancesInput = {
+    create?: XOR<TraineeCreateWithoutAttendancesInput, TraineeUncheckedCreateWithoutAttendancesInput>
+    connectOrCreate?: TraineeCreateOrConnectWithoutAttendancesInput
+    connect?: TraineeWhereUniqueInput
+  }
+
+  export type TraineeUpdateOneRequiredWithoutAttendancesNestedInput = {
+    create?: XOR<TraineeCreateWithoutAttendancesInput, TraineeUncheckedCreateWithoutAttendancesInput>
+    connectOrCreate?: TraineeCreateOrConnectWithoutAttendancesInput
+    upsert?: TraineeUpsertWithoutAttendancesInput
+    connect?: TraineeWhereUniqueInput
+    update?: XOR<XOR<TraineeUpdateToOneWithWhereWithoutAttendancesInput, TraineeUpdateWithoutAttendancesInput>, TraineeUncheckedUpdateWithoutAttendancesInput>
+  }
+
+  export type TraineeCreateNestedOneWithoutEvaluationsInput = {
+    create?: XOR<TraineeCreateWithoutEvaluationsInput, TraineeUncheckedCreateWithoutEvaluationsInput>
+    connectOrCreate?: TraineeCreateOrConnectWithoutEvaluationsInput
+    connect?: TraineeWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutTraineeEvaluationsInput = {
+    create?: XOR<EmployeeCreateWithoutTraineeEvaluationsInput, EmployeeUncheckedCreateWithoutTraineeEvaluationsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutTraineeEvaluationsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type TraineeUpdateOneRequiredWithoutEvaluationsNestedInput = {
+    create?: XOR<TraineeCreateWithoutEvaluationsInput, TraineeUncheckedCreateWithoutEvaluationsInput>
+    connectOrCreate?: TraineeCreateOrConnectWithoutEvaluationsInput
+    upsert?: TraineeUpsertWithoutEvaluationsInput
+    connect?: TraineeWhereUniqueInput
+    update?: XOR<XOR<TraineeUpdateToOneWithWhereWithoutEvaluationsInput, TraineeUpdateWithoutEvaluationsInput>, TraineeUncheckedUpdateWithoutEvaluationsInput>
+  }
+
+  export type EmployeeUpdateOneWithoutTraineeEvaluationsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutTraineeEvaluationsInput, EmployeeUncheckedCreateWithoutTraineeEvaluationsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutTraineeEvaluationsInput
+    upsert?: EmployeeUpsertWithoutTraineeEvaluationsInput
+    disconnect?: EmployeeWhereInput | boolean
+    delete?: EmployeeWhereInput | boolean
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutTraineeEvaluationsInput, EmployeeUpdateWithoutTraineeEvaluationsInput>, EmployeeUncheckedUpdateWithoutTraineeEvaluationsInput>
+  }
+
+  export type TraineeCreateNestedOneWithoutDocumentsInput = {
+    create?: XOR<TraineeCreateWithoutDocumentsInput, TraineeUncheckedCreateWithoutDocumentsInput>
+    connectOrCreate?: TraineeCreateOrConnectWithoutDocumentsInput
+    connect?: TraineeWhereUniqueInput
+  }
+
+  export type TraineeUpdateOneRequiredWithoutDocumentsNestedInput = {
+    create?: XOR<TraineeCreateWithoutDocumentsInput, TraineeUncheckedCreateWithoutDocumentsInput>
+    connectOrCreate?: TraineeCreateOrConnectWithoutDocumentsInput
+    upsert?: TraineeUpsertWithoutDocumentsInput
+    connect?: TraineeWhereUniqueInput
+    update?: XOR<XOR<TraineeUpdateToOneWithWhereWithoutDocumentsInput, TraineeUpdateWithoutDocumentsInput>, TraineeUncheckedUpdateWithoutDocumentsInput>
+  }
+
+  export type EmployeeCreateNestedOneWithoutHrDocumentsInput = {
+    create?: XOR<EmployeeCreateWithoutHrDocumentsInput, EmployeeUncheckedCreateWithoutHrDocumentsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutHrDocumentsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type TraineeCreateNestedOneWithoutHrDocumentsInput = {
+    create?: XOR<TraineeCreateWithoutHrDocumentsInput, TraineeUncheckedCreateWithoutHrDocumentsInput>
+    connectOrCreate?: TraineeCreateOrConnectWithoutHrDocumentsInput
+    connect?: TraineeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneWithoutHrDocumentsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutHrDocumentsInput, EmployeeUncheckedCreateWithoutHrDocumentsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutHrDocumentsInput
+    upsert?: EmployeeUpsertWithoutHrDocumentsInput
+    disconnect?: EmployeeWhereInput | boolean
+    delete?: EmployeeWhereInput | boolean
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutHrDocumentsInput, EmployeeUpdateWithoutHrDocumentsInput>, EmployeeUncheckedUpdateWithoutHrDocumentsInput>
+  }
+
+  export type TraineeUpdateOneWithoutHrDocumentsNestedInput = {
+    create?: XOR<TraineeCreateWithoutHrDocumentsInput, TraineeUncheckedCreateWithoutHrDocumentsInput>
+    connectOrCreate?: TraineeCreateOrConnectWithoutHrDocumentsInput
+    upsert?: TraineeUpsertWithoutHrDocumentsInput
+    disconnect?: TraineeWhereInput | boolean
+    delete?: TraineeWhereInput | boolean
+    connect?: TraineeWhereUniqueInput
+    update?: XOR<XOR<TraineeUpdateToOneWithWhereWithoutHrDocumentsInput, TraineeUpdateWithoutHrDocumentsInput>, TraineeUncheckedUpdateWithoutHrDocumentsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -159006,6 +169468,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutUserInput = {
@@ -159052,6 +169517,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutUserInput = {
@@ -159293,6 +169761,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutUserInput = {
@@ -159339,6 +169810,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PatientAccountUpsertWithoutUserInput = {
@@ -160047,6 +170521,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutDepartmentInput = {
@@ -160093,6 +170570,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutDepartmentInput = {
@@ -160102,6 +170582,79 @@ export namespace Prisma {
 
   export type EmployeeCreateManyDepartmentInputEnvelope = {
     data: EmployeeCreateManyDepartmentInput | EmployeeCreateManyDepartmentInput[]
+  }
+
+  export type TraineeCreateWithoutDepartmentInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    supervisor?: EmployeeCreateNestedOneWithoutSupervisedTraineesInput
+    attendances?: TraineeAttendanceCreateNestedManyWithoutTraineeInput
+    evaluations?: TraineeEvaluationCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeUncheckedCreateWithoutDepartmentInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    supervisorId?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    attendances?: TraineeAttendanceUncheckedCreateNestedManyWithoutTraineeInput
+    evaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentUncheckedCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeCreateOrConnectWithoutDepartmentInput = {
+    where: TraineeWhereUniqueInput
+    create: XOR<TraineeCreateWithoutDepartmentInput, TraineeUncheckedCreateWithoutDepartmentInput>
+  }
+
+  export type TraineeCreateManyDepartmentInputEnvelope = {
+    data: TraineeCreateManyDepartmentInput | TraineeCreateManyDepartmentInput[]
   }
 
   export type BudgetCreateWithoutDepartmentInput = {
@@ -160208,6 +170761,54 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Employee"> | Date | string
     updatedAt?: DateTimeFilter<"Employee"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Employee"> | Date | string | null
+  }
+
+  export type TraineeUpsertWithWhereUniqueWithoutDepartmentInput = {
+    where: TraineeWhereUniqueInput
+    update: XOR<TraineeUpdateWithoutDepartmentInput, TraineeUncheckedUpdateWithoutDepartmentInput>
+    create: XOR<TraineeCreateWithoutDepartmentInput, TraineeUncheckedCreateWithoutDepartmentInput>
+  }
+
+  export type TraineeUpdateWithWhereUniqueWithoutDepartmentInput = {
+    where: TraineeWhereUniqueInput
+    data: XOR<TraineeUpdateWithoutDepartmentInput, TraineeUncheckedUpdateWithoutDepartmentInput>
+  }
+
+  export type TraineeUpdateManyWithWhereWithoutDepartmentInput = {
+    where: TraineeScalarWhereInput
+    data: XOR<TraineeUpdateManyMutationInput, TraineeUncheckedUpdateManyWithoutDepartmentInput>
+  }
+
+  export type TraineeScalarWhereInput = {
+    AND?: TraineeScalarWhereInput | TraineeScalarWhereInput[]
+    OR?: TraineeScalarWhereInput[]
+    NOT?: TraineeScalarWhereInput | TraineeScalarWhereInput[]
+    id?: StringFilter<"Trainee"> | string
+    traineeCode?: StringFilter<"Trainee"> | string
+    firstName?: StringFilter<"Trainee"> | string
+    lastName?: StringFilter<"Trainee"> | string
+    email?: StringFilter<"Trainee"> | string
+    phone?: StringFilter<"Trainee"> | string
+    gender?: StringFilter<"Trainee"> | string
+    dateOfBirth?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    address?: StringNullableFilter<"Trainee"> | string | null
+    emergencyContact?: StringNullableFilter<"Trainee"> | string | null
+    avatarUrl?: StringNullableFilter<"Trainee"> | string | null
+    departmentId?: StringNullableFilter<"Trainee"> | string | null
+    trainingDesignation?: StringFilter<"Trainee"> | string
+    trainingProgram?: StringFilter<"Trainee"> | string
+    supervisorId?: StringNullableFilter<"Trainee"> | string | null
+    startDate?: DateTimeFilter<"Trainee"> | Date | string
+    endDate?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    durationMonths?: IntFilter<"Trainee"> | number
+    stipend?: FloatFilter<"Trainee"> | number
+    status?: StringFilter<"Trainee"> | string
+    completionDate?: DateTimeNullableFilter<"Trainee"> | Date | string | null
+    convertedEmployeeId?: StringNullableFilter<"Trainee"> | string | null
+    notes?: StringNullableFilter<"Trainee"> | string | null
+    createdAt?: DateTimeFilter<"Trainee"> | Date | string
+    updatedAt?: DateTimeFilter<"Trainee"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Trainee"> | Date | string | null
   }
 
   export type BudgetUpsertWithWhereUniqueWithoutDepartmentInput = {
@@ -160342,6 +170943,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    trainees?: TraineeCreateNestedManyWithoutDepartmentInput
     budgets?: BudgetCreateNestedManyWithoutDepartmentInput
     branch?: BranchCreateNestedOneWithoutDepartmentsInput
   }
@@ -160358,6 +170960,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    trainees?: TraineeUncheckedCreateNestedManyWithoutDepartmentInput
     budgets?: BudgetUncheckedCreateNestedManyWithoutDepartmentInput
   }
 
@@ -160410,6 +171013,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSubordinatesInput = {
@@ -160456,6 +171062,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSubordinatesInput = {
@@ -160507,6 +171116,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutManagerInput = {
@@ -160553,6 +171165,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutManagerInput = {
@@ -161019,6 +171634,217 @@ export namespace Prisma {
     data: EmployeeDocumentCreateManyEmployeeInput | EmployeeDocumentCreateManyEmployeeInput[]
   }
 
+  export type TraineeCreateWithoutSupervisorInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    department?: DepartmentCreateNestedOneWithoutTraineesInput
+    attendances?: TraineeAttendanceCreateNestedManyWithoutTraineeInput
+    evaluations?: TraineeEvaluationCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeUncheckedCreateWithoutSupervisorInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    departmentId?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    attendances?: TraineeAttendanceUncheckedCreateNestedManyWithoutTraineeInput
+    evaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentUncheckedCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeCreateOrConnectWithoutSupervisorInput = {
+    where: TraineeWhereUniqueInput
+    create: XOR<TraineeCreateWithoutSupervisorInput, TraineeUncheckedCreateWithoutSupervisorInput>
+  }
+
+  export type TraineeCreateManySupervisorInputEnvelope = {
+    data: TraineeCreateManySupervisorInput | TraineeCreateManySupervisorInput[]
+  }
+
+  export type TraineeEvaluationCreateWithoutEvaluatorInput = {
+    id?: string
+    evaluatorName: string
+    evaluationDate?: Date | string
+    periodLabel: string
+    technicalScore?: number
+    conductScore?: number
+    attendanceScore?: number
+    overallScore?: number
+    rating?: string
+    supervisorRemarks?: string | null
+    recommendation?: string
+    createdAt?: Date | string
+    trainee: TraineeCreateNestedOneWithoutEvaluationsInput
+  }
+
+  export type TraineeEvaluationUncheckedCreateWithoutEvaluatorInput = {
+    id?: string
+    traineeId: string
+    evaluatorName: string
+    evaluationDate?: Date | string
+    periodLabel: string
+    technicalScore?: number
+    conductScore?: number
+    attendanceScore?: number
+    overallScore?: number
+    rating?: string
+    supervisorRemarks?: string | null
+    recommendation?: string
+    createdAt?: Date | string
+  }
+
+  export type TraineeEvaluationCreateOrConnectWithoutEvaluatorInput = {
+    where: TraineeEvaluationWhereUniqueInput
+    create: XOR<TraineeEvaluationCreateWithoutEvaluatorInput, TraineeEvaluationUncheckedCreateWithoutEvaluatorInput>
+  }
+
+  export type TraineeEvaluationCreateManyEvaluatorInputEnvelope = {
+    data: TraineeEvaluationCreateManyEvaluatorInput | TraineeEvaluationCreateManyEvaluatorInput[]
+  }
+
+  export type HrDocumentCreateWithoutEmployeeInput = {
+    id?: string
+    referenceNumber: string
+    docType: string
+    category?: string
+    recipientType?: string
+    languageMode?: string
+    bilingualOrder?: string
+    templateVersion?: number
+    localizeDigits?: boolean
+    title: string
+    subject: string
+    bodyContent: string
+    closingContent: string
+    secondaryTitle?: string | null
+    secondarySubject?: string | null
+    secondaryBody?: string | null
+    secondaryClosing?: string | null
+    letterDate?: Date | string
+    effectiveDate?: Date | string | null
+    terminationDate?: Date | string | null
+    lastWorkingDay?: Date | string | null
+    noticePeriod?: string | null
+    reason?: string | null
+    clearanceRequired?: boolean
+    clearanceStatus?: string
+    remarks?: string | null
+    authorizedSignatory: string
+    signatoryDesignation?: string
+    status?: string
+    createdById?: string | null
+    createdByName?: string | null
+    approvedById?: string | null
+    approvedByName?: string | null
+    approvedAt?: Date | string | null
+    issuedById?: string | null
+    issuedByName?: string | null
+    issuedAt?: Date | string | null
+    snapshotJson?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    trainee?: TraineeCreateNestedOneWithoutHrDocumentsInput
+  }
+
+  export type HrDocumentUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    referenceNumber: string
+    docType: string
+    category?: string
+    recipientType?: string
+    traineeId?: string | null
+    languageMode?: string
+    bilingualOrder?: string
+    templateVersion?: number
+    localizeDigits?: boolean
+    title: string
+    subject: string
+    bodyContent: string
+    closingContent: string
+    secondaryTitle?: string | null
+    secondarySubject?: string | null
+    secondaryBody?: string | null
+    secondaryClosing?: string | null
+    letterDate?: Date | string
+    effectiveDate?: Date | string | null
+    terminationDate?: Date | string | null
+    lastWorkingDay?: Date | string | null
+    noticePeriod?: string | null
+    reason?: string | null
+    clearanceRequired?: boolean
+    clearanceStatus?: string
+    remarks?: string | null
+    authorizedSignatory: string
+    signatoryDesignation?: string
+    status?: string
+    createdById?: string | null
+    createdByName?: string | null
+    approvedById?: string | null
+    approvedByName?: string | null
+    approvedAt?: Date | string | null
+    issuedById?: string | null
+    issuedByName?: string | null
+    issuedAt?: Date | string | null
+    snapshotJson?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HrDocumentCreateOrConnectWithoutEmployeeInput = {
+    where: HrDocumentWhereUniqueInput
+    create: XOR<HrDocumentCreateWithoutEmployeeInput, HrDocumentUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type HrDocumentCreateManyEmployeeInputEnvelope = {
+    data: HrDocumentCreateManyEmployeeInput | HrDocumentCreateManyEmployeeInput[]
+  }
+
   export type UserUpsertWithoutEmployeeInput = {
     update: XOR<UserUpdateWithoutEmployeeInput, UserUncheckedUpdateWithoutEmployeeInput>
     create: XOR<UserCreateWithoutEmployeeInput, UserUncheckedCreateWithoutEmployeeInput>
@@ -161106,6 +171932,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    trainees?: TraineeUpdateManyWithoutDepartmentNestedInput
     budgets?: BudgetUpdateManyWithoutDepartmentNestedInput
     branch?: BranchUpdateOneWithoutDepartmentsNestedInput
   }
@@ -161122,6 +171949,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    trainees?: TraineeUncheckedUpdateManyWithoutDepartmentNestedInput
     budgets?: BudgetUncheckedUpdateManyWithoutDepartmentNestedInput
   }
 
@@ -161180,6 +172008,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSubordinatesInput = {
@@ -161226,6 +172057,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithWhereUniqueWithoutManagerInput = {
@@ -161671,6 +172505,122 @@ export namespace Prisma {
     uploadedAt?: DateTimeFilter<"EmployeeDocument"> | Date | string
   }
 
+  export type TraineeUpsertWithWhereUniqueWithoutSupervisorInput = {
+    where: TraineeWhereUniqueInput
+    update: XOR<TraineeUpdateWithoutSupervisorInput, TraineeUncheckedUpdateWithoutSupervisorInput>
+    create: XOR<TraineeCreateWithoutSupervisorInput, TraineeUncheckedCreateWithoutSupervisorInput>
+  }
+
+  export type TraineeUpdateWithWhereUniqueWithoutSupervisorInput = {
+    where: TraineeWhereUniqueInput
+    data: XOR<TraineeUpdateWithoutSupervisorInput, TraineeUncheckedUpdateWithoutSupervisorInput>
+  }
+
+  export type TraineeUpdateManyWithWhereWithoutSupervisorInput = {
+    where: TraineeScalarWhereInput
+    data: XOR<TraineeUpdateManyMutationInput, TraineeUncheckedUpdateManyWithoutSupervisorInput>
+  }
+
+  export type TraineeEvaluationUpsertWithWhereUniqueWithoutEvaluatorInput = {
+    where: TraineeEvaluationWhereUniqueInput
+    update: XOR<TraineeEvaluationUpdateWithoutEvaluatorInput, TraineeEvaluationUncheckedUpdateWithoutEvaluatorInput>
+    create: XOR<TraineeEvaluationCreateWithoutEvaluatorInput, TraineeEvaluationUncheckedCreateWithoutEvaluatorInput>
+  }
+
+  export type TraineeEvaluationUpdateWithWhereUniqueWithoutEvaluatorInput = {
+    where: TraineeEvaluationWhereUniqueInput
+    data: XOR<TraineeEvaluationUpdateWithoutEvaluatorInput, TraineeEvaluationUncheckedUpdateWithoutEvaluatorInput>
+  }
+
+  export type TraineeEvaluationUpdateManyWithWhereWithoutEvaluatorInput = {
+    where: TraineeEvaluationScalarWhereInput
+    data: XOR<TraineeEvaluationUpdateManyMutationInput, TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorInput>
+  }
+
+  export type TraineeEvaluationScalarWhereInput = {
+    AND?: TraineeEvaluationScalarWhereInput | TraineeEvaluationScalarWhereInput[]
+    OR?: TraineeEvaluationScalarWhereInput[]
+    NOT?: TraineeEvaluationScalarWhereInput | TraineeEvaluationScalarWhereInput[]
+    id?: StringFilter<"TraineeEvaluation"> | string
+    traineeId?: StringFilter<"TraineeEvaluation"> | string
+    evaluatorId?: StringNullableFilter<"TraineeEvaluation"> | string | null
+    evaluatorName?: StringFilter<"TraineeEvaluation"> | string
+    evaluationDate?: DateTimeFilter<"TraineeEvaluation"> | Date | string
+    periodLabel?: StringFilter<"TraineeEvaluation"> | string
+    technicalScore?: IntFilter<"TraineeEvaluation"> | number
+    conductScore?: IntFilter<"TraineeEvaluation"> | number
+    attendanceScore?: IntFilter<"TraineeEvaluation"> | number
+    overallScore?: IntFilter<"TraineeEvaluation"> | number
+    rating?: StringFilter<"TraineeEvaluation"> | string
+    supervisorRemarks?: StringNullableFilter<"TraineeEvaluation"> | string | null
+    recommendation?: StringFilter<"TraineeEvaluation"> | string
+    createdAt?: DateTimeFilter<"TraineeEvaluation"> | Date | string
+  }
+
+  export type HrDocumentUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: HrDocumentWhereUniqueInput
+    update: XOR<HrDocumentUpdateWithoutEmployeeInput, HrDocumentUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<HrDocumentCreateWithoutEmployeeInput, HrDocumentUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type HrDocumentUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: HrDocumentWhereUniqueInput
+    data: XOR<HrDocumentUpdateWithoutEmployeeInput, HrDocumentUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type HrDocumentUpdateManyWithWhereWithoutEmployeeInput = {
+    where: HrDocumentScalarWhereInput
+    data: XOR<HrDocumentUpdateManyMutationInput, HrDocumentUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type HrDocumentScalarWhereInput = {
+    AND?: HrDocumentScalarWhereInput | HrDocumentScalarWhereInput[]
+    OR?: HrDocumentScalarWhereInput[]
+    NOT?: HrDocumentScalarWhereInput | HrDocumentScalarWhereInput[]
+    id?: StringFilter<"HrDocument"> | string
+    referenceNumber?: StringFilter<"HrDocument"> | string
+    docType?: StringFilter<"HrDocument"> | string
+    category?: StringFilter<"HrDocument"> | string
+    recipientType?: StringFilter<"HrDocument"> | string
+    employeeId?: StringNullableFilter<"HrDocument"> | string | null
+    traineeId?: StringNullableFilter<"HrDocument"> | string | null
+    languageMode?: StringFilter<"HrDocument"> | string
+    bilingualOrder?: StringFilter<"HrDocument"> | string
+    templateVersion?: IntFilter<"HrDocument"> | number
+    localizeDigits?: BoolFilter<"HrDocument"> | boolean
+    title?: StringFilter<"HrDocument"> | string
+    subject?: StringFilter<"HrDocument"> | string
+    bodyContent?: StringFilter<"HrDocument"> | string
+    closingContent?: StringFilter<"HrDocument"> | string
+    secondaryTitle?: StringNullableFilter<"HrDocument"> | string | null
+    secondarySubject?: StringNullableFilter<"HrDocument"> | string | null
+    secondaryBody?: StringNullableFilter<"HrDocument"> | string | null
+    secondaryClosing?: StringNullableFilter<"HrDocument"> | string | null
+    letterDate?: DateTimeFilter<"HrDocument"> | Date | string
+    effectiveDate?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    terminationDate?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    lastWorkingDay?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    noticePeriod?: StringNullableFilter<"HrDocument"> | string | null
+    reason?: StringNullableFilter<"HrDocument"> | string | null
+    clearanceRequired?: BoolFilter<"HrDocument"> | boolean
+    clearanceStatus?: StringFilter<"HrDocument"> | string
+    remarks?: StringNullableFilter<"HrDocument"> | string | null
+    authorizedSignatory?: StringFilter<"HrDocument"> | string
+    signatoryDesignation?: StringFilter<"HrDocument"> | string
+    status?: StringFilter<"HrDocument"> | string
+    createdById?: StringNullableFilter<"HrDocument"> | string | null
+    createdByName?: StringNullableFilter<"HrDocument"> | string | null
+    approvedById?: StringNullableFilter<"HrDocument"> | string | null
+    approvedByName?: StringNullableFilter<"HrDocument"> | string | null
+    approvedAt?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    issuedById?: StringNullableFilter<"HrDocument"> | string | null
+    issuedByName?: StringNullableFilter<"HrDocument"> | string | null
+    issuedAt?: DateTimeNullableFilter<"HrDocument"> | Date | string | null
+    snapshotJson?: StringNullableFilter<"HrDocument"> | string | null
+    createdAt?: DateTimeFilter<"HrDocument"> | Date | string
+    updatedAt?: DateTimeFilter<"HrDocument"> | Date | string
+  }
+
   export type EmployeeCreateWithoutDocumentsInput = {
     id?: string
     employeeCode: string
@@ -161715,6 +172665,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionCreateNestedManyWithoutDoctorInput
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutDocumentsInput = {
@@ -161761,6 +172714,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutDocumentsInput = {
@@ -161823,6 +172779,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionUpdateManyWithoutDoctorNestedInput
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDocumentsInput = {
@@ -161869,6 +172828,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutAttendancesInput = {
@@ -161915,6 +172877,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAttendancesInput = {
@@ -161961,6 +172926,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAttendancesInput = {
@@ -162023,6 +172991,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAttendancesInput = {
@@ -162069,6 +173040,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutLeaveRequestsInput = {
@@ -162115,6 +173089,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveRequestsInput = {
@@ -162161,6 +173138,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveRequestsInput = {
@@ -162223,6 +173203,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveRequestsInput = {
@@ -162269,6 +173252,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutLeaveBalancesInput = {
@@ -162315,6 +173301,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveBalancesInput = {
@@ -162361,6 +173350,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveBalancesInput = {
@@ -162423,6 +173415,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveBalancesInput = {
@@ -162469,6 +173464,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutShiftsInput = {
@@ -162515,6 +173513,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutShiftsInput = {
@@ -162561,6 +173562,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutShiftsInput = {
@@ -162623,6 +173627,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutShiftsInput = {
@@ -162669,6 +173676,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutPayrollsInput = {
@@ -162715,6 +173725,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPayrollsInput = {
@@ -162761,6 +173774,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPayrollsInput = {
@@ -162823,6 +173839,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPayrollsInput = {
@@ -162869,6 +173888,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutPerformanceReviewsInput = {
@@ -162915,6 +173937,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPerformanceReviewsInput = {
@@ -162961,6 +173986,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPerformanceReviewsInput = {
@@ -163023,6 +174051,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPerformanceReviewsInput = {
@@ -163069,6 +174100,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutTrainingRecordsInput = {
@@ -163115,6 +174149,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutTrainingRecordsInput = {
@@ -163161,6 +174198,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutTrainingRecordsInput = {
@@ -163223,6 +174263,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutTrainingRecordsInput = {
@@ -163269,6 +174312,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PatientAccountCreateWithoutPatientInput = {
@@ -165199,6 +176245,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAppointmentsInput = {
@@ -165245,6 +176294,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAppointmentsInput = {
@@ -165418,6 +176470,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAppointmentsInput = {
@@ -165464,6 +176519,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PatientCreateWithoutMedicalRecordsInput = {
@@ -165615,6 +176673,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutMedicalRecordsInput = {
@@ -165661,6 +176722,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutMedicalRecordsInput = {
@@ -165871,6 +176935,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutMedicalRecordsInput = {
@@ -165917,6 +176984,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PrescriptionUpsertWithWhereUniqueWithoutMedicalRecordInput = {
@@ -166084,6 +177154,9 @@ export namespace Prisma {
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPrescriptionsInput = {
@@ -166130,6 +177203,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPrescriptionsInput = {
@@ -166377,6 +177453,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPrescriptionsInput = {
@@ -166423,6 +177502,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type MedicalRecordUpsertWithoutPrescriptionsInput = {
@@ -172215,6 +183297,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     employees?: EmployeeCreateNestedManyWithoutDepartmentInput
+    trainees?: TraineeCreateNestedManyWithoutDepartmentInput
     branch?: BranchCreateNestedOneWithoutDepartmentsInput
   }
 
@@ -172231,6 +183314,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     employees?: EmployeeUncheckedCreateNestedManyWithoutDepartmentInput
+    trainees?: TraineeUncheckedCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentCreateOrConnectWithoutBudgetsInput = {
@@ -172261,6 +183345,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUpdateManyWithoutDepartmentNestedInput
+    trainees?: TraineeUpdateManyWithoutDepartmentNestedInput
     branch?: BranchUpdateOneWithoutDepartmentsNestedInput
   }
 
@@ -172277,6 +183362,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
+    trainees?: TraineeUncheckedUpdateManyWithoutDepartmentNestedInput
   }
 
   export type UserCreateWithoutNotificationsInput = {
@@ -172695,6 +183781,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionCreateNestedManyWithoutDoctorInput
     privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutCredentialsInput = {
@@ -172741,6 +183830,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
     privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutCredentialsInput = {
@@ -172803,6 +183895,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionUpdateManyWithoutDoctorNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutCredentialsInput = {
@@ -172849,6 +183944,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutPrivilegesInput = {
@@ -172895,6 +183993,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionCreateNestedManyWithoutDoctorInput
     credentials?: CredentialCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPrivilegesInput = {
@@ -172941,6 +184042,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
     credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
     documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPrivilegesInput = {
@@ -173003,6 +184107,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionUpdateManyWithoutDoctorNestedInput
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPrivilegesInput = {
@@ -173049,6 +184156,9 @@ export namespace Prisma {
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserCreateWithoutBranchInput = {
@@ -173126,6 +184236,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     employees?: EmployeeCreateNestedManyWithoutDepartmentInput
+    trainees?: TraineeCreateNestedManyWithoutDepartmentInput
     budgets?: BudgetCreateNestedManyWithoutDepartmentInput
   }
 
@@ -173141,6 +184252,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     employees?: EmployeeUncheckedCreateNestedManyWithoutDepartmentInput
+    trainees?: TraineeUncheckedCreateNestedManyWithoutDepartmentInput
     budgets?: BudgetUncheckedCreateNestedManyWithoutDepartmentInput
   }
 
@@ -173385,6 +184497,1583 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Patient"> | Date | string
     updatedAt?: DateTimeFilter<"Patient"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Patient"> | Date | string | null
+  }
+
+  export type DepartmentCreateWithoutTraineesInput = {
+    id?: string
+    code: string
+    name: string
+    description?: string | null
+    headId?: string | null
+    budget?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employees?: EmployeeCreateNestedManyWithoutDepartmentInput
+    budgets?: BudgetCreateNestedManyWithoutDepartmentInput
+    branch?: BranchCreateNestedOneWithoutDepartmentsInput
+  }
+
+  export type DepartmentUncheckedCreateWithoutTraineesInput = {
+    id?: string
+    code: string
+    name: string
+    description?: string | null
+    headId?: string | null
+    budget?: number
+    branchId?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employees?: EmployeeUncheckedCreateNestedManyWithoutDepartmentInput
+    budgets?: BudgetUncheckedCreateNestedManyWithoutDepartmentInput
+  }
+
+  export type DepartmentCreateOrConnectWithoutTraineesInput = {
+    where: DepartmentWhereUniqueInput
+    create: XOR<DepartmentCreateWithoutTraineesInput, DepartmentUncheckedCreateWithoutTraineesInput>
+  }
+
+  export type EmployeeCreateWithoutSupervisedTraineesInput = {
+    id?: string
+    employeeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    designation: string
+    specialization?: string | null
+    licenseNumber?: string | null
+    licenseExpiry?: Date | string | null
+    employmentType?: string
+    status?: string
+    deactivationReason?: string | null
+    hireDate?: Date | string
+    baseSalary?: number
+    consultationFee?: number
+    followUpFee?: number
+    bankAccount?: string | null
+    taxId?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    user?: UserCreateNestedOneWithoutEmployeeInput
+    department?: DepartmentCreateNestedOneWithoutEmployeesInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    attendances?: AttendanceCreateNestedManyWithoutEmployeeInput
+    leaveRequests?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    shifts?: ShiftCreateNestedManyWithoutEmployeeInput
+    payrolls?: PayrollCreateNestedManyWithoutEmployeeInput
+    performanceReviews?: PerformanceReviewCreateNestedManyWithoutEmployeeInput
+    trainingRecords?: TrainingRecordCreateNestedManyWithoutEmployeeInput
+    appointments?: AppointmentCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordCreateNestedManyWithoutDoctorInput
+    prescriptions?: PrescriptionCreateNestedManyWithoutDoctorInput
+    credentials?: CredentialCreateNestedManyWithoutEmployeeInput
+    privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
+    documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutSupervisedTraineesInput = {
+    id?: string
+    employeeCode: string
+    userId?: string | null
+    departmentId?: string | null
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    designation: string
+    specialization?: string | null
+    licenseNumber?: string | null
+    licenseExpiry?: Date | string | null
+    employmentType?: string
+    status?: string
+    deactivationReason?: string | null
+    hireDate?: Date | string
+    baseSalary?: number
+    consultationFee?: number
+    followUpFee?: number
+    bankAccount?: string | null
+    taxId?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    managerId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    attendances?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    shifts?: ShiftUncheckedCreateNestedManyWithoutEmployeeInput
+    payrolls?: PayrollUncheckedCreateNestedManyWithoutEmployeeInput
+    performanceReviews?: PerformanceReviewUncheckedCreateNestedManyWithoutEmployeeInput
+    trainingRecords?: TrainingRecordUncheckedCreateNestedManyWithoutEmployeeInput
+    appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordUncheckedCreateNestedManyWithoutDoctorInput
+    prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
+    credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
+    privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
+    documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutSupervisedTraineesInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutSupervisedTraineesInput, EmployeeUncheckedCreateWithoutSupervisedTraineesInput>
+  }
+
+  export type TraineeAttendanceCreateWithoutTraineeInput = {
+    id?: string
+    date: Date | string
+    status?: string
+    checkIn?: Date | string | null
+    checkOut?: Date | string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TraineeAttendanceUncheckedCreateWithoutTraineeInput = {
+    id?: string
+    date: Date | string
+    status?: string
+    checkIn?: Date | string | null
+    checkOut?: Date | string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TraineeAttendanceCreateOrConnectWithoutTraineeInput = {
+    where: TraineeAttendanceWhereUniqueInput
+    create: XOR<TraineeAttendanceCreateWithoutTraineeInput, TraineeAttendanceUncheckedCreateWithoutTraineeInput>
+  }
+
+  export type TraineeAttendanceCreateManyTraineeInputEnvelope = {
+    data: TraineeAttendanceCreateManyTraineeInput | TraineeAttendanceCreateManyTraineeInput[]
+  }
+
+  export type TraineeEvaluationCreateWithoutTraineeInput = {
+    id?: string
+    evaluatorName: string
+    evaluationDate?: Date | string
+    periodLabel: string
+    technicalScore?: number
+    conductScore?: number
+    attendanceScore?: number
+    overallScore?: number
+    rating?: string
+    supervisorRemarks?: string | null
+    recommendation?: string
+    createdAt?: Date | string
+    evaluator?: EmployeeCreateNestedOneWithoutTraineeEvaluationsInput
+  }
+
+  export type TraineeEvaluationUncheckedCreateWithoutTraineeInput = {
+    id?: string
+    evaluatorId?: string | null
+    evaluatorName: string
+    evaluationDate?: Date | string
+    periodLabel: string
+    technicalScore?: number
+    conductScore?: number
+    attendanceScore?: number
+    overallScore?: number
+    rating?: string
+    supervisorRemarks?: string | null
+    recommendation?: string
+    createdAt?: Date | string
+  }
+
+  export type TraineeEvaluationCreateOrConnectWithoutTraineeInput = {
+    where: TraineeEvaluationWhereUniqueInput
+    create: XOR<TraineeEvaluationCreateWithoutTraineeInput, TraineeEvaluationUncheckedCreateWithoutTraineeInput>
+  }
+
+  export type TraineeEvaluationCreateManyTraineeInputEnvelope = {
+    data: TraineeEvaluationCreateManyTraineeInput | TraineeEvaluationCreateManyTraineeInput[]
+  }
+
+  export type TraineeDocumentCreateWithoutTraineeInput = {
+    id?: string
+    title: string
+    docType: string
+    fileUrl: string
+    uploadedAt?: Date | string
+  }
+
+  export type TraineeDocumentUncheckedCreateWithoutTraineeInput = {
+    id?: string
+    title: string
+    docType: string
+    fileUrl: string
+    uploadedAt?: Date | string
+  }
+
+  export type TraineeDocumentCreateOrConnectWithoutTraineeInput = {
+    where: TraineeDocumentWhereUniqueInput
+    create: XOR<TraineeDocumentCreateWithoutTraineeInput, TraineeDocumentUncheckedCreateWithoutTraineeInput>
+  }
+
+  export type TraineeDocumentCreateManyTraineeInputEnvelope = {
+    data: TraineeDocumentCreateManyTraineeInput | TraineeDocumentCreateManyTraineeInput[]
+  }
+
+  export type HrDocumentCreateWithoutTraineeInput = {
+    id?: string
+    referenceNumber: string
+    docType: string
+    category?: string
+    recipientType?: string
+    languageMode?: string
+    bilingualOrder?: string
+    templateVersion?: number
+    localizeDigits?: boolean
+    title: string
+    subject: string
+    bodyContent: string
+    closingContent: string
+    secondaryTitle?: string | null
+    secondarySubject?: string | null
+    secondaryBody?: string | null
+    secondaryClosing?: string | null
+    letterDate?: Date | string
+    effectiveDate?: Date | string | null
+    terminationDate?: Date | string | null
+    lastWorkingDay?: Date | string | null
+    noticePeriod?: string | null
+    reason?: string | null
+    clearanceRequired?: boolean
+    clearanceStatus?: string
+    remarks?: string | null
+    authorizedSignatory: string
+    signatoryDesignation?: string
+    status?: string
+    createdById?: string | null
+    createdByName?: string | null
+    approvedById?: string | null
+    approvedByName?: string | null
+    approvedAt?: Date | string | null
+    issuedById?: string | null
+    issuedByName?: string | null
+    issuedAt?: Date | string | null
+    snapshotJson?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employee?: EmployeeCreateNestedOneWithoutHrDocumentsInput
+  }
+
+  export type HrDocumentUncheckedCreateWithoutTraineeInput = {
+    id?: string
+    referenceNumber: string
+    docType: string
+    category?: string
+    recipientType?: string
+    employeeId?: string | null
+    languageMode?: string
+    bilingualOrder?: string
+    templateVersion?: number
+    localizeDigits?: boolean
+    title: string
+    subject: string
+    bodyContent: string
+    closingContent: string
+    secondaryTitle?: string | null
+    secondarySubject?: string | null
+    secondaryBody?: string | null
+    secondaryClosing?: string | null
+    letterDate?: Date | string
+    effectiveDate?: Date | string | null
+    terminationDate?: Date | string | null
+    lastWorkingDay?: Date | string | null
+    noticePeriod?: string | null
+    reason?: string | null
+    clearanceRequired?: boolean
+    clearanceStatus?: string
+    remarks?: string | null
+    authorizedSignatory: string
+    signatoryDesignation?: string
+    status?: string
+    createdById?: string | null
+    createdByName?: string | null
+    approvedById?: string | null
+    approvedByName?: string | null
+    approvedAt?: Date | string | null
+    issuedById?: string | null
+    issuedByName?: string | null
+    issuedAt?: Date | string | null
+    snapshotJson?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HrDocumentCreateOrConnectWithoutTraineeInput = {
+    where: HrDocumentWhereUniqueInput
+    create: XOR<HrDocumentCreateWithoutTraineeInput, HrDocumentUncheckedCreateWithoutTraineeInput>
+  }
+
+  export type HrDocumentCreateManyTraineeInputEnvelope = {
+    data: HrDocumentCreateManyTraineeInput | HrDocumentCreateManyTraineeInput[]
+  }
+
+  export type DepartmentUpsertWithoutTraineesInput = {
+    update: XOR<DepartmentUpdateWithoutTraineesInput, DepartmentUncheckedUpdateWithoutTraineesInput>
+    create: XOR<DepartmentCreateWithoutTraineesInput, DepartmentUncheckedCreateWithoutTraineesInput>
+    where?: DepartmentWhereInput
+  }
+
+  export type DepartmentUpdateToOneWithWhereWithoutTraineesInput = {
+    where?: DepartmentWhereInput
+    data: XOR<DepartmentUpdateWithoutTraineesInput, DepartmentUncheckedUpdateWithoutTraineesInput>
+  }
+
+  export type DepartmentUpdateWithoutTraineesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    headId?: NullableStringFieldUpdateOperationsInput | string | null
+    budget?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: EmployeeUpdateManyWithoutDepartmentNestedInput
+    budgets?: BudgetUpdateManyWithoutDepartmentNestedInput
+    branch?: BranchUpdateOneWithoutDepartmentsNestedInput
+  }
+
+  export type DepartmentUncheckedUpdateWithoutTraineesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    headId?: NullableStringFieldUpdateOperationsInput | string | null
+    budget?: FloatFieldUpdateOperationsInput | number
+    branchId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: EmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
+    budgets?: BudgetUncheckedUpdateManyWithoutDepartmentNestedInput
+  }
+
+  export type EmployeeUpsertWithoutSupervisedTraineesInput = {
+    update: XOR<EmployeeUpdateWithoutSupervisedTraineesInput, EmployeeUncheckedUpdateWithoutSupervisedTraineesInput>
+    create: XOR<EmployeeCreateWithoutSupervisedTraineesInput, EmployeeUncheckedCreateWithoutSupervisedTraineesInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutSupervisedTraineesInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutSupervisedTraineesInput, EmployeeUncheckedUpdateWithoutSupervisedTraineesInput>
+  }
+
+  export type EmployeeUpdateWithoutSupervisedTraineesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    designation?: StringFieldUpdateOperationsInput | string
+    specialization?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employmentType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    deactivationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    baseSalary?: FloatFieldUpdateOperationsInput | number
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    followUpFee?: FloatFieldUpdateOperationsInput | number
+    bankAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneWithoutEmployeeNestedInput
+    department?: DepartmentUpdateOneWithoutEmployeesNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    attendances?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    leaveRequests?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    shifts?: ShiftUpdateManyWithoutEmployeeNestedInput
+    payrolls?: PayrollUpdateManyWithoutEmployeeNestedInput
+    performanceReviews?: PerformanceReviewUpdateManyWithoutEmployeeNestedInput
+    trainingRecords?: TrainingRecordUpdateManyWithoutEmployeeNestedInput
+    appointments?: AppointmentUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUpdateManyWithoutDoctorNestedInput
+    prescriptions?: PrescriptionUpdateManyWithoutDoctorNestedInput
+    credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
+    privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
+    documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutSupervisedTraineesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    designation?: StringFieldUpdateOperationsInput | string
+    specialization?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employmentType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    deactivationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    baseSalary?: FloatFieldUpdateOperationsInput | number
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    followUpFee?: FloatFieldUpdateOperationsInput | number
+    bankAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    managerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    attendances?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    shifts?: ShiftUncheckedUpdateManyWithoutEmployeeNestedInput
+    payrolls?: PayrollUncheckedUpdateManyWithoutEmployeeNestedInput
+    performanceReviews?: PerformanceReviewUncheckedUpdateManyWithoutEmployeeNestedInput
+    trainingRecords?: TrainingRecordUncheckedUpdateManyWithoutEmployeeNestedInput
+    appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUncheckedUpdateManyWithoutDoctorNestedInput
+    prescriptions?: PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
+    credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
+    privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
+    documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type TraineeAttendanceUpsertWithWhereUniqueWithoutTraineeInput = {
+    where: TraineeAttendanceWhereUniqueInput
+    update: XOR<TraineeAttendanceUpdateWithoutTraineeInput, TraineeAttendanceUncheckedUpdateWithoutTraineeInput>
+    create: XOR<TraineeAttendanceCreateWithoutTraineeInput, TraineeAttendanceUncheckedCreateWithoutTraineeInput>
+  }
+
+  export type TraineeAttendanceUpdateWithWhereUniqueWithoutTraineeInput = {
+    where: TraineeAttendanceWhereUniqueInput
+    data: XOR<TraineeAttendanceUpdateWithoutTraineeInput, TraineeAttendanceUncheckedUpdateWithoutTraineeInput>
+  }
+
+  export type TraineeAttendanceUpdateManyWithWhereWithoutTraineeInput = {
+    where: TraineeAttendanceScalarWhereInput
+    data: XOR<TraineeAttendanceUpdateManyMutationInput, TraineeAttendanceUncheckedUpdateManyWithoutTraineeInput>
+  }
+
+  export type TraineeAttendanceScalarWhereInput = {
+    AND?: TraineeAttendanceScalarWhereInput | TraineeAttendanceScalarWhereInput[]
+    OR?: TraineeAttendanceScalarWhereInput[]
+    NOT?: TraineeAttendanceScalarWhereInput | TraineeAttendanceScalarWhereInput[]
+    id?: StringFilter<"TraineeAttendance"> | string
+    traineeId?: StringFilter<"TraineeAttendance"> | string
+    date?: DateTimeFilter<"TraineeAttendance"> | Date | string
+    status?: StringFilter<"TraineeAttendance"> | string
+    checkIn?: DateTimeNullableFilter<"TraineeAttendance"> | Date | string | null
+    checkOut?: DateTimeNullableFilter<"TraineeAttendance"> | Date | string | null
+    notes?: StringNullableFilter<"TraineeAttendance"> | string | null
+    createdAt?: DateTimeFilter<"TraineeAttendance"> | Date | string
+    updatedAt?: DateTimeFilter<"TraineeAttendance"> | Date | string
+  }
+
+  export type TraineeEvaluationUpsertWithWhereUniqueWithoutTraineeInput = {
+    where: TraineeEvaluationWhereUniqueInput
+    update: XOR<TraineeEvaluationUpdateWithoutTraineeInput, TraineeEvaluationUncheckedUpdateWithoutTraineeInput>
+    create: XOR<TraineeEvaluationCreateWithoutTraineeInput, TraineeEvaluationUncheckedCreateWithoutTraineeInput>
+  }
+
+  export type TraineeEvaluationUpdateWithWhereUniqueWithoutTraineeInput = {
+    where: TraineeEvaluationWhereUniqueInput
+    data: XOR<TraineeEvaluationUpdateWithoutTraineeInput, TraineeEvaluationUncheckedUpdateWithoutTraineeInput>
+  }
+
+  export type TraineeEvaluationUpdateManyWithWhereWithoutTraineeInput = {
+    where: TraineeEvaluationScalarWhereInput
+    data: XOR<TraineeEvaluationUpdateManyMutationInput, TraineeEvaluationUncheckedUpdateManyWithoutTraineeInput>
+  }
+
+  export type TraineeDocumentUpsertWithWhereUniqueWithoutTraineeInput = {
+    where: TraineeDocumentWhereUniqueInput
+    update: XOR<TraineeDocumentUpdateWithoutTraineeInput, TraineeDocumentUncheckedUpdateWithoutTraineeInput>
+    create: XOR<TraineeDocumentCreateWithoutTraineeInput, TraineeDocumentUncheckedCreateWithoutTraineeInput>
+  }
+
+  export type TraineeDocumentUpdateWithWhereUniqueWithoutTraineeInput = {
+    where: TraineeDocumentWhereUniqueInput
+    data: XOR<TraineeDocumentUpdateWithoutTraineeInput, TraineeDocumentUncheckedUpdateWithoutTraineeInput>
+  }
+
+  export type TraineeDocumentUpdateManyWithWhereWithoutTraineeInput = {
+    where: TraineeDocumentScalarWhereInput
+    data: XOR<TraineeDocumentUpdateManyMutationInput, TraineeDocumentUncheckedUpdateManyWithoutTraineeInput>
+  }
+
+  export type TraineeDocumentScalarWhereInput = {
+    AND?: TraineeDocumentScalarWhereInput | TraineeDocumentScalarWhereInput[]
+    OR?: TraineeDocumentScalarWhereInput[]
+    NOT?: TraineeDocumentScalarWhereInput | TraineeDocumentScalarWhereInput[]
+    id?: StringFilter<"TraineeDocument"> | string
+    traineeId?: StringFilter<"TraineeDocument"> | string
+    title?: StringFilter<"TraineeDocument"> | string
+    docType?: StringFilter<"TraineeDocument"> | string
+    fileUrl?: StringFilter<"TraineeDocument"> | string
+    uploadedAt?: DateTimeFilter<"TraineeDocument"> | Date | string
+  }
+
+  export type HrDocumentUpsertWithWhereUniqueWithoutTraineeInput = {
+    where: HrDocumentWhereUniqueInput
+    update: XOR<HrDocumentUpdateWithoutTraineeInput, HrDocumentUncheckedUpdateWithoutTraineeInput>
+    create: XOR<HrDocumentCreateWithoutTraineeInput, HrDocumentUncheckedCreateWithoutTraineeInput>
+  }
+
+  export type HrDocumentUpdateWithWhereUniqueWithoutTraineeInput = {
+    where: HrDocumentWhereUniqueInput
+    data: XOR<HrDocumentUpdateWithoutTraineeInput, HrDocumentUncheckedUpdateWithoutTraineeInput>
+  }
+
+  export type HrDocumentUpdateManyWithWhereWithoutTraineeInput = {
+    where: HrDocumentScalarWhereInput
+    data: XOR<HrDocumentUpdateManyMutationInput, HrDocumentUncheckedUpdateManyWithoutTraineeInput>
+  }
+
+  export type TraineeCreateWithoutAttendancesInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    department?: DepartmentCreateNestedOneWithoutTraineesInput
+    supervisor?: EmployeeCreateNestedOneWithoutSupervisedTraineesInput
+    evaluations?: TraineeEvaluationCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeUncheckedCreateWithoutAttendancesInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    departmentId?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    supervisorId?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    evaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentUncheckedCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeCreateOrConnectWithoutAttendancesInput = {
+    where: TraineeWhereUniqueInput
+    create: XOR<TraineeCreateWithoutAttendancesInput, TraineeUncheckedCreateWithoutAttendancesInput>
+  }
+
+  export type TraineeUpsertWithoutAttendancesInput = {
+    update: XOR<TraineeUpdateWithoutAttendancesInput, TraineeUncheckedUpdateWithoutAttendancesInput>
+    create: XOR<TraineeCreateWithoutAttendancesInput, TraineeUncheckedCreateWithoutAttendancesInput>
+    where?: TraineeWhereInput
+  }
+
+  export type TraineeUpdateToOneWithWhereWithoutAttendancesInput = {
+    where?: TraineeWhereInput
+    data: XOR<TraineeUpdateWithoutAttendancesInput, TraineeUncheckedUpdateWithoutAttendancesInput>
+  }
+
+  export type TraineeUpdateWithoutAttendancesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    department?: DepartmentUpdateOneWithoutTraineesNestedInput
+    supervisor?: EmployeeUpdateOneWithoutSupervisedTraineesNestedInput
+    evaluations?: TraineeEvaluationUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeUncheckedUpdateWithoutAttendancesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evaluations?: TraineeEvaluationUncheckedUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeCreateWithoutEvaluationsInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    department?: DepartmentCreateNestedOneWithoutTraineesInput
+    supervisor?: EmployeeCreateNestedOneWithoutSupervisedTraineesInput
+    attendances?: TraineeAttendanceCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeUncheckedCreateWithoutEvaluationsInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    departmentId?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    supervisorId?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    attendances?: TraineeAttendanceUncheckedCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentUncheckedCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeCreateOrConnectWithoutEvaluationsInput = {
+    where: TraineeWhereUniqueInput
+    create: XOR<TraineeCreateWithoutEvaluationsInput, TraineeUncheckedCreateWithoutEvaluationsInput>
+  }
+
+  export type EmployeeCreateWithoutTraineeEvaluationsInput = {
+    id?: string
+    employeeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    designation: string
+    specialization?: string | null
+    licenseNumber?: string | null
+    licenseExpiry?: Date | string | null
+    employmentType?: string
+    status?: string
+    deactivationReason?: string | null
+    hireDate?: Date | string
+    baseSalary?: number
+    consultationFee?: number
+    followUpFee?: number
+    bankAccount?: string | null
+    taxId?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    user?: UserCreateNestedOneWithoutEmployeeInput
+    department?: DepartmentCreateNestedOneWithoutEmployeesInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    attendances?: AttendanceCreateNestedManyWithoutEmployeeInput
+    leaveRequests?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    shifts?: ShiftCreateNestedManyWithoutEmployeeInput
+    payrolls?: PayrollCreateNestedManyWithoutEmployeeInput
+    performanceReviews?: PerformanceReviewCreateNestedManyWithoutEmployeeInput
+    trainingRecords?: TrainingRecordCreateNestedManyWithoutEmployeeInput
+    appointments?: AppointmentCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordCreateNestedManyWithoutDoctorInput
+    prescriptions?: PrescriptionCreateNestedManyWithoutDoctorInput
+    credentials?: CredentialCreateNestedManyWithoutEmployeeInput
+    privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
+    documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutTraineeEvaluationsInput = {
+    id?: string
+    employeeCode: string
+    userId?: string | null
+    departmentId?: string | null
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    designation: string
+    specialization?: string | null
+    licenseNumber?: string | null
+    licenseExpiry?: Date | string | null
+    employmentType?: string
+    status?: string
+    deactivationReason?: string | null
+    hireDate?: Date | string
+    baseSalary?: number
+    consultationFee?: number
+    followUpFee?: number
+    bankAccount?: string | null
+    taxId?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    managerId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    attendances?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    shifts?: ShiftUncheckedCreateNestedManyWithoutEmployeeInput
+    payrolls?: PayrollUncheckedCreateNestedManyWithoutEmployeeInput
+    performanceReviews?: PerformanceReviewUncheckedCreateNestedManyWithoutEmployeeInput
+    trainingRecords?: TrainingRecordUncheckedCreateNestedManyWithoutEmployeeInput
+    appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordUncheckedCreateNestedManyWithoutDoctorInput
+    prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
+    credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
+    privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
+    documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutTraineeEvaluationsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutTraineeEvaluationsInput, EmployeeUncheckedCreateWithoutTraineeEvaluationsInput>
+  }
+
+  export type TraineeUpsertWithoutEvaluationsInput = {
+    update: XOR<TraineeUpdateWithoutEvaluationsInput, TraineeUncheckedUpdateWithoutEvaluationsInput>
+    create: XOR<TraineeCreateWithoutEvaluationsInput, TraineeUncheckedCreateWithoutEvaluationsInput>
+    where?: TraineeWhereInput
+  }
+
+  export type TraineeUpdateToOneWithWhereWithoutEvaluationsInput = {
+    where?: TraineeWhereInput
+    data: XOR<TraineeUpdateWithoutEvaluationsInput, TraineeUncheckedUpdateWithoutEvaluationsInput>
+  }
+
+  export type TraineeUpdateWithoutEvaluationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    department?: DepartmentUpdateOneWithoutTraineesNestedInput
+    supervisor?: EmployeeUpdateOneWithoutSupervisedTraineesNestedInput
+    attendances?: TraineeAttendanceUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeUncheckedUpdateWithoutEvaluationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attendances?: TraineeAttendanceUncheckedUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type EmployeeUpsertWithoutTraineeEvaluationsInput = {
+    update: XOR<EmployeeUpdateWithoutTraineeEvaluationsInput, EmployeeUncheckedUpdateWithoutTraineeEvaluationsInput>
+    create: XOR<EmployeeCreateWithoutTraineeEvaluationsInput, EmployeeUncheckedCreateWithoutTraineeEvaluationsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutTraineeEvaluationsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutTraineeEvaluationsInput, EmployeeUncheckedUpdateWithoutTraineeEvaluationsInput>
+  }
+
+  export type EmployeeUpdateWithoutTraineeEvaluationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    designation?: StringFieldUpdateOperationsInput | string
+    specialization?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employmentType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    deactivationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    baseSalary?: FloatFieldUpdateOperationsInput | number
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    followUpFee?: FloatFieldUpdateOperationsInput | number
+    bankAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneWithoutEmployeeNestedInput
+    department?: DepartmentUpdateOneWithoutEmployeesNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    attendances?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    leaveRequests?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    shifts?: ShiftUpdateManyWithoutEmployeeNestedInput
+    payrolls?: PayrollUpdateManyWithoutEmployeeNestedInput
+    performanceReviews?: PerformanceReviewUpdateManyWithoutEmployeeNestedInput
+    trainingRecords?: TrainingRecordUpdateManyWithoutEmployeeNestedInput
+    appointments?: AppointmentUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUpdateManyWithoutDoctorNestedInput
+    prescriptions?: PrescriptionUpdateManyWithoutDoctorNestedInput
+    credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
+    privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
+    documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutTraineeEvaluationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    designation?: StringFieldUpdateOperationsInput | string
+    specialization?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employmentType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    deactivationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    baseSalary?: FloatFieldUpdateOperationsInput | number
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    followUpFee?: FloatFieldUpdateOperationsInput | number
+    bankAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    managerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    attendances?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    shifts?: ShiftUncheckedUpdateManyWithoutEmployeeNestedInput
+    payrolls?: PayrollUncheckedUpdateManyWithoutEmployeeNestedInput
+    performanceReviews?: PerformanceReviewUncheckedUpdateManyWithoutEmployeeNestedInput
+    trainingRecords?: TrainingRecordUncheckedUpdateManyWithoutEmployeeNestedInput
+    appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUncheckedUpdateManyWithoutDoctorNestedInput
+    prescriptions?: PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
+    credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
+    privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
+    documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type TraineeCreateWithoutDocumentsInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    department?: DepartmentCreateNestedOneWithoutTraineesInput
+    supervisor?: EmployeeCreateNestedOneWithoutSupervisedTraineesInput
+    attendances?: TraineeAttendanceCreateNestedManyWithoutTraineeInput
+    evaluations?: TraineeEvaluationCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeUncheckedCreateWithoutDocumentsInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    departmentId?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    supervisorId?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    attendances?: TraineeAttendanceUncheckedCreateNestedManyWithoutTraineeInput
+    evaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutTraineeInput
+    hrDocuments?: HrDocumentUncheckedCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeCreateOrConnectWithoutDocumentsInput = {
+    where: TraineeWhereUniqueInput
+    create: XOR<TraineeCreateWithoutDocumentsInput, TraineeUncheckedCreateWithoutDocumentsInput>
+  }
+
+  export type TraineeUpsertWithoutDocumentsInput = {
+    update: XOR<TraineeUpdateWithoutDocumentsInput, TraineeUncheckedUpdateWithoutDocumentsInput>
+    create: XOR<TraineeCreateWithoutDocumentsInput, TraineeUncheckedCreateWithoutDocumentsInput>
+    where?: TraineeWhereInput
+  }
+
+  export type TraineeUpdateToOneWithWhereWithoutDocumentsInput = {
+    where?: TraineeWhereInput
+    data: XOR<TraineeUpdateWithoutDocumentsInput, TraineeUncheckedUpdateWithoutDocumentsInput>
+  }
+
+  export type TraineeUpdateWithoutDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    department?: DepartmentUpdateOneWithoutTraineesNestedInput
+    supervisor?: EmployeeUpdateOneWithoutSupervisedTraineesNestedInput
+    attendances?: TraineeAttendanceUpdateManyWithoutTraineeNestedInput
+    evaluations?: TraineeEvaluationUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeUncheckedUpdateWithoutDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attendances?: TraineeAttendanceUncheckedUpdateManyWithoutTraineeNestedInput
+    evaluations?: TraineeEvaluationUncheckedUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type EmployeeCreateWithoutHrDocumentsInput = {
+    id?: string
+    employeeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    designation: string
+    specialization?: string | null
+    licenseNumber?: string | null
+    licenseExpiry?: Date | string | null
+    employmentType?: string
+    status?: string
+    deactivationReason?: string | null
+    hireDate?: Date | string
+    baseSalary?: number
+    consultationFee?: number
+    followUpFee?: number
+    bankAccount?: string | null
+    taxId?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    user?: UserCreateNestedOneWithoutEmployeeInput
+    department?: DepartmentCreateNestedOneWithoutEmployeesInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    attendances?: AttendanceCreateNestedManyWithoutEmployeeInput
+    leaveRequests?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    shifts?: ShiftCreateNestedManyWithoutEmployeeInput
+    payrolls?: PayrollCreateNestedManyWithoutEmployeeInput
+    performanceReviews?: PerformanceReviewCreateNestedManyWithoutEmployeeInput
+    trainingRecords?: TrainingRecordCreateNestedManyWithoutEmployeeInput
+    appointments?: AppointmentCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordCreateNestedManyWithoutDoctorInput
+    prescriptions?: PrescriptionCreateNestedManyWithoutDoctorInput
+    credentials?: CredentialCreateNestedManyWithoutEmployeeInput
+    privileges?: PrivilegeCreateNestedManyWithoutEmployeeInput
+    documents?: EmployeeDocumentCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationCreateNestedManyWithoutEvaluatorInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutHrDocumentsInput = {
+    id?: string
+    employeeCode: string
+    userId?: string | null
+    departmentId?: string | null
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    designation: string
+    specialization?: string | null
+    licenseNumber?: string | null
+    licenseExpiry?: Date | string | null
+    employmentType?: string
+    status?: string
+    deactivationReason?: string | null
+    hireDate?: Date | string
+    baseSalary?: number
+    consultationFee?: number
+    followUpFee?: number
+    bankAccount?: string | null
+    taxId?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    managerId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    attendances?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    shifts?: ShiftUncheckedCreateNestedManyWithoutEmployeeInput
+    payrolls?: PayrollUncheckedCreateNestedManyWithoutEmployeeInput
+    performanceReviews?: PerformanceReviewUncheckedCreateNestedManyWithoutEmployeeInput
+    trainingRecords?: TrainingRecordUncheckedCreateNestedManyWithoutEmployeeInput
+    appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordUncheckedCreateNestedManyWithoutDoctorInput
+    prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
+    credentials?: CredentialUncheckedCreateNestedManyWithoutEmployeeInput
+    privileges?: PrivilegeUncheckedCreateNestedManyWithoutEmployeeInput
+    documents?: EmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+    supervisedTrainees?: TraineeUncheckedCreateNestedManyWithoutSupervisorInput
+    traineeEvaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutEvaluatorInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutHrDocumentsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutHrDocumentsInput, EmployeeUncheckedCreateWithoutHrDocumentsInput>
+  }
+
+  export type TraineeCreateWithoutHrDocumentsInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    department?: DepartmentCreateNestedOneWithoutTraineesInput
+    supervisor?: EmployeeCreateNestedOneWithoutSupervisedTraineesInput
+    attendances?: TraineeAttendanceCreateNestedManyWithoutTraineeInput
+    evaluations?: TraineeEvaluationCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeUncheckedCreateWithoutHrDocumentsInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    departmentId?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    supervisorId?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    attendances?: TraineeAttendanceUncheckedCreateNestedManyWithoutTraineeInput
+    evaluations?: TraineeEvaluationUncheckedCreateNestedManyWithoutTraineeInput
+    documents?: TraineeDocumentUncheckedCreateNestedManyWithoutTraineeInput
+  }
+
+  export type TraineeCreateOrConnectWithoutHrDocumentsInput = {
+    where: TraineeWhereUniqueInput
+    create: XOR<TraineeCreateWithoutHrDocumentsInput, TraineeUncheckedCreateWithoutHrDocumentsInput>
+  }
+
+  export type EmployeeUpsertWithoutHrDocumentsInput = {
+    update: XOR<EmployeeUpdateWithoutHrDocumentsInput, EmployeeUncheckedUpdateWithoutHrDocumentsInput>
+    create: XOR<EmployeeCreateWithoutHrDocumentsInput, EmployeeUncheckedCreateWithoutHrDocumentsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutHrDocumentsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutHrDocumentsInput, EmployeeUncheckedUpdateWithoutHrDocumentsInput>
+  }
+
+  export type EmployeeUpdateWithoutHrDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    designation?: StringFieldUpdateOperationsInput | string
+    specialization?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employmentType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    deactivationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    baseSalary?: FloatFieldUpdateOperationsInput | number
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    followUpFee?: FloatFieldUpdateOperationsInput | number
+    bankAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneWithoutEmployeeNestedInput
+    department?: DepartmentUpdateOneWithoutEmployeesNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    attendances?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    leaveRequests?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    shifts?: ShiftUpdateManyWithoutEmployeeNestedInput
+    payrolls?: PayrollUpdateManyWithoutEmployeeNestedInput
+    performanceReviews?: PerformanceReviewUpdateManyWithoutEmployeeNestedInput
+    trainingRecords?: TrainingRecordUpdateManyWithoutEmployeeNestedInput
+    appointments?: AppointmentUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUpdateManyWithoutDoctorNestedInput
+    prescriptions?: PrescriptionUpdateManyWithoutDoctorNestedInput
+    credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
+    privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
+    documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutHrDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    designation?: StringFieldUpdateOperationsInput | string
+    specialization?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employmentType?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    deactivationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    baseSalary?: FloatFieldUpdateOperationsInput | number
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    followUpFee?: FloatFieldUpdateOperationsInput | number
+    bankAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    managerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    attendances?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    shifts?: ShiftUncheckedUpdateManyWithoutEmployeeNestedInput
+    payrolls?: PayrollUncheckedUpdateManyWithoutEmployeeNestedInput
+    performanceReviews?: PerformanceReviewUncheckedUpdateManyWithoutEmployeeNestedInput
+    trainingRecords?: TrainingRecordUncheckedUpdateManyWithoutEmployeeNestedInput
+    appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUncheckedUpdateManyWithoutDoctorNestedInput
+    prescriptions?: PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
+    credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
+    privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
+    documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+  }
+
+  export type TraineeUpsertWithoutHrDocumentsInput = {
+    update: XOR<TraineeUpdateWithoutHrDocumentsInput, TraineeUncheckedUpdateWithoutHrDocumentsInput>
+    create: XOR<TraineeCreateWithoutHrDocumentsInput, TraineeUncheckedCreateWithoutHrDocumentsInput>
+    where?: TraineeWhereInput
+  }
+
+  export type TraineeUpdateToOneWithWhereWithoutHrDocumentsInput = {
+    where?: TraineeWhereInput
+    data: XOR<TraineeUpdateWithoutHrDocumentsInput, TraineeUncheckedUpdateWithoutHrDocumentsInput>
+  }
+
+  export type TraineeUpdateWithoutHrDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    department?: DepartmentUpdateOneWithoutTraineesNestedInput
+    supervisor?: EmployeeUpdateOneWithoutSupervisedTraineesNestedInput
+    attendances?: TraineeAttendanceUpdateManyWithoutTraineeNestedInput
+    evaluations?: TraineeEvaluationUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeUncheckedUpdateWithoutHrDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attendances?: TraineeAttendanceUncheckedUpdateManyWithoutTraineeNestedInput
+    evaluations?: TraineeEvaluationUncheckedUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUncheckedUpdateManyWithoutTraineeNestedInput
   }
 
   export type UserRoleCreateManyUserInput = {
@@ -173663,6 +186352,34 @@ export namespace Prisma {
     deletedAt?: Date | string | null
   }
 
+  export type TraineeCreateManyDepartmentInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    supervisorId?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
   export type BudgetCreateManyDepartmentInput = {
     id?: string
     fiscalYear: number
@@ -173716,6 +186433,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDepartmentInput = {
@@ -173762,6 +186482,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutDepartmentInput = {
@@ -173791,6 +186514,98 @@ export namespace Prisma {
     emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     managerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TraineeUpdateWithoutDepartmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    supervisor?: EmployeeUpdateOneWithoutSupervisedTraineesNestedInput
+    attendances?: TraineeAttendanceUpdateManyWithoutTraineeNestedInput
+    evaluations?: TraineeEvaluationUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeUncheckedUpdateWithoutDepartmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attendances?: TraineeAttendanceUncheckedUpdateManyWithoutTraineeNestedInput
+    evaluations?: TraineeEvaluationUncheckedUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeUncheckedUpdateManyWithoutDepartmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    supervisorId?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -174022,6 +186837,94 @@ export namespace Prisma {
     uploadedAt?: Date | string
   }
 
+  export type TraineeCreateManySupervisorInput = {
+    id?: string
+    traineeCode: string
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+    gender?: string
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    emergencyContact?: string | null
+    avatarUrl?: string | null
+    departmentId?: string | null
+    trainingDesignation: string
+    trainingProgram: string
+    startDate?: Date | string
+    endDate?: Date | string | null
+    durationMonths?: number
+    stipend?: number
+    status?: string
+    completionDate?: Date | string | null
+    convertedEmployeeId?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type TraineeEvaluationCreateManyEvaluatorInput = {
+    id?: string
+    traineeId: string
+    evaluatorName: string
+    evaluationDate?: Date | string
+    periodLabel: string
+    technicalScore?: number
+    conductScore?: number
+    attendanceScore?: number
+    overallScore?: number
+    rating?: string
+    supervisorRemarks?: string | null
+    recommendation?: string
+    createdAt?: Date | string
+  }
+
+  export type HrDocumentCreateManyEmployeeInput = {
+    id?: string
+    referenceNumber: string
+    docType: string
+    category?: string
+    recipientType?: string
+    traineeId?: string | null
+    languageMode?: string
+    bilingualOrder?: string
+    templateVersion?: number
+    localizeDigits?: boolean
+    title: string
+    subject: string
+    bodyContent: string
+    closingContent: string
+    secondaryTitle?: string | null
+    secondarySubject?: string | null
+    secondaryBody?: string | null
+    secondaryClosing?: string | null
+    letterDate?: Date | string
+    effectiveDate?: Date | string | null
+    terminationDate?: Date | string | null
+    lastWorkingDay?: Date | string | null
+    noticePeriod?: string | null
+    reason?: string | null
+    clearanceRequired?: boolean
+    clearanceStatus?: string
+    remarks?: string | null
+    authorizedSignatory: string
+    signatoryDesignation?: string
+    status?: string
+    createdById?: string | null
+    createdByName?: string | null
+    approvedById?: string | null
+    approvedByName?: string | null
+    approvedAt?: Date | string | null
+    issuedById?: string | null
+    issuedByName?: string | null
+    issuedAt?: Date | string | null
+    snapshotJson?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type EmployeeUpdateWithoutManagerInput = {
     id?: StringFieldUpdateOperationsInput | string
     employeeCode?: StringFieldUpdateOperationsInput | string
@@ -174066,6 +186969,9 @@ export namespace Prisma {
     credentials?: CredentialUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutManagerInput = {
@@ -174112,6 +187018,9 @@ export namespace Prisma {
     credentials?: CredentialUncheckedUpdateManyWithoutEmployeeNestedInput
     privileges?: PrivilegeUncheckedUpdateManyWithoutEmployeeNestedInput
     documents?: EmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+    supervisedTrainees?: TraineeUncheckedUpdateManyWithoutSupervisorNestedInput
+    traineeEvaluations?: TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutManagerInput = {
@@ -174649,6 +187558,278 @@ export namespace Prisma {
     docType?: StringFieldUpdateOperationsInput | string
     fileUrl?: StringFieldUpdateOperationsInput | string
     uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeUpdateWithoutSupervisorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    department?: DepartmentUpdateOneWithoutTraineesNestedInput
+    attendances?: TraineeAttendanceUpdateManyWithoutTraineeNestedInput
+    evaluations?: TraineeEvaluationUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeUncheckedUpdateWithoutSupervisorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attendances?: TraineeAttendanceUncheckedUpdateManyWithoutTraineeNestedInput
+    evaluations?: TraineeEvaluationUncheckedUpdateManyWithoutTraineeNestedInput
+    documents?: TraineeDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+    hrDocuments?: HrDocumentUncheckedUpdateManyWithoutTraineeNestedInput
+  }
+
+  export type TraineeUncheckedUpdateManyWithoutSupervisorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeCode?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    trainingDesignation?: StringFieldUpdateOperationsInput | string
+    trainingProgram?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationMonths?: IntFieldUpdateOperationsInput | number
+    stipend?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    completionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedEmployeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TraineeEvaluationUpdateWithoutEvaluatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    evaluatorName?: StringFieldUpdateOperationsInput | string
+    evaluationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    technicalScore?: IntFieldUpdateOperationsInput | number
+    conductScore?: IntFieldUpdateOperationsInput | number
+    attendanceScore?: IntFieldUpdateOperationsInput | number
+    overallScore?: IntFieldUpdateOperationsInput | number
+    rating?: StringFieldUpdateOperationsInput | string
+    supervisorRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trainee?: TraineeUpdateOneRequiredWithoutEvaluationsNestedInput
+  }
+
+  export type TraineeEvaluationUncheckedUpdateWithoutEvaluatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeId?: StringFieldUpdateOperationsInput | string
+    evaluatorName?: StringFieldUpdateOperationsInput | string
+    evaluationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    technicalScore?: IntFieldUpdateOperationsInput | number
+    conductScore?: IntFieldUpdateOperationsInput | number
+    attendanceScore?: IntFieldUpdateOperationsInput | number
+    overallScore?: IntFieldUpdateOperationsInput | number
+    rating?: StringFieldUpdateOperationsInput | string
+    supervisorRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeEvaluationUncheckedUpdateManyWithoutEvaluatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    traineeId?: StringFieldUpdateOperationsInput | string
+    evaluatorName?: StringFieldUpdateOperationsInput | string
+    evaluationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    technicalScore?: IntFieldUpdateOperationsInput | number
+    conductScore?: IntFieldUpdateOperationsInput | number
+    attendanceScore?: IntFieldUpdateOperationsInput | number
+    overallScore?: IntFieldUpdateOperationsInput | number
+    rating?: StringFieldUpdateOperationsInput | string
+    supervisorRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    recipientType?: StringFieldUpdateOperationsInput | string
+    languageMode?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    templateVersion?: IntFieldUpdateOperationsInput | number
+    localizeDigits?: BoolFieldUpdateOperationsInput | boolean
+    title?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    bodyContent?: StringFieldUpdateOperationsInput | string
+    closingContent?: StringFieldUpdateOperationsInput | string
+    secondaryTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    secondarySubject?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryBody?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryClosing?: NullableStringFieldUpdateOperationsInput | string | null
+    letterDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastWorkingDay?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noticePeriod?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    clearanceRequired?: BoolFieldUpdateOperationsInput | boolean
+    clearanceStatus?: StringFieldUpdateOperationsInput | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    authorizedSignatory?: StringFieldUpdateOperationsInput | string
+    signatoryDesignation?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    issuedById?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    snapshotJson?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trainee?: TraineeUpdateOneWithoutHrDocumentsNestedInput
+  }
+
+  export type HrDocumentUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    recipientType?: StringFieldUpdateOperationsInput | string
+    traineeId?: NullableStringFieldUpdateOperationsInput | string | null
+    languageMode?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    templateVersion?: IntFieldUpdateOperationsInput | number
+    localizeDigits?: BoolFieldUpdateOperationsInput | boolean
+    title?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    bodyContent?: StringFieldUpdateOperationsInput | string
+    closingContent?: StringFieldUpdateOperationsInput | string
+    secondaryTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    secondarySubject?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryBody?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryClosing?: NullableStringFieldUpdateOperationsInput | string | null
+    letterDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastWorkingDay?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noticePeriod?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    clearanceRequired?: BoolFieldUpdateOperationsInput | boolean
+    clearanceStatus?: StringFieldUpdateOperationsInput | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    authorizedSignatory?: StringFieldUpdateOperationsInput | string
+    signatoryDesignation?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    issuedById?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    snapshotJson?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    recipientType?: StringFieldUpdateOperationsInput | string
+    traineeId?: NullableStringFieldUpdateOperationsInput | string | null
+    languageMode?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    templateVersion?: IntFieldUpdateOperationsInput | number
+    localizeDigits?: BoolFieldUpdateOperationsInput | boolean
+    title?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    bodyContent?: StringFieldUpdateOperationsInput | string
+    closingContent?: StringFieldUpdateOperationsInput | string
+    secondaryTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    secondarySubject?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryBody?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryClosing?: NullableStringFieldUpdateOperationsInput | string | null
+    letterDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastWorkingDay?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noticePeriod?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    clearanceRequired?: BoolFieldUpdateOperationsInput | boolean
+    clearanceStatus?: StringFieldUpdateOperationsInput | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    authorizedSignatory?: StringFieldUpdateOperationsInput | string
+    signatoryDesignation?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    issuedById?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    snapshotJson?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PatientVisitCreateManyPatientInput = {
@@ -176696,6 +189877,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUpdateManyWithoutDepartmentNestedInput
+    trainees?: TraineeUpdateManyWithoutDepartmentNestedInput
     budgets?: BudgetUpdateManyWithoutDepartmentNestedInput
   }
 
@@ -176711,6 +189893,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
+    trainees?: TraineeUncheckedUpdateManyWithoutDepartmentNestedInput
     budgets?: BudgetUncheckedUpdateManyWithoutDepartmentNestedInput
   }
 
@@ -176859,6 +190042,322 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type TraineeAttendanceCreateManyTraineeInput = {
+    id?: string
+    date: Date | string
+    status?: string
+    checkIn?: Date | string | null
+    checkOut?: Date | string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TraineeEvaluationCreateManyTraineeInput = {
+    id?: string
+    evaluatorId?: string | null
+    evaluatorName: string
+    evaluationDate?: Date | string
+    periodLabel: string
+    technicalScore?: number
+    conductScore?: number
+    attendanceScore?: number
+    overallScore?: number
+    rating?: string
+    supervisorRemarks?: string | null
+    recommendation?: string
+    createdAt?: Date | string
+  }
+
+  export type TraineeDocumentCreateManyTraineeInput = {
+    id?: string
+    title: string
+    docType: string
+    fileUrl: string
+    uploadedAt?: Date | string
+  }
+
+  export type HrDocumentCreateManyTraineeInput = {
+    id?: string
+    referenceNumber: string
+    docType: string
+    category?: string
+    recipientType?: string
+    employeeId?: string | null
+    languageMode?: string
+    bilingualOrder?: string
+    templateVersion?: number
+    localizeDigits?: boolean
+    title: string
+    subject: string
+    bodyContent: string
+    closingContent: string
+    secondaryTitle?: string | null
+    secondarySubject?: string | null
+    secondaryBody?: string | null
+    secondaryClosing?: string | null
+    letterDate?: Date | string
+    effectiveDate?: Date | string | null
+    terminationDate?: Date | string | null
+    lastWorkingDay?: Date | string | null
+    noticePeriod?: string | null
+    reason?: string | null
+    clearanceRequired?: boolean
+    clearanceStatus?: string
+    remarks?: string | null
+    authorizedSignatory: string
+    signatoryDesignation?: string
+    status?: string
+    createdById?: string | null
+    createdByName?: string | null
+    approvedById?: string | null
+    approvedByName?: string | null
+    approvedAt?: Date | string | null
+    issuedById?: string | null
+    issuedByName?: string | null
+    issuedAt?: Date | string | null
+    snapshotJson?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TraineeAttendanceUpdateWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    checkIn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeAttendanceUncheckedUpdateWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    checkIn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeAttendanceUncheckedUpdateManyWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    checkIn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeEvaluationUpdateWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    evaluatorName?: StringFieldUpdateOperationsInput | string
+    evaluationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    technicalScore?: IntFieldUpdateOperationsInput | number
+    conductScore?: IntFieldUpdateOperationsInput | number
+    attendanceScore?: IntFieldUpdateOperationsInput | number
+    overallScore?: IntFieldUpdateOperationsInput | number
+    rating?: StringFieldUpdateOperationsInput | string
+    supervisorRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    evaluator?: EmployeeUpdateOneWithoutTraineeEvaluationsNestedInput
+  }
+
+  export type TraineeEvaluationUncheckedUpdateWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    evaluatorId?: NullableStringFieldUpdateOperationsInput | string | null
+    evaluatorName?: StringFieldUpdateOperationsInput | string
+    evaluationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    technicalScore?: IntFieldUpdateOperationsInput | number
+    conductScore?: IntFieldUpdateOperationsInput | number
+    attendanceScore?: IntFieldUpdateOperationsInput | number
+    overallScore?: IntFieldUpdateOperationsInput | number
+    rating?: StringFieldUpdateOperationsInput | string
+    supervisorRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeEvaluationUncheckedUpdateManyWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    evaluatorId?: NullableStringFieldUpdateOperationsInput | string | null
+    evaluatorName?: StringFieldUpdateOperationsInput | string
+    evaluationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    technicalScore?: IntFieldUpdateOperationsInput | number
+    conductScore?: IntFieldUpdateOperationsInput | number
+    attendanceScore?: IntFieldUpdateOperationsInput | number
+    overallScore?: IntFieldUpdateOperationsInput | number
+    rating?: StringFieldUpdateOperationsInput | string
+    supervisorRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeDocumentUpdateWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeDocumentUncheckedUpdateWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TraineeDocumentUncheckedUpdateManyWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentUpdateWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    recipientType?: StringFieldUpdateOperationsInput | string
+    languageMode?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    templateVersion?: IntFieldUpdateOperationsInput | number
+    localizeDigits?: BoolFieldUpdateOperationsInput | boolean
+    title?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    bodyContent?: StringFieldUpdateOperationsInput | string
+    closingContent?: StringFieldUpdateOperationsInput | string
+    secondaryTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    secondarySubject?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryBody?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryClosing?: NullableStringFieldUpdateOperationsInput | string | null
+    letterDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastWorkingDay?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noticePeriod?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    clearanceRequired?: BoolFieldUpdateOperationsInput | boolean
+    clearanceStatus?: StringFieldUpdateOperationsInput | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    authorizedSignatory?: StringFieldUpdateOperationsInput | string
+    signatoryDesignation?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    issuedById?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    snapshotJson?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneWithoutHrDocumentsNestedInput
+  }
+
+  export type HrDocumentUncheckedUpdateWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    recipientType?: StringFieldUpdateOperationsInput | string
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    languageMode?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    templateVersion?: IntFieldUpdateOperationsInput | number
+    localizeDigits?: BoolFieldUpdateOperationsInput | boolean
+    title?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    bodyContent?: StringFieldUpdateOperationsInput | string
+    closingContent?: StringFieldUpdateOperationsInput | string
+    secondaryTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    secondarySubject?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryBody?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryClosing?: NullableStringFieldUpdateOperationsInput | string | null
+    letterDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastWorkingDay?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noticePeriod?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    clearanceRequired?: BoolFieldUpdateOperationsInput | boolean
+    clearanceStatus?: StringFieldUpdateOperationsInput | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    authorizedSignatory?: StringFieldUpdateOperationsInput | string
+    signatoryDesignation?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    issuedById?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    snapshotJson?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HrDocumentUncheckedUpdateManyWithoutTraineeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    referenceNumber?: StringFieldUpdateOperationsInput | string
+    docType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    recipientType?: StringFieldUpdateOperationsInput | string
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    languageMode?: StringFieldUpdateOperationsInput | string
+    bilingualOrder?: StringFieldUpdateOperationsInput | string
+    templateVersion?: IntFieldUpdateOperationsInput | number
+    localizeDigits?: BoolFieldUpdateOperationsInput | boolean
+    title?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    bodyContent?: StringFieldUpdateOperationsInput | string
+    closingContent?: StringFieldUpdateOperationsInput | string
+    secondaryTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    secondarySubject?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryBody?: NullableStringFieldUpdateOperationsInput | string | null
+    secondaryClosing?: NullableStringFieldUpdateOperationsInput | string | null
+    letterDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastWorkingDay?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    noticePeriod?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    clearanceRequired?: BoolFieldUpdateOperationsInput | boolean
+    clearanceStatus?: StringFieldUpdateOperationsInput | string
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    authorizedSignatory?: StringFieldUpdateOperationsInput | string
+    signatoryDesignation?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    issuedById?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    snapshotJson?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
 
 
   /**
@@ -176956,6 +190455,10 @@ export namespace Prisma {
      * @deprecated Use BranchCountOutputTypeDefaultArgs instead
      */
     export type BranchCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = BranchCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TraineeCountOutputTypeDefaultArgs instead
+     */
+    export type TraineeCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TraineeCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use UserDefaultArgs instead
      */
@@ -177436,6 +190939,30 @@ export namespace Prisma {
      * @deprecated Use HospitalProfileDefaultArgs instead
      */
     export type HospitalProfileArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = HospitalProfileDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TraineeDefaultArgs instead
+     */
+    export type TraineeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TraineeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TraineeAttendanceDefaultArgs instead
+     */
+    export type TraineeAttendanceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TraineeAttendanceDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TraineeEvaluationDefaultArgs instead
+     */
+    export type TraineeEvaluationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TraineeEvaluationDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TraineeDocumentDefaultArgs instead
+     */
+    export type TraineeDocumentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TraineeDocumentDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use HrDocumentTemplateDefaultArgs instead
+     */
+    export type HrDocumentTemplateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = HrDocumentTemplateDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use HrDocumentDefaultArgs instead
+     */
+    export type HrDocumentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = HrDocumentDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

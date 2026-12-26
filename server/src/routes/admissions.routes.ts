@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { nextCode } from '../utils/codeGenerator';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { emitEvent } from '../services/socket.service';
@@ -57,7 +58,7 @@ router.get('/', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/', async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const { patientId, bedId, diagnosis, admittingDocId, admittedAt } = req.body;
   if (!patientId) return fail(res, 'Patient is required for admission', 400);
 
@@ -109,7 +110,7 @@ router.post('/', async (req: AuthRequest, res) => {
   return ok(res, admission, 201);
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const current = await prisma.admission.findUnique({ where: { id }, include: { bed: true } });
   if (!current) return fail(res, 'Admission not found', 404);
@@ -157,7 +158,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.post('/:id/discharge', async (req: AuthRequest, res) => {
+router.post('/:id/discharge', requireRoles('ADMIN', 'DOCTOR', 'NURSE'), async (req: AuthRequest, res) => {
   const existing = await prisma.admission.findUnique({ where: { id: String(req.params.id) }, include: { bed: true } });
   if (!existing || existing.status === 'DISCHARGED') return fail(res, 'Active admission not found', 404);
   const days = Math.max(1, Math.ceil((Date.now() - existing.admittedAt.getTime()) / 86400000));

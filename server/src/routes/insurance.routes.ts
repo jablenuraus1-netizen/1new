@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { sendSpreadsheet } from '../services/export.service';
@@ -64,14 +65,19 @@ router.get('/claims', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/claims', async (req: AuthRequest, res) => {
+router.post('/claims', requireRoles('ADMIN', 'ACCOUNTANT', 'BILLING_CLERK', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const b = req.body ?? {};
+  const invoiceId = String(b.invoiceId ?? '').trim();
+  const providerId = String(b.providerId ?? '').trim();
+  const claimedAmount = Math.round(Number(b.claimedAmount) * 100) / 100;
+  if (!invoiceId || !providerId) return fail(res, 'Invoice and insurance provider are required', 400);
+  if (!Number.isFinite(claimedAmount) || claimedAmount <= 0) return fail(res, 'Claimed amount must be greater than 0', 400);
   const claim = await prisma.insuranceClaim.create({
     data: {
-      invoiceId: String(b.invoiceId),
-      providerId: String(b.providerId),
+      invoiceId,
+      providerId,
       claimNumber: `CLM-${new Date().getFullYear()}-${Date.now().toString().slice(-5)}`,
-      claimedAmount: Number(b.claimedAmount),
+      claimedAmount,
       status: 'SUBMITTED',
       submittedAt: b.submittedAt ? new Date(String(b.submittedAt)) : new Date(),
     },
@@ -89,7 +95,7 @@ router.post('/claims', async (req: AuthRequest, res) => {
   return ok(res, { ...claim, ...meta }, 201);
 });
 
-router.patch('/claims/:id/status', async (req: AuthRequest, res) => {
+router.patch('/claims/:id/status', requireRoles('ADMIN', 'ACCOUNTANT', 'BILLING_CLERK', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.insuranceClaim.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Claim not found', 404);

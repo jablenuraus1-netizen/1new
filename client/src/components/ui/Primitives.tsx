@@ -12,13 +12,13 @@ export const Button = React.forwardRef<
 >(({ className, variant = 'primary', size = 'md', ...props }, ref) => {
   const styles = {
     primary:
-      'bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 font-semibold shadow-[0_1px_2px_rgba(13,148,136,0.2)]',
+      'bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 font-semibold',
     secondary:
-      'border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-600 shadow-2xs',
+      'border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-600',
     ghost:
       'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100',
     danger:
-      'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 font-semibold shadow-[0_1px_2px_rgba(225,29,72,0.2)]',
+      'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 font-semibold',
   };
   const sizes = {
     sm: 'px-3 py-1.5 text-xs',
@@ -44,7 +44,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'min-w-0 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-[0_1px_3px_rgba(15,23,42,0.03)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.25)]',
+        'min-w-0 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100',
         className,
       )}
       {...props}
@@ -155,7 +155,7 @@ export function PageHeader({
     <div className={cn('flex flex-wrap items-start justify-between gap-3 sm:gap-4', className)}>
       <div className="min-w-0 space-y-1">
         {eyebrow && (
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-700 dark:text-teal-400">
+          <p className="text-xs font-semibold text-teal-700 dark:text-teal-400">
             {eyebrow}
           </p>
         )}

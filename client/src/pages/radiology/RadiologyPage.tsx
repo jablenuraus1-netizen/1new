@@ -19,6 +19,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtCurrency, fmtDateTime, fmtDoctorName, fmtEnum, fmtPlural } from '../../lib/utils';
+import { ImagingStudyViewer } from './ImagingStudyViewer';
 
 export function RadiologyPage() {
   const qc = useQueryClient();
@@ -318,7 +319,7 @@ export function RadiologyPage() {
           value={kpis.ordered}
           icon={Clock}
           sparkData={kpis.pendingSpark}
-          subtitle={`${kpis.inProgress} in progress · ${kpis.queued} ordered`}
+          subtitle={`${kpis.inProgress} active · ${kpis.queued} queued`}
           badge={
             kpis.urgentPending > 0
               ? { tone: 'critical', label: `${kpis.urgentPending} Urgent` }
@@ -492,13 +493,17 @@ export function RadiologyPage() {
       {viewerOrder && (
         <QuickModal title={`Imaging Viewer — ${viewerOrder.orderCode}`} size="lg" onClose={() => setViewerOrder(null)}>
           <div className="space-y-4">
-            <div className="rounded-xl bg-slate-950 text-slate-100 border border-slate-800 p-6 flex flex-col items-center justify-center min-h-[180px]">
-              <Scan className="h-12 w-12 text-teal-500 mb-2" />
-              <p className="font-semibold text-sm">{fmtEnum(viewerOrder.modality)} — {viewerOrder.studyName}</p>
-              <p className="text-xs text-slate-400 mt-1">
-                {viewerOrder.studies?.length ? `${viewerOrder.studies.length} DICOM series archived` : 'Diagnostic study preview placeholder'}
-              </p>
-            </div>
+            <ImagingStudyViewer
+              order={viewerOrder}
+              onStudiesChanged={(orderId, updater) => {
+                setViewerOrder((prev: any) =>
+                  prev && prev.id === orderId
+                    ? { ...prev, studies: updater(Array.isArray(prev.studies) ? prev.studies : []) }
+                    : prev,
+                );
+                qc.invalidateQueries({ queryKey: ['radiology'] });
+              }}
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="rounded-xl bg-slate-50 dark:bg-[#0F172A] p-3">
                 <p className="opacity-60">Patient</p>

@@ -60,6 +60,13 @@ router.get('/balances/:employeeId', async (req, res) => {
 });
 
 router.post('/', validateBody(leaveRequestSchema), async (req: AuthRequest, res) => {
+  const isPrivileged = req.user?.roles.some((r) => r === 'SUPER_ADMIN' || r === 'ADMIN' || r === 'HR');
+  if (!isPrivileged) {
+    const emp = await prisma.employee.findUnique({ where: { id: String(req.body.employeeId) }, select: { email: true } });
+    if (!emp || emp.email.toLowerCase() !== (req.user?.email ?? '').toLowerCase()) {
+      return fail(res, 'Insufficient permissions to submit leave for another employee', 403);
+    }
+  }
   const start = new Date(req.body.startDate);
   const end = new Date(req.body.endDate);
   if (end < start) return fail(res, 'End date must be on or after start date', 400);
@@ -84,8 +91,15 @@ router.post('/', validateBody(leaveRequestSchema), async (req: AuthRequest, res)
 
 router.patch('/:id', async (req: AuthRequest, res) => {
   const id = String(req.params.id);
-  const existing = await prisma.leaveRequest.findUnique({ where: { id } });
+  const existing = await prisma.leaveRequest.findUnique({
+    where: { id },
+    include: { employee: { select: { email: true } } },
+  });
   if (!existing) return fail(res, 'Leave request not found', 404);
+  const isPrivileged = req.user?.roles.some((r) => r === 'SUPER_ADMIN' || r === 'ADMIN' || r === 'HR');
+  if (!isPrivileged && existing.employee.email.toLowerCase() !== (req.user?.email ?? '').toLowerCase()) {
+    return fail(res, 'Insufficient permissions to edit another employee leave request', 403);
+  }
   if (existing.status !== 'PENDING') return fail(res, 'Only pending leave requests can be edited', 409);
   const b = req.body ?? {};
   const start = b.startDate ? new Date(String(b.startDate)) : existing.startDate;

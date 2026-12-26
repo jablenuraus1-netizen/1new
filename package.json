@@ -18,10 +18,11 @@
     "build": "npm run prisma:generate && npm --workspace=server run build && npm --workspace=client run build",
     "start": "node server/scripts/setup-db.mjs && node server/dist/index.js",
     "lint": "npm --workspace=server run lint && npm --workspace=client run lint",
-    "test:e2e": "node scripts/e2e-regression-audit.mjs",
-    "test:functional": "node scripts/e2e-regression-audit.mjs",
-    "test:security": "node scripts/e2e-regression-audit.mjs",
-    "test:workflows": "node scripts/e2e-regression-audit.mjs",
+    "test:isolated": "node scripts/run-isolated-tests.mjs",
+    "test:e2e": "node scripts/run-isolated-tests.mjs --e2e",
+    "test:functional": "node scripts/run-isolated-tests.mjs",
+    "test:security": "node scripts/run-isolated-tests.mjs",
+    "test:workflows": "node scripts/run-isolated-tests.mjs",
     "test:all": "npm run build && npm run lint && npm run test:e2e"
   },
   "devDependencies": {

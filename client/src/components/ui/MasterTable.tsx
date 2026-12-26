@@ -1286,7 +1286,7 @@ export function MasterTable<T extends { id: string }>({
                               cn(
                                 `sticky ${stickyFirstLeft} z-20`,
                                 scrollEdges.left &&
-                                  'border-r border-slate-200 dark:border-slate-800 shadow-[4px_0_10px_-4px_rgba(15,23,42,0.08)] dark:shadow-[4px_0_12px_-4px_rgba(0,0,0,0.45)]',
+                                  'shadow-[inset_-1px_0_0_rgba(226,232,240,1),4px_0_10px_-4px_rgba(15,23,42,0.08)] dark:shadow-[inset_-1px_0_0_rgba(30,41,59,1),4px_0_12px_-4px_rgba(0,0,0,0.45)]',
                               ),
                             isDragOver && 'ring-2 ring-inset ring-teal-500',
                             col.align === 'right' && 'text-right',
@@ -1359,7 +1359,7 @@ export function MasterTable<T extends { id: string }>({
                             cn(
                               'sticky right-0 z-20',
                               scrollEdges.right &&
-                                'border-l border-slate-200 dark:border-slate-800 shadow-[-4px_0_10px_-4px_rgba(15,23,42,0.08)] dark:shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.45)]',
+                                'shadow-[inset_1px_0_0_rgba(226,232,240,1),-6px_0_12px_-6px_rgba(15,23,42,0.1)] dark:shadow-[inset_1px_0_0_rgba(30,41,59,1),-6px_0_12px_-6px_rgba(0,0,0,0.45)]',
                             ),
                         )}
                       >
@@ -1419,7 +1419,7 @@ export function MasterTable<T extends { id: string }>({
                                     'sticky z-10 font-medium text-slate-900 dark:text-slate-100',
                                     stickyFirstLeft,
                                     scrollEdges.left &&
-                                      'border-r border-slate-200 dark:border-slate-800 shadow-[4px_0_10px_-4px_rgba(15,23,42,0.06)] dark:shadow-[4px_0_12px_-4px_rgba(0,0,0,0.4)]',
+                                      'shadow-[inset_-1px_0_0_rgba(226,232,240,1),4px_0_10px_-4px_rgba(15,23,42,0.06)] dark:shadow-[inset_-1px_0_0_rgba(30,41,59,1),4px_0_12px_-4px_rgba(0,0,0,0.4)]',
                                     isSelected
                                       ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
                                       : 'bg-white dark:bg-[#0F172A] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
@@ -1443,7 +1443,7 @@ export function MasterTable<T extends { id: string }>({
                                 cn(
                                   'sticky right-0 z-10',
                                   scrollEdges.right &&
-                                    'border-l border-slate-200 dark:border-slate-800 shadow-[-4px_0_10px_-4px_rgba(15,23,42,0.06)] dark:shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.4)]',
+                                    'shadow-[inset_1px_0_0_rgba(226,232,240,1),-6px_0_12px_-6px_rgba(15,23,42,0.08)] dark:shadow-[inset_1px_0_0_rgba(30,41,59,1),-6px_0_12px_-6px_rgba(0,0,0,0.4)]',
                                   isSelected
                                     ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
                                     : 'bg-white dark:bg-[#0F172A] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',

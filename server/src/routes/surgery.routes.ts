@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 
@@ -34,7 +35,7 @@ router.get('/', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/', async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'DOCTOR', 'NURSE'), async (req: AuthRequest, res) => {
   const { patientId, theaterId, procedureName, scheduledAt, durationMin, surgeonId, anesthetistId, preOpNotes, postOpNotes } = req.body;
   const created = await prisma.surgery.create({
     data: {
@@ -53,7 +54,7 @@ router.post('/', async (req: AuthRequest, res) => {
   return ok(res, created, 201);
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN', 'DOCTOR', 'NURSE'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.surgery.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Surgery not found', 404);
@@ -77,7 +78,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.patch('/:id/status', async (req: AuthRequest, res) => {
+router.patch('/:id/status', requireRoles('ADMIN', 'DOCTOR', 'NURSE'), async (req: AuthRequest, res) => {
   const updated = await prisma.surgery.update({
     where: { id: String(req.params.id) },
     data: { status: String(req.body.status) },

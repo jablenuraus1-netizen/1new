@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { streamHospitalPdf } from '../services/pdf.service';
 import { governanceRouter } from './governance.routes';
@@ -13,6 +14,15 @@ import { engagementRouter } from './engagement.routes';
 
 const router = Router();
 router.use(authenticate);
+router.use((req, res, next) => {
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+    return requireRoles(
+      'ADMIN', 'ACCOUNTANT', 'BILLING_CLERK', 'HR', 'QUALITY_OFFICER',
+      'DOCTOR', 'NURSE', 'PHARMACIST', 'RECEPTIONIST', 'LAB_TECH', 'RADIOLOGIST',
+    )(req, res, next);
+  }
+  return next();
+});
 
 // Helper for additive metadata stored in Setting (group: 'META')
 async function getMetaMap<T>(prefix: string, ids: string[]): Promise<Map<string, T>> {

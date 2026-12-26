@@ -239,20 +239,20 @@ export function DialysisPage() {
                       <Badge tone={s.zone === 'POSITIVE' ? 'rose' : 'emerald'}>{fmtEnum(s.zone)}</Badge>
                     </td>
                     <td className="px-3.5 py-2.5 text-[11px] max-w-[145px] leading-tight">
-                      <div className="font-medium">{s.dialyzer ?? 'FX-80 High Flux'}</div>
-                      <div className="text-slate-500">{s.vascularAccess ?? 'AV Fistula'}</div>
+                      <div className="font-medium">{s.dialyzer ?? '—'}</div>
+                      <div className="text-slate-500">{s.vascularAccess ?? '—'}</div>
                     </td>
                     <td className="px-3.5 py-2.5 text-[11px] font-mono leading-tight">
-                      <div>{s.preWeightKg ?? 68}→{s.postWeightKg ?? 66} kg</div>
-                      <div className="text-slate-500">Dry {s.dryWeightKg ?? 66} · UF {s.ufMl ?? 2000}</div>
+                      <div>{s.preWeightKg ?? '—'}→{s.postWeightKg ?? '—'} kg</div>
+                      <div className="text-slate-500">Dry {s.dryWeightKg ?? '—'} · UF {s.ufMl ?? '—'}</div>
                     </td>
                     <td className="px-3.5 py-2.5 text-[11px] font-mono leading-tight">
-                      <div>{s.qbMlMin ?? 300}/{s.qdMlMin ?? 500} mL/m</div>
-                      <div className="text-slate-500">{s.durationMin ?? 240} min</div>
+                      <div>{s.qbMlMin ?? '—'}/{s.qdMlMin ?? '—'} mL/m</div>
+                      <div className="text-slate-500">{s.durationMin != null ? `${s.durationMin} min` : '—'}</div>
                     </td>
                     <td className="px-3.5 py-2.5 text-[11px] font-mono leading-tight">
-                      <div>{s.preBp ?? '138/84'}→{s.postBp ?? '122/76'}</div>
-                      <div className="text-slate-500">Mid {s.midBp ?? '128/78'} · HR {s.pulse ?? 76}</div>
+                      <div>{s.preBp ?? '—'}→{s.postBp ?? '—'}</div>
+                      <div className="text-slate-500">Mid {s.midBp ?? '—'} · HR {s.pulse ?? '—'}</div>
                     </td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <Badge tone={ktv >= 1.2 ? 'emerald' : 'amber'}>{s.ktvValue ? Number(s.ktvValue).toFixed(2) : '—'}</Badge>

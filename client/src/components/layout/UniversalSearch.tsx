@@ -711,10 +711,10 @@ export function UniversalSearchModal({
                         <span
                           className={`h-9 w-9 rounded-full flex items-center justify-center shrink-0 ${
                             isActive
-                              ? 'bg-slate-900 text-teal-600'
+                              ? 'bg-white/20 text-white dark:bg-slate-950/15 dark:text-slate-950'
                               : item.iconKind === 'star'
                                 ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                                : 'bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-slate-100'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
                           }`}
                         >
                           <Icon className={`h-4 w-4 ${item.iconKind === 'star' ? 'fill-current' : ''}`} />
@@ -726,14 +726,14 @@ export function UniversalSearchModal({
                             </p>
                             {item.badge && (
                               <span
-                                className={`hidden sm:inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold shrink-0 ${
+                                className={`hidden sm:inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold shrink-0 ${
                                   isActive
-                                    ? 'bg-slate-100 text-slate-900'
+                                    ? 'bg-white/20 text-white dark:bg-slate-950/15 dark:text-slate-950'
                                     : item.badge === 'Out of Stock'
                                       ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
                                       : item.badge === 'Low Stock'
                                         ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                                        : 'bg-slate-100 dark:bg-slate-800/70 text-slate-600 dark:text-slate-400'
+                                        : 'bg-slate-100 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300'
                                 }`}
                               >
                                 {item.badge}
@@ -742,7 +742,7 @@ export function UniversalSearchModal({
                           </div>
                           <p
                             className={`text-xs truncate ${
-                              isActive ? 'text-slate-600' : 'text-slate-500 dark:text-slate-400'
+                              isActive ? 'text-teal-50 dark:text-slate-900' : 'text-slate-500 dark:text-slate-400'
                             }`}
                           >
                             <HighlightMatch text={item.sublabel} query={inputValue} />
@@ -751,10 +751,10 @@ export function UniversalSearchModal({
                       </div>
 
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0 ${
+                        className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0 ${
                           isActive
-                            ? 'bg-slate-900 text-teal-600'
-                            : 'bg-slate-50 dark:bg-[#0F172A] text-slate-600 dark:text-slate-400'
+                            ? 'bg-white/20 text-white dark:bg-slate-950/15 dark:text-slate-950'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         <span className="hidden sm:inline">{item.actionLabel}</span>

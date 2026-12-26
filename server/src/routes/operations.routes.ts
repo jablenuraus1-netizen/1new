@@ -2,12 +2,23 @@ import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { streamHospitalPdf } from '../services/pdf.service';
 import { supportOpsRouter } from './support-ops.routes';
 
 const router = Router();
 router.use(authenticate);
+router.use((req, res, next) => {
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+    return requireRoles(
+      'ADMIN', 'DOCTOR', 'NURSE', 'LAB_TECH', 'RADIOLOGIST',
+      'CSSD_TECH', 'BILLING_CLERK', 'ACCOUNTANT', 'RECEPTIONIST',
+      'QUALITY_OFFICER', 'PHARMACIST',
+    )(req, res, next);
+  }
+  return next();
+});
 
 // ── Helpers for additive metadata in Setting (group: 'META') ────────────────
 async function getSettingJson<T>(key: string, fallback: T): Promise<T> {

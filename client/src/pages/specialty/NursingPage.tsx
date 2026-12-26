@@ -298,7 +298,7 @@ export function NursingPage() {
                   <td className="px-3.5 py-2.5 font-mono text-xs">{v.heartRate ?? '—'} bpm</td>
                   <td className="px-3.5 py-2.5 font-mono text-xs">{v.bpSystolic}/{v.bpDiastolic}</td>
                   <td className="px-3.5 py-2.5 font-mono text-xs">{v.respRate ?? '—'}/min</td>
-                  <td className="px-3.5 py-2.5"><Badge tone={(v.spo2 ?? 98) < 94 ? 'rose' : 'emerald'}>{v.spo2 ?? '—'}%</Badge></td>
+                  <td className="px-3.5 py-2.5"><Badge tone={v.spo2 == null ? 'neutral' : v.spo2 < 94 ? 'rose' : 'emerald'}>{v.spo2 != null ? `${v.spo2}%` : '—'}</Badge></td>
                   <td className="px-3.5 py-2.5 text-xs text-slate-500 whitespace-nowrap">{fmtDateTime(v.recordedAt)}</td>
                 </tr>
               ))}

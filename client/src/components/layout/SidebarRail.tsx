@@ -245,7 +245,7 @@ export function SidebarRail() {
             title="Evercare Hospital Management System"
             className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg group"
           >
-            <span className="h-8 w-8 rounded-lg bg-teal-500 text-slate-950 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(20,184,166,0.35)]">
+            <span className="h-8 w-8 rounded-lg bg-teal-500 text-slate-950 flex items-center justify-center shrink-0">
               <HeartPulse className="h-4.5 w-4.5" />
             </span>
             {!collapsed && (
@@ -253,8 +253,8 @@ export function SidebarRail() {
                 <span className="block text-[14px] font-bold tracking-tight text-white group-hover:text-teal-300 transition-colors truncate">
                   Evercare HMS
                 </span>
-                <span className="block text-[10px] font-semibold uppercase tracking-wider text-teal-400/90 truncate">
-                  Hospital Command
+                <span className="block text-[11px] font-medium text-teal-300/90 truncate">
+                  Hospital Operations
                 </span>
               </div>
             )}
@@ -435,7 +435,7 @@ export function SidebarRail() {
                     ) : subGrouped ? (
                       subGrouped.map(([subTitle, subItems]) => (
                         <div key={subTitle} className="pt-2 first:pt-0.5 space-y-0.5">
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400/90 px-2 pb-0.5">
+                          <p className="text-[11px] font-medium text-slate-400 px-2 pb-0.5">
                             {subTitle}
                           </p>
                           {subItems.map((item) => {

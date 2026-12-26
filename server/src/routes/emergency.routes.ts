@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
+import { requireRoles } from '../middleware/rbac.middleware';
 import { authenticate, AuthRequest } from '../middleware/auth.middleware';
 import { writeAudit } from '../middleware/audit.middleware';
 import { emitEvent } from '../services/socket.service';
@@ -57,7 +58,7 @@ router.get('/', async (_req, res) => {
   return ok(res, enriched);
 });
 
-router.post('/', async (req: AuthRequest, res) => {
+router.post('/', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const patientId = req.body.patientId ? String(req.body.patientId) : null;
   if (patientId) {
     const activeCase = await prisma.emergencyCase.findFirst({
@@ -102,7 +103,7 @@ router.post('/', async (req: AuthRequest, res) => {
   return ok(res, created, 201);
 });
 
-router.patch('/:id', async (req: AuthRequest, res) => {
+router.patch('/:id', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const id = String(req.params.id);
   const existing = await prisma.emergencyCase.findUnique({ where: { id } });
   if (!existing) return fail(res, 'Emergency case not found', 404);
@@ -123,7 +124,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
   return ok(res, updated);
 });
 
-router.patch('/:id/status', async (req: AuthRequest, res) => {
+router.patch('/:id/status', requireRoles('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIONIST'), async (req: AuthRequest, res) => {
   const updated = await prisma.emergencyCase.update({
     where: { id: String(req.params.id) },
     data: {

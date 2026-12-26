@@ -108,6 +108,8 @@ router.get('/:id', async (req, res) => {
       trainingRecords: { orderBy: { completedAt: 'desc' } },
       performanceReviews: true,
       documents: true,
+      hrDocuments: { orderBy: { createdAt: 'desc' }, take: 30 },
+      supervisedTrainees: { where: { deletedAt: null }, select: { id: true, traineeCode: true, firstName: true, lastName: true, trainingProgram: true, status: true } },
     },
   });
   if (!emp || emp.deletedAt) return fail(res, 'Employee not found', 404);
@@ -222,6 +224,24 @@ router.delete('/:id', requireRoles('ADMIN', 'HR'), async (req: AuthRequest, res)
   });
   await writeAudit(req, 'DELETE', 'Employee', before.id, before, null);
   return ok(res, { deleted: true });
+});
+
+router.post('/:id/employment-status', requireRoles('ADMIN', 'HR'), async (req: AuthRequest, res) => {
+  const id = String(req.params.id);
+  const status = String(req.body?.status ?? '').trim().toUpperCase();
+  const reason = String(req.body?.reason ?? '').trim();
+  if (!['ACTIVE', 'ON_LEAVE', 'SUSPENDED', 'TERMINATED'].includes(status)) {
+    return fail(res, 'Invalid employment status', 400);
+  }
+  if (reason.length < 3) return fail(res, 'A reason is required for employment status changes', 400);
+  const before = await prisma.employee.findUnique({ where: { id } });
+  if (!before || before.deletedAt) return fail(res, 'Employee not found', 404);
+  const updated = await prisma.employee.update({
+    where: { id },
+    data: { status, deactivationReason: reason },
+  });
+  await writeAudit(req, 'EMPLOYMENT_STATUS_CHANGE', 'Employee', id, { status: before.status }, { status, reason });
+  return ok(res, updated);
 });
 
 export default router;
