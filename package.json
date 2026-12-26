@@ -9,8 +9,8 @@
   ],
   "scripts": {
     "prisma:generate": "npx prisma generate --schema=prisma/schema.prisma",
-    "prisma:migrate": "DATABASE_URL=\"file:./dev.db\" npx prisma db push --schema=prisma/schema.prisma",
-    "prisma:seed": "DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-phase2.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-phase3.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-phase4.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-phase5.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-missing.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-doctor-fees.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-guardians.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-compliance.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-engagement.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-governance.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-interop.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-support-ops.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-system.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-tech-platform.ts && DATABASE_URL=\"file:./dev.db\" npx tsx prisma/seed-demo-extra.ts",
+    "prisma:migrate": "node scripts/run-prisma.mjs migrate",
+    "prisma:seed": "node scripts/run-prisma.mjs seed",
     "prisma:setup": "node server/scripts/setup-db.mjs",
     "dev:server": "npm --workspace=server run dev",
     "dev:client": "npm --workspace=client run dev",

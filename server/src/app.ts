@@ -118,6 +118,17 @@ app.use('/api/search', searchRoutes);
 
 app.use('/api', (_req, res) => res.status(404).json({ success: false, data: null, error: 'API endpoint not found' }));
 
+app.get('/EVERCARE-HMS-LOCAL-COMPLETE.zip', (_req, res) => {
+  const zipFilePath = path.resolve(__dirname, '../../EVERCARE-HMS-LOCAL-COMPLETE.zip');
+  if (!fs.existsSync(zipFilePath) || !fs.statSync(zipFilePath).isFile()) {
+    return res.status(404).type('text/plain').send('Archive not yet generated.');
+  }
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Content-Type', 'application/zip');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  return res.download(zipFilePath, 'EVERCARE-HMS-LOCAL-COMPLETE.zip');
+});
+
 const clientDist = path.resolve(__dirname, '../../client/dist');
 const clientIndex = path.join(clientDist, 'index.html');
 if (fs.existsSync(clientDist)) {

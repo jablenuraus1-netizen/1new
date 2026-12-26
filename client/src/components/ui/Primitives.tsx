@@ -172,7 +172,7 @@ export function PageHeader({
         )}
       </div>
       {actions && (
-        <div className="flex flex-wrap items-center gap-2 shrink-0 no-print">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full no-print">
           {actions}
         </div>
       )}
@@ -213,7 +213,7 @@ export function SectionCard({
               </p>
             )}
           </div>
-          {action && <div className="flex flex-wrap items-center gap-2 shrink-0">{action}</div>}
+          {action && <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">{action}</div>}
         </div>
       )}
       <div className={cn(noPadding ? '' : 'p-4 sm:p-5', bodyClassName)}>{children}</div>

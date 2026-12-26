@@ -1,5 +1,4 @@
-import dotenv from 'dotenv';
-dotenv.config();
+import './bootstrap-env';
 import http from 'http';
 import { app } from './app';
 import { initSocket } from './services/socket.service';
