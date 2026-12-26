@@ -73,7 +73,7 @@ export function MobileDock() {
     <>
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#111827] border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex items-center justify-around"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#0F172A] border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex items-center justify-around"
       >
         {dockItems.map((item) => {
           const Icon = item.icon;
@@ -120,9 +120,9 @@ export function MobileDock() {
             aria-modal="true"
             aria-label="Hospital modules menu"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-h-[85dvh] rounded-t-2xl bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 border-t border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden shadow-2xl"
+            className="w-full max-h-[85dvh] rounded-t-2xl bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 border-t border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden shadow-2xl"
           >
-            <div className="flex items-center justify-between px-4 py-3.5 bg-[#0B162C] text-white border-b border-slate-800 shrink-0">
+            <div className="flex items-center justify-between px-4 py-3.5 bg-[#080E1E] text-white border-b border-slate-800 shrink-0">
               <div>
                 <p className="text-base font-bold">Evercare HMS</p>
                 <p className="text-xs text-slate-400">Hospital Modules</p>

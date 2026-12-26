@@ -231,30 +231,30 @@ export function SidebarRail() {
         aria-label="Primary navigation"
         className={`${
           collapsed ? 'w-[68px]' : 'w-[264px]'
-        } h-full bg-[#0B162C] text-slate-200 border-r border-slate-800/80 flex flex-col overflow-hidden transition-[width] duration-200 ease-out`}
+        } h-full bg-[#080E1E] text-slate-200 border-r border-slate-800/90 flex flex-col overflow-hidden transition-[width] duration-200 ease-out`}
       >
         {/* Brand Header */}
         <div
-          className={`h-16 border-b border-slate-800/80 flex items-center shrink-0 ${
+          className={`h-16 border-b border-slate-800/90 flex items-center shrink-0 ${
             collapsed ? 'justify-center px-2' : 'justify-between px-4'
           }`}
         >
           <button
             type="button"
             onClick={() => navigate('/')}
-            title="Evercare HMS"
-            className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg"
+            title="Evercare Hospital Management System"
+            className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg group"
           >
-            <span className="h-8 w-8 rounded-lg bg-teal-500 text-slate-950 flex items-center justify-center shrink-0 shadow-xs">
+            <span className="h-8 w-8 rounded-lg bg-teal-500 text-slate-950 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(20,184,166,0.35)]">
               <HeartPulse className="h-4.5 w-4.5" />
             </span>
             {!collapsed && (
               <div className="min-w-0">
-                <span className="block text-[15px] font-bold tracking-tight text-white truncate">
+                <span className="block text-[14px] font-bold tracking-tight text-white group-hover:text-teal-300 transition-colors truncate">
                   Evercare HMS
                 </span>
-                <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400 truncate">
-                  Enterprise Clinical
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-teal-400/90 truncate">
+                  Hospital Command
                 </span>
               </div>
             )}
@@ -572,7 +572,7 @@ export function SidebarRail() {
 
         {/* Bottom User Profile & Sign Out */}
         {collapsed ? (
-          <div className="p-2.5 border-t border-slate-800/80 flex flex-col items-center gap-1.5 shrink-0 bg-[#091224]">
+          <div className="p-2.5 border-t border-slate-800/80 flex flex-col items-center gap-1.5 shrink-0 bg-[#060B18]">
             <button
               type="button"
               onClick={() => navigate('/profile')}
@@ -598,7 +598,7 @@ export function SidebarRail() {
             </button>
           </div>
         ) : (
-          <div className="p-3 shrink-0 border-t border-slate-800/80 bg-[#091224] flex items-center justify-between gap-2">
+          <div className="p-3 shrink-0 border-t border-slate-800/80 bg-[#060B18] flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => navigate('/profile')}
@@ -637,7 +637,7 @@ export function SidebarRail() {
         <div
           role="tooltip"
           style={{ top: `${hoveredCollapsedGroup.top}px`, left: `${hoveredCollapsedGroup.left}px` }}
-          className="pointer-events-none fixed -translate-y-1/2 z-50 whitespace-nowrap rounded-lg bg-[#0B162C] border border-slate-700 text-white px-2.5 py-1.5 text-xs font-medium shadow-xl"
+          className="pointer-events-none fixed -translate-y-1/2 z-50 whitespace-nowrap rounded-lg bg-[#090F20] border border-slate-700 text-white px-2.5 py-1.5 text-xs font-medium shadow-xl"
         >
           {hoveredCollapsedGroup.label}
         </div>
@@ -648,7 +648,7 @@ export function SidebarRail() {
         <div
           role="menu"
           aria-label={collapsedFlyoutMeta.label}
-          className="fixed top-2 bottom-2 left-[76px] z-50 w-[272px] rounded-xl bg-[#0B162C] text-slate-100 border border-slate-700/80 shadow-2xl flex flex-col overflow-hidden"
+          className="fixed top-2 bottom-2 left-[76px] z-50 w-[272px] rounded-xl bg-[#090F20] text-slate-100 border border-slate-700/80 shadow-2xl flex flex-col overflow-hidden"
         >
           <div className="px-4 py-3 border-b border-slate-800 flex items-start justify-between gap-2 shrink-0">
             <div className="min-w-0">

@@ -277,7 +277,7 @@ export function ShiftsPage() {
         subtitle="Schedule clinical and support shifts with standardized hours and automatic leave conflict detection."
         actions={
           <>
-            <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
+            <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-0.5">
               <button
                 type="button"
                 onClick={() => setView('list')}
@@ -431,7 +431,7 @@ export function ShiftsPage() {
                                   className={`w-full text-left rounded-lg border px-2 py-1 transition ${
                                     m.hasLeaveConflict
                                       ? 'border-orange-300 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/40 text-orange-800 dark:text-orange-200'
-                                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-teal-400'
+                                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] hover:border-teal-400'
                                   }`}
                                 >
                                   <div className="flex items-center gap-1.5 min-w-0">

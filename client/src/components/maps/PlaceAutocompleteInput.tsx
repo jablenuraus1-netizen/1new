@@ -119,7 +119,7 @@ export function PlaceAutocompleteInput({
       )}
 
       {open && suggestions.length > 0 && (
-        <ul className="absolute left-0 right-0 z-40 mt-1 max-h-56 overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-xl py-1 text-xs">
+        <ul className="absolute left-0 right-0 z-40 mt-1 max-h-56 overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] shadow-xl py-1 text-xs">
           {suggestions.map((s) => {
             const pred = s.placePrediction;
             if (!pred) return null;

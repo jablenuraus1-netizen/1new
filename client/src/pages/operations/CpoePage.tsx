@@ -256,7 +256,7 @@ export function CpoePage() {
               key={t}
               type="button"
               onClick={() => { setTypeFilter(t); setPage(1); }}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap shrink-0 ${typeFilter === t ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap shrink-0 ${typeFilter === t ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
             >
               {t === 'ALL' ? 'All Orders' : t} ({count})
             </button>

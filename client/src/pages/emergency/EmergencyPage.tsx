@@ -157,7 +157,7 @@ export function EmergencyPage() {
         sortable: true,
         filterType: 'select',
         filterOptions: ['RED', 'ORANGE', 'YELLOW', 'GREEN', 'BLACK'].map((t) => ({ value: t, label: t })),
-        width: 110,
+        width: 82,
         render: (c) => <Badge tone={triageTone(c.triageLevel)}>{c.triageLevel}</Badge>,
       },
       {
@@ -167,7 +167,7 @@ export function EmergencyPage() {
         accessor: (c) => c.patientName,
         sortable: true,
         filterType: 'text',
-        minWidth: 185,
+        minWidth: 150,
         render: (c) => (
           <div>
             <p className="font-semibold text-slate-900 dark:text-slate-100">{c.patientName}</p>
@@ -186,13 +186,14 @@ export function EmergencyPage() {
         mobileSecondary: true,
         accessor: (c) => c.chiefComplaint,
         filterType: 'text',
-        minWidth: 220,
+        minWidth: 175,
+        wrap: true,
       },
       {
         id: 'bedRef',
         label: 'ER Bay / Staff',
         accessor: (c) => `${c.bedRef || 'Unassigned'} ${c.assignedDoctor ? fmtDoctorName(c.assignedDoctor) : ''}`.trim(),
-        minWidth: 185,
+        minWidth: 155,
         render: (c) => (
           <div className="text-xs space-y-1">
             <p className="font-mono font-semibold">{c.bedRef || 'Unassigned'}</p>
@@ -200,7 +201,7 @@ export function EmergencyPage() {
               value={c.assignedDocId ?? ''}
               onClick={(e) => e.stopPropagation()}
               onChange={(e) => updateFieldMut.mutate({ id: c.id, body: { assignedDocId: e.target.value || null } })}
-              className="text-[11px] border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1 bg-white dark:bg-[#0F172A] max-w-[175px]"
+              className="text-[11px] border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1 bg-white dark:bg-[#0F172A] max-w-[148px]"
             >
               <option value="">Assign doctor...</option>
               {sortedDoctorsOrEmployees.map((d: any) => (
@@ -218,7 +219,7 @@ export function EmergencyPage() {
         accessor: (c) => c.arrivedAt,
         sortValue: (c) => new Date(c.arrivedAt).getTime(),
         sortable: true,
-        width: 160,
+        width: 132,
         render: (c) => {
           const waitDone = ['DISCHARGED', 'ADMITTED', 'DECEASED'].includes(c.status);
           return (
@@ -241,7 +242,7 @@ export function EmergencyPage() {
         sortable: true,
         filterType: 'select',
         filterOptions: sortByNameAsc(STATUS_OPTIONS, fmtEnum).map((s) => ({ value: fmtEnum(s), label: fmtEnum(s) })),
-        width: 135,
+        width: 108,
         render: (c) => <Badge tone={statusTone(c.status)}>{fmtEnum(c.status)}</Badge>,
       },
     ],
@@ -309,7 +310,7 @@ export function EmergencyPage() {
           icon={AlertTriangle}
           tone="butter"
           loading={isLoading}
-          subtitle="Immediate life-saving"
+          subtitle="Life-saving"
           badge={items.some((i: any) => i.triageLevel === 'RED') ? { tone: 'critical', label: 'Critical' } : { tone: 'ok', label: 'None' }}
           trendIcon="activity"
         />
@@ -319,7 +320,7 @@ export function EmergencyPage() {
           icon={AlertTriangle}
           tone="butter"
           loading={isLoading}
-          subtitle="Target < 10 min seen"
+          subtitle="Target < 10 min"
           badge={items.some((i: any) => i.triageLevel === 'ORANGE') ? { tone: 'warning', label: 'High' } : null}
           trendIcon="activity"
         />
@@ -329,7 +330,7 @@ export function EmergencyPage() {
           icon={Clock}
           tone="lime"
           loading={isLoading}
-          subtitle="Standard acute care"
+          subtitle="Standard acute"
           trendIcon="activity"
         />
         <KpiCard
@@ -338,7 +339,7 @@ export function EmergencyPage() {
           icon={CheckCircle2}
           tone="aqua"
           loading={isLoading}
-          subtitle="Fast-track outpatient"
+          subtitle="Fast-track"
           badge={{ tone: 'ok', label: 'Low Acuity' }}
           className="sm:col-span-2 lg:col-span-1"
         />

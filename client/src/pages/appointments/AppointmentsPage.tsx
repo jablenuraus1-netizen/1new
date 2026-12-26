@@ -872,7 +872,7 @@ export function AppointmentsPage() {
                   key={dateKey}
                   className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-[#0F172A]/55"
                 >
-                  <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
+                  <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A]">
                     <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       {fmtDateOnly(`${dateKey}T12:00:00`)}
                     </span>
@@ -882,7 +882,7 @@ export function AppointmentsPage() {
                     {dayItems.map((a: any) => (
                       <div
                         key={a.id}
-                        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-3 text-xs space-y-1.5"
+                        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3 text-xs space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono font-semibold opacity-65">

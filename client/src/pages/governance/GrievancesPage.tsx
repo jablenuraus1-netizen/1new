@@ -318,7 +318,7 @@ export function GrievancesPage() {
             type="button"
             onClick={() => setTab('queue')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
-              tab === 'queue' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
+              tab === 'queue' ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Grievance Queue ({grievances.length})
@@ -327,7 +327,7 @@ export function GrievancesPage() {
             type="button"
             onClick={() => setTab('feedback')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
-              tab === 'feedback' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
+              tab === 'feedback' ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Patient Feedback ({feedback.length})

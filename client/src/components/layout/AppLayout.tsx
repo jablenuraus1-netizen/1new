@@ -15,7 +15,7 @@ export function AppLayout() {
   }, [location.pathname]);
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-[#F4F6F9] text-[#0F172A] dark:bg-[#0B1120] dark:text-[#F1F5F9]">
+    <div className="flex h-dvh w-full overflow-hidden bg-[#F8FAFC] text-[#0F172A] dark:bg-[#090E1A] dark:text-[#F1F5F9]">
       <SidebarRail />
 
       <div className="flex flex-1 flex-col min-w-0 min-h-0 h-full overflow-hidden">

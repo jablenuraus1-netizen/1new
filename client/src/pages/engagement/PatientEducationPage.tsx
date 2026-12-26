@@ -234,7 +234,7 @@ export function PatientEducationPage() {
             type="button"
             onClick={() => setTab('library')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
-              tab === 'library' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
+              tab === 'library' ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Content Library ({items.length})
@@ -243,7 +243,7 @@ export function PatientEducationPage() {
             type="button"
             onClick={() => setTab('assignments')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
-              tab === 'assignments' ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
+              tab === 'assignments' ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Patient Assignments ({assignments.length})

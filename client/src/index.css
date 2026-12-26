@@ -3,35 +3,45 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #F4F6F9;
+  --bg-canvas: #F8FAFC;
   --bg-card: #FFFFFF;
-  --bg-subtle: #F8FAFC;
-  --bg-nav: #0B162C;
+  --bg-subtle: #F1F5F9;
+  --bg-nav: #080E1E;
   --border-hairline: #E2E8F0;
+  --border-subtle: #EDF2F7;
   --text-primary: #0F172A;
   --text-secondary: #475569;
   --text-muted: #64748B;
-  --chart-grid: rgba(15, 23, 42, 0.08);
+  --chart-grid: rgba(15, 23, 42, 0.06);
   --brand-ink: #0F172A;
   --brand-accent: #0D9488;
   --brand-accent-hover: #0F766E;
   --brand-blue: #0284C7;
+  --vital-rose: #E11D48;
+  --vital-emerald: #10B981;
+  --vital-amber: #F59E0B;
+  --vital-indigo: #6366F1;
 }
 
 .dark {
-  --bg-canvas: #0B1120;
-  --bg-card: #111827;
-  --bg-subtle: #172033;
-  --bg-nav: #091224;
+  --bg-canvas: #090E1A;
+  --bg-card: #0F172A;
+  --bg-subtle: #162036;
+  --bg-nav: #060B16;
   --border-hairline: #1E293B;
-  --text-primary: #F1F5F9;
+  --border-subtle: #192439;
+  --text-primary: #F8FAFC;
   --text-secondary: #CBD5E1;
   --text-muted: #94A3B8;
-  --chart-grid: rgba(241, 245, 249, 0.1);
-  --brand-ink: #F1F5F9;
+  --chart-grid: rgba(248, 250, 252, 0.07);
+  --brand-ink: #F8FAFC;
   --brand-accent: #14B8A6;
   --brand-accent-hover: #0D9488;
   --brand-blue: #38BDF8;
+  --vital-rose: #FB7185;
+  --vital-emerald: #34D399;
+  --vital-amber: #FBBF24;
+  --vital-indigo: #818CF8;
 }
 
 html,
@@ -39,7 +49,7 @@ body {
   min-height: 100%;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -62,6 +72,7 @@ h1, h2 {
 .recharts-cartesian-axis-tick-value {
   fill: var(--text-muted) !important;
   font-size: 11px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .recharts-cartesian-grid line {
@@ -71,14 +82,16 @@ h1, h2 {
 .recharts-default-tooltip {
   background-color: var(--bg-card) !important;
   border: 1px solid var(--border-hairline) !important;
-  border-radius: 10px !important;
+  border-radius: 8px !important;
   color: var(--text-primary) !important;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15) !important;
+  padding: 8px 12px !important;
 }
 
 .recharts-tooltip-label {
   color: var(--text-primary) !important;
   font-weight: 600;
+  font-size: 12px;
   margin-bottom: 4px;
 }
 

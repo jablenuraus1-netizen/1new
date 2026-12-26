@@ -461,7 +461,7 @@ export function DoctorPortalPage() {
                 onClick={() => setQueueFilter('ACTIVE')}
                 className={`px-3 py-1 text-xs font-medium rounded-md transition whitespace-nowrap ${
                   queueFilter === 'ACTIVE'
-                    ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm'
+                    ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -472,7 +472,7 @@ export function DoctorPortalPage() {
                 onClick={() => setQueueFilter('ALL')}
                 className={`px-3 py-1 text-xs font-medium rounded-md transition whitespace-nowrap ${
                   queueFilter === 'ALL'
-                    ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm'
+                    ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -664,7 +664,7 @@ export function DoctorPortalPage() {
                 onClick={() => setDiagTab('LAB')}
                 className={`px-3 py-1 text-xs font-medium rounded-md transition whitespace-nowrap ${
                   diagTab === 'LAB'
-                    ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm'
+                    ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -675,7 +675,7 @@ export function DoctorPortalPage() {
                 onClick={() => setDiagTab('RADIOLOGY')}
                 className={`px-3 py-1 text-xs font-medium rounded-md transition whitespace-nowrap ${
                   diagTab === 'RADIOLOGY'
-                    ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm'
+                    ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >

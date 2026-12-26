@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { Router } from 'express';
 import { prisma } from '../utils/prisma';
 import { ok, fail } from '../utils/response';
@@ -347,6 +349,20 @@ router.post('/backup', requireRoles('ADMIN'), async (req: AuthRequest, res) => {
   });
   await writeAudit(req, 'CREATE', 'BackupLog', log.id, null, log);
   return ok(res, log, 201);
+});
+
+router.get('/download-package', requireRoles('SUPER_ADMIN', 'ADMIN'), async (req: AuthRequest, res) => {
+  const zipFilePath = path.resolve(__dirname, '../../../EVERCARE-HMS-LOCAL-COMPLETE.zip');
+  if (!fs.existsSync(zipFilePath) || !fs.statSync(zipFilePath).isFile()) {
+    return fail(res, 'Complete package archive is not available yet.', 404);
+  }
+  await writeAudit(req, 'EXPORT', 'SystemPackage', 'EVERCARE-HMS-LOCAL-COMPLETE.zip', null, {
+    sizeBytes: fs.statSync(zipFilePath).size,
+  });
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Content-Type', 'application/zip');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  return res.download(zipFilePath, 'EVERCARE-HMS-LOCAL-COMPLETE.zip');
 });
 
 // ── Module 27: Notifications & Announcements ─────────────────────────────────

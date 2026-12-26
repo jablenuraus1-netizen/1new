@@ -467,7 +467,7 @@ export function ReceptionistPortalPage() {
                 onClick={() => setDeskTab(item.key)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
                   deskTab === item.key
-                    ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm'
+                    ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >

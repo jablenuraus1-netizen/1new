@@ -199,7 +199,7 @@ export function DentalPage() {
         {arch.map((t) => {
           const rec = toothMap.get(t);
           const cond = rec?.condition ?? 'Healthy';
-          const cls = rec ? (COND_TILE[cond] ?? COND_TILE.Healthy) : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500';
+          const cls = rec ? (COND_TILE[cond] ?? COND_TILE.Healthy) : 'bg-white dark:bg-[#0F172A] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500';
           return (
             <button
               key={t}

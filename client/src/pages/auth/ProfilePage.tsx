@@ -811,7 +811,7 @@ export function ProfilePage() {
                 {twoFaSetup.backupCodes.map((code) => (
                   <code
                     key={code}
-                    className="rounded border border-amber-200 dark:border-amber-800 bg-white dark:bg-[#111827] px-2 py-1 text-center text-xs font-mono"
+                    className="rounded border border-amber-200 dark:border-amber-800 bg-white dark:bg-[#0F172A] px-2 py-1 text-center text-xs font-mono"
                   >
                     {code}
                   </code>

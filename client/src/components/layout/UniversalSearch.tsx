@@ -593,7 +593,7 @@ export function UniversalSearchModal({
         aria-modal="true"
         aria-label="Universal search"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]"
+        className="w-full max-w-2xl rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]"
       >
         {/* Search Input Header */}
         <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-800 shrink-0">

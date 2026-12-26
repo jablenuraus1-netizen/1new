@@ -352,7 +352,7 @@ export function LabPage() {
           value={kpis.pending}
           icon={Clock}
           sparkData={kpis.pendingSpark}
-          subtitle={`${kpis.processing} processing · ${kpis.ordered} queued`}
+          subtitle={`${kpis.processing} active · ${kpis.ordered} queued`}
           badge={
             kpis.statPending > 0
               ? { tone: 'critical', label: `${kpis.statPending} STAT` }
@@ -380,7 +380,7 @@ export function LabPage() {
           icon={AlertTriangle}
           progress={kpis.abnormalPct}
           progressLabel={`${kpis.abnormalPct}% of completed`}
-          subtitle={fmtPlural(kpis.abnormalItems, 'flagged value', 'flagged values')}
+          subtitle={`${kpis.abnormalItems} flagged`}
           badge={
             kpis.abnormal > 0
               ? { tone: 'critical', label: 'Review Flagged' }
@@ -394,7 +394,7 @@ export function LabPage() {
           title="STAT Priority"
           value={kpis.stat}
           icon={Zap}
-          subtitle={`${kpis.statPending} open · ${kpis.statCompleted} completed`}
+          subtitle={kpis.statPending > 0 ? `${kpis.statPending} open` : `${kpis.statCompleted} done`}
           badge={
             kpis.statPending > 0
               ? { tone: 'warning', label: 'Urgent' }

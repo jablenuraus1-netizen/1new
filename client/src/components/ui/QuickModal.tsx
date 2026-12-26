@@ -53,9 +53,9 @@ export function QuickModal({
         aria-modal="true"
         aria-label={t(title)}
         onClick={(e) => e.stopPropagation()}
-        className={`bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl w-full ${widths[size]} max-h-[92dvh] flex flex-col overflow-hidden`}
+        className={`bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl w-full ${widths[size]} max-h-[92dvh] flex flex-col overflow-hidden`}
       >
-        <div className="shrink-0 z-10 flex items-start justify-between gap-3 px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
+        <div className="shrink-0 z-10 flex items-start justify-between gap-3 px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A]">
           <div className="min-w-0">
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100 truncate">
               {t(title)}
@@ -140,7 +140,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6 shadow-2xl space-y-4"
+        className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 shadow-2xl space-y-4"
       >
         <div className="flex items-start gap-3">
           <span

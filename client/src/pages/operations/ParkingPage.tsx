@@ -224,7 +224,7 @@ export function ParkingPage() {
               key={z.zone}
               type="button"
               onClick={() => setZoneFilter(isSelected ? 'ALL' : z.zone)}
-              className={`text-left rounded-xl border p-4 transition bg-white dark:bg-[#111827] ${
+              className={`text-left rounded-xl border p-4 transition bg-white dark:bg-[#0F172A] ${
                 isSelected
                   ? 'border-indigo-500 ring-1 ring-indigo-500'
                   : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'

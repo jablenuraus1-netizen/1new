@@ -47,7 +47,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F4F6F9] dark:bg-[#0B1120] flex flex-col">
+    <div className="min-h-dvh bg-[#F8FAFC] dark:bg-[#090E1A] flex flex-col">
       <header className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <span className="h-9 w-9 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0">

@@ -457,13 +457,13 @@ export function SurgeryPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {timelineGroups.map(([dateKey, rows]) => (
                 <div key={dateKey} className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-[#0F172A]/55">
-                  <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
+                  <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A]">
                     <span className="text-sm font-semibold">{fmtDateOnly(`${dateKey}T12:00:00`)}</span>
                     <Badge tone="neutral">{fmtPlural(rows.length, 'case', 'cases')}</Badge>
                   </div>
                   <div className="p-3 space-y-2">
                     {rows.map((s: any) => (
-                      <div key={s.id} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-3 text-xs space-y-1">
+                      <div key={s.id} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3 text-xs space-y-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono font-semibold opacity-65">
                             {new Date(s.scheduledAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} ({s.durationMin}m)

@@ -229,7 +229,7 @@ export function NotificationsPage() {
                 type="button"
                 onClick={() => setCategory(cat)}
                 className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
-                  active ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  active ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 <span>{t(cat)}</span>
@@ -286,7 +286,7 @@ export function NotificationsPage() {
                 <div
                   key={n.id}
                   className={`p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3 transition ${
-                    n.isRead ? 'bg-white dark:bg-[#111827] opacity-85' : 'bg-indigo-50/40 dark:bg-indigo-950/20'
+                    n.isRead ? 'bg-white dark:bg-[#0F172A] opacity-85' : 'bg-indigo-50/40 dark:bg-indigo-950/20'
                   }`}
                 >
                   <div className="space-y-1.5 min-w-0">

@@ -372,7 +372,7 @@ export function LeavesPage() {
         subtitle="Manage staff leave requests, check shift roster conflicts, inspect balances, and view the team calendar."
         actions={
           <>
-            <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5">
+            <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-0.5">
               <button
                 type="button"
                 onClick={() => setView('list')}

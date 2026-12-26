@@ -798,7 +798,7 @@ export function MasterTable<T extends { id: string }>({
   // RBAC No-Permission state
   if (requiredRoles && !hasRole(...requiredRoles)) {
     return (
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-10 text-center space-y-2">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-10 text-center space-y-2">
         <span className="h-12 w-12 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 inline-flex items-center justify-center mx-auto">
           <Lock className="h-5 w-5" />
         </span>
@@ -844,7 +844,7 @@ export function MasterTable<T extends { id: string }>({
       )}
 
       {/* Main Card Shell */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-visible min-w-0">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-visible min-w-0">
         {/* Toolbar */}
         <div
           ref={toolbarRef}
@@ -918,7 +918,7 @@ export function MasterTable<T extends { id: string }>({
                   <span>Views</span>
                 </button>
                 {viewsMenuOpen && (
-                  <div className="absolute right-0 mt-1.5 w-72 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] shadow-xl p-3 z-40 space-y-3">
+                  <div className="absolute right-0 mt-1.5 w-72 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0F172A] shadow-xl p-3 z-40 space-y-3">
                     <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                       Saved Views
                     </p>
@@ -986,7 +986,7 @@ export function MasterTable<T extends { id: string }>({
                   <span>Columns</span>
                 </button>
                 {colsMenuOpen && (
-                  <div className="absolute right-0 mt-1.5 w-60 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] shadow-xl p-3 z-40 space-y-2">
+                  <div className="absolute right-0 mt-1.5 w-60 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0F172A] shadow-xl p-3 z-40 space-y-2">
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Visible Columns
@@ -1059,7 +1059,7 @@ export function MasterTable<T extends { id: string }>({
                   <span>{exporting ? `Exporting…` : 'Export'}</span>
                 </button>
                 {exportMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] shadow-xl p-2 z-40 space-y-1">
+                  <div className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0F172A] shadow-xl p-2 z-40 space-y-1">
                     <button
                       type="button"
                       onClick={handleExportCsv}
@@ -1392,7 +1392,7 @@ export function MasterTable<T extends { id: string }>({
                               scrollEdges.left && 'border-r border-slate-200 dark:border-slate-800',
                               isSelected
                                 ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
-                                : 'bg-white dark:bg-[#111827] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
+                                : 'bg-white dark:bg-[#0F172A] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
                             )}
                           >
                             <input
@@ -1422,7 +1422,7 @@ export function MasterTable<T extends { id: string }>({
                                       'border-r border-slate-200 dark:border-slate-800 shadow-[4px_0_10px_-4px_rgba(15,23,42,0.06)] dark:shadow-[4px_0_12px_-4px_rgba(0,0,0,0.4)]',
                                     isSelected
                                       ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
-                                      : 'bg-white dark:bg-[#111827] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
+                                      : 'bg-white dark:bg-[#0F172A] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
                                   ),
                                 col.align === 'right' && 'text-right tabular-nums',
                                 col.align === 'center' && 'text-center',
@@ -1446,7 +1446,7 @@ export function MasterTable<T extends { id: string }>({
                                     'border-l border-slate-200 dark:border-slate-800 shadow-[-4px_0_10px_-4px_rgba(15,23,42,0.06)] dark:shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.4)]',
                                   isSelected
                                     ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
-                                    : 'bg-white dark:bg-[#111827] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
+                                    : 'bg-white dark:bg-[#0F172A] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
                                 ),
                             )}
                           >
@@ -1575,7 +1575,7 @@ export function MasterTable<T extends { id: string }>({
         )}
 
         {/* Pagination Footer */}
-        <div className="rounded-b-xl flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#111827] text-xs text-slate-500 dark:text-slate-400">
+        <div className="rounded-b-xl flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-xs text-slate-500 dark:text-slate-400">
           <div className="flex flex-wrap items-center gap-3">
             <span className="tabular-nums">
               <strong className="font-semibold text-slate-900 dark:text-slate-100">
@@ -1646,7 +1646,7 @@ export function MasterTable<T extends { id: string }>({
             aria-modal="true"
             aria-label="Column filters"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm h-full bg-white dark:bg-[#111827] border-l border-slate-200 dark:border-slate-700/80 shadow-2xl flex flex-col"
+            className="w-full max-w-sm h-full bg-white dark:bg-[#0F172A] border-l border-slate-200 dark:border-slate-700/80 shadow-2xl flex flex-col"
           >
             <div className="shrink-0 px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -1773,7 +1773,7 @@ export function MasterTable<T extends { id: string }>({
             aria-modal="true"
             aria-label={drawerTitle ? drawerTitle(drawerRow) : 'Record details'}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl h-full bg-white dark:bg-[#111827] border-l border-slate-200 dark:border-slate-700/80 shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-xl h-full bg-white dark:bg-[#0F172A] border-l border-slate-200 dark:border-slate-700/80 shadow-2xl flex flex-col overflow-hidden"
           >
             <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
               <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 truncate">
@@ -1805,7 +1805,7 @@ export function MasterTable<T extends { id: string }>({
             role="alertdialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-6 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0F172A] p-6 shadow-2xl space-y-4"
           >
             <div className="flex items-start gap-3">
               <span className="h-10 w-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">

@@ -205,7 +205,7 @@ export function ReferralsPage() {
               className={`rounded-xl border px-3.5 py-2.5 text-left transition ${
                 active
                   ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/30'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
               }`}
             >
               <p className="text-[11px] font-medium text-slate-500">{p.stage}</p>

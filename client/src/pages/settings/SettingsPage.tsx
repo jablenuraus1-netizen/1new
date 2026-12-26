@@ -4,6 +4,7 @@ import {
   Building2,
   CheckCircle2,
   Database,
+  Download,
   KeyRound,
   Lock,
   RefreshCw,
@@ -12,7 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { apiFetch } from '../../lib/api';
+import { apiFetch, downloadAuthedFile } from '../../lib/api';
 import { Badge, Button, Card, ErrorState, Input, ListSkeleton, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { fmtDateTime } from '../../lib/utils';
@@ -131,6 +132,19 @@ export function SettingsPage() {
     onError: (e: any) => toast.error(e?.message || 'Backup failed'),
   });
 
+  const [downloadingPkg, setDownloadingPkg] = useState(false);
+  const handleDownloadPackage = async () => {
+    setDownloadingPkg(true);
+    try {
+      await downloadAuthedFile('/system/download-package', 'EVERCARE-HMS-LOCAL-COMPLETE.zip');
+      toast.success('Downloading EVERCARE-HMS-LOCAL-COMPLETE.zip');
+    } catch (e: any) {
+      toast.error(e?.message || 'Failed to download complete ZIP archive');
+    } finally {
+      setDownloadingPkg(false);
+    }
+  };
+
   const rolePerms = rbacMatrix.permissions?.[selectedRole] ?? {};
 
   return (
@@ -146,6 +160,9 @@ export function SettingsPage() {
             </Button>
             <Button variant="secondary" onClick={() => window.location.hash = '#/settings/hospital-profile'} className="whitespace-nowrap shrink-0">
               <Building2 className="h-4 w-4" /> Hospital Profile &amp; Branding
+            </Button>
+            <Button variant="secondary" onClick={handleDownloadPackage} disabled={downloadingPkg} className="whitespace-nowrap shrink-0">
+              <Download className="h-4 w-4" /> {downloadingPkg ? 'Preparing ZIP...' : 'Download Local ZIP'}
             </Button>
             <Button variant="secondary" onClick={() => refetch()} className="whitespace-nowrap shrink-0">
               <RefreshCw className="h-4 w-4" /> Refresh
@@ -230,7 +247,7 @@ export function SettingsPage() {
               type="button"
               onClick={() => setTab(item.key as any)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
-                active ? 'bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                active ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
               <Icon className="h-3.5 w-3.5" /> {item.label}
@@ -263,7 +280,7 @@ export function SettingsPage() {
                   className={`px-2.5 py-1 text-xs font-medium rounded-md border transition whitespace-nowrap shrink-0 ${
                     selectedRole === role
                       ? 'bg-indigo-600 border-indigo-600 text-white'
-                      : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                      : 'bg-white dark:bg-[#0F172A] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
                   }`}
                 >
                   {t(role)}

@@ -152,8 +152,8 @@ export function DashboardPage() {
     if (hasRole('ACCOUNTANT')) {
       return {
         secondary: [
-          { label: 'Accounts Receivable & Payable', to: '/ar-ap' },
-          { label: 'Payments & Cash Register', to: '/payments' },
+          { label: 'AR / AP', to: '/ar-ap' },
+          { label: 'Cash Register', to: '/payments' },
         ],
         primary: { label: 'Billing & Invoices', to: '/billing' },
       };
@@ -170,8 +170,8 @@ export function DashboardPage() {
     if (hasRole('DOCTOR')) {
       return {
         secondary: [
-          { label: 'Medical Records (EMR)', to: '/emr' },
-          { label: 'Laboratory (LIS)', to: '/lab' },
+          { label: 'EMR', to: '/emr' },
+          { label: 'Lab (LIS)', to: '/lab' },
         ],
         primary: { label: 'Doctor Portal', to: '/portal/doctor' },
       };
@@ -187,10 +187,10 @@ export function DashboardPage() {
     }
     return {
       secondary: [
-        { label: 'Reports & Analytics', to: '/reports' },
-        { label: 'Patient Directory', to: '/patients' },
+        { label: 'Reports', to: '/reports' },
+        { label: 'Patients', to: '/patients' },
       ],
-      primary: { label: 'Operations Overview', to: '/dashboard' },
+      primary: { label: 'Operations', to: '/dashboard' },
     };
   }, [hasRole]);
 
@@ -283,7 +283,7 @@ export function DashboardPage() {
       title: "Today's Patients",
       value: fmtNumber(k.todayPatients ?? k.todayAppointments),
       subtitle: `${fmtNumber(k.totalPatients)} total registered`,
-      meta: `${fmtNumber(k.activeAdmissions)} currently admitted`,
+      meta: `${fmtNumber(k.activeAdmissions)} admitted`,
       spark: recentSparkPoints,
       tone: 'butter',
       icon: UserRound,
@@ -335,8 +335,8 @@ export function DashboardPage() {
       key: 'emergency',
       title: 'Emergency Cases',
       value: fmtNumber(k.activeEmergency),
-      subtitle: `${k.erCritical ?? 0} high-acuity (Red/Orange)`,
-      meta: `${Math.max(0, k.activeEmergency - (k.erCritical ?? 0))} standard priority`,
+      subtitle: `${k.erCritical ?? 0} high-acuity`,
+      meta: `${Math.max(0, k.activeEmergency - (k.erCritical ?? 0))} standard`,
       spark: (data.flowSeries ?? []).slice(-7).map((d) => d.emergency),
       tone: 'butter',
       icon: Siren,
@@ -364,8 +364,8 @@ export function DashboardPage() {
       key: 'reports',
       title: 'Pending Diagnostics',
       value: fmtNumber(pendingReports),
-      subtitle: `${k.pendingLabs} lab · ${k.pendingRadiology ?? 0} radiology`,
-      meta: 'Awaiting result sign-off',
+      subtitle: `${k.pendingLabs} lab · ${k.pendingRadiology ?? 0} rad`,
+      meta: 'Pending sign-off',
       spark: [5, 7, 6, 8, 6, 5, pendingReports],
       tone: 'aqua',
       icon: FlaskConical,
@@ -378,11 +378,11 @@ export function DashboardPage() {
           key: 'revenue',
           title: "Today's Net Revenue",
           value: fmtCurrency(k.todayRevenue ?? 0),
-          subtitle: `All-time net ${fmtCurrency(k.totalRevenue)}`,
-          meta:
+          subtitle:
             refundedAmt > 0
-              ? `Gross ${fmtCurrency(grossRev, 0)} · -${fmtCurrency(refundedAmt, 0)} ref.`
-              : `Gross ${fmtCurrency(grossRev, 0)}`,
+              ? `Gross ${fmtCurrency(grossRev, 0)} · -${fmtCurrency(refundedAmt, 0)} refund`
+              : `All-time net ${fmtCurrency(k.totalRevenue)}`,
+          meta: `All-time ${fmtCurrency(k.totalRevenue, 0)}`,
           spark: [42, 48, 51, 56, 61, 64, Math.max(10, Math.round((k.todayRevenue ?? 0) / 100))],
           tone: 'lime',
           icon: Banknote,
@@ -411,89 +411,119 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Greeting Bar & Role Actions */}
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-1">
-        <div className="min-w-0 space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            {getTimeGreeting()}, {user?.firstName || 'Doctor'}
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {fmtNumber(k.activeAdmissions)} active inpatients · {fmtNumber(freeBeds)} beds available ·{' '}
-            {fmtNumber(k.activeEmergency)} ER cases in queue · {fmtNumber(pendingReports)} pending diagnostics
-          </p>
-          <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5" />
-              Updated {data.lastUpdated ? fmtDateTime(data.lastUpdated) : 'just now'}
-            </span>
+      {/* Executive Command Ribbon & Clinical Shift Status */}
+      <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 sm:px-5 shadow-xs">
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+              <span className="font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                Hospital Command Center
+              </span>
+              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">·</span>
+              <span className="text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">Level 1 Trauma</span>
+              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">·</span>
+              <span className="text-slate-500 dark:text-slate-400 font-mono tabular-nums whitespace-nowrap">Day Shift 07:00–19:00</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              {getTimeGreeting()}, {user?.firstName || 'Doctor'}
+            </h1>
+            <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
+              {fmtNumber(k.activeAdmissions)} inpatients · {fmtNumber(freeBeds)} beds free ({occPct}% census) · {fmtNumber(k.activeEmergency)} ER cases · {fmtNumber(pendingReports)} pending labs
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => refetch()}
               disabled={isFetching}
-              className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 font-medium transition-colors"
+              title="Refresh live telemetry"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
             >
-              <RefreshCw className={`h-3 w-3 ${isFetching ? 'animate-spin' : ''}`} />
-              Refresh
+              <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin text-teal-600' : 'text-slate-500'}`} />
+              <span className="tabular-nums font-mono">
+                {isFetching
+                  ? 'Syncing'
+                  : data.lastUpdated
+                    ? new Date(data.lastUpdated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
+                    : 'Live'}
+              </span>
             </button>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {roleActions.secondary.map((act) => (
-            <Button key={act.to} variant="secondary" onClick={() => navigate(act.to)}>
-              {act.label}
+            {roleActions.secondary.map((act) => (
+              <Button key={act.to} variant="secondary" onClick={() => navigate(act.to)}>
+                {act.label}
+              </Button>
+            ))}
+            <Button onClick={() => navigate(roleActions.primary.to)}>
+              {roleActions.primary.label}
+              <ArrowRight className="h-4 w-4" />
             </Button>
-          ))}
-          <Button onClick={() => navigate(roleActions.primary.to)}>
-            {roleActions.primary.label}
-            <ArrowRight className="h-4 w-4" />
-          </Button>
+          </div>
         </div>
       </div>
 
-      {/* Quick Actions Strip */}
-      <Card className="p-3.5 sm:p-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Quick Actions</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Jump directly into common hospital workflows</p>
+      {/* Fast Workflow Actions */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button
+          type="button"
+          onClick={() => navigate('/patients')}
+          className="group text-left rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3.5 hover:border-teal-500/60 transition-colors shadow-xs"
+        >
+          <div className="flex items-center justify-between mb-2">
+            <div className="h-8 w-8 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center">
+              <UserRound className="h-4 w-4" />
+            </div>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-100 dark:bg-slate-800 rounded">P</kbd>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => navigate('/patients')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-teal-500/60 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
-            >
-              <UserRound className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-              Register Patient
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/appointments')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-teal-500/60 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
-            >
-              <CalendarCheck className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
-              Book Appointment
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/emergency')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-rose-500/50 hover:text-rose-700 dark:hover:text-rose-300 transition-colors"
-            >
-              <Siren className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
-              Emergency Triage
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/wards')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-teal-500/60 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
-            >
-              <BedDouble className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
-              Beds &amp; Wards
-            </button>
+          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-teal-600 transition-colors">Register Patient</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">Intake &amp; demographics</p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('/appointments')}
+          className="group text-left rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3.5 hover:border-sky-500/60 transition-colors shadow-xs"
+        >
+          <div className="flex items-center justify-between mb-2">
+            <div className="h-8 w-8 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 flex items-center justify-center">
+              <CalendarCheck className="h-4 w-4" />
+            </div>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-100 dark:bg-slate-800 rounded">A</kbd>
           </div>
-        </div>
-      </Card>
+          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-sky-600 transition-colors">Book Visit</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">OPD &amp; doctor calendar</p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('/emergency')}
+          className="group text-left rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3.5 hover:border-rose-500/60 transition-colors shadow-xs"
+        >
+          <div className="flex items-center justify-between mb-2">
+            <div className="h-8 w-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 flex items-center justify-center">
+              <Siren className="h-4 w-4" />
+            </div>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-100 dark:bg-slate-800 rounded">E</kbd>
+          </div>
+          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-rose-600 transition-colors">Emergency Triage</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">Immediate acuity intake</p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('/wards')}
+          className="group text-left rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3.5 hover:border-teal-500/60 transition-colors shadow-xs"
+        >
+          <div className="flex items-center justify-between mb-2">
+            <div className="h-8 w-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center">
+              <BedDouble className="h-4 w-4" />
+            </div>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-100 dark:bg-slate-800 rounded">W</kbd>
+          </div>
+          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-teal-600 transition-colors">Wards &amp; Census</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{freeBeds} beds available</p>
+        </button>
+      </div>
 
       {/* Eight Clickable KPI Tiles (2 rows of 4) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -525,10 +555,10 @@ export function DashboardPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                  Patient Flow
+                  Patient Flow Velocity
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Daily outpatient appointments, inpatient admissions, and emergency arrivals.
+                  Daily outpatient visits, inpatient admissions, and emergency arrivals across the facility.
                 </p>
               </div>
               <div
@@ -553,21 +583,35 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400 mb-3">
+            <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600 dark:text-slate-400 mb-3">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-sm bg-teal-600" /> Appointments
+                <span className="h-2 w-2 rounded-sm bg-teal-600" /> Outpatient Appointments
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-sm bg-sky-600" /> Admissions
+                <span className="h-2 w-2 rounded-sm bg-sky-600" /> Inpatient Admissions
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-sm bg-amber-500" /> Emergency
+                <span className="h-2 w-2 rounded-sm bg-amber-500" /> Emergency Triage
               </span>
             </div>
 
             <div className="h-64 w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={flowData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="gradFlowAppointments" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#0D9488" stopOpacity={0.28} />
+                      <stop offset="95%" stopColor="#0D9488" stopOpacity={0.0} />
+                    </linearGradient>
+                    <linearGradient id="gradFlowAdmissions" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#0284C7" stopOpacity={0.24} />
+                      <stop offset="95%" stopColor="#0284C7" stopOpacity={0.0} />
+                    </linearGradient>
+                    <linearGradient id="gradFlowEmergency" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#D97706" stopOpacity={0.22} />
+                      <stop offset="95%" stopColor="#D97706" stopOpacity={0.0} />
+                    </linearGradient>
+                  </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridLineColor} vertical={false} />
                   <XAxis dataKey="label" tick={{ fontSize: 11, fill: tickTextColor }} axisLine={false} tickLine={false} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: tickTextColor }} axisLine={false} tickLine={false} />
@@ -587,8 +631,7 @@ export function DashboardPage() {
                     name="Appointments"
                     stroke="#0D9488"
                     strokeWidth={2}
-                    fill="#0D9488"
-                    fillOpacity={0.14}
+                    fill="url(#gradFlowAppointments)"
                   />
                   <Area
                     type="monotone"
@@ -596,8 +639,7 @@ export function DashboardPage() {
                     name="Admissions"
                     stroke="#0284C7"
                     strokeWidth={2}
-                    fill="#0284C7"
-                    fillOpacity={0.12}
+                    fill="url(#gradFlowAdmissions)"
                   />
                   <Area
                     type="monotone"
@@ -605,8 +647,7 @@ export function DashboardPage() {
                     name="Emergency"
                     stroke="#D97706"
                     strokeWidth={2}
-                    fill="#D97706"
-                    fillOpacity={0.1}
+                    fill="url(#gradFlowEmergency)"
                   />
                 </AreaChart>
               </ResponsiveContainer>

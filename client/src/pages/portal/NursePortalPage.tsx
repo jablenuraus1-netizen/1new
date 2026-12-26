@@ -332,7 +332,7 @@ export function NursePortalPage() {
                 type="button"
                 onClick={() => setWardFilter('ALL')}
                 className={`px-3 py-1 text-xs font-medium rounded-md transition whitespace-nowrap ${
-                  wardFilter === 'ALL' ? 'bg-white dark:bg-[#111827] shadow-sm text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'
+                  wardFilter === 'ALL' ? 'bg-white dark:bg-[#0F172A] shadow-sm text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
                 All Wards
@@ -343,7 +343,7 @@ export function NursePortalPage() {
                   type="button"
                   onClick={() => setWardFilter(w.id)}
                   className={`px-3 py-1 text-xs font-medium rounded-md transition whitespace-nowrap ${
-                    wardFilter === w.id ? 'bg-white dark:bg-[#111827] shadow-sm text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'
+                    wardFilter === w.id ? 'bg-white dark:bg-[#0F172A] shadow-sm text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'
                   }`}
                 >
                   {w.name}
@@ -369,7 +369,7 @@ export function NursePortalPage() {
             return (
               <div
                 key={bed.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 flex flex-col justify-between gap-3 bg-white dark:bg-[#111827]"
+                className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 flex flex-col justify-between gap-3 bg-white dark:bg-[#0F172A]"
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">

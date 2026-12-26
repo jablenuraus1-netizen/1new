@@ -186,7 +186,7 @@ export function CredentialingPage() {
 
       {/* Tab & Filter Bar */}
       <Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-0.5 overflow-x-auto max-w-full hms-scroll">
+        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-0.5 overflow-x-auto max-w-full hms-scroll">
           <button
             type="button"
             onClick={() => setTab('credentials')}

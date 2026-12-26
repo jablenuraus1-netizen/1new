@@ -12,24 +12,24 @@ export const Button = React.forwardRef<
 >(({ className, variant = 'primary', size = 'md', ...props }, ref) => {
   const styles = {
     primary:
-      'bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 font-medium shadow-xs',
+      'bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 font-semibold shadow-[0_1px_2px_rgba(13,148,136,0.2)]',
     secondary:
-      'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600',
+      'border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-600 shadow-2xs',
     ghost:
-      'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100',
+      'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100',
     danger:
-      'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 font-medium shadow-xs',
+      'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 font-semibold shadow-[0_1px_2px_rgba(225,29,72,0.2)]',
   };
   const sizes = {
     sm: 'px-3 py-1.5 text-xs',
-    md: 'px-4 py-2 text-sm',
+    md: 'px-3.5 py-2 text-xs sm:text-sm',
     lg: 'px-5 py-2.5 text-sm',
   };
   return (
     <button
       ref={ref}
       className={cn(
-        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F6F9] dark:focus-visible:ring-offset-[#0B1120] disabled:opacity-50 disabled:pointer-events-none',
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC] dark:focus-visible:ring-offset-[#090E1A] disabled:opacity-50 disabled:pointer-events-none active:scale-[0.99]',
         sizes[size],
         styles[variant],
         className,
@@ -44,7 +44,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.03)]',
+        'min-w-0 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-[0_1px_3px_rgba(15,23,42,0.03)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.25)]',
         className,
       )}
       {...props}
@@ -405,7 +405,7 @@ export function CardGridSkeleton({ count = 4, className }: { count?: number; cla
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={`g-${i}`}
-          className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 space-y-3"
+          className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 space-y-3"
         >
           <div className="flex items-center justify-between gap-2">
             <Skeleton className="h-4 w-1/2 rounded" />

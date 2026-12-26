@@ -144,7 +144,7 @@ function RoleLandingRoute() {
 function RouteLoadingFallback() {
   return (
     <div className="flex min-h-[45vh] items-center justify-center" role="status" aria-live="polite">
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white/90 px-6 py-5 shadow-sm dark:border-slate-800 dark:bg-[#111827]/90">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white/90 px-6 py-5 shadow-sm dark:border-slate-800 dark:bg-[#0F172A]/90">
         <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-teal-500/30 border-t-[#278F82]" aria-hidden="true" />
         <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Loading workspace…</span>
       </div>

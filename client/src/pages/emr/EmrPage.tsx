@@ -341,16 +341,16 @@ export function EmrPage() {
 
   const tabs: Array<[Tab, string]> = [
     ['overview', 'Overview'],
-    ['notes', `SOAP Notes (${history?.medicalRecords?.length ?? 0})`],
+    ['notes', `Notes (${history?.medicalRecords?.length ?? 0})`],
     ['vitals', `Vitals (${history?.vitals?.length ?? 0})`],
-    ['labs', `Lab Results (${history?.labOrders?.length ?? 0})`],
-    ['radiology', `Radiology (${history?.radiologyOrders?.length ?? 0})`],
-    ['documents', `Documents (${generalDocuments.length})`],
-    ['discharge', `Discharge Summaries (${dischargeSummaries.length})`],
-    ['immunizations', `Immunizations (${immunizations.length})`],
-    ['appointments', `Appointments (${history?.appointments?.length ?? 0})`],
-    ['prescriptions', `Prescriptions (${history?.prescriptions?.length ?? 0})`],
-    ['billing', `Invoices (${history?.invoices?.length ?? 0})`],
+    ['labs', `Labs (${history?.labOrders?.length ?? 0})`],
+    ['radiology', `Imaging (${history?.radiologyOrders?.length ?? 0})`],
+    ['documents', `Docs (${generalDocuments.length})`],
+    ['discharge', `Discharge (${dischargeSummaries.length})`],
+    ['immunizations', `Vaccines (${immunizations.length})`],
+    ['appointments', `Visits (${history?.appointments?.length ?? 0})`],
+    ['prescriptions', `Rx (${history?.prescriptions?.length ?? 0})`],
+    ['billing', `Billing (${history?.invoices?.length ?? 0})`],
   ];
 
   const latestVital = history?.vitals?.[0];
@@ -432,28 +432,44 @@ export function EmrPage() {
             <Card className="p-6 text-sm text-slate-500">Select a patient to view full medical history.</Card>
           ) : (
             <>
-              <Card className="p-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <Avatar src={history.photoUrl} name={`${history.firstName} ${history.lastName}`} size="lg" />
-                  <div className="min-w-0">
-                    <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 truncate">
-                      {history.firstName} {history.lastName}
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      {fmtEnum(history.gender)} &middot;
-                      Blood: {history.bloodGroup ?? 'N/A'} &middot; {history.phone}
-                      {history.nationalId && <> &middot; NID: <span className="font-mono">{history.nationalId}</span></>}
+              <Card className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] shadow-xs">
+                <div className="flex items-center gap-4 min-w-0">
+                  <Avatar src={history.photoUrl} name={`${history.firstName} ${history.lastName}`} size="lg" className="ring-2 ring-teal-500/20" />
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 truncate">
+                        {history.firstName} {history.lastName}
+                      </h2>
+                      <span className="inline-flex items-center rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        {history.patientCode}
+                      </span>
+                      {history.bloodGroup && (
+                        <span className="inline-flex items-center rounded-md bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-900 px-2 py-0.5 text-xs font-bold">
+                          {history.bloodGroup}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                      <span>{fmtEnum(history.gender)}</span>
+                      <span>·</span>
+                      <span>Phone: <strong className="text-slate-700 dark:text-slate-300 font-medium">{history.phone}</strong></span>
+                      {history.nationalId && (
+                        <>
+                          <span>·</span>
+                          <span>NID: <span className="font-mono">{history.nationalId}</span></span>
+                        </>
+                      )}
                     </p>
                     {history.guardianName && (
-                      <p className="text-xs text-emerald-700 dark:text-emerald-300 mt-1">
-                        Guardian: <span className="font-medium">{history.guardianName}</span>
+                      <p className="text-xs text-teal-700 dark:text-teal-300 font-medium pt-0.5">
+                        Guardian: <span>{history.guardianName}</span>
                         {history.guardianRelation ? ` (${history.guardianRelation})` : ''}
                         {history.guardianPhone ? ` · ${history.guardianPhone}` : ''}
                       </p>
                     )}
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   {(history.allergies ?? []).length > 0 ? (
                     history.allergies.map((a: any) => (
                       <Badge key={a.id} tone="rose">
@@ -513,7 +529,7 @@ export function EmrPage() {
                       icon={FlaskConical}
                       tone="butter"
                       meta={`${labs.length} lab · ${rads.length} imaging`}
-                      subtitle={pendingDiag > 0 ? `${pendingDiag} pending review` : 'All results complete'}
+                      subtitle={pendingDiag > 0 ? `${pendingDiag} pending` : 'All complete'}
                       sparkData={diagSpark}
                       badge={pendingDiag > 0 ? { tone: 'warning', label: `${pendingDiag} Pending` } : { tone: 'ok', label: 'Complete' }}
                       trendIcon="none"
@@ -534,15 +550,15 @@ export function EmrPage() {
                 );
               })()}
 
-              <div className="flex items-center gap-1 overflow-x-auto hms-scroll border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div className="flex flex-wrap items-center gap-1 border-b border-slate-200 dark:border-slate-800 pb-2.5">
                 {tabs.map(([key, label]) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => setTab(key)}
-                    className={`px-3 py-1.5 text-xs rounded-lg font-semibold transition whitespace-nowrap shrink-0 ${
+                    className={`px-2.5 py-1.5 text-xs rounded-lg font-medium transition whitespace-nowrap shrink-0 ${
                       tab === key
-                        ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950 shadow-sm'
+                        ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950 font-semibold shadow-xs'
                         : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70'
                     }`}
                   >

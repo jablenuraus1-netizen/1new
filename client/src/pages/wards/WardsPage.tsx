@@ -252,7 +252,7 @@ export function WardsPage() {
           icon={Sparkles}
           tone="aqua"
           loading={isLoading}
-          subtitle="Housekeeping turnover"
+          subtitle="Turnover queue"
           badge={kpis.cleaning > 0 ? { tone: 'warning', label: 'Turnover' } : undefined}
           trendIcon="none"
           onClick={() => setStatusFilter('CLEANING')}
@@ -407,7 +407,7 @@ export function WardsPage() {
                               setTransferSource({ bed: b, wardName: w.name });
                               setTransferForm({ toBedId: availableBeds[0]?.id ?? '', reason: '' });
                             }}
-                            className="p-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
+                            className="p-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
                           >
                             <ArrowRightLeft className="h-3.5 w-3.5" />
                           </button>
@@ -417,7 +417,7 @@ export function WardsPage() {
                             type="button"
                             title="Remove bed"
                             onClick={() => removeBedMut.mutate(b.id)}
-                            className="p-1 rounded border border-rose-200 bg-white hover:bg-rose-50 text-rose-600"
+                            className="p-1 rounded border border-rose-200 dark:border-rose-900 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
