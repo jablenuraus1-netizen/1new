@@ -40,6 +40,7 @@ import portalsRoutes from './routes/portals.routes';
 import searchRoutes from './routes/search.routes';
 import traineesRoutes from './routes/trainees.routes';
 import hrDocumentsRoutes from './routes/hrDocuments.routes';
+import aiDatasetRoutes from './routes/aiDataset.routes';
 import { getRegistryMetadata } from './utils/appRegistry';
 
 const uploadDirs = getCandidateUploadDirs();
@@ -119,6 +120,7 @@ export const API_ROUTER_REGISTRY: ReadonlyArray<readonly [string, express.Router
   ['/api/search', searchRoutes],
   ['/api/trainees', traineesRoutes],
   ['/api/hr-documents', hrDocumentsRoutes],
+  ['/api/ai', aiDatasetRoutes],
 ];
 
 app.get('/api/health', (_req, res) =>
