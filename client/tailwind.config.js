@@ -41,12 +41,11 @@ export default {
       },
       fontFamily: {
         sans: [
+          'Urbanist',
+          'Inter',
+          'Geist',
           '-apple-system',
           'BlinkMacSystemFont',
-          'SF Pro Display',
-          'SF Pro Text',
-          'Geist',
-          'Inter',
           'Plus Jakarta Sans',
           'Noto Sans Bengali',
           'ui-sans-serif',

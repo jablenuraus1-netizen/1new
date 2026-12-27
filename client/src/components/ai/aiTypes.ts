@@ -1,5 +1,6 @@
 export type AiEngineType = 'knowledge' | 'webllm' | 'custom';
 export type AiLanguage = 'auto' | 'en' | 'bn';
+export type AiBadgeTone = 'emerald' | 'amber' | 'sky' | 'rose' | 'neutral';
 
 export interface AiSettings {
   engine: AiEngineType;
@@ -19,6 +20,48 @@ export interface AiAction {
   target: string;
 }
 
+export interface AiMetricItem {
+  label: string;
+  value: string;
+  sub?: string;
+  tone?: AiBadgeTone;
+}
+
+export interface AiBookingSlot {
+  doctorId: string;
+  doctorName: string;
+  specialty: string;
+  isoDateTime: string;
+  label: string;
+  consultationFee?: number;
+}
+
+export interface AiCardItem {
+  title: string;
+  subtitle?: string;
+  badge?: {
+    label: string;
+    tone: AiBadgeTone;
+  };
+  meta?: string;
+  chips?: Array<{
+    label: string;
+    tone?: AiBadgeTone;
+  }>;
+  slots?: AiBookingSlot[];
+}
+
+export type AiStructuredBlock =
+  | {
+      type: 'metrics';
+      items: AiMetricItem[];
+    }
+  | {
+      type: 'list';
+      title?: string;
+      items: AiCardItem[];
+    };
+
 export interface AiMessage {
   id: string;
   role: 'user' | 'assistant';
@@ -26,6 +69,9 @@ export interface AiMessage {
   timestamp: number;
   engineUsed?: string;
   suggestedActions?: AiAction[];
+  blocks?: AiStructuredBlock[];
+  tablesRead?: string[];
+  responseLang?: 'en' | 'bn';
   contextRoute?: string;
   error?: boolean;
 }
@@ -42,6 +88,9 @@ export interface AiQueryResult {
   content: string;
   engineUsed: string;
   suggestedActions?: AiAction[];
+  blocks?: AiStructuredBlock[];
+  tablesRead?: string[];
+  responseLang?: 'en' | 'bn';
   error?: boolean;
 }
 
