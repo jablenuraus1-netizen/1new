@@ -110,7 +110,7 @@ export const EvercareAiAgent: React.FC = () => {
               setIsOpen(true);
               setIsMinimized(false);
             }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#161616] dark:bg-[#2997FF] text-white shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all focus:outline-hidden focus:ring-2 focus:ring-[#2997FF] focus:ring-offset-2 border border-white/15 font-medium"
+            className="neon-sheen neon-tone-cyan flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#161616] dark:bg-[#2997FF] text-white shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all focus:outline-hidden focus:ring-2 focus:ring-[#2997FF] focus:ring-offset-2 border border-cyan-400/30 font-medium"
             aria-label="Open Evercare AI Assistant"
             title="Evercare AI Assistant (Ctrl+/)"
           >
@@ -134,7 +134,7 @@ export const EvercareAiAgent: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsMinimized(false)}
-            className="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/95 dark:bg-[#141720]/95 backdrop-blur-xl border border-black/[0.1] dark:border-white/[0.12] shadow-2xl text-[#171714] dark:text-[#F5F5F7] text-xs font-semibold hover:bg-[#f2f2f0] dark:hover:bg-[#1C212E] transition-all"
+            className="neon-panel neon-sheen neon-tone-cyan flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/95 dark:bg-[#141720]/95 backdrop-blur-xl border shadow-2xl text-[#171714] dark:text-[#F5F5F7] text-xs font-semibold hover:bg-[#f2f2f0] dark:hover:bg-[#1C212E]"
             aria-label="Restore Evercare AI window"
           >
             <div className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -150,7 +150,7 @@ export const EvercareAiAgent: React.FC = () => {
           aria-label="Evercare AI Assistant Chat"
           className={`fixed inset-0 md:inset-auto md:bottom-6 md:right-6 ${
             isExpanded ? 'md:w-[660px] md:h-[740px]' : 'md:w-[440px] md:h-[640px]'
-          } md:max-h-[86vh] md:max-w-[92vw] z-50 flex flex-col rounded-none md:rounded-2xl shadow-2xl border-0 md:border md:border-black/[0.1] dark:md:border-white/[0.12] overflow-hidden transition-[width,height] duration-200`}
+          } md:max-h-[86vh] md:max-w-[92vw] z-50 flex flex-col rounded-none md:rounded-2xl shadow-2xl border-0 md:border overflow-hidden transition-[width,height] duration-200 neon-panel-static neon-tone-cyan`}
         >
           <AiChatWindow
             isOpen={isOpen}

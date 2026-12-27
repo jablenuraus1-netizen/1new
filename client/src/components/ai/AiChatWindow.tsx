@@ -85,6 +85,22 @@ const METRIC_VALUE_CLASSES: Record<AiBadgeTone, string> = {
   neutral: 'text-[#171714] dark:text-[#F5F5F7]',
 };
 
+const AI_TONE_TO_NEON: Record<AiBadgeTone, string> = {
+  emerald: 'neon-tone-emerald',
+  amber: 'neon-tone-amber',
+  sky: 'neon-tone-cyan',
+  rose: 'neon-tone-rose',
+  neutral: 'neon-tone-violet',
+};
+
+const CYCLIC_NEON = [
+  'neon-tone-emerald',
+  'neon-tone-cyan',
+  'neon-tone-rose',
+  'neon-tone-amber',
+  'neon-tone-violet',
+] as const;
+
 export const AiChatWindow: React.FC<AiChatWindowProps> = ({
   isOpen,
   isExpanded,
@@ -400,7 +416,7 @@ export const AiChatWindow: React.FC<AiChatWindowProps> = ({
   return (
     <div
       data-no-translate="true"
-      className="flex flex-col h-full bg-[#fbfbfa] dark:bg-[#101218] text-[#171714] dark:text-[#F5F5F7] overflow-hidden select-text relative"
+      className="flex flex-col h-full min-w-0 bg-[#fbfbfa] dark:bg-[#101218] text-[#171714] dark:text-[#F5F5F7] overflow-hidden select-text relative hms-chat-layout"
     >
       {/* Top Header (Clean 2-line lockup, zero truncation overflow) */}
       <div className="px-3.5 py-2.5 border-b border-black/[0.075] dark:border-white/[0.08] flex items-center justify-between gap-2 bg-[#f2f2f0]/95 dark:bg-[#141720]/95 backdrop-blur-md shrink-0 select-none">
@@ -530,10 +546,10 @@ export const AiChatWindow: React.FC<AiChatWindowProps> = ({
                 return (
                   <div
                     key={conv.id}
-                    className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border transition-colors ${
+                    className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border neon-panel neon-sheen ${
                       isActive
-                        ? 'bg-[#161616]/5 dark:bg-[#2997FF]/12 border-black/[0.15] dark:border-[#2997FF]/35'
-                        : 'bg-white dark:bg-[#161922] border-black/[0.07] dark:border-white/[0.07] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                        ? 'neon-tone-cyan bg-[#161616]/5 dark:bg-[#2997FF]/12'
+                        : 'neon-tone-violet bg-white/90 dark:bg-[#161922]/90'
                     }`}
                   >
                     <button
@@ -637,7 +653,7 @@ export const AiChatWindow: React.FC<AiChatWindowProps> = ({
             ].map((item) => (
               <label
                 key={item.key}
-                className="flex items-start justify-between gap-3 p-3 rounded-xl bg-white dark:bg-[#161922] border border-black/[0.07] dark:border-white/[0.07] cursor-pointer"
+                className="flex items-start justify-between gap-3 p-3 rounded-xl bg-white/90 dark:bg-[#161922]/90 border neon-panel-static neon-tone-cyan cursor-pointer"
               >
                 <div>
                   <div className="text-xs font-medium text-[#171714] dark:text-[#F5F5F7]">{item.label}</div>
@@ -660,8 +676,8 @@ export const AiChatWindow: React.FC<AiChatWindowProps> = ({
         <div className="flex-1 overflow-y-auto ai-scroll px-3.5 py-3.5 space-y-3.5">
           {activeConversation.messages.length === 0 && (
             <div className="py-3 space-y-4">
-              <div className="rounded-2xl bg-white dark:bg-[#161922] border border-black/[0.075] dark:border-white/[0.08] p-4 text-center space-y-2 shadow-2xs">
-                <div className="w-10 h-10 rounded-xl bg-[#2997FF]/12 text-[#2997FF] mx-auto flex items-center justify-center">
+              <div className="rounded-2xl bg-white/90 dark:bg-[#161922]/90 border p-4 text-center space-y-2 neon-panel-static neon-tone-cyan neon-sheen">
+                <div className="w-10 h-10 rounded-xl mx-auto flex items-center justify-center neon-kpi-icon">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <h4 className="font-semibold text-sm text-[#171714] dark:text-[#F5F5F7]">
@@ -684,7 +700,7 @@ export const AiChatWindow: React.FC<AiChatWindowProps> = ({
                       key={idx}
                       type="button"
                       onClick={() => handleSendMessage(prompt)}
-                      className="text-left px-3 py-2.5 rounded-xl border border-black/[0.075] dark:border-white/[0.08] bg-white dark:bg-[#161922] hover:bg-[#f2f2f0] dark:hover:bg-[#1C212E] transition-colors text-xs font-medium text-[#171714] dark:text-[#E5E7EB] flex items-center justify-between group"
+                      className={`text-left px-3 py-2.5 rounded-xl border bg-white/90 dark:bg-[#161922]/90 text-xs font-medium text-[#171714] dark:text-[#E5E7EB] flex items-center justify-between group neon-panel neon-sheen ${CYCLIC_NEON[idx % CYCLIC_NEON.length]}`}
                     >
                       <span className="truncate pr-2">{prompt}</span>
                       <ArrowRight className="w-3.5 h-3.5 text-[#6a6a62] dark:text-[#9CA3AF] group-hover:text-[#2997FF] transition-colors shrink-0" />
@@ -714,7 +730,7 @@ export const AiChatWindow: React.FC<AiChatWindowProps> = ({
 
             return (
               <div key={message.id} className="flex flex-col items-start space-y-1.5">
-                <div className="w-full max-w-[96%] rounded-2xl rounded-tl-sm bg-white dark:bg-[#161922] border border-black/[0.08] dark:border-white/[0.09] px-3.5 py-3 space-y-2.5 shadow-2xs">
+                <div className="w-full max-w-[96%] rounded-2xl rounded-tl-sm bg-white/95 dark:bg-[#161922]/92 border px-3.5 py-3 space-y-2.5 neon-panel-static neon-tone-cyan neon-sheen">
                   <AiMarkdown content={message.content} />
 
                   {/* Structured Live Data Blocks */}
@@ -723,24 +739,31 @@ export const AiChatWindow: React.FC<AiChatWindowProps> = ({
                       if (block.type === 'metrics') {
                         const cols = block.items.length >= 4 ? 'grid-cols-2 sm:grid-cols-4' : block.items.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
                         return (
-                          <div key={bIdx} className={`grid ${cols} gap-1.5 pt-0.5`}>
-                            {block.items.map((m, mIdx) => (
-                              <div
-                                key={mIdx}
-                                className="rounded-xl bg-[#f2f2f0] dark:bg-[#1C202B] border border-black/[0.05] dark:border-white/[0.06] px-2.5 py-2 min-w-0"
-                              >
-                                <div className="text-[10px] font-medium text-[#6a6a62] dark:text-[#9CA3AF] truncate">
-                                  {m.label}
-                                </div>
+                          <div key={bIdx} className={`grid ${cols} gap-1.5 pt-0.5 hms-ai-response-grid`}>
+                            {block.items.map((m, mIdx) => {
+                              const metricToneClass =
+                                m.tone && m.tone !== 'neutral'
+                                  ? AI_TONE_TO_NEON[m.tone]
+                                  : CYCLIC_NEON[mIdx % CYCLIC_NEON.length];
+                              return (
                                 <div
-                                  className={`text-[13px] font-bold tabular-nums mt-0.5 truncate ${
-                                    METRIC_VALUE_CLASSES[m.tone ?? 'neutral']
-                                  }`}
+                                  key={mIdx}
+                                  data-neon-fixed="true"
+                                  className={`neon-kpi neon-sheen ${metricToneClass} rounded-xl bg-[#f2f2f0]/90 dark:bg-[#1C202B]/90 border px-2.5 py-2 min-w-0`}
                                 >
-                                  {m.value}
+                                  <div className="text-[10px] font-medium text-[#6a6a62] dark:text-[#9CA3AF] truncate">
+                                    {m.label}
+                                  </div>
+                                  <div
+                                    className={`text-[13px] font-bold tabular-nums mt-0.5 truncate ${
+                                      METRIC_VALUE_CLASSES[m.tone ?? 'neutral']
+                                    }`}
+                                  >
+                                    {m.value}
+                                  </div>
                                 </div>
-                              </div>
-                            ))}
+                              );
+                            })}
                           </div>
                         );
                       }
@@ -753,54 +776,59 @@ export const AiChatWindow: React.FC<AiChatWindowProps> = ({
                                 {block.title}
                               </div>
                             )}
-                            <div className="space-y-1.5">
-                              {block.items.map((item, iIdx) => (
-                                <div
-                                  key={iIdx}
-                                  className="rounded-xl bg-[#f6f6f4] dark:bg-[#1B1F2A] border border-black/[0.055] dark:border-white/[0.06] px-3 py-2 space-y-1"
-                                >
-                                  <div className="flex items-start justify-between gap-2">
-                                    <span className="text-[12.5px] font-semibold text-[#171714] dark:text-[#F5F5F7] leading-snug">
-                                      {item.title}
-                                    </span>
-                                    {item.badge && (
-                                      <span
-                                        className={`shrink-0 px-2 py-0.5 rounded-md border text-[10.5px] font-semibold tabular-nums whitespace-nowrap ${
-                                          BADGE_CLASSES[item.badge.tone]
-                                        }`}
-                                      >
-                                        {item.badge.label}
+                            <div className="grid grid-cols-1 gap-2 hms-ai-response-grid">
+                              {block.items.map((item, iIdx) => {
+                                const cardNeonClass = item.badge
+                                  ? AI_TONE_TO_NEON[item.badge.tone]
+                                  : CYCLIC_NEON[iIdx % CYCLIC_NEON.length];
+                                return (
+                                  <div
+                                    key={iIdx}
+                                    className={`rounded-xl bg-[#f6f6f4]/90 dark:bg-[#1B1F2A]/90 border px-3 py-2.5 space-y-1 neon-panel neon-sheen ${cardNeonClass}`}
+                                  >
+                                    <div className="flex items-start justify-between gap-2">
+                                      <span className="text-[12.5px] font-semibold text-[#171714] dark:text-[#F5F5F7] leading-snug">
+                                        {item.title}
                                       </span>
+                                      {item.badge && (
+                                        <span
+                                          className={`shrink-0 px-2 py-0.5 rounded-md border text-[10.5px] font-semibold tabular-nums whitespace-nowrap ${
+                                            BADGE_CLASSES[item.badge.tone]
+                                          }`}
+                                        >
+                                          {item.badge.label}
+                                        </span>
+                                      )}
+                                    </div>
+                                    {item.subtitle && (
+                                      <div className="text-[11.5px] text-[#4A4D57] dark:text-[#C4C8D4] leading-snug">
+                                        {item.subtitle}
+                                      </div>
+                                    )}
+                                    {item.meta && (
+                                      <div className="text-[11px] text-[#6a6a62] dark:text-[#9CA3AF] tabular-nums">
+                                        {item.meta}
+                                      </div>
+                                    )}
+                                    {item.slots && item.slots.length > 0 && (
+                                      <div className="flex flex-wrap gap-1.5 pt-1">
+                                        {item.slots.map((slot, sIdx) => (
+                                          <button
+                                            key={sIdx}
+                                            type="button"
+                                            onClick={() => setBookingSlot(slot)}
+                                            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-500/25 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 dark:hover:text-white transition-colors"
+                                            title={`Book ${slot.doctorName} at ${slot.label}`}
+                                          >
+                                            <CalendarPlus className="w-3 h-3" />
+                                            <span>{slot.label}</span>
+                                          </button>
+                                        ))}
+                                      </div>
                                     )}
                                   </div>
-                                  {item.subtitle && (
-                                    <div className="text-[11.5px] text-[#4A4D57] dark:text-[#C4C8D4] leading-snug">
-                                      {item.subtitle}
-                                    </div>
-                                  )}
-                                  {item.meta && (
-                                    <div className="text-[11px] text-[#6a6a62] dark:text-[#9CA3AF] tabular-nums">
-                                      {item.meta}
-                                    </div>
-                                  )}
-                                  {item.slots && item.slots.length > 0 && (
-                                    <div className="flex flex-wrap gap-1.5 pt-1">
-                                      {item.slots.map((slot, sIdx) => (
-                                        <button
-                                          key={sIdx}
-                                          type="button"
-                                          onClick={() => setBookingSlot(slot)}
-                                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-500/25 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 dark:hover:text-white transition-colors"
-                                          title={`Book ${slot.doctorName} at ${slot.label}`}
-                                        >
-                                          <CalendarPlus className="w-3 h-3" />
-                                          <span>{slot.label}</span>
-                                        </button>
-                                      ))}
-                                    </div>
-                                  )}
-                                </div>
-                              ))}
+                                );
+                              })}
                             </div>
                           </div>
                         );
@@ -875,7 +903,7 @@ export const AiChatWindow: React.FC<AiChatWindowProps> = ({
           })}
 
           {isProcessing && (
-            <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#161922] border border-black/[0.08] dark:border-white/[0.08] text-xs text-[#6a6a62] dark:text-[#A7A9B1]">
+            <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/90 dark:bg-[#161922]/90 border neon-panel-static neon-tone-cyan text-xs text-[#6a6a62] dark:text-[#A7A9B1]">
               <Bot className="w-3.5 h-3.5 text-[#2997FF]" />
               <span>{isBn ? 'লাইভ ডাটাবেস দেখা হচ্ছে…' : 'Querying live HMS…'}</span>
             </div>
@@ -977,7 +1005,7 @@ export const AiChatWindow: React.FC<AiChatWindowProps> = ({
         <div className="absolute inset-0 z-20 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
           <form
             onSubmit={handleConfirmBooking}
-            className="w-full rounded-2xl bg-white dark:bg-[#161922] border border-black/[0.1] dark:border-white/[0.12] p-4 space-y-3 shadow-2xl"
+            className="w-full rounded-2xl bg-white/95 dark:bg-[#161922]/95 border p-4 space-y-3 shadow-2xl neon-panel-static neon-tone-emerald"
           >
             <div className="flex items-start justify-between gap-2">
               <div>

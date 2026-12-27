@@ -233,14 +233,14 @@ export function DashboardPage() {
             <Skeleton key={i} className="h-20 rounded-2xl" />
           ))}
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 hms-kpi-grid">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-36 rounded-2xl" />
           ))}
         </div>
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <Skeleton className="xl:col-span-8 h-96 rounded-2xl" />
-          <Skeleton className="xl:col-span-4 h-96 rounded-2xl" />
+        <div className="hms-dashboard-split">
+          <Skeleton className="h-96 rounded-2xl" />
+          <Skeleton className="h-96 rounded-2xl" />
         </div>
       </div>
     );
@@ -415,7 +415,7 @@ export function DashboardPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Executive Command Hero Ribbon — Apple VisionOS Translucent Surface */}
-      <div className="relative overflow-hidden rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-2xl p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+      <div className="relative overflow-hidden rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-2xl p-5 sm:p-7 neon-panel-static neon-tone-cyan neon-sheen">
         {/* Subtle luminous ambient glow behind header */}
         <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#2997FF]/10 dark:bg-[#2997FF]/15 blur-3xl" />
         <div className="pointer-events-none absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-[#A78BFA]/10 dark:bg-[#A78BFA]/10 blur-3xl" />
@@ -449,7 +449,7 @@ export function DashboardPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0 hms-action-strip">
             {/* Live sync pill */}
             <button
               type="button"
@@ -487,17 +487,17 @@ export function DashboardPage() {
         <button
           type="button"
           onClick={() => navigate('/patients')}
-          className="group text-left rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/70 backdrop-blur-xl p-4 hover:border-[#2997FF]/50 dark:hover:border-[#2997FF]/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_20px_rgba(41,151,255,0.08)] active:scale-[0.99]"
+          className="group text-left rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-4 active:scale-[0.99] neon-panel neon-sheen neon-tone-cyan"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <div className="h-9 w-9 rounded-xl bg-[#2997FF]/10 text-[#2997FF] flex items-center justify-center transition-transform group-hover:scale-105">
+            <div className="h-9 w-9 rounded-xl flex items-center justify-center neon-kpi-icon">
               <UserRound className="h-4 w-4" />
             </div>
             <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
               P
             </kbd>
           </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#2997FF] transition-colors">
+          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#06B6D4] dark:group-hover:text-[#22D3EE] transition-colors">
             Register Patient
           </p>
           <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
@@ -508,17 +508,17 @@ export function DashboardPage() {
         <button
           type="button"
           onClick={() => navigate('/appointments')}
-          className="group text-left rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/70 backdrop-blur-xl p-4 hover:border-[#2997FF]/50 dark:hover:border-[#2997FF]/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_20px_rgba(41,151,255,0.08)] active:scale-[0.99]"
+          className="group text-left rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-4 active:scale-[0.99] neon-panel neon-sheen neon-tone-violet"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <div className="h-9 w-9 rounded-xl bg-[#A78BFA]/10 text-[#A78BFA] flex items-center justify-center transition-transform group-hover:scale-105">
+            <div className="h-9 w-9 rounded-xl flex items-center justify-center neon-kpi-icon">
               <CalendarCheck className="h-4 w-4" />
             </div>
             <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
               A
             </kbd>
           </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#2997FF] transition-colors">
+          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#8B5CF6] dark:group-hover:text-[#A78BFA] transition-colors">
             Book Visit
           </p>
           <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
@@ -529,17 +529,17 @@ export function DashboardPage() {
         <button
           type="button"
           onClick={() => navigate('/emergency')}
-          className="group text-left rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/70 backdrop-blur-xl p-4 hover:border-[#FF453A]/50 dark:hover:border-[#FF453A]/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_20px_rgba(255,69,58,0.08)] active:scale-[0.99]"
+          className="group text-left rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-4 active:scale-[0.99] neon-panel neon-sheen neon-tone-rose"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <div className="h-9 w-9 rounded-xl bg-[#FF453A]/10 text-[#FF453A] flex items-center justify-center transition-transform group-hover:scale-105">
+            <div className="h-9 w-9 rounded-xl flex items-center justify-center neon-kpi-icon">
               <Siren className="h-4 w-4" />
             </div>
             <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
               E
             </kbd>
           </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#FF453A] transition-colors">
+          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#F43F5E] dark:group-hover:text-[#FB7185] transition-colors">
             Emergency Triage
           </p>
           <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
@@ -550,17 +550,17 @@ export function DashboardPage() {
         <button
           type="button"
           onClick={() => navigate('/wards')}
-          className="group text-left rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/70 backdrop-blur-xl p-4 hover:border-[#2997FF]/50 dark:hover:border-[#2997FF]/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_20px_rgba(41,151,255,0.08)] active:scale-[0.99]"
+          className="group text-left rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-4 active:scale-[0.99] neon-panel neon-sheen neon-tone-emerald"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <div className="h-9 w-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] text-slate-700 dark:text-[#D8DCE5] flex items-center justify-center transition-transform group-hover:scale-105">
+            <div className="h-9 w-9 rounded-xl flex items-center justify-center neon-kpi-icon">
               <BedDouble className="h-4 w-4" />
             </div>
             <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
               W
             </kbd>
           </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#2997FF] transition-colors">
+          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#10B981] dark:group-hover:text-[#34D399] transition-colors">
             Wards &amp; Census
           </p>
           <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
@@ -570,7 +570,7 @@ export function DashboardPage() {
       </div>
 
       {/* Eight Clickable KPI Tiles (2 rows of 4) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 hms-kpi-grid">
         {kpiTiles.map((tile) => (
           <KpiCard
             key={tile.key}
@@ -590,12 +590,12 @@ export function DashboardPage() {
         ))}
       </div>
 
-      {/* Main Split Grid: Left 8-col & Right 4-col */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        {/* Left Two-Thirds (8-col) */}
-        <div className="xl:col-span-8 space-y-5 min-w-0">
+      {/* Main Split Grid: Fluid Left & Slimmer Right Context Panel */}
+      <div className="hms-dashboard-split">
+        {/* Left Two-Thirds */}
+        <div className="space-y-5 min-w-0">
           {/* Patient Flow Velocity Chart */}
-          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+          <div className="rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 neon-panel-static neon-tone-cyan neon-sheen">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
@@ -701,7 +701,7 @@ export function DashboardPage() {
           </div>
 
           {/* Bed Occupancy by Ward */}
-          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-4 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+          <div className="rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-4 neon-panel-static neon-tone-emerald neon-sheen">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
@@ -729,11 +729,13 @@ export function DashboardPage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate(w.wardType === 'ICU' ? '/icu' : '/wards')}
-                      className="text-left rounded-2xl border border-black/[0.05] dark:border-white/[0.06] bg-black/[0.02] dark:bg-white/[0.02] p-4 hover:border-[#2997FF]/50 dark:hover:border-[#2997FF]/50 transition-all space-y-3 group"
+                      className={`text-left rounded-2xl border bg-black/[0.02] dark:bg-white/[0.025] p-4 space-y-3 group neon-panel neon-sheen ${
+                        isHigh ? 'neon-tone-rose' : 'neon-tone-cyan'
+                      }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="font-semibold text-sm text-slate-900 dark:text-[#F5F5F7] truncate group-hover:text-[#2997FF] transition-colors">
+                          <p className="font-semibold text-sm text-slate-900 dark:text-[#F5F5F7] truncate group-hover:text-[#06B6D4] dark:group-hover:text-[#22D3EE] transition-colors">
                             {w.name}
                           </p>
                           <p className="text-xs text-slate-500 dark:text-[#A7A9B1]">
@@ -745,7 +747,7 @@ export function DashboardPage() {
                             <AlertTriangle className="h-3 w-3" /> {w.occupancyPct}%
                           </span>
                         ) : (
-                          <span className="inline-flex items-center rounded-full bg-[#2997FF]/10 text-[#2997FF] px-2.5 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
+                          <span className="inline-flex items-center rounded-full bg-[#06B6D4]/12 text-[#06B6D4] dark:text-[#22D3EE] px-2.5 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
                             {w.occupancyPct}%
                           </span>
                         )}
@@ -753,9 +755,7 @@ export function DashboardPage() {
 
                       <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all duration-500 ${
-                            isHigh ? 'bg-[#FF453A]' : 'bg-[#2997FF]'
-                          }`}
+                          className="h-full rounded-full transition-all duration-500 neon-progress-bar"
                           style={{ width: `${Math.min(100, w.occupancyPct)}%` }}
                         />
                       </div>
@@ -772,7 +772,7 @@ export function DashboardPage() {
           </div>
 
           {/* Today's Scheduled Appointments */}
-          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-4 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+          <div className="rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-4 neon-panel-static neon-tone-violet neon-sheen">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
@@ -810,7 +810,7 @@ export function DashboardPage() {
                         <tr
                           key={a.id}
                           onClick={() => navigate('/appointments')}
-                          className="cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors"
+                          className="cursor-pointer"
                         >
                           <td className="py-3 pr-4">
                             <div className="font-semibold text-slate-900 dark:text-[#F5F5F7]">
@@ -863,10 +863,10 @@ export function DashboardPage() {
           </div>
         </div>
 
-        {/* Right One-Third: Urgent Alerts & Pending Tasks */}
-        <div className="xl:col-span-4 space-y-5 min-w-0">
+        {/* Right Context Panel: Urgent Alerts & Pending Tasks */}
+        <div className="hms-context-grid min-w-0">
           {/* Urgent Alerts Island */}
-          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+          <div className="rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-3.5 neon-panel-static neon-tone-rose neon-sheen">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
                 Urgent Alerts
@@ -885,12 +885,12 @@ export function DashboardPage() {
                     key={alert.id}
                     type="button"
                     onClick={() => navigate(alert.to || '/notifications')}
-                    className={`w-full text-left rounded-2xl p-3.5 border transition-all flex items-start justify-between gap-3 ${
+                    className={`w-full text-left rounded-2xl p-3.5 border flex items-start justify-between gap-3 neon-panel neon-sheen ${
                       isCritical
-                        ? 'bg-[#FF453A]/5 border-[#FF453A]/20 hover:border-[#FF453A]/40'
+                        ? 'neon-tone-rose bg-[#FF453A]/5'
                         : isWarning
-                          ? 'bg-[#FF9F0A]/5 border-[#FF9F0A]/20 hover:border-[#FF9F0A]/40'
-                          : 'bg-[#2997FF]/5 border-[#2997FF]/20 hover:border-[#2997FF]/40'
+                          ? 'neon-tone-amber bg-[#FF9F0A]/5'
+                          : 'neon-tone-cyan bg-[#2997FF]/5'
                     }`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
@@ -936,13 +936,13 @@ export function DashboardPage() {
           </div>
 
           {/* Pending Tasks Island */}
-          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+          <div className="rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-3.5 neon-panel-static neon-tone-amber neon-sheen">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
                 Pending Tasks
               </h2>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.05] dark:border-white/[0.06] px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-[#D8DCE5] tabular-nums font-mono">
-                <ClipboardCheck className="h-3.5 w-3.5 text-[#2997FF]" />
+                <ClipboardCheck className="h-3.5 w-3.5 text-[#F59E0B] dark:text-[#FBBF24]" />
                 {tasks.reduce((s, t) => s + t.count, 0)} open
               </span>
             </div>
@@ -953,13 +953,15 @@ export function DashboardPage() {
                   key={task.id}
                   type="button"
                   onClick={() => navigate(task.to)}
-                  className="w-full text-left rounded-2xl border border-black/[0.04] dark:border-white/[0.06] bg-black/[0.02] dark:bg-white/[0.02] hover:border-[#2997FF]/40 p-3.5 transition-all flex items-center justify-between gap-3 group"
+                  className={`w-full text-left rounded-2xl border bg-black/[0.02] dark:bg-white/[0.025] p-3.5 flex items-center justify-between gap-3 group neon-panel neon-sheen ${
+                    task.count > 0 ? 'neon-tone-amber' : 'neon-tone-cyan'
+                  }`}
                 >
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-slate-500 dark:text-[#A7A9B1]">
                       {task.category}
                     </p>
-                    <p className="text-sm font-medium text-slate-900 dark:text-[#F5F5F7] truncate mt-0.5 group-hover:text-[#2997FF] transition-colors">
+                    <p className="text-sm font-medium text-slate-900 dark:text-[#F5F5F7] truncate mt-0.5 group-hover:text-[#06B6D4] dark:group-hover:text-[#22D3EE] transition-colors">
                       {task.title}
                     </p>
                   </div>

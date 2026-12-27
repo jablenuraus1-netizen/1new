@@ -844,15 +844,15 @@ export function MasterTable<T extends { id: string }>({
       )}
 
       {/* Main Card Shell */}
-      <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)] overflow-visible min-w-0">
+      <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl overflow-visible min-w-0 neon-panel-static neon-tone-cyan">
         {/* Toolbar */}
         <div
           ref={toolbarRef}
-          className="rounded-t-2xl px-4 py-3 border-b border-black/[0.06] dark:border-white/[0.08] space-y-2.5"
+          className="rounded-t-2xl px-4 py-3 border-b border-black/[0.06] dark:border-cyan-500/20 space-y-2.5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Search Input */}
-            <div className="relative flex-1 min-w-[200px] max-w-sm">
+            <div className="relative flex-1 min-w-[200px] max-w-sm hms-search-full">
               <Search className="h-3.5 w-3.5 text-slate-400 dark:text-[#A7A9B1] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -1230,12 +1230,12 @@ export function MasterTable<T extends { id: string }>({
             {/* Desktop & Tablet Table View — aligned headers, scroll-aware sticky seams, quiet ghost actions */}
             <div ref={tableScrollRef} className="hidden md:block w-full overflow-x-auto hms-scroll relative">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-slate-50/95 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+                <thead className="bg-slate-50/95 dark:bg-[#151A25] border-b border-cyan-500/20">
                   <tr>
                     {hasSelectionCol && (
                       <th
                         className={cn(
-                          'sticky left-0 z-30 w-[44px] min-w-[44px] max-w-[44px] bg-slate-50 dark:bg-slate-900 px-4 py-2.5 text-left',
+                          'sticky left-0 z-30 w-[44px] min-w-[44px] max-w-[44px] bg-slate-50 dark:bg-[#151A25] px-4 py-2.5 text-left',
                           scrollEdges.left && 'border-r border-slate-200 dark:border-slate-800',
                         )}
                       >
@@ -1281,7 +1281,7 @@ export function MasterTable<T extends { id: string }>({
                           style={widthStyle}
                           className={cn(
                             headerPad,
-                            'group relative select-none text-[11.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-slate-400 whitespace-nowrap bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800',
+                            'group relative select-none text-[11.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-slate-400 whitespace-nowrap bg-slate-50 dark:bg-[#151A25] border-b border-cyan-500/20',
                             isFirst &&
                               cn(
                                 `sticky ${stickyFirstLeft} z-20`,
@@ -1354,7 +1354,7 @@ export function MasterTable<T extends { id: string }>({
                       <th
                         className={cn(
                           headerPad,
-                          'text-right text-[11.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-slate-400 whitespace-nowrap bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800',
+                          'text-right text-[11.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-slate-400 whitespace-nowrap bg-slate-50 dark:bg-[#151A25] border-b border-cyan-500/20',
                           stickyActions &&
                             cn(
                               'sticky right-0 z-20',
@@ -1377,11 +1377,11 @@ export function MasterTable<T extends { id: string }>({
                         key={row.id}
                         onClick={() => openRowDrawer(row)}
                         className={cn(
-                          'group transition-colors',
+                          'group transition-all',
                           (renderDrawer || onRowClick) && 'cursor-pointer',
                           isSelected
-                            ? 'bg-teal-50/70 dark:bg-teal-950/35'
-                            : 'hover:bg-slate-50/90 dark:hover:bg-slate-800/40',
+                            ? 'bg-emerald-500/10 dark:bg-emerald-500/15 shadow-[inset_3px_0_0_#10B981]'
+                            : 'hover:bg-cyan-500/[0.05] dark:hover:bg-cyan-400/[0.07]',
                         )}
                       >
                         {hasSelectionCol && (
@@ -1391,8 +1391,8 @@ export function MasterTable<T extends { id: string }>({
                               'sticky left-0 z-10 w-[44px] min-w-[44px] max-w-[44px] px-4 align-middle border-b-0',
                               scrollEdges.left && 'border-r border-slate-200 dark:border-slate-800',
                               isSelected
-                                ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
-                                : 'bg-white dark:bg-[#0F172A] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
+                                ? 'bg-[#E8FBF4] dark:bg-[#102620]'
+                                : 'bg-white dark:bg-[#12141B] group-hover:bg-[#F3FBFE] dark:group-hover:bg-[#15212E]',
                             )}
                           >
                             <input
@@ -1421,8 +1421,8 @@ export function MasterTable<T extends { id: string }>({
                                     scrollEdges.left &&
                                       'shadow-[inset_-1px_0_0_rgba(226,232,240,1),4px_0_10px_-4px_rgba(15,23,42,0.06)] dark:shadow-[inset_-1px_0_0_rgba(30,41,59,1),4px_0_12px_-4px_rgba(0,0,0,0.4)]',
                                     isSelected
-                                      ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
-                                      : 'bg-white dark:bg-[#0F172A] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
+                                      ? 'bg-[#E8FBF4] dark:bg-[#102620]'
+                                      : 'bg-white dark:bg-[#12141B] group-hover:bg-[#F3FBFE] dark:group-hover:bg-[#15212E]',
                                   ),
                                 col.align === 'right' && 'text-right tabular-nums',
                                 col.align === 'center' && 'text-center',
@@ -1445,8 +1445,8 @@ export function MasterTable<T extends { id: string }>({
                                   scrollEdges.right &&
                                     'shadow-[inset_1px_0_0_rgba(226,232,240,1),-6px_0_12px_-6px_rgba(15,23,42,0.08)] dark:shadow-[inset_1px_0_0_rgba(30,41,59,1),-6px_0_12px_-6px_rgba(0,0,0,0.4)]',
                                   isSelected
-                                    ? 'bg-[#E6F7F5] dark:bg-[#12262B]'
-                                    : 'bg-white dark:bg-[#0F172A] group-hover:bg-slate-50 dark:group-hover:bg-[#161F30]',
+                                    ? 'bg-[#E8FBF4] dark:bg-[#102620]'
+                                    : 'bg-white dark:bg-[#12141B] group-hover:bg-[#F3FBFE] dark:group-hover:bg-[#15212E]',
                                 ),
                             )}
                           >
@@ -1488,17 +1488,20 @@ export function MasterTable<T extends { id: string }>({
             </div>
 
             {/* Mobile Card View (<768px) — zero horizontal page scroll at 375px */}
-            <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800/80">
+            <div className="md:hidden p-2.5 space-y-2.5">
               {pageData.map((row) =>
                 renderMobileCard ? (
-                  <div key={row.id} className="p-3">
+                  <div
+                    key={row.id}
+                    className="rounded-xl border p-3 neon-panel neon-sheen neon-tone-cyan bg-white/90 dark:bg-[#141824]/90"
+                  >
                     {renderMobileCard(row, () => openRowDrawer(row))}
                   </div>
                 ) : (
                   <div
                     key={row.id}
                     onClick={() => openRowDrawer(row)}
-                    className="p-4 space-y-2.5 active:bg-slate-100 dark:active:bg-slate-800 transition-colors"
+                    className="rounded-xl border p-3.5 space-y-2.5 neon-panel neon-sheen neon-tone-cyan bg-white/90 dark:bg-[#141824]/90 cursor-pointer"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
@@ -1575,7 +1578,7 @@ export function MasterTable<T extends { id: string }>({
         )}
 
         {/* Pagination Footer */}
-        <div className="rounded-b-xl flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-xs text-slate-500 dark:text-slate-400">
+        <div className="rounded-b-2xl flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-t border-black/[0.06] dark:border-cyan-500/20 bg-white/90 dark:bg-[#12141B]/90 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex flex-wrap items-center gap-3">
             <span className="tabular-nums">
               <strong className="font-semibold text-slate-900 dark:text-slate-100">

@@ -44,7 +44,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'min-w-0 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#12141B]/75 backdrop-blur-xl text-[#08090D] dark:text-[#F5F5F7] shadow-[0_4px_24px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.4)]',
+        'min-w-0 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#12141B]/75 backdrop-blur-xl text-[#08090D] dark:text-[#F5F5F7] neon-panel-static',
         className,
       )}
       {...props}
@@ -172,7 +172,7 @@ export function PageHeader({
         )}
       </div>
       {actions && (
-        <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full no-print">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full hms-action-strip no-print">
           {actions}
         </div>
       )}
@@ -198,9 +198,9 @@ export function SectionCard({
   noPadding?: boolean;
 }) {
   return (
-    <Card className={cn('overflow-hidden', className)}>
+    <Card className={cn('overflow-hidden neon-sheen', className)}>
       {(title || subtitle || action) && (
-        <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="px-4 sm:px-5 py-3.5 border-b border-black/[0.06] dark:border-cyan-500/20 flex flex-wrap items-center justify-between gap-2.5">
           <div className="min-w-0">
             {title && (
               <h2 className="text-sm sm:text-[15px] font-semibold text-slate-900 dark:text-slate-100 truncate">
@@ -398,7 +398,7 @@ export function ListSkeleton({ rows = 4, className }: { rows?: number; className
 export function CardGridSkeleton({ count = 4, className }: { count?: number; className?: string }) {
   return (
     <div
-      className={cn('grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4', className)}
+      className={cn('grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 hms-kpi-grid', className)}
       aria-busy="true"
       aria-label="Loading cards"
     >

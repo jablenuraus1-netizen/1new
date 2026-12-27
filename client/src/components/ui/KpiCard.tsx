@@ -10,6 +10,7 @@ import { cn } from '../../lib/utils';
 import { Skeleton } from './Primitives';
 
 export type KpiTone = 'butter' | 'sky' | 'aqua' | 'lime';
+export type KpiNeon = 'emerald' | 'cyan' | 'rose' | 'amber' | 'violet';
 
 export interface KpiBadge {
   tone: 'critical' | 'warning' | 'ok' | 'info';
@@ -21,6 +22,7 @@ export interface KpiCardProps {
   value: React.ReactNode;
   icon: LucideIcon;
   tone?: KpiTone;
+  neon?: KpiNeon;
   subtitle?: React.ReactNode;
   meta?: React.ReactNode;
   trendIcon?: 'up' | 'down' | 'activity' | 'none';
@@ -32,13 +34,6 @@ export interface KpiCardProps {
   onClick?: () => void;
   className?: string;
 }
-
-const ICON_TONE: Record<KpiTone, string> = {
-  butter: 'bg-[#FF9F0A]/10 text-[#FF9F0A] dark:bg-[#FF9F0A]/15',
-  sky: 'bg-[#2997FF]/10 text-[#2997FF] dark:bg-[#2997FF]/15',
-  aqua: 'bg-[#64D2FF]/10 text-[#0091FF] dark:text-[#64D2FF] dark:bg-[#64D2FF]/15',
-  lime: 'bg-[#30D158]/10 text-[#30D158] dark:bg-[#30D158]/15',
-};
 
 const STROKE_TONE: Record<KpiTone, string> = {
   butter: '#FF9F0A',
@@ -87,15 +82,15 @@ function MiniSparkline({ data, id, color }: { data: number[]; id: string; color:
     >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity="0.16" />
-          <stop offset="100%" stopColor={color} stopOpacity="0.0" />
+          <stop offset="0%" stopColor="var(--neon-hex, #06B6D4)" stopOpacity="0.24" />
+          <stop offset="100%" stopColor="var(--neon-hex, #06B6D4)" stopOpacity="0.0" />
         </linearGradient>
       </defs>
       <path d={areaPath} fill={`url(#${gradId})`} />
       <path
         d={linePath}
         fill="none"
-        stroke={color}
+        stroke="var(--neon-hex, #06B6D4)"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -161,6 +156,7 @@ export function KpiCard({
   value,
   icon: Icon,
   tone = 'sky',
+  neon,
   subtitle,
   meta,
   trendIcon = 'up',
@@ -195,12 +191,7 @@ export function KpiCard({
         <p className="text-[13px] font-medium text-[#7E828E] dark:text-[#A7A9B1] leading-snug">
           {title}
         </p>
-        <span
-          className={cn(
-            'h-8 w-8 rounded-xl flex items-center justify-center shrink-0',
-            ICON_TONE[tone],
-          )}
-        >
+        <span className="h-8 w-8 rounded-xl flex items-center justify-center shrink-0 neon-kpi-icon">
           <Icon className="h-4 w-4" />
         </span>
       </div>
@@ -227,10 +218,10 @@ export function KpiCard({
 
       {clampedProgress !== undefined && !loading && (
         <div className="mt-3 space-y-1">
-          <div className="h-1.5 w-full rounded-full bg-black/[0.05] dark:bg-white/[0.08] overflow-hidden">
+          <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
             <div
-              className="h-full rounded-full transition-all duration-300"
-              style={{ width: `${clampedProgress}%`, backgroundColor: accentColor }}
+              className="h-full rounded-full transition-all duration-300 neon-progress-bar"
+              style={{ width: `${clampedProgress}%` }}
             />
           </div>
           {progressLabel && (
@@ -260,19 +251,29 @@ export function KpiCard({
   );
 
   const baseClass = cn(
-    'rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#12141B]/75 backdrop-blur-xl p-4 sm:p-5 text-left flex flex-col justify-between h-full shadow-[0_4px_24px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.35)] transition-all duration-200',
+    'neon-kpi neon-sheen rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-4 sm:p-5 text-left flex flex-col justify-between h-full',
+    neon && `neon-tone-${neon}`,
     onClick &&
-      'group cursor-pointer hover:border-[#2997FF]/50 dark:hover:border-[#2997FF]/50 hover:shadow-[0_8px_32px_-4px_rgba(41,151,255,0.15)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]',
+      'group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]',
     className,
   );
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className={baseClass}>
+      <button
+        type="button"
+        onClick={onClick}
+        data-neon-fixed={neon ? 'true' : undefined}
+        className={baseClass}
+      >
         {content}
       </button>
     );
   }
 
-  return <div className={baseClass}>{content}</div>;
+  return (
+    <div data-neon-fixed={neon ? 'true' : undefined} className={baseClass}>
+      {content}
+    </div>
+  );
 }

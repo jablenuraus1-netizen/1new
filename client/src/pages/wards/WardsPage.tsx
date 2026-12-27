@@ -20,12 +20,15 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 
-const BED_STATUS_STYLE: Record<string, { card: string; dot: string; tone: 'emerald' | 'rose' | 'amber' | 'blue' | 'neutral' }> = {
-  AVAILABLE: { card: 'border-emerald-200 bg-emerald-50/50 dark:border-emerald-900 dark:bg-emerald-950/20', dot: 'bg-emerald-500', tone: 'emerald' },
-  OCCUPIED: { card: 'border-rose-200 bg-rose-50/50 dark:border-rose-900 dark:bg-rose-950/20', dot: 'bg-rose-500', tone: 'rose' },
-  CLEANING: { card: 'border-amber-200 bg-amber-50/50 dark:border-amber-900 dark:bg-amber-950/20', dot: 'bg-amber-500', tone: 'amber' },
-  RESERVED: { card: 'border-blue-200 bg-blue-50/50 dark:border-blue-900 dark:bg-blue-950/20', dot: 'bg-blue-500', tone: 'blue' },
-  MAINTENANCE: { card: 'border-slate-300 bg-slate-100/70 dark:border-slate-700 dark:bg-slate-800/50', dot: 'bg-slate-500', tone: 'neutral' },
+const BED_STATUS_STYLE: Record<
+  string,
+  { card: string; dot: string; tone: 'emerald' | 'rose' | 'amber' | 'blue' | 'neutral'; neon: string }
+> = {
+  AVAILABLE: { card: 'bg-emerald-50/45 dark:bg-emerald-950/20', dot: 'bg-emerald-500', tone: 'emerald', neon: 'neon-tone-emerald' },
+  OCCUPIED: { card: 'bg-rose-50/45 dark:bg-rose-950/20', dot: 'bg-rose-500', tone: 'rose', neon: 'neon-tone-rose' },
+  CLEANING: { card: 'bg-amber-50/45 dark:bg-amber-950/20', dot: 'bg-amber-500', tone: 'amber', neon: 'neon-tone-amber' },
+  RESERVED: { card: 'bg-sky-50/45 dark:bg-sky-950/20', dot: 'bg-cyan-500', tone: 'blue', neon: 'neon-tone-cyan' },
+  MAINTENANCE: { card: 'bg-violet-50/45 dark:bg-violet-950/20', dot: 'bg-violet-500', tone: 'neutral', neon: 'neon-tone-violet' },
 };
 
 const formatFloor = (floor: string) => {
@@ -210,12 +213,13 @@ export function WardsPage() {
       />
 
       {/* KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 hms-kpi-grid">
         <KpiCard
           title="Total Beds"
           value={kpis.total}
           icon={BedDouble}
           tone="sky"
+          neon="cyan"
           loading={isLoading}
           subtitle={`Across ${fmtPlural(wards.length, 'ward', 'wards')}`}
           meta={kpis.reserved > 0 || kpis.maintenance > 0 ? `${kpis.reserved} reserved · ${kpis.maintenance} maintenance` : undefined}
@@ -227,6 +231,7 @@ export function WardsPage() {
           value={kpis.occupied}
           icon={BedDouble}
           tone="butter"
+          neon="rose"
           loading={isLoading}
           subtitle={`${kpis.rate}% of bed capacity`}
           progress={kpis.rate}
@@ -239,6 +244,7 @@ export function WardsPage() {
           value={kpis.available}
           icon={CheckCircle2}
           tone="lime"
+          neon="emerald"
           loading={isLoading}
           subtitle="Ready for admission"
           progress={kpis.availPct}
@@ -251,6 +257,7 @@ export function WardsPage() {
           value={kpis.cleaning}
           icon={Sparkles}
           tone="aqua"
+          neon="amber"
           loading={isLoading}
           subtitle="Turnover queue"
           badge={kpis.cleaning > 0 ? { tone: 'warning', label: 'Turnover' } : undefined}
@@ -262,6 +269,7 @@ export function WardsPage() {
           value={`${kpis.rate}%`}
           icon={TrendingUp}
           tone="sky"
+          neon="violet"
           loading={isLoading}
           subtitle={`${kpis.occupied} of ${kpis.total} beds filled`}
           progress={kpis.rate}
@@ -270,9 +278,9 @@ export function WardsPage() {
       </div>
 
       {/* Filters & Color Legend */}
-      <Card className="p-4 space-y-3">
+      <Card className="p-4 space-y-3 neon-tone-cyan">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-          <div className="relative lg:col-span-2">
+          <div className="relative lg:col-span-2 hms-search-full">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -313,7 +321,7 @@ export function WardsPage() {
       ) : (
         <div className="space-y-4">
           {filteredWards.map((w: any) => (
-            <Card key={w.id} className="p-4 space-y-3">
+            <Card key={w.id} className="p-4 space-y-3 neon-tone-cyan">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
@@ -324,7 +332,7 @@ export function WardsPage() {
                     {fmtEnum(w.wardType)} &middot; {formatFloor(w.floor)} &middot; {fmtCurrency(Number(w.dailyRate))}/day &middot; Capacity {w.capacity}
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5 hms-action-strip">
                   <Badge tone="blue">{w.filteredBeds.length} / {(w.beds ?? []).length} Beds</Badge>
                   <Button
                     type="button"
@@ -354,13 +362,16 @@ export function WardsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5">
+              <div className="hms-bed-grid">
                 {w.filteredBeds.map((b: any) => {
                   const cfg = BED_STATUS_STYLE[b.status] ?? BED_STATUS_STYLE.AVAILABLE;
                   const adm = b.activeAdmission;
                   const pt = adm?.patient;
                   return (
-                    <div key={b.id} className={`border rounded-lg p-2.5 space-y-2 ${cfg.card}`}>
+                    <div
+                      key={b.id}
+                      className={`border rounded-xl p-3 space-y-2 neon-panel neon-sheen ${cfg.neon} ${cfg.card}`}
+                    >
                       <div className="flex items-center justify-between gap-1">
                         <span className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">{b.bedNumber}</span>
                         <Badge tone={cfg.tone}>{fmtEnum(b.status)}</Badge>
