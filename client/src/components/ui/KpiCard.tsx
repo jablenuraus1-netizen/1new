@@ -34,24 +34,24 @@ export interface KpiCardProps {
 }
 
 const ICON_TONE: Record<KpiTone, string> = {
-  butter: 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-400',
-  sky: 'bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-400',
-  aqua: 'bg-teal-50 text-teal-700 dark:bg-teal-950/50 dark:text-teal-400',
-  lime: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400',
+  butter: 'bg-[#FF9F0A]/10 text-[#FF9F0A] dark:bg-[#FF9F0A]/15',
+  sky: 'bg-[#2997FF]/10 text-[#2997FF] dark:bg-[#2997FF]/15',
+  aqua: 'bg-[#64D2FF]/10 text-[#0091FF] dark:text-[#64D2FF] dark:bg-[#64D2FF]/15',
+  lime: 'bg-[#30D158]/10 text-[#30D158] dark:bg-[#30D158]/15',
 };
 
 const STROKE_TONE: Record<KpiTone, string> = {
-  butter: '#D97706',
-  sky: '#0284C7',
-  aqua: '#0D9488',
-  lime: '#059669',
+  butter: '#FF9F0A',
+  sky: '#2997FF',
+  aqua: '#64D2FF',
+  lime: '#30D158',
 };
 
 const BADGE_STYLE: Record<KpiBadge['tone'], string> = {
-  critical: 'text-rose-700 dark:text-rose-400',
-  warning: 'text-amber-700 dark:text-amber-400',
-  ok: 'text-emerald-700 dark:text-emerald-400',
-  info: 'text-slate-600 dark:text-slate-400',
+  critical: 'text-[#FF375F]',
+  warning: 'text-[#FF9F0A]',
+  ok: 'text-[#30D158]',
+  info: 'text-[#7E828E] dark:text-[#A7A9B1]',
 };
 
 function MiniSparkline({ data, id, color }: { data: number[]; id: string; color: string }) {
@@ -192,12 +192,12 @@ export function KpiCard({
   const content = (
     <>
       <div className="flex items-start justify-between gap-2.5">
-        <p className="text-[13px] font-medium text-slate-600 dark:text-slate-400 leading-snug">
+        <p className="text-[13px] font-medium text-[#7E828E] dark:text-[#A7A9B1] leading-snug">
           {title}
         </p>
         <span
           className={cn(
-            'h-8 w-8 rounded-lg flex items-center justify-center shrink-0',
+            'h-8 w-8 rounded-xl flex items-center justify-center shrink-0',
             ICON_TONE[tone],
           )}
         >
@@ -208,14 +208,14 @@ export function KpiCard({
       <div className="mt-2.5 flex items-end justify-between gap-3">
         <div className="min-w-0">
           {loading ? (
-            <Skeleton className="h-8 w-24" />
+            <Skeleton className="h-8 w-24 rounded-lg" />
           ) : (
-            <div className="text-2xl font-bold tracking-tight tabular-nums leading-tight text-slate-900 dark:text-slate-100 break-words">
+            <div className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums leading-tight text-[#08090D] dark:text-[#F5F5F7] break-words">
               {value}
             </div>
           )}
           {meta && !loading && (
-            <p className="mt-1 text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 leading-snug">
+            <p className="mt-1 text-xs font-mono tabular-nums text-[#7E828E] dark:text-[#A7A9B1] leading-snug">
               {meta}
             </p>
           )}
@@ -227,14 +227,14 @@ export function KpiCard({
 
       {clampedProgress !== undefined && !loading && (
         <div className="mt-3 space-y-1">
-          <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          <div className="h-1.5 w-full rounded-full bg-black/[0.05] dark:bg-white/[0.08] overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-300"
               style={{ width: `${clampedProgress}%`, backgroundColor: accentColor }}
             />
           </div>
           {progressLabel && (
-            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums text-right">
+            <p className="text-[11px] font-medium text-[#7E828E] dark:text-[#A7A9B1] tabular-nums text-right">
               {progressLabel}
             </p>
           )}
@@ -242,17 +242,17 @@ export function KpiCard({
       )}
 
       {(subtitle || badge || onClick) && (
-        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 leading-snug min-w-0">
+        <div className="mt-3 pt-2.5 border-t border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-1.5 text-xs text-[#7E828E] dark:text-[#A7A9B1] leading-snug min-w-0">
             {TrendIcon && <TrendIcon className="h-3.5 w-3.5 shrink-0 opacity-70" />}
-            {loading ? <Skeleton className="h-3.5 w-28" /> : <span className="truncate">{subtitle}</span>}
+            {loading ? <Skeleton className="h-3.5 w-28 rounded" /> : <span className="truncate">{subtitle}</span>}
           </div>
           {badge && !loading ? (
             <span className={cn('text-[11px] font-semibold shrink-0 whitespace-nowrap', BADGE_STYLE[badge.tone])}>
               {badge.label}
             </span>
           ) : onClick ? (
-            <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors shrink-0" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#7E828E] dark:text-[#A7A9B1] group-hover:text-[#2997FF] transition-colors shrink-0" />
           ) : null}
         </div>
       )}
@@ -260,9 +260,9 @@ export function KpiCard({
   );
 
   const baseClass = cn(
-    'rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 sm:p-5 text-left flex flex-col justify-between h-full transition-colors duration-150',
+    'rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#12141B]/75 backdrop-blur-xl p-4 sm:p-5 text-left flex flex-col justify-between h-full shadow-[0_4px_24px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.35)] transition-all duration-200',
     onClick &&
-      'group cursor-pointer hover:border-teal-400/80 dark:hover:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500',
+      'group cursor-pointer hover:border-[#2997FF]/50 dark:hover:border-[#2997FF]/50 hover:shadow-[0_8px_32px_-4px_rgba(41,151,255,0.15)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]',
     className,
   );
 

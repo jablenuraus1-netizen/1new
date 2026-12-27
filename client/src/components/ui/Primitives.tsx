@@ -12,13 +12,13 @@ export const Button = React.forwardRef<
 >(({ className, variant = 'primary', size = 'md', ...props }, ref) => {
   const styles = {
     primary:
-      'bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 font-semibold',
+      'bg-[#2997FF] text-white hover:bg-[#1A82E2] active:bg-[#0071E3] font-medium shadow-[0_1px_3px_rgba(0,0,0,0.1),0_0_16px_rgba(41,151,255,0.22)]',
     secondary:
-      'border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-600',
+      'border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.03] dark:bg-white/[0.06] text-[#08090D] dark:text-[#F5F5F7] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] backdrop-blur-md',
     ghost:
-      'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100',
+      'text-[#4A4D57] dark:text-[#A7A9B1] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[#08090D] dark:hover:text-[#F5F5F7]',
     danger:
-      'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 font-semibold',
+      'bg-[#FF375F] text-white hover:bg-[#E0244C] active:bg-[#C91A3E] font-medium shadow-[0_1px_3px_rgba(0,0,0,0.1)]',
   };
   const sizes = {
     sm: 'px-3 py-1.5 text-xs',
@@ -29,7 +29,7 @@ export const Button = React.forwardRef<
     <button
       ref={ref}
       className={cn(
-        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC] dark:focus-visible:ring-offset-[#090E1A] disabled:opacity-50 disabled:pointer-events-none active:scale-[0.99]',
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F5F7] dark:focus-visible:ring-offset-[#08090D] disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]',
         sizes[size],
         styles[variant],
         className,
@@ -44,7 +44,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'min-w-0 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100',
+        'min-w-0 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#12141B]/75 backdrop-blur-xl text-[#08090D] dark:text-[#F5F5F7] shadow-[0_4px_24px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.4)]',
         className,
       )}
       {...props}
@@ -57,7 +57,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       ref={ref}
       className={cn(
-        'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 py-2 text-sm outline-none transition-colors focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 disabled:opacity-60 disabled:bg-slate-50 dark:disabled:bg-slate-900/50',
+        'w-full rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.02] dark:bg-white/[0.04] text-[#08090D] dark:text-[#F5F5F7] placeholder:text-[#A7A9B1]/60 px-3.5 py-2 text-sm outline-none transition-all focus:border-[#2997FF] focus:ring-2 focus:ring-[#2997FF]/25 disabled:opacity-60 disabled:bg-black/[0.04] dark:disabled:bg-white/[0.04]',
         className,
       )}
       {...props}
@@ -71,7 +71,7 @@ export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttrib
     <select
       ref={ref}
       className={cn(
-        'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm outline-none transition-colors focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 disabled:opacity-60 disabled:bg-slate-50 dark:disabled:bg-slate-900/50',
+        'w-full rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.02] dark:bg-white/[0.04] text-[#08090D] dark:text-[#F5F5F7] px-3.5 py-2 text-sm outline-none transition-all focus:border-[#2997FF] focus:ring-2 focus:ring-[#2997FF]/25 disabled:opacity-60 disabled:bg-black/[0.04] dark:disabled:bg-white/[0.04]',
         className,
       )}
       {...props}
@@ -85,7 +85,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
     <textarea
       ref={ref}
       className={cn(
-        'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 py-2 text-sm outline-none transition-colors focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 disabled:opacity-60 disabled:bg-slate-50 dark:disabled:bg-slate-900/50',
+        'w-full rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.02] dark:bg-white/[0.04] text-[#08090D] dark:text-[#F5F5F7] placeholder:text-[#A7A9B1]/60 px-3.5 py-2 text-sm outline-none transition-all focus:border-[#2997FF] focus:ring-2 focus:ring-[#2997FF]/25 disabled:opacity-60 disabled:bg-black/[0.04] dark:disabled:bg-white/[0.04]',
         className,
       )}
       {...props}

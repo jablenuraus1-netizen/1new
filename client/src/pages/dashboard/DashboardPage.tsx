@@ -15,10 +15,13 @@ import {
   FlaskConical,
   HeartPulse,
   Info,
+  Layers,
   RefreshCw,
   Siren,
+  Sparkles,
   Stethoscope,
   TrendingUp,
+  UserPlus,
   UserRound,
 } from 'lucide-react';
 import {
@@ -131,8 +134,6 @@ function getTimeGreeting(): string {
   return 'Good evening';
 }
 
-// Sparkline rendered via shared KpiCard component
-
 export function DashboardPage() {
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
@@ -170,8 +171,8 @@ export function DashboardPage() {
     if (hasRole('DOCTOR')) {
       return {
         secondary: [
-          { label: 'EMR', to: '/emr' },
-          { label: 'Lab (LIS)', to: '/lab' },
+          { label: 'EMR Portal', to: '/emr' },
+          { label: 'Diagnostics', to: '/lab' },
         ],
         primary: { label: 'Doctor Portal', to: '/portal/doctor' },
       };
@@ -179,7 +180,7 @@ export function DashboardPage() {
     if (hasRole('NURSE')) {
       return {
         secondary: [
-          { label: 'Vitals', to: '/vitals' },
+          { label: 'Vitals Log', to: '/vitals' },
           { label: 'Wards & Beds', to: '/wards' },
         ],
         primary: { label: 'Nurse Portal', to: '/portal/nurse' },
@@ -187,10 +188,10 @@ export function DashboardPage() {
     }
     return {
       secondary: [
-        { label: 'Reports', to: '/reports' },
+        { label: 'Analytics', to: '/reports' },
         { label: 'Patients', to: '/patients' },
       ],
-      primary: { label: 'Operations', to: '/dashboard' },
+      primary: { label: 'Operations Hub', to: '/dashboard' },
     };
   }, [hasRole]);
 
@@ -226,15 +227,20 @@ export function DashboardPage() {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        <Skeleton className="h-24 w-full rounded-xl" />
+        <Skeleton className="h-32 w-full rounded-2xl" />
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-20 rounded-2xl" />
+          ))}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-32 rounded-xl" />
+            <Skeleton key={i} className="h-36 rounded-2xl" />
           ))}
         </div>
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <Skeleton className="xl:col-span-8 h-80 rounded-xl" />
-          <Skeleton className="xl:col-span-4 h-80 rounded-xl" />
+          <Skeleton className="xl:col-span-8 h-96 rounded-2xl" />
+          <Skeleton className="xl:col-span-4 h-96 rounded-2xl" />
         </div>
       </div>
     );
@@ -243,8 +249,8 @@ export function DashboardPage() {
   if (error || !data) {
     return (
       <ErrorState
-        title="Unable to load dashboard telemetry"
-        message="Live hospital telemetry could not be retrieved right now."
+        title="Unable to load hospital telemetry"
+        message="Live hospital operational telemetry could not be retrieved right now."
         onRetry={() => refetch()}
       />
     );
@@ -403,54 +409,71 @@ export function DashboardPage() {
   const wards = data.wardBreakdown ?? [];
   const tasks = data.pendingTasks ?? [];
 
-  const gridLineColor = darkMode ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.07)';
-  const tickTextColor = darkMode ? '#94A3B8' : '#64748B';
+  const gridLineColor = darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
+  const tickTextColor = darkMode ? '#A7A9B1' : '#64748B';
 
   return (
-    <div className="space-y-6">
-      {/* Executive Command Ribbon & Clinical Shift Status */}
-      <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 sm:px-5 shadow-xs">
-        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
-          <div className="min-w-0 space-y-1">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-              <span className="font-semibold text-teal-700 dark:text-teal-400">
-                Hospital Command Center
+    <div className="space-y-6 animate-in fade-in duration-300">
+      {/* Executive Command Hero Ribbon — Apple VisionOS Translucent Surface */}
+      <div className="relative overflow-hidden rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-2xl p-5 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+        {/* Subtle luminous ambient glow behind header */}
+        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#2997FF]/10 dark:bg-[#2997FF]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-[#A78BFA]/10 dark:bg-[#A78BFA]/10 blur-3xl" />
+
+        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5">
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#2997FF] tracking-wide uppercase text-[11px]">
+                <span className="h-2 w-2 rounded-full bg-[#2997FF] animate-pulse" />
+                Project Aurora · Command Center
               </span>
-              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">·</span>
-              <span className="text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">Level 1 Trauma</span>
-              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">·</span>
-              <span className="text-slate-500 dark:text-slate-400 font-mono tabular-nums whitespace-nowrap">Day Shift 07:00–19:00</span>
+              <span className="text-black/20 dark:text-white/20 hidden sm:inline">/</span>
+              <span className="text-slate-500 dark:text-[#A7A9B1] font-medium hidden sm:inline">
+                Level 1 Trauma Center
+              </span>
+              <span className="text-black/20 dark:text-white/20 hidden sm:inline">/</span>
+              <span className="text-slate-500 dark:text-[#A7A9B1] font-mono tabular-nums whitespace-nowrap">
+                Day Shift 07:00–19:00
+              </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-[#F5F5F7]">
               {getTimeGreeting()}, {user?.firstName || 'Doctor'}
             </h1>
-            <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
-              {fmtNumber(k.activeAdmissions)} inpatients · {fmtNumber(freeBeds)} beds free ({occPct}% census) · {fmtNumber(k.activeEmergency)} ER cases · {fmtNumber(pendingReports)} pending labs
+
+            <p className="text-xs sm:text-[13px] text-slate-500 dark:text-[#A7A9B1] tabular-nums font-normal">
+              <span className="text-slate-700 dark:text-slate-300 font-semibold">{fmtNumber(k.activeAdmissions)}</span> inpatients ·{' '}
+              <span className="text-slate-700 dark:text-slate-300 font-semibold">{fmtNumber(freeBeds)}</span> beds free ({occPct}% census) ·{' '}
+              <span className="text-slate-700 dark:text-slate-300 font-semibold">{fmtNumber(k.activeEmergency)}</span> ER cases ·{' '}
+              <span className="text-slate-700 dark:text-slate-300 font-semibold">{fmtNumber(pendingReports)}</span> pending diagnostics
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {/* Live sync pill */}
             <button
               type="button"
               onClick={() => refetch()}
               disabled={isFetching}
               title="Refresh live telemetry"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.03] dark:bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-[#D8DCE5] hover:bg-black/[0.06] dark:hover:bg-white/[0.08] transition-all whitespace-nowrap"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin text-teal-600' : 'text-slate-500'}`} />
-              <span className="tabular-nums font-mono">
+              <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin text-[#2997FF]' : 'text-slate-400 dark:text-[#A7A9B1]'}`} />
+              <span className="tabular-nums font-mono text-[11.5px]">
                 {isFetching
-                  ? 'Syncing'
+                  ? 'Syncing…'
                   : data.lastUpdated
                     ? new Date(data.lastUpdated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
-                    : 'Live'}
+                    : 'Live Sync'}
               </span>
             </button>
+
             {roleActions.secondary.map((act) => (
               <Button key={act.to} variant="secondary" onClick={() => navigate(act.to)}>
                 {act.label}
               </Button>
             ))}
+
             <Button onClick={() => navigate(roleActions.primary.to)}>
               {roleActions.primary.label}
               <ArrowRight className="h-4 w-4" />
@@ -459,66 +482,90 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Fast Workflow Actions */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      {/* Fast Workflow Island — Apple Segmented Quick Action Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <button
           type="button"
           onClick={() => navigate('/patients')}
-          className="group text-left rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3.5 hover:border-teal-500/60 transition-colors shadow-xs"
+          className="group text-left rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/70 backdrop-blur-xl p-4 hover:border-[#2997FF]/50 dark:hover:border-[#2997FF]/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_20px_rgba(41,151,255,0.08)] active:scale-[0.99]"
         >
-          <div className="flex items-center justify-between mb-2">
-            <div className="h-8 w-8 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center">
+          <div className="flex items-center justify-between mb-2.5">
+            <div className="h-9 w-9 rounded-xl bg-[#2997FF]/10 text-[#2997FF] flex items-center justify-center transition-transform group-hover:scale-105">
               <UserRound className="h-4 w-4" />
             </div>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-100 dark:bg-slate-800 rounded">P</kbd>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
+              P
+            </kbd>
           </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-teal-600 transition-colors">Register Patient</p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">Intake &amp; demographics</p>
+          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#2997FF] transition-colors">
+            Register Patient
+          </p>
+          <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
+            Intake &amp; demographics
+          </p>
         </button>
 
         <button
           type="button"
           onClick={() => navigate('/appointments')}
-          className="group text-left rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3.5 hover:border-sky-500/60 transition-colors shadow-xs"
+          className="group text-left rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/70 backdrop-blur-xl p-4 hover:border-[#2997FF]/50 dark:hover:border-[#2997FF]/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_20px_rgba(41,151,255,0.08)] active:scale-[0.99]"
         >
-          <div className="flex items-center justify-between mb-2">
-            <div className="h-8 w-8 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 flex items-center justify-center">
+          <div className="flex items-center justify-between mb-2.5">
+            <div className="h-9 w-9 rounded-xl bg-[#A78BFA]/10 text-[#A78BFA] flex items-center justify-center transition-transform group-hover:scale-105">
               <CalendarCheck className="h-4 w-4" />
             </div>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-100 dark:bg-slate-800 rounded">A</kbd>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
+              A
+            </kbd>
           </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-sky-600 transition-colors">Book Visit</p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">OPD &amp; doctor calendar</p>
+          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#2997FF] transition-colors">
+            Book Visit
+          </p>
+          <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
+            OPD &amp; clinician calendar
+          </p>
         </button>
 
         <button
           type="button"
           onClick={() => navigate('/emergency')}
-          className="group text-left rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3.5 hover:border-rose-500/60 transition-colors shadow-xs"
+          className="group text-left rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/70 backdrop-blur-xl p-4 hover:border-[#FF453A]/50 dark:hover:border-[#FF453A]/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_20px_rgba(255,69,58,0.08)] active:scale-[0.99]"
         >
-          <div className="flex items-center justify-between mb-2">
-            <div className="h-8 w-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 flex items-center justify-center">
+          <div className="flex items-center justify-between mb-2.5">
+            <div className="h-9 w-9 rounded-xl bg-[#FF453A]/10 text-[#FF453A] flex items-center justify-center transition-transform group-hover:scale-105">
               <Siren className="h-4 w-4" />
             </div>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-100 dark:bg-slate-800 rounded">E</kbd>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
+              E
+            </kbd>
           </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-rose-600 transition-colors">Emergency Triage</p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">Immediate acuity intake</p>
+          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#FF453A] transition-colors">
+            Emergency Triage
+          </p>
+          <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
+            Immediate acuity intake
+          </p>
         </button>
 
         <button
           type="button"
           onClick={() => navigate('/wards')}
-          className="group text-left rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3.5 hover:border-teal-500/60 transition-colors shadow-xs"
+          className="group text-left rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/70 backdrop-blur-xl p-4 hover:border-[#2997FF]/50 dark:hover:border-[#2997FF]/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_20px_rgba(41,151,255,0.08)] active:scale-[0.99]"
         >
-          <div className="flex items-center justify-between mb-2">
-            <div className="h-8 w-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center">
+          <div className="flex items-center justify-between mb-2.5">
+            <div className="h-9 w-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] text-slate-700 dark:text-[#D8DCE5] flex items-center justify-center transition-transform group-hover:scale-105">
               <BedDouble className="h-4 w-4" />
             </div>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-100 dark:bg-slate-800 rounded">W</kbd>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
+              W
+            </kbd>
           </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-teal-600 transition-colors">Wards &amp; Census</p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{freeBeds} beds available</p>
+          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#2997FF] transition-colors">
+            Wards &amp; Census
+          </p>
+          <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
+            {freeBeds} beds available
+          </p>
         </button>
       </div>
 
@@ -543,35 +590,37 @@ export function DashboardPage() {
         ))}
       </div>
 
-      {/* Main Split Grid: Left Two-Thirds + Right One-Third */}
+      {/* Main Split Grid: Left 8-col & Right 4-col */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        {/* Left Two-Thirds */}
+        {/* Left Two-Thirds (8-col) */}
         <div className="xl:col-span-8 space-y-5 min-w-0">
-          {/* Patient Flow Chart (7 / 30 / 90 days) */}
-          <Card className="p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          {/* Patient Flow Velocity Chart */}
+          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
-                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
                   Patient Flow Velocity
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Daily outpatient visits, inpatient admissions, and emergency arrivals across the facility.
+                <p className="text-xs text-slate-500 dark:text-[#A7A9B1] mt-0.5">
+                  Daily outpatient visits, inpatient admissions, and emergency arrivals facility-wide.
                 </p>
               </div>
+
+              {/* Apple Segmented Control */}
               <div
                 role="group"
                 aria-label="Patient flow timeframe"
-                className="inline-flex items-center gap-0.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 p-1"
+                className="inline-flex items-center rounded-xl bg-black/[0.04] dark:bg-white/[0.05] p-1 border border-black/[0.04] dark:border-white/[0.06]"
               >
                 {([7, 30, 90] as const).map((days) => (
                   <button
                     key={days}
                     type="button"
                     onClick={() => setFlowRange(days)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap ${
                       flowRange === days
-                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                        ? 'bg-white dark:bg-[#1C202B] text-slate-900 dark:text-[#F5F5F7] shadow-sm'
+                        : 'text-slate-600 dark:text-[#A7A9B1] hover:text-slate-900 dark:hover:text-[#F5F5F7]'
                     }`}
                   >
                     {days} Days
@@ -580,33 +629,33 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600 dark:text-slate-400 mb-3">
+            <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600 dark:text-[#A7A9B1] mb-4">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-sm bg-teal-600" /> Outpatient Appointments
+                <span className="h-2.5 w-2.5 rounded-full bg-[#2997FF]" /> Outpatient Appointments
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-sm bg-sky-600" /> Inpatient Admissions
+                <span className="h-2.5 w-2.5 rounded-full bg-[#A78BFA]" /> Inpatient Admissions
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-sm bg-amber-500" /> Emergency Triage
+                <span className="h-2.5 w-2.5 rounded-full bg-[#FF9F0A]" /> Emergency Triage
               </span>
             </div>
 
-            <div className="h-64 w-full min-w-0">
+            <div className="h-68 w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={flowData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
                   <defs>
                     <linearGradient id="gradFlowAppointments" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#0D9488" stopOpacity={0.28} />
-                      <stop offset="95%" stopColor="#0D9488" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="#2997FF" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#2997FF" stopOpacity={0.0} />
                     </linearGradient>
                     <linearGradient id="gradFlowAdmissions" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#0284C7" stopOpacity={0.24} />
-                      <stop offset="95%" stopColor="#0284C7" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="#A78BFA" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#A78BFA" stopOpacity={0.0} />
                     </linearGradient>
                     <linearGradient id="gradFlowEmergency" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#D97706" stopOpacity={0.22} />
-                      <stop offset="95%" stopColor="#D97706" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="#FF9F0A" stopOpacity={0.25} />
+                      <stop offset="95%" stopColor="#FF9F0A" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridLineColor} vertical={false} />
@@ -614,27 +663,27 @@ export function DashboardPage() {
                   <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: tickTextColor }} axisLine={false} tickLine={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: darkMode ? '#0F172A' : '#FFFFFF',
-                      borderColor: darkMode ? '#334155' : '#E2E8F0',
-                      borderRadius: '10px',
-                      color: darkMode ? '#F1F5F9' : '#0F172A',
+                      backgroundColor: darkMode ? '#12141B' : '#FFFFFF',
+                      borderColor: darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)',
+                      borderRadius: '14px',
+                      color: darkMode ? '#F5F5F7' : '#08090D',
                       fontSize: '12px',
-                      boxShadow: '0 8px 24px rgba(15,23,42,0.08)',
+                      boxShadow: '0 12px 30px rgba(0,0,0,0.15)',
                     }}
                   />
                   <Area
                     type="monotone"
                     dataKey="appointments"
                     name="Appointments"
-                    stroke="#0D9488"
-                    strokeWidth={2}
+                    stroke="#2997FF"
+                    strokeWidth={2.5}
                     fill="url(#gradFlowAppointments)"
                   />
                   <Area
                     type="monotone"
                     dataKey="admissions"
                     name="Admissions"
-                    stroke="#0284C7"
+                    stroke="#A78BFA"
                     strokeWidth={2}
                     fill="url(#gradFlowAdmissions)"
                   />
@@ -642,24 +691,24 @@ export function DashboardPage() {
                     type="monotone"
                     dataKey="emergency"
                     name="Emergency"
-                    stroke="#D97706"
+                    stroke="#FF9F0A"
                     strokeWidth={2}
                     fill="url(#gradFlowEmergency)"
                   />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
-          </Card>
+          </div>
 
           {/* Bed Occupancy by Ward */}
-          <Card className="p-5 sm:p-6 space-y-4">
+          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-4 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
                   Bed Occupancy by Ward
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Real-time ward capacity synced with Admissions &amp; ICU.
+                <p className="text-xs text-slate-500 dark:text-[#A7A9B1]">
+                  Real-time ward capacity synchronized with Admissions &amp; Critical Care.
                 </p>
               </div>
               <Button variant="secondary" onClick={() => navigate('/wards')}>
@@ -668,8 +717,8 @@ export function DashboardPage() {
             </div>
 
             {wards.length === 0 ? (
-              <p className="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
-                No wards configured.
+              <p className="text-sm text-slate-500 dark:text-[#A7A9B1] py-8 text-center">
+                No wards currently registered.
               </p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -680,34 +729,38 @@ export function DashboardPage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate(w.wardType === 'ICU' ? '/icu' : '/wards')}
-                      className="text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 p-4 hover:border-teal-500/60 transition-colors space-y-2.5"
+                      className="text-left rounded-2xl border border-black/[0.05] dark:border-white/[0.06] bg-black/[0.02] dark:bg-white/[0.02] p-4 hover:border-[#2997FF]/50 dark:hover:border-[#2997FF]/50 transition-all space-y-3 group"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">{w.name}</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">
+                          <p className="font-semibold text-sm text-slate-900 dark:text-[#F5F5F7] truncate group-hover:text-[#2997FF] transition-colors">
+                            {w.name}
+                          </p>
+                          <p className="text-xs text-slate-500 dark:text-[#A7A9B1]">
                             {w.floor || 'Main Wing'} · {fmtEnum(w.wardType)}
                           </p>
                         </div>
                         {isHigh ? (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-900 px-2 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FF453A]/10 text-[#FF453A] border border-[#FF453A]/20 px-2.5 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
                             <AlertTriangle className="h-3 w-3" /> {w.occupancyPct}%
                           </span>
                         ) : (
-                          <span className="inline-flex items-center rounded-md bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 px-2 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
+                          <span className="inline-flex items-center rounded-full bg-[#2997FF]/10 text-[#2997FF] px-2.5 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
                             {w.occupancyPct}%
                           </span>
                         )}
                       </div>
 
-                      <div className="h-2 w-full rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all ${isHigh ? 'bg-rose-500' : 'bg-teal-600 dark:bg-teal-500'}`}
+                          className={`h-full rounded-full transition-all duration-500 ${
+                            isHigh ? 'bg-[#FF453A]' : 'bg-[#2997FF]'
+                          }`}
                           style={{ width: `${Math.min(100, w.occupancyPct)}%` }}
                         />
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#A7A9B1] tabular-nums font-mono">
                         <span>{w.occupied} occupied</span>
                         <span>{w.available} free of {w.totalBeds}</span>
                       </div>
@@ -716,17 +769,17 @@ export function DashboardPage() {
                 })}
               </div>
             )}
-          </Card>
+          </div>
 
-          {/* Today's Appointments */}
-          <Card className="p-5 sm:p-6 space-y-4">
+          {/* Today's Scheduled Appointments */}
+          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-4 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
                   Today&apos;s Appointments
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Upcoming and in-progress patient consultations.
+                <p className="text-xs text-slate-500 dark:text-[#A7A9B1]">
+                  Upcoming consultations and scheduled outpatient appointments.
                 </p>
               </div>
               <Button variant="secondary" onClick={() => navigate('/appointments')}>
@@ -735,21 +788,21 @@ export function DashboardPage() {
             </div>
 
             {appointmentsList.length === 0 ? (
-              <div className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+              <div className="py-10 text-center text-sm text-slate-500 dark:text-[#A7A9B1]">
                 No appointments scheduled for today.
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-[13px] ">
+                <table className="w-full text-[13px] border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                      <th className="py-2.5 pr-3">Patient</th>
-                      <th className="py-2.5 pr-3">Doctor</th>
-                      <th className="py-2.5 pr-3">Scheduled</th>
+                    <tr className="border-b border-black/[0.06] dark:border-white/[0.06] text-[11.5px] font-semibold text-slate-500 dark:text-[#A7A9B1] whitespace-nowrap text-left">
+                      <th className="py-2.5 pr-4">Patient</th>
+                      <th className="py-2.5 pr-4">Doctor</th>
+                      <th className="py-2.5 pr-4">Scheduled</th>
                       <th className="py-2.5 text-right">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 tabular-nums">
+                  <tbody className="divide-y divide-black/[0.04] dark:divide-white/[0.04] tabular-nums">
                     {appointmentsList.map((a) => {
                       const isCritical = a.status === 'CANCELLED' || a.status === 'NO_SHOW';
                       const isWarning = a.status === 'CHECKED_IN';
@@ -757,35 +810,37 @@ export function DashboardPage() {
                         <tr
                           key={a.id}
                           onClick={() => navigate('/appointments')}
-                          className="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                          className="cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors"
                         >
-                          <td className="py-3 pr-3">
-                            <div className="font-semibold text-slate-900 dark:text-slate-100">
+                          <td className="py-3 pr-4">
+                            <div className="font-semibold text-slate-900 dark:text-[#F5F5F7]">
                               {a.patient.firstName} {a.patient.lastName}
                             </div>
-                            <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                            <div className="text-xs font-mono text-slate-500 dark:text-[#A7A9B1]">
                               {a.patient.patientCode}
                             </div>
                           </td>
-                          <td className="py-3 pr-3">
-                            <div className="font-medium text-slate-800 dark:text-slate-200">{fmtDoctorName(a.doctor)}</div>
+                          <td className="py-3 pr-4">
+                            <div className="font-medium text-slate-800 dark:text-slate-200">
+                              {fmtDoctorName(a.doctor)}
+                            </div>
                             {a.doctor.department?.name && (
-                              <div className="text-xs text-slate-500 dark:text-slate-400">
+                              <div className="text-xs text-slate-500 dark:text-[#A7A9B1]">
                                 {a.doctor.department.name}
                               </div>
                             )}
                           </td>
-                          <td className="py-3 pr-3 whitespace-nowrap text-xs text-slate-600 dark:text-slate-400">
+                          <td className="py-3 pr-4 whitespace-nowrap text-xs text-slate-600 dark:text-[#A7A9B1] font-mono">
                             {fmtDateTime(a.scheduledAt)}
                           </td>
                           <td className="py-3 text-right">
                             <span
-                              className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap ${
+                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${
                                 isCritical
-                                  ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+                                  ? 'bg-[#FF453A]/10 text-[#FF453A]'
                                   : isWarning
-                                    ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
-                                    : 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300'
+                                    ? 'bg-[#FF9F0A]/10 text-[#FF9F0A]'
+                                    : 'bg-[#2997FF]/10 text-[#2997FF]'
                               }`}
                             >
                               {isCritical ? (
@@ -805,15 +860,15 @@ export function DashboardPage() {
                 </table>
               </div>
             )}
-          </Card>
+          </div>
         </div>
 
-        {/* Right One-Third: Urgent Alerts + Pending Tasks */}
+        {/* Right One-Third: Urgent Alerts & Pending Tasks */}
         <div className="xl:col-span-4 space-y-5 min-w-0">
-          {/* Urgent Alerts */}
-          <Card className="p-5 sm:p-6 space-y-3.5">
+          {/* Urgent Alerts Island */}
+          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
                 Urgent Alerts
               </h2>
               <Button variant="ghost" className="text-xs px-2.5 py-1" onClick={() => navigate('/notifications')}>
@@ -830,46 +885,46 @@ export function DashboardPage() {
                     key={alert.id}
                     type="button"
                     onClick={() => navigate(alert.to || '/notifications')}
-                    className={`w-full text-left rounded-xl p-3.5 border transition-colors flex items-start justify-between gap-3 ${
+                    className={`w-full text-left rounded-2xl p-3.5 border transition-all flex items-start justify-between gap-3 ${
                       isCritical
-                        ? 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/70 hover:border-rose-400'
+                        ? 'bg-[#FF453A]/5 border-[#FF453A]/20 hover:border-[#FF453A]/40'
                         : isWarning
-                          ? 'bg-amber-50/70 dark:bg-amber-950/25 border-amber-200 dark:border-amber-900/60 hover:border-amber-400'
-                          : 'bg-sky-50/60 dark:bg-sky-950/25 border-sky-200 dark:border-sky-900/60 hover:border-sky-400'
+                          ? 'bg-[#FF9F0A]/5 border-[#FF9F0A]/20 hover:border-[#FF9F0A]/40'
+                          : 'bg-[#2997FF]/5 border-[#2997FF]/20 hover:border-[#2997FF]/40'
                     }`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
                       {isCritical ? (
-                        <Siren className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                        <Siren className="h-4 w-4 text-[#FF453A] shrink-0 mt-0.5" />
                       ) : isWarning ? (
-                        <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                        <AlertTriangle className="h-4 w-4 text-[#FF9F0A] shrink-0 mt-0.5" />
                       ) : (
-                        <Info className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
+                        <Info className="h-4 w-4 text-[#2997FF] shrink-0 mt-0.5" />
                       )}
                       <div className="min-w-0">
                         <span
                           className={`inline-block text-[11px] font-semibold mb-0.5 ${
                             isCritical
-                              ? 'text-rose-700 dark:text-rose-300'
+                              ? 'text-[#FF453A]'
                               : isWarning
-                                ? 'text-amber-700 dark:text-amber-300'
-                                : 'text-sky-700 dark:text-sky-300'
+                                ? 'text-[#FF9F0A]'
+                                : 'text-[#2997FF]'
                           }`}
                         >
                           {isCritical ? 'Critical' : isWarning ? 'Warning' : 'Notice'}
                         </span>
-                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100 leading-snug">
+                        <p className="text-sm font-medium text-slate-900 dark:text-[#F5F5F7] leading-snug">
                           {alert.label}
                         </p>
                       </div>
                     </div>
                     <span
-                      className={`rounded-md px-2 py-0.5 text-xs font-semibold tabular-nums shrink-0 ${
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums shrink-0 ${
                         isCritical
-                          ? 'bg-rose-600 text-white'
+                          ? 'bg-[#FF453A] text-white shadow-sm'
                           : isWarning
-                            ? 'bg-amber-600 text-white'
-                            : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
+                            ? 'bg-[#FF9F0A] text-white shadow-sm'
+                            : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
                       }`}
                     >
                       {alert.count}
@@ -878,16 +933,16 @@ export function DashboardPage() {
                 );
               })}
             </div>
-          </Card>
+          </div>
 
-          {/* Pending Tasks */}
-          <Card className="p-5 sm:p-6 space-y-3.5">
+          {/* Pending Tasks Island */}
+          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
                 Pending Tasks
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
-                <ClipboardCheck className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.05] dark:border-white/[0.06] px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-[#D8DCE5] tabular-nums font-mono">
+                <ClipboardCheck className="h-3.5 w-3.5 text-[#2997FF]" />
                 {tasks.reduce((s, t) => s + t.count, 0)} open
               </span>
             </div>
@@ -898,21 +953,21 @@ export function DashboardPage() {
                   key={task.id}
                   type="button"
                   onClick={() => navigate(task.to)}
-                  className="w-full text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 hover:border-teal-500/60 p-3.5 transition-colors flex items-center justify-between gap-3"
+                  className="w-full text-left rounded-2xl border border-black/[0.04] dark:border-white/[0.06] bg-black/[0.02] dark:bg-white/[0.02] hover:border-[#2997FF]/40 p-3.5 transition-all flex items-center justify-between gap-3 group"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-medium text-slate-500 dark:text-[#A7A9B1]">
                       {task.category}
                     </p>
-                    <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate mt-0.5">
+                    <p className="text-sm font-medium text-slate-900 dark:text-[#F5F5F7] truncate mt-0.5 group-hover:text-[#2997FF] transition-colors">
                       {task.title}
                     </p>
                   </div>
                   <span
-                    className={`rounded-md px-2.5 py-0.5 text-xs font-semibold tabular-nums shrink-0 ${
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums shrink-0 ${
                       task.count > 0
-                        ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
-                        : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                        ? 'bg-[#2997FF] text-white'
+                        : 'bg-black/[0.04] dark:bg-white/[0.05] text-slate-500 dark:text-[#A7A9B1]'
                     }`}
                   >
                     {task.count}
@@ -920,7 +975,7 @@ export function DashboardPage() {
                 </button>
               ))}
             </div>
-          </Card>
+          </div>
         </div>
       </div>
     </div>

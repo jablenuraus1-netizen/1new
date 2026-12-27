@@ -73,7 +73,7 @@ export function MobileDock() {
     <>
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#0F172A] border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex items-center justify-around"
+        className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-white/85 dark:bg-[#12141B]/85 backdrop-blur-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-[0_12px_40px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)] px-3 py-1.5 flex items-center justify-around"
       >
         {dockItems.map((item) => {
           const Icon = item.icon;
@@ -83,10 +83,10 @@ export function MobileDock() {
               key={item.to}
               type="button"
               onClick={() => navigate(item.to)}
-              className={`min-h-[44px] min-w-[52px] px-2 py-1 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+              className={`min-h-[44px] min-w-[52px] px-2.5 py-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-all ${
                 active
-                  ? 'text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/50 font-semibold'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                  ? 'text-[#2997FF] bg-[#2997FF]/10 font-semibold'
+                  : 'text-[#7E828E] dark:text-[#A7A9B1] hover:text-[#08090D] dark:hover:text-[#F5F5F7]'
               }`}
             >
               <Icon className="h-5 w-5" />
@@ -99,10 +99,10 @@ export function MobileDock() {
           type="button"
           onClick={() => setSheetOpen(true)}
           aria-expanded={sheetOpen}
-          className={`min-h-[44px] min-w-[52px] px-2 py-1 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+          className={`min-h-[44px] min-w-[52px] px-2.5 py-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-all ${
             sheetOpen
-              ? 'text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/50 font-semibold'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+              ? 'text-[#2997FF] bg-[#2997FF]/10 font-semibold'
+              : 'text-[#7E828E] dark:text-[#A7A9B1] hover:text-[#08090D] dark:hover:text-[#F5F5F7]'
           }`}
         >
           <Menu className="h-5 w-5" />

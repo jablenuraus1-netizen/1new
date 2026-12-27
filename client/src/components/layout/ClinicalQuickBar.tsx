@@ -94,9 +94,9 @@ export function ClinicalQuickBar() {
   return (
     <nav
       aria-label="Clinical workspace navigation"
-      className="mb-4 border-b border-slate-200/90 dark:border-slate-800"
+      className="mb-5 p-1 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] backdrop-blur-md"
     >
-      <div className="flex items-center gap-1 overflow-x-auto hms-scroll -mb-px">
+      <div className="flex items-center gap-1 overflow-x-auto hms-scroll">
         {activeSuite.tabs.map((tab) => {
           const Icon = tab.icon;
           const active = location.pathname === tab.to;
@@ -105,13 +105,13 @@ export function ClinicalQuickBar() {
               key={tab.to}
               type="button"
               onClick={() => navigate(tab.to)}
-              className={`inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-500 ${
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 rounded-xl transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF] ${
                 active
-                  ? 'border-teal-600 text-teal-700 dark:border-teal-400 dark:text-teal-300 font-semibold'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                  ? 'bg-white dark:bg-[#12141B] text-[#08090D] dark:text-[#F5F5F7] shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.4)] font-semibold'
+                  : 'text-[#7E828E] dark:text-[#A7A9B1] hover:text-[#08090D] dark:hover:text-[#F5F5F7] hover:bg-black/[0.03] dark:hover:bg-white/[0.03]'
               }`}
             >
-              <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-teal-600 dark:text-teal-400' : 'text-slate-400'}`} />
+              <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-[#2997FF]' : 'text-[#7E828E] dark:text-[#A7A9B1]'}`} />
               <span>{tab.label}</span>
             </button>
           );

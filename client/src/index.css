@@ -3,45 +3,49 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #F8FAFC;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #F1F5F9;
-  --bg-nav: #080E1E;
-  --border-hairline: #E2E8F0;
-  --border-subtle: #EDF2F7;
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --chart-grid: rgba(15, 23, 42, 0.06);
-  --brand-ink: #0F172A;
-  --brand-accent: #0D9488;
-  --brand-accent-hover: #0F766E;
-  --brand-blue: #0284C7;
-  --vital-rose: #E11D48;
-  --vital-emerald: #10B981;
-  --vital-amber: #F59E0B;
-  --vital-indigo: #6366F1;
+  --bg-canvas: #F5F5F7;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-solid: #FFFFFF;
+  --bg-subtle: #EBECEF;
+  --bg-nav: rgba(245, 245, 247, 0.85);
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-luminous: rgba(41, 151, 255, 0.25);
+  --text-primary: #08090D;
+  --text-secondary: #4A4D57;
+  --text-muted: #7E828E;
+  --chart-grid: rgba(0, 0, 0, 0.04);
+  --brand-ink: #08090D;
+  --brand-accent: #2997FF;
+  --brand-accent-hover: #1A82E2;
+  --brand-blue: #2997FF;
+  --vital-rose: #FF375F;
+  --vital-emerald: #30D158;
+  --vital-amber: #FF9F0A;
+  --vital-indigo: #5E5CE6;
 }
 
 .dark {
-  --bg-canvas: #090E1A;
-  --bg-card: #0F172A;
-  --bg-subtle: #162036;
-  --bg-nav: #060B16;
-  --border-hairline: #1E293B;
-  --border-subtle: #192439;
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  --chart-grid: rgba(248, 250, 252, 0.07);
-  --brand-ink: #F8FAFC;
-  --brand-accent: #14B8A6;
-  --brand-accent-hover: #0D9488;
-  --brand-blue: #38BDF8;
-  --vital-rose: #FB7185;
-  --vital-emerald: #34D399;
-  --vital-amber: #FBBF24;
-  --vital-indigo: #818CF8;
+  --bg-canvas: #08090D;
+  --bg-card: rgba(18, 20, 27, 0.75);
+  --bg-card-solid: #12141B;
+  --bg-subtle: #181B24;
+  --bg-nav: rgba(8, 9, 13, 0.85);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-luminous: rgba(41, 151, 255, 0.35);
+  --text-primary: #F5F5F7;
+  --text-secondary: #A7A9B1;
+  --text-muted: #6E717D;
+  --chart-grid: rgba(255, 255, 255, 0.05);
+  --brand-ink: #F5F5F7;
+  --brand-accent: #2997FF;
+  --brand-accent-hover: #54A6FF;
+  --brand-blue: #2997FF;
+  --vital-rose: #FF375F;
+  --vital-emerald: #30D158;
+  --vital-amber: #FFD60A;
+  --vital-indigo: #5E5CE6;
 }
 
 html,
@@ -49,7 +53,7 @@ body {
   min-height: 100%;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Geist', 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -57,6 +61,29 @@ body {
 
 .dark body {
   letter-spacing: 0.005em;
+}
+
+/* VisionOS-inspired frosted glass surface */
+.aurora-glass {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.dark .aurora-glass {
+  background-color: rgba(18, 20, 27, 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aurora-glow-subtle {
+  box-shadow: 0 0 25px -5px rgba(41, 151, 255, 0.15);
+}
+
+.dark .aurora-glow-subtle {
+  box-shadow: 0 0 35px -5px rgba(41, 151, 255, 0.22);
 }
 
 .tabular-nums {

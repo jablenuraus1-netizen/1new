@@ -231,11 +231,11 @@ export function SidebarRail() {
         aria-label="Primary navigation"
         className={`${
           collapsed ? 'w-[68px]' : 'w-[264px]'
-        } h-full bg-[#080E1E] text-slate-200 border-r border-slate-800/90 flex flex-col overflow-hidden transition-[width] duration-200 ease-out`}
+        } h-full bg-[#08090D] text-[#D8DCE5] border-r border-black/[0.08] dark:border-white/[0.08] flex flex-col overflow-hidden transition-[width] duration-200 ease-out backdrop-blur-2xl`}
       >
         {/* Brand Header */}
         <div
-          className={`h-16 border-b border-slate-800/90 flex items-center shrink-0 ${
+          className={`h-16 border-b border-black/[0.08] dark:border-white/[0.08] flex items-center shrink-0 ${
             collapsed ? 'justify-center px-2' : 'justify-between px-4'
           }`}
         >
@@ -243,18 +243,18 @@ export function SidebarRail() {
             type="button"
             onClick={() => navigate('/')}
             title="Evercare Hospital Management System"
-            className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg group"
+            className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF] rounded-xl group"
           >
-            <span className="h-8 w-8 rounded-lg bg-teal-500 text-slate-950 flex items-center justify-center shrink-0">
+            <span className="h-8 w-8 rounded-xl bg-[#2997FF] text-white flex items-center justify-center shrink-0 shadow-[0_0_16px_rgba(41,151,255,0.4)]">
               <HeartPulse className="h-4.5 w-4.5" />
             </span>
             {!collapsed && (
               <div className="min-w-0">
-                <span className="block text-[14px] font-bold tracking-tight text-white group-hover:text-teal-300 transition-colors truncate">
+                <span className="block text-[14px] font-bold tracking-tight text-[#F5F5F7] group-hover:text-[#2997FF] transition-colors truncate">
                   Evercare HMS
                 </span>
-                <span className="block text-[11px] font-medium text-teal-300/90 truncate">
-                  Hospital Operations
+                <span className="block text-[11px] font-medium text-[#A7A9B1] truncate">
+                  Clinical Operating System
                 </span>
               </div>
             )}
@@ -266,7 +266,7 @@ export function SidebarRail() {
               onClick={toggleCollapsed}
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
-              className="h-7 w-7 rounded-md flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+              className="h-7 w-7 rounded-lg flex items-center justify-center text-[#7E828E] hover:text-[#F5F5F7] hover:bg-white/[0.06] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -277,7 +277,7 @@ export function SidebarRail() {
         <div className={`py-3 shrink-0 ${collapsed ? 'px-2 flex flex-col items-center gap-2' : 'px-3'}`}>
           {!collapsed ? (
             <div className="relative">
-              <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="h-3.5 w-3.5 text-[#7E828E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={quickFilter}
@@ -290,14 +290,14 @@ export function SidebarRail() {
                 }}
                 placeholder="Filter modules…"
                 aria-label="Filter sidebar modules"
-                className="w-full h-9 rounded-lg bg-slate-900/80 border border-slate-700/80 pl-8 pr-7 text-xs text-slate-100 placeholder:text-slate-400 outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/20 transition"
+                className="w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] pl-8 pr-7 text-xs text-[#F5F5F7] placeholder:text-[#A7A9B1]/50 outline-none focus:border-[#2997FF] focus:ring-2 focus:ring-[#2997FF]/20 transition"
               />
               {quickFilter && (
                 <button
                   type="button"
                   onClick={() => setQuickFilter('')}
                   aria-label="Clear filter"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded flex items-center justify-center text-slate-400 hover:text-white"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded flex items-center justify-center text-[#7E828E] hover:text-[#F5F5F7]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -310,7 +310,7 @@ export function SidebarRail() {
                 onClick={toggleCollapsed}
                 aria-label="Expand sidebar"
                 title="Expand sidebar"
-                className="h-9 w-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="h-9 w-9 rounded-xl flex items-center justify-center text-[#7E828E] hover:text-[#F5F5F7] hover:bg-white/[0.06] transition-colors"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -319,7 +319,7 @@ export function SidebarRail() {
                 onClick={() => openUniversalSearch('')}
                 aria-label="Search"
                 title="Search (Ctrl+K)"
-                className="h-9 w-9 rounded-lg bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:border-teal-400 hover:text-teal-300 transition-colors"
+                className="h-9 w-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#A7A9B1] hover:border-[#2997FF] hover:text-[#2997FF] transition-colors"
               >
                 <Search className="h-4 w-4" />
               </button>
@@ -384,58 +384,58 @@ export function SidebarRail() {
                   onClick={() => handleGroupClick(group.id)}
                   aria-expanded={isExpanded}
                   title={group.description}
-                  className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
+                  className={`w-full flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF] ${
                     isExpanded
-                      ? 'bg-slate-800/90 text-white font-semibold'
+                      ? 'bg-white/[0.08] text-[#F5F5F7] font-semibold'
                       : isActiveGroup
-                        ? 'bg-teal-500/15 text-teal-300 font-semibold'
-                        : 'text-slate-300 hover:bg-slate-800/60 hover:text-white font-medium'
+                        ? 'bg-[#2997FF]/15 text-[#2997FF] font-semibold'
+                        : 'text-[#D8DCE5]/80 hover:bg-white/[0.05] hover:text-[#F5F5F7] font-medium'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <GroupIcon
                       className={`h-4 w-4 shrink-0 ${
-                        isExpanded || isActiveGroup ? 'text-teal-400' : 'text-slate-400'
+                        isExpanded || isActiveGroup ? 'text-[#2997FF]' : 'text-[#7E828E]'
                       }`}
                     />
                     <span className="text-[13px] truncate">{group.label}</span>
                   </span>
 
                   <span className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[11px] font-medium tabular-nums text-slate-400">
+                    <span className="text-[11px] font-medium tabular-nums text-[#7E828E]">
                       {rawItems.length}
                     </span>
                     {isExpanded ? (
-                      <ChevronUp className="h-3.5 w-3.5 text-slate-400" />
+                      <ChevronUp className="h-3.5 w-3.5 text-[#7E828E]" />
                     ) : (
-                      <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                      <ChevronDown className="h-3.5 w-3.5 text-[#7E828E]" />
                     )}
                   </span>
                 </button>
 
                 {isExpanded && (
-                  <div className="mt-1 mb-2 ml-3 pl-2.5 space-y-0.5 border-l border-slate-700/70">
+                  <div className="mt-1 mb-2 ml-3 pl-2.5 space-y-0.5 border-l border-white/[0.08]">
                     {rawItems.length > 8 && (
                       <div className="mb-1.5 pr-1">
                         <div className="relative">
-                          <Search className="h-3 w-3 text-slate-400 absolute left-2.5 top-2" />
+                          <Search className="h-3 w-3 text-[#7E828E] absolute left-2.5 top-2" />
                           <input
                             type="text"
                             value={groupFilter}
                             onChange={(e) => setGroupFilter(e.target.value)}
                             placeholder={`Filter ${group.label.split(' ')[0]}…`}
-                            className="w-full h-7 rounded-md bg-slate-900/90 border border-slate-700 pl-7 pr-2.5 text-[11px] text-slate-100 placeholder:text-slate-500 outline-none focus:border-teal-400"
+                            className="w-full h-7 rounded-lg bg-white/[0.04] border border-white/[0.08] pl-7 pr-2.5 text-[11px] text-[#F5F5F7] placeholder:text-[#A7A9B1]/50 outline-none focus:border-[#2997FF]"
                           />
                         </div>
                       </div>
                     )}
 
                     {filteredItems.length === 0 ? (
-                      <p className="py-1.5 px-2 text-xs text-slate-400">No matching modules.</p>
+                      <p className="py-1.5 px-2 text-xs text-[#7E828E]">No matching modules.</p>
                     ) : subGrouped ? (
                       subGrouped.map(([subTitle, subItems]) => (
                         <div key={subTitle} className="pt-2 first:pt-0.5 space-y-0.5">
-                          <p className="text-[11px] font-medium text-slate-400 px-2 pb-0.5">
+                          <p className="text-[11px] font-medium text-[#7E828E] px-2 pb-0.5">
                             {subTitle}
                           </p>
                           {subItems.map((item) => {
@@ -445,10 +445,10 @@ export function SidebarRail() {
                             return (
                               <div
                                 key={item.to}
-                                className={`group flex items-center justify-between rounded-lg transition-colors ${
+                                className={`group flex items-center justify-between rounded-xl transition-all ${
                                   isCurrent
-                                    ? 'bg-teal-600 text-white shadow-xs'
-                                    : 'text-slate-300 hover:bg-slate-800/75 hover:text-white'
+                                    ? 'bg-[#2997FF] text-white shadow-[0_2px_12px_rgba(41,151,255,0.3)]'
+                                    : 'text-[#D8DCE5]/80 hover:bg-white/[0.06] hover:text-[#F5F5F7]'
                                 }`}
                               >
                                 <button
@@ -572,13 +572,13 @@ export function SidebarRail() {
 
         {/* Bottom User Profile & Sign Out */}
         {collapsed ? (
-          <div className="p-2.5 border-t border-slate-800/80 flex flex-col items-center gap-1.5 shrink-0 bg-[#060B18]">
+          <div className="p-2.5 border-t border-white/[0.08] flex flex-col items-center gap-1.5 shrink-0 bg-[#08090D]">
             <button
               type="button"
               onClick={() => navigate('/profile')}
               title={`${user?.firstName ?? 'Super'} ${user?.lastName ?? 'User'}`}
               aria-label="Profile"
-              className="rounded-lg hover:ring-2 hover:ring-teal-400 transition"
+              className="rounded-xl hover:ring-2 hover:ring-[#2997FF] transition"
             >
               <Avatar
                 src={user?.avatarUrl}
@@ -592,13 +592,13 @@ export function SidebarRail() {
               onClick={handleLogout}
               title="Sign out"
               aria-label="Sign out"
-              className="h-9 w-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 transition-colors"
+              className="h-9 w-9 rounded-xl flex items-center justify-center text-[#7E828E] hover:text-[#FF375F] hover:bg-[#FF375F]/10 transition-colors"
             >
               <LogOut className="h-4 w-4" />
             </button>
           </div>
         ) : (
-          <div className="p-3 shrink-0 border-t border-slate-800/80 bg-[#060B18] flex items-center justify-between gap-2">
+          <div className="p-3 shrink-0 border-t border-white/[0.08] bg-[#08090D] flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => navigate('/profile')}
@@ -611,10 +611,10 @@ export function SidebarRail() {
                 shape="rounded"
               />
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-white truncate">
+                <p className="text-xs font-semibold text-[#F5F5F7] truncate">
                   {user?.firstName ?? 'Super'} {user?.lastName ?? 'User'}
                 </p>
-                <p className="text-[11px] text-slate-400 truncate">
+                <p className="text-[11px] text-[#A7A9B1] truncate">
                   Account &amp; Security
                 </p>
               </div>
@@ -624,7 +624,7 @@ export function SidebarRail() {
               onClick={handleLogout}
               title="Sign out"
               aria-label="Sign out"
-              className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 transition-colors shrink-0"
+              className="h-8 w-8 rounded-xl flex items-center justify-center text-[#7E828E] hover:text-[#FF375F] hover:bg-[#FF375F]/10 transition-colors shrink-0"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -648,12 +648,12 @@ export function SidebarRail() {
         <div
           role="menu"
           aria-label={collapsedFlyoutMeta.label}
-          className="fixed top-2 bottom-2 left-[76px] z-50 w-[272px] rounded-xl bg-[#090F20] text-slate-100 border border-slate-700/80 shadow-2xl flex flex-col overflow-hidden"
+          className="fixed top-2 bottom-2 left-[76px] z-50 w-[272px] rounded-2xl bg-[#12141B]/95 text-[#F5F5F7] border border-white/[0.1] shadow-2xl flex flex-col overflow-hidden backdrop-blur-2xl"
         >
-          <div className="px-4 py-3 border-b border-slate-800 flex items-start justify-between gap-2 shrink-0">
+          <div className="px-4 py-3 border-b border-white/[0.08] flex items-start justify-between gap-2 shrink-0">
             <div className="min-w-0">
-              <p className="text-sm font-bold text-white leading-snug">{collapsedFlyoutMeta.label}</p>
-              <p className="text-xs text-slate-400 line-clamp-2 mt-0.5">
+              <p className="text-sm font-bold text-[#F5F5F7] leading-snug">{collapsedFlyoutMeta.label}</p>
+              <p className="text-xs text-[#A7A9B1] line-clamp-2 mt-0.5">
                 {collapsedFlyoutMeta.description}
               </p>
             </div>
@@ -661,7 +661,7 @@ export function SidebarRail() {
               type="button"
               onClick={() => setCollapsedFlyoutGroup(null)}
               aria-label="Close menu"
-              className="h-7 w-7 rounded-md flex items-center justify-center text-slate-400 hover:bg-slate-800 hover:text-white shrink-0"
+              className="h-7 w-7 rounded-lg flex items-center justify-center text-[#7E828E] hover:bg-white/[0.08] hover:text-[#F5F5F7] shrink-0"
             >
               <X className="h-4 w-4" />
             </button>
@@ -670,13 +670,13 @@ export function SidebarRail() {
           {(visibleItemsByGroup.get(collapsedFlyoutGroup)?.length ?? 0) > 6 && (
             <div className="px-3 pt-3 pb-1 shrink-0">
               <div className="relative">
-                <Search className="h-3.5 w-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+                <Search className="h-3.5 w-3.5 text-[#7E828E] absolute left-2.5 top-2.5" />
                 <input
                   type="text"
                   value={groupFilter}
                   onChange={(e) => setGroupFilter(e.target.value)}
                   placeholder="Filter modules…"
-                  className="w-full h-8 rounded-lg bg-slate-900 border border-slate-700 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-500 outline-none focus:border-teal-400"
+                  className="w-full h-8 rounded-xl bg-white/[0.04] border border-white/[0.08] pl-8 pr-3 text-xs text-[#F5F5F7] placeholder:text-[#A7A9B1]/50 outline-none focus:border-[#2997FF]"
                 />
               </div>
             </div>

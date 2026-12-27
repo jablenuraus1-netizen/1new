@@ -844,16 +844,16 @@ export function MasterTable<T extends { id: string }>({
       )}
 
       {/* Main Card Shell */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-visible min-w-0">
+      <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#12141B]/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)] overflow-visible min-w-0">
         {/* Toolbar */}
         <div
           ref={toolbarRef}
-          className="rounded-t-xl px-4 py-3 border-b border-slate-200/80 dark:border-slate-800 space-y-2.5"
+          className="rounded-t-2xl px-4 py-3 border-b border-black/[0.06] dark:border-white/[0.08] space-y-2.5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Search Input */}
             <div className="relative flex-1 min-w-[200px] max-w-sm">
-              <Search className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="h-3.5 w-3.5 text-slate-400 dark:text-[#A7A9B1] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={search}
@@ -863,7 +863,7 @@ export function MasterTable<T extends { id: string }>({
                 }}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
-                className="w-full h-9 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-900/70 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 pl-9 pr-8 text-[13px] outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 transition"
+                className="w-full h-9 rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.03] dark:bg-white/[0.04] text-slate-900 dark:text-[#F5F5F7] placeholder:text-slate-400 dark:placeholder:text-[#A7A9B1] pl-9 pr-8 text-[13px] outline-none focus:bg-white dark:focus:bg-[#12141B] focus:border-[#2997FF] focus:ring-2 focus:ring-[#2997FF]/15 transition"
               />
               {search && (
                 <button
@@ -887,16 +887,16 @@ export function MasterTable<T extends { id: string }>({
                   type="button"
                   onClick={() => setFiltersOpen(true)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-lg border px-2.5 h-9 text-xs font-medium transition-colors whitespace-nowrap',
+                    'inline-flex items-center gap-1.5 rounded-xl border px-2.5 h-9 text-xs font-medium transition-all whitespace-nowrap',
                     activeChips.length > 0
-                      ? 'bg-teal-50 text-teal-800 border-teal-300/80 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-700'
-                      : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100',
+                      ? 'bg-[#2997FF]/10 text-[#2997FF] border-[#2997FF]/30 dark:bg-[#2997FF]/15 dark:text-[#2997FF] dark:border-[#2997FF]/40'
+                      : 'border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] text-slate-600 dark:text-[#D8DCE5] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-[#F5F5F7]',
                   )}
                 >
                   <SlidersHorizontal className="h-4 w-4" />
                   <span>Filters</span>
                   {activeChips.length > 0 && (
-                    <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-teal-600 text-white dark:bg-teal-400 dark:text-slate-950 text-[10px] font-bold tabular-nums flex items-center justify-center">
+                    <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#2997FF] text-white text-[10px] font-bold tabular-nums flex items-center justify-center">
                       {activeChips.length}
                     </span>
                   )}
@@ -912,14 +912,14 @@ export function MasterTable<T extends { id: string }>({
                     setColsMenuOpen(false);
                     setExportMenuOpen(false);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/70 px-2.5 h-9 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] px-2.5 h-9 text-xs font-medium text-slate-600 dark:text-[#D8DCE5] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-[#F5F5F7] transition-all whitespace-nowrap"
                 >
                   <Bookmark className="h-3.5 w-3.5" />
                   <span>Views</span>
                 </button>
                 {viewsMenuOpen && (
-                  <div className="absolute right-0 mt-1.5 w-72 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0F172A] shadow-xl p-3 z-40 space-y-3">
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <div className="absolute right-0 mt-1.5 w-72 rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-white/95 dark:bg-[#12141B]/95 backdrop-blur-2xl shadow-2xl p-3.5 z-40 space-y-3">
+                    <p className="text-xs font-semibold text-slate-500 dark:text-[#A7A9B1]">
                       Saved Views
                     </p>
                     <div className="flex gap-1.5">

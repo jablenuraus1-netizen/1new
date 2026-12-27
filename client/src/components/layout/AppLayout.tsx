@@ -4,6 +4,7 @@ import { SidebarRail } from './SidebarRail';
 import { TopBar } from './TopBar';
 import { MobileDock } from './MobileDock';
 import { ClinicalQuickBar } from './ClinicalQuickBar';
+import { EvercareAiAgent } from '../ai/EvercareAiAgent';
 
 export function AppLayout() {
   const location = useLocation();
@@ -15,7 +16,7 @@ export function AppLayout() {
   }, [location.pathname]);
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-[#F8FAFC] text-[#0F172A] dark:bg-[#090E1A] dark:text-[#F1F5F9]">
+    <div className="flex h-dvh w-full overflow-hidden bg-[#F5F5F7] text-[#08090D] dark:bg-[#08090D] dark:text-[#F5F5F7]">
       <SidebarRail />
 
       <div className="flex flex-1 flex-col min-w-0 min-h-0 h-full overflow-hidden">
@@ -33,6 +34,7 @@ export function AppLayout() {
       </div>
 
       <MobileDock />
+      <EvercareAiAgent />
     </div>
   );
 }

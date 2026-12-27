@@ -96,16 +96,16 @@ export function TopBar() {
 
   return (
     <>
-      <header className="shrink-0 z-30 border-b border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md no-print transition-colors">
+      <header className="shrink-0 z-30 border-b border-black/[0.06] dark:border-white/[0.08] bg-white/80 dark:bg-[#08090D]/85 backdrop-blur-xl no-print transition-colors">
         <div className="flex items-center justify-between gap-3 px-4 md:px-6 lg:px-7 h-14 md:h-16">
           {/* Left: Breadcrumbs & Status Indicator */}
           <div className="flex items-center gap-3 min-w-0 shrink-0">
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="md:hidden flex items-center gap-2 text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap"
+              className="md:hidden flex items-center gap-2 text-sm font-bold tracking-tight text-[#08090D] dark:text-[#F5F5F7] whitespace-nowrap"
             >
-              <span className="h-7 w-7 rounded-lg bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950 flex items-center justify-center shrink-0">
+              <span className="h-7 w-7 rounded-lg bg-[#2997FF] text-white flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(41,151,255,0.35)]">
                 <HeartPulse className="h-4 w-4" />
               </span>
               <span>Evercare HMS</span>
@@ -117,24 +117,24 @@ export function TopBar() {
                 onClick={() => navigate('/')}
                 aria-label="Command Dashboard"
                 title="Hospital Command Dashboard"
-                className="inline-flex items-center justify-center h-7 w-7 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
+                className="inline-flex items-center justify-center h-7 w-7 rounded-lg text-[#7E828E] hover:text-[#08090D] dark:hover:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
               >
                 <Home className="h-3.5 w-3.5" />
               </button>
               {activeBreadcrumb.group !== activeBreadcrumb.page && (
                 <>
-                  <ChevronRight className="h-3 w-3 text-slate-300 dark:text-slate-600 shrink-0" aria-hidden="true" />
+                  <ChevronRight className="h-3 w-3 text-black/20 dark:text-white/20 shrink-0" aria-hidden="true" />
                   <button
                     type="button"
                     onClick={() => navigate(activeBreadcrumb.groupHome)}
-                    className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-medium truncate max-w-[160px] transition-colors"
+                    className="text-[#7E828E] dark:text-[#A7A9B1] hover:text-[#08090D] dark:hover:text-[#F5F5F7] font-medium truncate max-w-[160px] transition-colors"
                   >
                     {activeBreadcrumb.group}
                   </button>
                 </>
               )}
-              <ChevronRight className="h-3 w-3 text-slate-300 dark:text-slate-600 shrink-0" aria-hidden="true" />
-              <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[220px]">
+              <ChevronRight className="h-3 w-3 text-black/20 dark:text-white/20 shrink-0" aria-hidden="true" />
+              <span className="font-semibold text-[#08090D] dark:text-[#F5F5F7] truncate max-w-[220px]">
                 {activeBreadcrumb.page}
               </span>
             </nav>
@@ -149,8 +149,8 @@ export function TopBar() {
           </div>
 
           {/* Center: Universal Command Search Bar */}
-          <div className="hidden md:flex items-center gap-2 w-full max-w-sm lg:max-w-md mx-2 rounded-lg bg-slate-50/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 focus-within:border-teal-500 focus-within:ring-2 focus-within:ring-teal-500/15 px-3 h-9 transition-all">
-            <Search className="h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-slate-500" />
+          <div className="hidden md:flex items-center gap-2 w-full max-w-sm lg:max-w-md mx-2 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08] hover:border-black/[0.12] dark:hover:border-white/[0.15] focus-within:border-[#2997FF] focus-within:ring-2 focus-within:ring-[#2997FF]/25 px-3 h-9 transition-all">
+            <Search className="h-3.5 w-3.5 shrink-0 text-[#7E828E] dark:text-[#A7A9B1]" />
             <input
               ref={desktopSearchTriggerRef}
               type="text"
@@ -168,9 +168,9 @@ export function TopBar() {
               }}
               placeholder="Search patients, MRN, doctors, beds, tests…"
               aria-label="Universal clinical search"
-              className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none cursor-text"
+              className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-[#08090D] dark:text-[#F5F5F7] placeholder:text-[#A7A9B1]/60 outline-none cursor-text"
             />
-            <kbd className="inline-flex items-center rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-400 dark:text-slate-400 whitespace-nowrap shrink-0 shadow-xs">
+            <kbd className="inline-flex items-center rounded bg-white dark:bg-white/10 border border-black/[0.08] dark:border-white/[0.1] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#7E828E] dark:text-[#A7A9B1] whitespace-nowrap shrink-0 shadow-xs">
               {isMac ? '⌘K' : 'Ctrl K'}
             </kbd>
           </div>
@@ -182,10 +182,10 @@ export function TopBar() {
               <button
                 type="button"
                 onClick={() => navigate('/emergency')}
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/80 hover:bg-rose-100 transition-colors shrink-0"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 hover:bg-red-500/15 transition-colors shrink-0"
                 title={`${emergencyCount} active ER trauma cases`}
               >
-                <Siren className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
+                <Siren className="h-3.5 w-3.5 text-red-500 shrink-0" />
                 <span className="tabular-nums font-mono">ER ({emergencyCount})</span>
               </button>
             )}
@@ -195,7 +195,7 @@ export function TopBar() {
               type="button"
               onClick={() => openUniversalSearch('')}
               aria-label="Search"
-              className="md:hidden h-8 w-8 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="md:hidden h-8 w-8 rounded-xl flex items-center justify-center text-[#7E828E] dark:text-[#A7A9B1] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -206,11 +206,11 @@ export function TopBar() {
               onClick={() => navigate('/notifications')}
               aria-label={`Notifications (${unreadCount} unread)`}
               title={unreadCount > 0 ? `Notifications (${unreadCount} unread)` : 'Notifications'}
-              className="relative h-8 w-8 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+              className="relative h-8 w-8 rounded-xl flex items-center justify-center text-[#7E828E] dark:text-[#A7A9B1] hover:text-[#08090D] dark:hover:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold tabular-nums flex items-center justify-center ring-2 ring-white dark:ring-[#0F172A]">
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FF375F] text-white text-[10px] font-bold tabular-nums flex items-center justify-center ring-2 ring-white dark:ring-[#08090D]">
                   {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
               )}
@@ -222,9 +222,9 @@ export function TopBar() {
               onClick={toggleDarkMode}
               aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
               title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+              className="h-8 w-8 rounded-xl flex items-center justify-center text-[#7E828E] dark:text-[#A7A9B1] hover:text-[#08090D] dark:hover:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]"
             >
-              {darkMode ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-600" />}
+              {darkMode ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-[#4A4D57]" />}
             </button>
 
             {/* Admin Settings Shortcut */}
@@ -234,13 +234,13 @@ export function TopBar() {
                 onClick={() => navigate('/settings')}
                 aria-label="System Settings & Governance"
                 title="System Settings & Governance"
-                className="hidden sm:flex h-8 w-8 rounded-lg items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="hidden sm:flex h-8 w-8 rounded-xl items-center justify-center text-[#7E828E] dark:text-[#A7A9B1] hover:text-[#08090D] dark:hover:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]"
               >
                 <Settings className="h-4 w-4" />
               </button>
             )}
 
-            <span className="hidden sm:block h-4 w-px bg-slate-200 dark:bg-slate-800 mx-1" aria-hidden="true" />
+            <span className="hidden sm:block h-4 w-px bg-black/[0.08] dark:bg-white/[0.08] mx-1" aria-hidden="true" />
 
             {/* Executive User Card */}
             <button
@@ -248,20 +248,20 @@ export function TopBar() {
               onClick={() => navigate('/profile')}
               aria-label="Open clinical profile"
               title={`${fullName} (${primaryRole})`}
-              className="flex items-center gap-2 rounded-lg p-1 pr-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+              className="flex items-center gap-2 rounded-xl p-1 pr-2 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]"
             >
               <Avatar
                 src={user?.avatarUrl}
                 name={fullName}
                 size="xs"
                 shape="rounded"
-                className="!h-7 !w-7 !rounded-md ring-1 ring-slate-200 dark:ring-slate-700"
+                className="!h-7 !w-7 !rounded-lg ring-1 ring-black/[0.08] dark:ring-white/[0.1]"
               />
               <div className="hidden xl:block text-left leading-tight">
-                <span className="block text-xs font-semibold text-slate-800 dark:text-slate-100 max-w-[120px] truncate">
+                <span className="block text-xs font-semibold text-[#08090D] dark:text-[#F5F5F7] max-w-[120px] truncate">
                   {fullName}
                 </span>
-                <span className="block text-[10px] font-medium text-slate-500 dark:text-slate-400 max-w-[120px] truncate">
+                <span className="block text-[10px] font-medium text-[#7E828E] dark:text-[#A7A9B1] max-w-[120px] truncate">
                   {primaryRole}
                 </span>
               </div>
