@@ -18,6 +18,8 @@ import { Badge, Button, Card, ErrorState, Input, ListSkeleton, PageHeader, Selec
 import { KpiCard } from '../../components/ui/KpiCard';
 import { fmtDateTime } from '../../lib/utils';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const PERM_ACTIONS = [
   { key: 'view', label: 'View' },
@@ -148,8 +150,8 @@ export function SettingsPage() {
   const rolePerms = rbacMatrix.permissions?.[selectedRole] ?? {};
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Administration & Governance"
         title="Settings & RBAC"
         subtitle="Role-permission governance, hospital profile details, session security policies, feature toggles, and database snapshots."
@@ -176,11 +178,11 @@ export function SettingsPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title={t('Configured Roles')}
           value={tn(summary.totalRoles ?? 0)}
           icon={Shield}
@@ -190,8 +192,8 @@ export function SettingsPage() {
           meta={`${rbacMatrix.modules?.length ?? 0} controlled modules`}
           trendIcon="none"
           onClick={() => setTab('rbac')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Session Timeout')}
           value={`${tn(secForm.sessionTimeoutMin)} ${isBn ? 'মিনিট' : 'min'}`}
           icon={KeyRound}
@@ -201,8 +203,8 @@ export function SettingsPage() {
           meta={`Min pw ${secForm.passwordMinLength} chars · Max ${secForm.maxLoginAttempts} tries`}
           trendIcon="none"
           onClick={() => setTab('security')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('System Features')}
           value={`${tn(summary.enabledFeatures ?? 0)}/${tn(summary.totalFeatures ?? 0)}`}
           icon={CheckCircle2}
@@ -217,8 +219,8 @@ export function SettingsPage() {
           progressLabel={`${(summary.totalFeatures ?? 0) > 0 ? Math.round(((summary.enabledFeatures ?? 0) / (summary.totalFeatures ?? 1)) * 100) : 0}% enabled`}
           trendIcon="none"
           onClick={() => setTab('security')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Database Snapshots')}
           value={tn(summary.totalBackups ?? backups.length)}
           icon={Database}
@@ -228,11 +230,11 @@ export function SettingsPage() {
           badge={(summary.totalBackups ?? backups.length) > 0 ? { tone: 'ok', label: 'Protected' } : { tone: 'warning', label: 'No Backup' }}
           trendIcon="none"
           onClick={() => setTab('backups')}
-        />
+        /></Item>
       </div>
 
       {/* Tabs */}
-      <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100/90 dark:bg-[#0F172A] border border-slate-200/80 dark:border-slate-800 max-w-full overflow-x-auto hms-scroll">
+      <Item><div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100/90 dark:bg-[#0F172A] border border-slate-200/80 dark:border-slate-800 max-w-full overflow-x-auto hms-scroll">
         {[
           { key: 'rbac', label: t('Role-Permission Matrix'), icon: Shield },
           { key: 'profile', label: t('Hospital Profile'), icon: Building2 },
@@ -254,9 +256,9 @@ export function SettingsPage() {
             </button>
           );
         })}
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState
           title="Unable to load system settings."
           message="Check administrator access or try refreshing."
@@ -300,10 +302,10 @@ export function SettingsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {(rbacMatrix.modules ?? []).map((mod: any) => {
+                {(rbacMatrix.modules ?? []).map((mod: any, _rowIdx: number) => {
                   const p = rolePerms[mod.key] ?? {};
                   return (
-                    <tr key={mod.key} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={mod.key} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                       <td className="px-4 py-3 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
                         {t(mod.label)}
                       </td>
@@ -326,7 +328,7 @@ export function SettingsPage() {
                           </td>
                         );
                       })}
-                    </tr>
+                    </motion.tr>
                   );
                 })}
               </tbody>
@@ -482,8 +484,8 @@ export function SettingsPage() {
                   <tr>
                     <td colSpan={4} className="px-4 py-8 text-center text-slate-500">No backups recorded yet. Click Run Backup to create one.</td>
                   </tr>
-                ) : backups.map((b: any) => (
-                  <tr key={b.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : backups.map((b: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={b.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3 font-mono text-slate-800 dark:text-slate-200">{b.fileName}</td>
                     <td className="px-3 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">
                       {b.sizeBytes ? `${tn((b.sizeBytes / (1024 * 1024)).toFixed(2))} MB` : '—'}
@@ -492,13 +494,13 @@ export function SettingsPage() {
                       <Badge tone={b.status === 'SUCCESS' ? 'emerald' : 'rose'}>{b.status === 'SUCCESS' ? 'Success' : 'Failed'}</Badge>
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap tabular-nums text-slate-500">{fmtDateTime(b.createdAt)}</td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
-    </div>
+      )}</Item>
+    </Stagger>
   );
 }

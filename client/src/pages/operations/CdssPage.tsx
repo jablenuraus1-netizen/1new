@@ -7,6 +7,8 @@ import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select,
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtDateTime } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const SEV_TONE: Record<string, 'rose' | 'amber' | 'blue'> = {
   CRITICAL: 'rose',
@@ -109,8 +111,8 @@ export function CdssPage() {
   const totalTriggers = rules.reduce((s, r) => s + Number(r.triggerCount ?? 0), 0);
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Clinical Intelligence"
         title="CDSS Rules Engine"
         subtitle="Clinical decision support rule builder, severity tiers, trigger logs, drug interaction database, and live rule simulator."
@@ -124,19 +126,19 @@ export function CdssPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
-      {isError && (
+      <Item>{isError && (
         <ErrorState
           title="Failed to load CDSS rules"
           message="Could not retrieve clinical decision support rules and trigger history."
           onRetry={() => refetch()}
         />
-      )}
+      )}</Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Rules"
           value={rules.length}
           icon={ListChecks}
@@ -144,8 +146,8 @@ export function CdssPage() {
           subtitle={`${drugs.length} drug interaction checks`}
           onClick={() => setTab('RULES')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active Rules"
           value={rules.filter((r) => r.active).length}
           icon={CheckCircle2}
@@ -154,8 +156,8 @@ export function CdssPage() {
           progress={rules.length ? Math.round((rules.filter((r) => r.active).length / rules.length) * 100) : 0}
           onClick={() => setTab('RULES')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Critical Severity"
           value={rules.filter((r) => r.severity === 'CRITICAL').length}
           icon={ShieldAlert}
@@ -168,8 +170,8 @@ export function CdssPage() {
           }
           onClick={() => setTab('RULES')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Total Trigger Events"
           value={totalTriggers}
           icon={Activity}
@@ -177,11 +179,11 @@ export function CdssPage() {
           subtitle={`${fireLog.length} logged firings`}
           onClick={() => setTab('LOG')}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* View Tabs */}
-      <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <Item><div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
         {([['RULES', `Rules (${rules.length})`], ['LOG', `Fire Log (${fireLog.length})`], ['DRUGS', `Drug Interactions (${drugs.length})`]] as const).map(([key, label]) => (
           <button
             key={key}
@@ -192,9 +194,9 @@ export function CdssPage() {
             {label}
           </button>
         ))}
-      </div>
+      </div></Item>
 
-      {tab === 'RULES' && (
+      <Item>{tab === 'RULES' && (
         <>
           <Card className="p-3 flex flex-wrap gap-2.5">
             <div className="relative w-full sm:flex-1 sm:min-w-[200px] sm:max-w-sm">
@@ -223,8 +225,8 @@ export function CdssPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                  {filteredRules.map((r: any) => (
-                    <tr key={r.id} className={`align-top hover:bg-slate-50/80 dark:hover:bg-slate-800/40 ${!r.active ? 'opacity-60' : ''}`}>
+                  {filteredRules.map((r: any, _rowIdx: number) => (
+                    <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className={`align-top hover:bg-slate-50/80 dark:hover:bg-slate-800/40 ${!r.active ? 'opacity-60' : ''}`}>
                       <td className="px-3.5 py-3">
                         <div className="font-semibold text-slate-900 dark:text-slate-100">{r.name}</div>
                         <div className="text-xs text-slate-500 mt-0.5">{r.category} · Target: <strong>{r.target}</strong></div>
@@ -259,7 +261,7 @@ export function CdssPage() {
                           <Button variant="ghost" className="px-2 py-1 text-xs text-rose-600" onClick={() => delMut.mutate(r.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
                         </div>
                       </td>
-                    </tr>
+                    </motion.tr>
                   ))}
                   {filteredRules.length === 0 && (
                     <tr><td colSpan={6}><EmptyState title="No CDSS rules found" description="Adjust your search or create a new clinical decision support rule." /></td></tr>
@@ -270,9 +272,9 @@ export function CdssPage() {
             )}
           </Card>
         </>
-      )}
+      )}</Item>
 
-      {tab === 'LOG' && (
+      <Item>{tab === 'LOG' && (
         <Card className="overflow-hidden">
           <div className="w-full overflow-x-auto hms-scroll">
           <table className="w-full text-[13px]">
@@ -286,14 +288,14 @@ export function CdssPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {fireLog.map((l: any) => (
-                <tr key={l.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+              {fireLog.map((l: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={l.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
                   <td className="px-3.5 py-2.5 font-medium">{l.ruleName}</td>
                   <td className="px-3.5 py-2.5"><Badge tone={SEV_TONE[l.severity] ?? 'neutral'}>{l.severity}</Badge> <span className="text-xs text-slate-500 ml-1">{l.category}</span></td>
                   <td className="px-3.5 py-2.5 text-xs">{l.patientLabel}</td>
                   <td className="px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300">{l.detail}</td>
                   <td className="px-3.5 py-2.5 text-xs text-slate-500 whitespace-nowrap">{fmtDateTime(l.firedAt)}</td>
-                </tr>
+                </motion.tr>
               ))}
               {fireLog.length === 0 && (
                 <tr><td colSpan={5}><EmptyState title="No trigger logs yet" description="Run the Test Simulator to evaluate and fire active rules." /></td></tr>
@@ -302,9 +304,9 @@ export function CdssPage() {
           </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
-      {tab === 'DRUGS' && (
+      <Item>{tab === 'DRUGS' && (
         <Card className="overflow-hidden">
           <div className="w-full overflow-x-auto hms-scroll">
           <table className="w-full text-[13px]">
@@ -316,18 +318,18 @@ export function CdssPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {drugs.map((m: any) => (
-                <tr key={m.code || m.name} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+              {drugs.map((m: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={m.code || m.name} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
                   <td className="px-3.5 py-2.5 font-medium">{m.name}</td>
                   <td className="px-3.5 py-2.5 text-xs text-slate-500">{m.genericName}</td>
                   <td className="px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-400">{m.interactions}</td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Rule Builder Modal */}
       {open && (
@@ -400,6 +402,6 @@ export function CdssPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

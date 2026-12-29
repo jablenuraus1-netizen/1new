@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   BedDouble,
   CalendarCheck,
@@ -94,7 +95,7 @@ export function ClinicalQuickBar() {
   return (
     <nav
       aria-label="Clinical workspace navigation"
-      className="mb-5 p-1 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] backdrop-blur-md"
+      className="mb-5 p-1 rounded-2xl bg-slate-100/80 dark:bg-[#111822] border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)]"
     >
       <div className="flex items-center gap-1 overflow-x-auto hms-scroll">
         {activeSuite.tabs.map((tab) => {
@@ -105,14 +106,21 @@ export function ClinicalQuickBar() {
               key={tab.to}
               type="button"
               onClick={() => navigate(tab.to)}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 rounded-xl transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF] ${
+              className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 rounded-xl transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
                 active
-                  ? 'bg-white dark:bg-[#12141B] text-[#08090D] dark:text-[#F5F5F7] shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.4)] font-semibold'
-                  : 'text-[#7E828E] dark:text-[#A7A9B1] hover:text-[#08090D] dark:hover:text-[#F5F5F7] hover:bg-black/[0.03] dark:hover:bg-white/[0.03]'
+                  ? 'text-[#0B1220] dark:text-[#F1F5F9] font-semibold'
+                  : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#0B1220] dark:hover:text-[#F1F5F9] hover:bg-white/60 dark:hover:bg-white/[0.04]'
               }`}
             >
-              <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-[#2997FF]' : 'text-[#7E828E] dark:text-[#A7A9B1]'}`} />
-              <span>{tab.label}</span>
+              {active && (
+                <motion.span
+                  layoutId="quickbar-active-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  className="absolute inset-0 rounded-xl bg-white dark:bg-[#1E2A3A] shadow-sm"
+                />
+              )}
+              <Icon className={`relative z-10 h-3.5 w-3.5 shrink-0 ${active ? 'text-[#2563EB] dark:text-[#38BDF8]' : 'text-slate-500 dark:text-[#8492A6]'}`} />
+              <span className="relative z-10">{tab.label}</span>
             </button>
           );
         })}

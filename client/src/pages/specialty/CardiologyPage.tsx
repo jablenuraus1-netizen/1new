@@ -8,6 +8,8 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateTime, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const STUDY_TONE: Record<string, 'blue' | 'emerald' | 'teal' | 'indigo' | 'amber'> = {
   ECG: 'blue',
@@ -209,8 +211,8 @@ export function CardiologyPage() {
   const critCount = rows.filter((r) => r.criticalResult).length;
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Specialty Care"
         title="Cardiology Diagnostics"
         subtitle="Structured ECG, Echo, Stress Test, Holter & Cath Lab parameters with cardiologist attribution, PDF/waveform attachments, and critical-result alerts."
@@ -219,11 +221,11 @@ export function CardiologyPage() {
             <Plus className="h-4 w-4" /> New Cardiology Study
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Studies"
           value={rows.length}
           icon={HeartPulse}
@@ -233,8 +235,8 @@ export function CardiologyPage() {
           sparkData={buildSeriesFromDates(rows, (r: any) => r.performedAt)}
           trendIcon="activity"
           onClick={() => setTypeFilter('ALL')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Critical Result Alerts"
           value={critCount}
           icon={AlertTriangle}
@@ -244,8 +246,8 @@ export function CardiologyPage() {
           badge={critCount > 0 ? { tone: 'critical', label: 'Review' } : { tone: 'ok', label: 'Clear' }}
           trendIcon="none"
           onClick={() => setTypeFilter('CRITICAL')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Reports Attached"
           value={rows.filter((r) => r.reportFile || r.waveformFile).length}
           icon={FileText}
@@ -254,8 +256,8 @@ export function CardiologyPage() {
           subtitle="PDF or waveform files"
           progress={rows.length > 0 ? Math.round((rows.filter((r) => r.reportFile || r.waveformFile).length / rows.length) * 100) : 0}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Modalities Logged"
           value={new Set(rows.map((r) => r.studyType)).size}
           icon={CheckCircle2}
@@ -264,11 +266,11 @@ export function CardiologyPage() {
           subtitle="Of 5 diagnostic modalities"
           progress={Math.round((new Set(rows.map((r) => r.studyType)).size / 5) * 100)}
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Filters */}
-      <Card className="p-3 flex flex-wrap gap-2.5">
+      <Item><Card className="p-3 flex flex-wrap gap-2.5">
         <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, study type, findings, doctor..." className="pl-9" />
@@ -282,10 +284,10 @@ export function CardiologyPage() {
           <option value="HOLTER">Holter Monitor</option>
           <option value="STRESS">Stress Test</option>
         </Select>
-      </Card>
+      </Card></Item>
 
       {/* Table */}
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
@@ -301,8 +303,8 @@ export function CardiologyPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {filtered.map((r: any) => (
-                <tr key={r.id} className={`align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40 ${r.criticalResult ? 'bg-rose-50/30 dark:bg-rose-950/10' : ''}`}>
+              {filtered.map((r: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className={`align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40 ${r.criticalResult ? 'bg-rose-50/30 dark:bg-rose-950/10' : ''}`}>
                   <td className="px-3.5 py-3">
                     <div className="font-medium">{r.patientName}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5 whitespace-nowrap">{fmtDateTime(r.performedAt)}</div>
@@ -341,7 +343,7 @@ export function CardiologyPage() {
                       <span className="text-slate-400">Routine · No attachment</span>
                     )}
                   </td>
-                </tr>
+                </motion.tr>
               ))}
               {filtered.length === 0 && (
                 <tr><td colSpan={5} className="px-4 py-8 text-center text-sm text-slate-500">No cardiology studies found.</td></tr>
@@ -350,7 +352,7 @@ export function CardiologyPage() {
           </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* New Study Modal */}
       {open && (
@@ -468,6 +470,6 @@ export function CardiologyPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

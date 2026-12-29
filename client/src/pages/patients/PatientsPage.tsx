@@ -33,6 +33,7 @@ import {
   MasterRowAction,
   MasterTable,
 } from '../../components/ui/MasterTable';
+import { Item, Stagger } from "../../motion";
 
 interface PatientRow {
   id: string;
@@ -874,8 +875,8 @@ export function PatientsPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Patients"
         subtitle="Click any patient row to open their clinical summary, appointments, and billing."
         actions={
@@ -895,10 +896,10 @@ export function PatientsPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Patients"
           value={patientKpis.total}
           icon={Users}
@@ -908,8 +909,8 @@ export function PatientsPage() {
           meta={includeArchived ? 'Including archived records' : undefined}
           sparkData={patientKpis.spark}
           trendIcon="up"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Admitted Inpatients"
           value={patientKpis.admitted}
           icon={BedDouble}
@@ -924,8 +925,8 @@ export function PatientsPage() {
           badge={patientKpis.admitted > 0 ? { tone: 'info', label: 'IPD Active' } : undefined}
           trendIcon="activity"
           onClick={() => navigate('/admissions')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Outstanding Dues"
           value={fmtCurrency(patientKpis.totalDue)}
           icon={Wallet}
@@ -935,8 +936,8 @@ export function PatientsPage() {
           badge={patientKpis.withDues > 0 ? { tone: 'warning', label: 'Pending AR' } : { tone: 'ok', label: 'All Clear' }}
           trendIcon="none"
           onClick={() => navigate('/billing')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Blood Profiles"
           value={patientKpis.withBlood}
           icon={Droplets}
@@ -945,9 +946,9 @@ export function PatientsPage() {
           subtitle={`${fmtPlural(patientKpis.bloodGroups, 'blood group', 'blood groups')} tracked`}
           progress={patientKpis.total > 0 ? Math.round((patientKpis.withBlood / patientKpis.total) * 100) : 0}
           trendIcon="none"
-        />
+        /></Item>
       </div>
-      <MasterTable<PatientRow>
+      <Item><MasterTable<PatientRow>
         tableId="patients"
         data={rows}
         columns={columns}
@@ -971,7 +972,7 @@ export function PatientsPage() {
         defaultPageSize={25}
         exportFilename="evercare-patients"
         itemLabel={['patient', 'patients']}
-      />
+      /></Item>
 
       {/* Register / Edit Patient Modal */}
       {open && (
@@ -1176,6 +1177,6 @@ export function PatientsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

@@ -8,6 +8,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const THERAPEUTIC_DIETS = [
   'Cardiac Low-Fat',
@@ -134,8 +136,8 @@ export function DietaryPage() {
   });
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Specialty Care"
         title="Dietary & Nutrition"
         subtitle="Food allergy alerts, NPO hold toggles, real BMI & MUST/SGA/MNA risk-tier scoring, macro/fluid targets, meal tray status, and dietitian sign-off."
@@ -144,11 +146,11 @@ export function DietaryPage() {
             <Plus className="h-4 w-4" /> New Diet Order
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Active Diet Orders"
           value={rows.length}
           icon={Utensils}
@@ -157,8 +159,8 @@ export function DietaryPage() {
           subtitle={`${rows.filter((r) => r.dietitianSignOff).length} dietitian signed`}
           trendIcon="none"
           onClick={() => setRiskFilter('ALL')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Food Allergy Alerts"
           value={rows.filter((r) => Boolean(r.allergies)).length}
           icon={AlertTriangle}
@@ -168,8 +170,8 @@ export function DietaryPage() {
           badge={rows.some((r) => Boolean(r.allergies)) ? { tone: 'critical', label: 'Allergy' } : { tone: 'ok', label: 'None' }}
           trendIcon="none"
           onClick={() => setRiskFilter('ALLERGY')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="NPO Holds"
           value={rows.filter((r) => r.npo).length}
           icon={Ban}
@@ -179,8 +181,8 @@ export function DietaryPage() {
           badge={rows.some((r) => r.npo) ? { tone: 'warning', label: 'Held' } : undefined}
           trendIcon="none"
           onClick={() => setRiskFilter('NPO')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="High Nutrition Risk"
           value={rows.filter((r) => r.riskTier === 'HIGH').length}
           icon={ShieldCheck}
@@ -189,11 +191,11 @@ export function DietaryPage() {
           subtitle="MUST / SGA / MNA score"
           trendIcon="activity"
           onClick={() => setRiskFilter('HIGH')}
-        />
+        /></Item>
       </div>
 
       {/* Filters */}
-      <Card className="p-3 flex flex-wrap gap-2.5">
+      <Item><Card className="p-3 flex flex-wrap gap-2.5">
         <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, diet, allergy..." className="pl-9" />
@@ -206,10 +208,10 @@ export function DietaryPage() {
           <option value="MEDIUM">Medium Risk</option>
           <option value="NPO">NPO Holds Only</option>
         </Select>
-      </Card>
+      </Card></Item>
 
       {/* Table */}
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
@@ -226,8 +228,8 @@ export function DietaryPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {filtered.map((r: any) => (
-                <tr key={r.id} className={`align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40 ${r.npo ? 'bg-rose-50/40 dark:bg-rose-950/10' : ''}`}>
+              {filtered.map((r: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className={`align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40 ${r.npo ? 'bg-rose-50/40 dark:bg-rose-950/10' : ''}`}>
                   <td className="px-3.5 py-3">
                     <div className="font-medium">{r.patientName}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5">{fmtDateOnly(r.createdAt)}</div>
@@ -297,7 +299,7 @@ export function DietaryPage() {
                       </Button>
                     )}
                   </td>
-                </tr>
+                </motion.tr>
               ))}
               {filtered.length === 0 && (
                 <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-slate-500">No diet orders found.</td></tr>
@@ -306,7 +308,7 @@ export function DietaryPage() {
           </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* New Diet Order Modal */}
       {open && (
@@ -373,6 +375,6 @@ export function DietaryPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

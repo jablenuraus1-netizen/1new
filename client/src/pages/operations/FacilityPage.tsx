@@ -18,6 +18,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { downloadCsvFile, fmtDateOnly, fmtEnum } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 const CATEGORIES = ['Electrical', 'Elevators', 'Fire Safety', 'HVAC', 'Medical Gas', 'Plumbing'] as const;
 
@@ -137,8 +139,8 @@ export function FacilityPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Hospital Engineering"
         title="Facility Maintenance"
         subtitle="Hospital plant work orders, medical gas & HVAC SLAs, technician dispatch, and preventive maintenance schedules."
@@ -152,18 +154,18 @@ export function FacilityPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
-      {isError && (
+      <Item>{isError && (
         <ErrorState
           title="Failed to load facility work orders"
           message="Could not retrieve plant maintenance records."
           onRetry={() => refetch()}
         />
-      )}
+      )}</Item>
 
       {/* KPI Strip */}
-      {(() => {
+      <Item>{(() => {
         const activeCount = (summary.open ?? 0) + (summary.inProgress ?? 0);
         const criticalCount = summary.critical ?? 0;
         const breachedCount = summary.slaBreached ?? 0;
@@ -208,7 +210,7 @@ export function FacilityPage() {
             <KpiCard
               tone="lime"
               title="Total Downtime"
-              value={`${summary.totalDowntimeHours ?? 0}h`}
+              value={<NumberTicker value={Number(summary.totalDowntimeHours ?? 0)} suffix="h" />}
               icon={Clock}
               subtitle="Logged across active units"
               trendIcon="activity"
@@ -229,10 +231,10 @@ export function FacilityPage() {
             />
           </div>
         );
-      })()}
+      })()}</Item>
 
       {/* Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
@@ -281,9 +283,9 @@ export function FacilityPage() {
             </>
           )}
         </div>
-      </div>
+      </div></Item>
 
-      {isLoading ? (
+      <Item>{isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'orders' ? (
         <Card className="overflow-hidden">
@@ -301,8 +303,8 @@ export function FacilityPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filteredOrders.map((w) => (
-                  <tr key={w.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                {filteredOrders.map((w, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={w.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-3 align-top">
                       <div className="flex items-start gap-2.5">
                         {w.photoUrl ? (
@@ -345,7 +347,7 @@ export function FacilityPage() {
                         Manage
                       </Button>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
                 {filteredOrders.length === 0 && (
                   <tr><td colSpan={7}><EmptyState title="No work orders match your filters" description="Try adjusting the system, priority, or status filter." /></td></tr>
@@ -369,8 +371,8 @@ export function FacilityPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filteredPm.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                {filteredPm.map((p, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={p.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-3">
                       <p className="font-medium text-slate-900 dark:text-slate-100">{p.asset}</p>
                       <p className="text-xs text-slate-500">{p.location} · Last: {fmtDateOnly(p.lastDone)}</p>
@@ -392,13 +394,13 @@ export function FacilityPage() {
                         <option value="SCHEDULED">Scheduled</option>
                       </Select>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {newOpen && (
         <QuickModal title="Create Facility Work Order" onClose={() => setNewOpen(false)}>
@@ -520,6 +522,6 @@ export function FacilityPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

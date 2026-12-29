@@ -9,6 +9,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
+import { Item, Stagger } from "../../motion";
 
 const fmtClock = (iso?: string | null) => {
   if (!iso) return '—';
@@ -217,8 +218,8 @@ export function AttendancePage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Human Resources"
         title="Attendance"
         subtitle="Daily clock-in/out tracking, shift linkage, overtime controls, and bulk marking."
@@ -236,11 +237,11 @@ export function AttendancePage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="aqua"
           title="Present"
           value={kpis.present}
@@ -250,9 +251,9 @@ export function AttendancePage() {
           meta={kpis.totalOt > 0 ? `${kpis.totalOt.toFixed(1)}h total overtime` : 'No overtime logged'}
           subtitle={`${kpis.attendedPct}% on-duty incl. late`}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="butter"
           title="Late Arrivals"
           value={kpis.late}
@@ -265,9 +266,9 @@ export function AttendancePage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="On Leave"
           value={kpis.leave}
@@ -276,9 +277,9 @@ export function AttendancePage() {
           progressLabel={`${kpis.leavePct}% of roster`}
           subtitle="Approved absence for date"
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="lime"
           title="Absent"
           value={kpis.absent}
@@ -293,10 +294,10 @@ export function AttendancePage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="attendance-daily"
         data={rows}
         columns={columns}
@@ -315,7 +316,7 @@ export function AttendancePage() {
         exportFilename={`evercare-attendance-${date}`}
         emptyTitle="No attendance records"
         emptyDescription="No attendance entries were found for the selected date."
-      />
+      /></Item>
 
       {modalOpen && (
         <QuickModal title={editing ? 'Edit Attendance' : 'Mark Attendance'} onClose={() => setModalOpen(false)}>
@@ -401,6 +402,6 @@ export function AttendancePage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

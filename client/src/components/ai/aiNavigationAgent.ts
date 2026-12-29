@@ -73,11 +73,25 @@ const ROUTE_CONTEXTS: RouteMatch[] = [
     promptsBn: ['অ্যাম্বুলেন্স অবস্থা', 'ইমার্জেন্সি অবস্থা', 'খালি বেড', 'আজকের ডাক্তার'],
   },
   {
-    match: (p) => p.includes('/leaves') || p.includes('/shifts') || p.includes('/employees'),
+    match: (p) => p.includes('/leaves') || p.includes('/shifts') || p.includes('/employees') || p.includes('/payroll'),
     moduleNameEn: 'Staff & Rosters',
     moduleNameBn: 'স্টাফ ও রোস্টার',
-    promptsEn: ['Pending leave requests', 'Doctors today', 'Doctors tomorrow', 'Free beds'],
-    promptsBn: ['পেন্ডিং ছুটির আবেদন', 'আজকের ডাক্তার', 'কালকের ডাক্তার', 'খালি বেড'],
+    promptsEn: ['Pending leave requests', 'HR & payroll summary', 'Doctors today', 'Free beds'],
+    promptsBn: ['পেন্ডিং ছুটির আবেদন', 'কর্মী ও পেরোল সারসংক্ষেপ', 'আজকের ডাক্তার', 'খালি বেড'],
+  },
+  {
+    match: (p) => p.includes('/blood-bank') || p.includes('/dialysis') || p.includes('/oncology') || p.includes('/maternity') || p.includes('/cardiology'),
+    moduleNameEn: 'Specialty Clinical Units',
+    moduleNameBn: 'বিশেষায়িত ইউনিট',
+    promptsEn: ['Blood bank stock', 'Specialty units summary', 'ICU bed availability', 'Free beds'],
+    promptsBn: ['ব্লাড ব্যাংক মজুদ', 'বিশেষায়িত ইউনিট অবস্থা', 'ICU বেড অবস্থা', 'খালি বেড'],
+  },
+  {
+    match: (p) => p.includes('/quality') || p.includes('/facility') || p.includes('/parking') || p.includes('/cssd') || p.includes('/biomedical'),
+    moduleNameEn: 'Operations & Quality',
+    moduleNameBn: 'অপারেশন ও কোয়ালিটি',
+    promptsEn: ['Operations & quality summary', 'Open grievances & CAPAs', 'Free beds', 'Ambulance status'],
+    promptsBn: ['অপারেশন ও কোয়ালিটি অবস্থা', 'অভিযোগ ও CAPA', 'খালি বেড', 'অ্যাম্বুলেন্স অবস্থা'],
   },
 ];
 
@@ -102,8 +116,8 @@ export function getCurrentRouteContext(
     isAuthorized: true,
     quickPrompts:
       lang === 'bn'
-        ? ['খালি বেড', 'আজকের ডাক্তার', 'ইমার্জেন্সি অবস্থা', 'বাকি বিল']
-        : ['Free beds', 'Doctors today', 'ER status', 'Unpaid bills'],
+        ? ['খালি বেড', 'আজকের ডাক্তার', 'ইমার্জেন্সি অবস্থা', 'বাকি বিল', 'কম স্টকের ওষুধ', 'ব্লাড ব্যাংক মজুদ']
+        : ['Free beds by ward', 'Doctors today', 'ER status', 'Unpaid bills', 'Low stock medicines', 'Blood bank stock'],
   };
 }
 

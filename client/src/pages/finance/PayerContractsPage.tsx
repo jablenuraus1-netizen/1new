@@ -8,6 +8,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { downloadCsvFile, fmtCurrency, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 type RateRow = { service: string; category: string; standardRate: number; contractedRate: number };
 
@@ -97,8 +99,8 @@ export function PayerContractsPage() {
   const statusTone = (s: string) => (s === 'ACTIVE' ? 'emerald' : s === 'EXPIRING' ? 'amber' : 'rose');
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Payer / TPA Contracts"
         description="Insurance agreements, SLA turnaround terms, co-pay/discount schedules, and structured rate cards."
         actions={
@@ -107,10 +109,10 @@ export function PayerContractsPage() {
             <Button onClick={() => { setEditing(null); setForm({ ...EMPTY, providerId: providers[0]?.id ?? '' }); setModalOpen(true); }}><Plus className="h-4 w-4" /> Add Contract</Button>
           </>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Contracts"
           value={kpis.total}
           icon={Handshake}
@@ -119,8 +121,8 @@ export function PayerContractsPage() {
           subtitle={`${providers.length} insurance providers`}
           trendIcon="none"
           onClick={() => setStatusFilter('')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active"
           value={kpis.active}
           icon={CheckCircle2}
@@ -130,8 +132,8 @@ export function PayerContractsPage() {
           progress={kpis.total > 0 ? Math.round((kpis.active / kpis.total) * 100) : 0}
           trendIcon="none"
           onClick={() => setStatusFilter('ACTIVE')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Expiring ≤ 60d"
           value={kpis.expiring}
           icon={Clock}
@@ -141,8 +143,8 @@ export function PayerContractsPage() {
           badge={kpis.expiring > 0 ? { tone: 'warning', label: 'Renew' } : { tone: 'ok', label: 'Clear' }}
           trendIcon="none"
           onClick={() => setStatusFilter('EXPIRING')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Expired"
           value={kpis.expired}
           icon={XCircle}
@@ -152,10 +154,10 @@ export function PayerContractsPage() {
           badge={kpis.expired > 0 ? { tone: 'critical', label: 'Expired' } : undefined}
           trendIcon="none"
           onClick={() => setStatusFilter('EXPIRED')}
-        />
+        /></Item>
       </div>
 
-      <Card className="p-4 space-y-3">
+      <Item><Card className="p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[200px] max-w-sm">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
@@ -174,8 +176,8 @@ export function PayerContractsPage() {
             <table className="w-full text-[13px] ">
               <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Insurance Provider</th><th className="px-3.5 py-2.5">Contract / Fee Tier</th><th className="px-3.5 py-2.5">Commercial Terms</th><th className="px-3.5 py-2.5">Validity Window</th><th className="px-3.5 py-2.5">Contact / File</th><th className="px-3.5 py-2.5">Status</th><th className="px-3.5 py-2.5 text-right">Actions</th></tr></thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filtered.map((c) => (
-                  <tr key={c.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                {filtered.map((c, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={c.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 font-semibold">{c.provider?.name ?? c.providerName ?? '—'}</td>
                     <td className="px-3.5 py-2.5">
                       <div className="font-medium">{c.name}</div>
@@ -202,14 +204,14 @@ export function PayerContractsPage() {
                         <Button variant="ghost" className="py-1 px-1.5 text-rose-600" onClick={() => setDelTarget(c)}><Trash2 className="h-3.5 w-3.5" /></Button>
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
                 {filtered.length === 0 && <tr><td colSpan={7} className="py-8 text-center text-sm text-slate-400">No contracts match your filters.</td></tr>}
               </tbody>
             </table>
           )}
         </div>
-      </Card>
+      </Card></Item>
 
       {modalOpen && (
         <QuickModal title={editing ? `Edit Contract — ${editing.name}` : 'New Payer / TPA Contract'} size="lg" onClose={() => setModalOpen(false)}>
@@ -265,7 +267,7 @@ export function PayerContractsPage() {
                 <thead><tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap"><th className="px-3.5 py-2.5 text-left">Service</th><th className="px-3.5 py-2.5 text-left">Category</th><th className="px-3.5 py-2.5 text-right">Standard (৳)</th><th className="px-3.5 py-2.5 text-right">Contracted (৳)</th></tr></thead>
                 <tbody>
                 {rateRows.map((row, idx) => (
-                  <tr key={idx} className="border-b border-slate-200 dark:border-slate-800">
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={idx} key={idx} className="border-b border-slate-200 dark:border-slate-800">
                     <td className="py-1.5 pr-2"><Input className="py-1 text-xs" value={row.service} onChange={(e) => { const n = [...rateRows]; n[idx] = { ...row, service: e.target.value }; setRateRows(n); }} /></td>
                     <td className="py-1.5 pr-2">
                       <Select
@@ -283,7 +285,7 @@ export function PayerContractsPage() {
                     </td>
                     <td className="py-1.5 pr-2"><Input type="number" className="py-1 text-xs w-24 text-right ml-auto" value={row.standardRate} onChange={(e) => { const n = [...rateRows]; n[idx] = { ...row, standardRate: Number(e.target.value) }; setRateRows(n); }} /></td>
                     <td className="py-1.5"><Input type="number" className="py-1 text-xs w-24 text-right ml-auto" value={row.contractedRate} onChange={(e) => { const n = [...rateRows]; n[idx] = { ...row, contractedRate: Number(e.target.value) }; setRateRows(n); }} /></td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -299,7 +301,7 @@ export function PayerContractsPage() {
         </QuickModal>
       )}
 
-      <ConfirmDialog
+      <Item><ConfirmDialog
         open={Boolean(delTarget)}
         title="Delete Payer Contract"
         message={delTarget ? `Delete contract ${delTarget.name}?` : ''}
@@ -310,7 +312,7 @@ export function PayerContractsPage() {
         onConfirm={() => {
           if (delTarget) delMut.mutate(delTarget.id);
         }}
-      />
-    </div>
+      /></Item>
+    </Stagger>
   );
 }

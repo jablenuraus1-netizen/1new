@@ -21,6 +21,7 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { Avatar } from '../../components/ui/Avatar';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { Item, Stagger } from "../../motion";
 
 function acuityTone(acuity: string | null | undefined) {
   switch (String(acuity ?? '').toUpperCase()) {
@@ -207,9 +208,9 @@ export function NursePortalPage() {
   const profile = data.profile;
 
   return (
-    <div className="space-y-5">
+    <Stagger className="space-y-5">
       {/* Nurse Profile Header */}
-      <Card className="p-5">
+      <Item><Card className="p-5">
         <div className="space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-4 min-w-0 flex-1">
@@ -272,11 +273,11 @@ export function NursePortalPage() {
           </div>
           </div>
         </div>
-      </Card>
+      </Card></Item>
 
       {/* 4 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title={t('Ward Occupancy')}
           value={`${tn(data.kpis.occupiedBeds)} / ${tn(data.kpis.totalBeds)}`}
           icon={BedDouble}
@@ -290,8 +291,8 @@ export function NursePortalPage() {
           progressLabel={`${data.kpis.totalBeds > 0 ? Math.round((data.kpis.occupiedBeds / data.kpis.totalBeds) * 100) : 0}% filled`}
           trendIcon="none"
           onClick={() => setOccupiedOnly((v) => !v)}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('High / Critical Acuity')}
           value={tn(data.kpis.criticalAcuity)}
           icon={Activity}
@@ -299,8 +300,8 @@ export function NursePortalPage() {
           subtitle={t('Requires closer monitoring')}
           badge={data.kpis.criticalAcuity > 0 ? { tone: 'critical', label: 'Monitor' } : { tone: 'ok', label: 'Stable' }}
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('MAR Doses Due')}
           value={tn(data.kpis.dueMedications)}
           icon={Pill}
@@ -308,19 +309,19 @@ export function NursePortalPage() {
           subtitle={t('Scheduled this shift')}
           badge={data.kpis.dueMedications > 0 ? { tone: 'warning', label: 'Due Now' } : { tone: 'ok', label: 'Given' }}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Active Care Plans')}
           value={tn(data.kpis.activeCarePlans)}
           icon={ClipboardList}
           tone="lime"
           subtitle={t(`${data.kpis.handoversCount} SBAR notes`)}
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Assigned Ward & Bed Acuity Grid */}
-      <Card className="p-5 space-y-4">
+      <Item><Card className="p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Assigned Ward & Bed Grid</h2>
@@ -438,11 +439,11 @@ export function NursePortalPage() {
             );
           })}
         </div>
-      </Card>
+      </Card></Item>
 
       {/* MAR Due-Now + Nursing Care Plans */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-        <Card className="p-5 space-y-4">
+        <Item><Card className="p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">MAR Due-Now & Administration</h2>
@@ -531,10 +532,10 @@ export function NursePortalPage() {
               ))}
             </div>
           </div>
-        </Card>
+        </Card></Item>
 
         {/* Active Care Plans & Due Tasks */}
-        <Card className="p-5 space-y-4">
+        <Item><Card className="p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Active Nursing Care Plans</h2>
@@ -578,12 +579,12 @@ export function NursePortalPage() {
               </div>
             ))}
           </div>
-        </Card>
+        </Card></Item>
       </div>
 
       {/* SBAR Handover Notes & Shift Roster */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-        <Card className="p-5 space-y-4">
+        <Item><Card className="p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">SBAR Shift Handover Notes</h2>
@@ -609,9 +610,9 @@ export function NursePortalPage() {
               <p className="py-6 text-center text-xs text-slate-400">No SBAR handover notes recorded yet.</p>
             )}
           </div>
-        </Card>
+        </Card></Item>
 
-        <Card className="p-5 space-y-4">
+        <Item><Card className="p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Nursing Shift Roster & Leave</h2>
@@ -655,7 +656,7 @@ export function NursePortalPage() {
               ))}
             </div>
           )}
-        </Card>
+        </Card></Item>
       </div>
 
       {/* Record Vitals Modal */}
@@ -859,6 +860,6 @@ export function NursePortalPage() {
         </div>
       </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

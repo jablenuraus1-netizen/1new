@@ -27,6 +27,8 @@ import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select,
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtDateOnly } from '../../lib/utils';
+import { motion } from 'framer-motion';
+import { Item, NumberTicker, Stagger, rowVariants } from '../../motion';
 
 const STATUS_TONE: Record<string, 'emerald' | 'blue' | 'amber' | 'neutral' | 'indigo'> = {
   Active: 'emerald',
@@ -180,7 +182,8 @@ export function CrmPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <Stagger className="space-y-5">
+      <Item>
       <PageHeader
         eyebrow="Patient Outreach"
         title="CRM & Outreach Campaigns"
@@ -199,57 +202,69 @@ export function CrmPage() {
           </>
         }
       />
+      </Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+        <Item>
         <KpiCard
           title="Active Campaigns"
-          value={`${summary.activeCampaigns ?? 0}/${summary.totalCampaigns ?? 0}`}
+          value={<><NumberTicker value={Number(summary.activeCampaigns ?? 0)} />/<NumberTicker value={Number(summary.totalCampaigns ?? 0)} /></>}
           icon={Megaphone}
           tone="aqua"
           subtitle={`${summary.qualifiedLeads ?? 0} qualified ${summary.qualifiedLeads === 1 ? 'lead' : 'leads'}`}
           onClick={() => setTab('campaigns')}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Est. Audience Reach"
-          value={(summary.totalReach ?? 0).toLocaleString()}
+          value={<NumberTicker value={Number(summary.totalReach ?? 0)} />}
           icon={Users}
           tone="sky"
           subtitle={`Simulated estimate${summary.totalPatientsCount != null ? ` (${summary.totalPatientsCount} registered)` : ''}`}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Avg Delivery Rate"
-          value={`${summary.avgDeliveryRate ?? 0}%`}
+          value={<NumberTicker value={Number(summary.avgDeliveryRate ?? 0)} suffix="%" />}
           icon={Send}
           tone="lime"
           subtitle="Launched campaigns"
           progress={summary.avgDeliveryRate ?? 0}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Avg Open Rate"
-          value={`${summary.avgOpenRate ?? 0}%`}
+          value={<NumberTicker value={Number(summary.avgOpenRate ?? 0)} suffix="%" />}
           icon={MailOpen}
           tone="sky"
           subtitle="Read / engaged"
           progress={summary.avgOpenRate ?? 0}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Conversions"
-          value={(summary.totalConversions ?? 0).toLocaleString()}
+          value={<NumberTicker value={Number(summary.totalConversions ?? 0)} />}
           icon={TrendingUp}
           tone="butter"
           subtitle={`${summary.avgConversionRate ?? 0}% avg rate`}
           onClick={() => setTab('leads')}
           loading={isLoading}
         />
+        </Item>
       </div>
 
       {/* Funnel Chart */}
       {!isLoading && !isError && chartData.length > 0 && (
+        <Item>
         <Card className="p-5">
           <div className="mb-3">
             <h2 className="font-semibold text-slate-900 dark:text-slate-100">Campaign Engagement Rates (%)</h2>
@@ -273,35 +288,39 @@ export function CrmPage() {
                   contentStyle={{ fontSize: '12px' }}
                 />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
-                <Bar dataKey="delivery" name="Delivery %" fill="#4f46e5" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="open" name="Open %" fill="#0284c7" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="conversion" name="Conversion %" fill="#059669" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="delivery" name="Delivery %" fill="#4f46e5" radius={[4, 4, 0, 0]} animationDuration={900} animationEasing="ease-out" />
+                <Bar dataKey="open" name="Open %" fill="#0284c7" radius={[4, 4, 0, 0]} animationDuration={900} animationBegin={60} animationEasing="ease-out" />
+                <Bar dataKey="conversion" name="Conversion %" fill="#059669" radius={[4, 4, 0, 0]} animationDuration={900} animationBegin={120} animationEasing="ease-out" />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Card>
+        </Item>
       )}
 
       {/* Tabs & Filters */}
+      <Item>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => { setTab('campaigns'); setStatusFilter('ALL'); }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
-              tab === 'campaigns' ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
+            className={`relative px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              tab === 'campaigns' ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            Campaigns ({campaigns.length})
+            {tab === 'campaigns' && <motion.span layoutId="crm-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-md bg-white dark:bg-[#0F172A] shadow-xs" />}
+            <span className="relative z-10">Campaigns ({campaigns.length})</span>
           </button>
           <button
             type="button"
             onClick={() => { setTab('leads'); setStatusFilter('ALL'); }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
-              tab === 'leads' ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
+            className={`relative px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              tab === 'leads' ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            Inquiry Leads ({leads.length})
+            {tab === 'leads' && <motion.span layoutId="crm-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-md bg-white dark:bg-[#0F172A] shadow-xs" />}
+            <span className="relative z-10">Inquiry Leads ({leads.length})</span>
           </button>
         </div>
 
@@ -346,7 +365,9 @@ export function CrmPage() {
           </Select>
         </div>
       </div>
+      </Item>
 
+      <Item>
       {isError ? (
         <ErrorState message="Unable to load CRM & campaigns data." onRetry={() => refetch()} />
       ) : isLoading ? (
@@ -372,8 +393,8 @@ export function CrmPage() {
                   <tr>
                     <td colSpan={8}><EmptyState title="No campaigns match your filters." /></td>
                   </tr>
-                ) : filteredCampaigns.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredCampaigns.map((c, idx) => (
+                  <motion.tr key={c.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 max-w-[230px]">
                       <div className="flex items-start gap-2">
                         <Megaphone className="h-3.5 w-3.5 text-indigo-500 mt-0.5 shrink-0" />
@@ -420,7 +441,7 @@ export function CrmPage() {
                         <option value="Scheduled">Scheduled</option>
                       </Select>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -445,8 +466,8 @@ export function CrmPage() {
                   <tr>
                     <td colSpan={6}><EmptyState title="No inquiry leads match your filters." /></td>
                   </tr>
-                ) : filteredLeads.map((l) => (
-                  <tr key={l.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredLeads.map((l, idx) => (
+                  <motion.tr key={l.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <p className="font-semibold text-slate-900 dark:text-slate-100">{l.name}</p>
                       <p className="text-[11px] text-slate-500 tabular-nums">{l.phone}</p>
@@ -476,13 +497,14 @@ export function CrmPage() {
                         <option value="Qualified">Qualified</option>
                       </Select>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
       )}
+      </Item>
 
       {/* New Campaign Modal */}
       {newOpen && (
@@ -541,6 +563,6 @@ export function CrmPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

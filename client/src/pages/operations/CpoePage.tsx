@@ -8,6 +8,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const PRIO_TONE: Record<string, 'rose' | 'amber' | 'blue'> = {
   STAT: 'rose',
@@ -143,8 +145,8 @@ export function CpoePage() {
   const alertCount = orders.filter((o) => Array.isArray(o.alerts) && o.alerts.length > 0).length;
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Clinical Orders"
         title="CPOE Orders"
         subtitle="Unified Computerized Physician Order Entry across Lab, Radiology, Medication, Nursing & Diet with order sets and safety alerts."
@@ -153,19 +155,19 @@ export function CpoePage() {
             <Plus className="h-4 w-4" /> New CPOE Order
           </Button>
         }
-      />
+      /></Item>
 
-      {isError && (
+      <Item>{isError && (
         <ErrorState
           title="Failed to load CPOE orders"
           message="Could not retrieve active clinical orders from the server."
           onRetry={() => refetch()}
         />
-      )}
+      )}</Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Active Orders"
           value={orders.length}
           icon={ClipboardList}
@@ -173,8 +175,8 @@ export function CpoePage() {
           subtitle={`${orderSets.length} order set templates`}
           onClick={() => { setPrioFilter('ALL'); setStatusFilter('ALL'); setTypeFilter('ALL'); setPage(1); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="STAT Priority"
           value={orders.filter((o) => o.priority === 'STAT').length}
           icon={ShieldAlert}
@@ -187,8 +189,8 @@ export function CpoePage() {
           }
           onClick={() => { setPrioFilter(prioFilter === 'STAT' ? 'ALL' : 'STAT'); setPage(1); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Pending Sign-Off"
           value={orders.filter((o) => o.status === 'PENDING').length}
           icon={Clock}
@@ -196,8 +198,8 @@ export function CpoePage() {
           subtitle="Awaiting physician verification"
           onClick={() => { setStatusFilter(statusFilter === 'PENDING' ? 'ALL' : 'PENDING'); setPage(1); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Safety / Duplicate Alerts"
           value={alertCount}
           icon={AlertTriangle}
@@ -209,11 +211,11 @@ export function CpoePage() {
               : { tone: 'ok', label: 'Clear' }
           }
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* Order Sets Quick Launch */}
-      <Card className="p-4">
+      <Item><Card className="p-4">
         <div className="flex items-center gap-2 mb-3">
           <Layers className="h-4 w-4 text-emerald-600" />
           <h2 className="text-sm font-semibold">Clinical Order Set Templates</h2>
@@ -245,10 +247,10 @@ export function CpoePage() {
             </button>
           ))}
         </div>
-      </Card>
+      </Card></Item>
 
       {/* Type Tabs */}
-      <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <Item><div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
         {ORDER_TYPES.map((t) => {
           const count = t === 'ALL' ? orders.length : orders.filter((o) => o.orderType === t).length;
           return (
@@ -262,10 +264,10 @@ export function CpoePage() {
             </button>
           );
         })}
-      </div>
+      </div></Item>
 
       {/* Filters */}
-      <Card className="p-3 flex flex-wrap gap-2.5">
+      <Item><Card className="p-3 flex flex-wrap gap-2.5">
         <div className="relative w-full sm:flex-1 sm:min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search patient, order #, summary, physician..." className="pl-9" />
@@ -289,10 +291,10 @@ export function CpoePage() {
           <option value="patient">Sort: Patient</option>
           <option value="priority">Sort: Priority</option>
         </Select>
-      </Card>
+      </Card></Item>
 
       {/* Table */}
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
@@ -309,8 +311,8 @@ export function CpoePage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {paged.map((o: any) => (
-                <tr key={`${o.sourceType}-${o.id}`} className="align-top hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+              {paged.map((o: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={`${o.sourceType}-${o.id}`} className="align-top hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
                   <td className="px-3.5 py-3 whitespace-nowrap">
                     <Badge tone="neutral"><ClipboardList className="h-3 w-3 mr-1" /> {o.orderType}</Badge>
                   </td>
@@ -376,7 +378,7 @@ export function CpoePage() {
                       )}
                     </div>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
               {paged.length === 0 && (
                 <tr><td colSpan={6}><EmptyState title="No CPOE orders match your filters" description="Try clearing the search query or priority filters." /></td></tr>
@@ -393,7 +395,7 @@ export function CpoePage() {
             <Button variant="secondary" className="px-2.5 py-1 text-xs" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</Button>
           </div>
         </div>
-      </Card>
+      </Card></Item>
 
       {/* New Order Modal */}
       {open && (
@@ -462,6 +464,6 @@ export function CpoePage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

@@ -14,6 +14,8 @@ import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select,
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtDateTime, fmtEnum } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const STATUS_TONE: Record<string, 'amber' | 'emerald' | 'neutral'> = {
   PENDING: 'amber',
@@ -99,16 +101,16 @@ export function MpiPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Identity Governance"
         title="Master Patient Index (MPI)"
         subtitle="Duplicate identity candidate matching, side-by-side demographic comparison, safe non-destructive merge workflow, and merge audit trail."
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Pending Review"
           value={summary.pending ?? 0}
           icon={AlertTriangle}
@@ -121,8 +123,8 @@ export function MpiPage() {
           }
           onClick={() => { setTab('candidates'); setStatusFilter('PENDING'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="High Confidence (≥80%)"
           value={summary.highConfidence ?? 0}
           icon={UserCheck}
@@ -130,8 +132,8 @@ export function MpiPage() {
           subtitle="Priority steward review"
           onClick={() => { setTab('candidates'); setStatusFilter('ALL'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Safely Merged"
           value={summary.merged ?? 0}
           icon={GitMerge}
@@ -139,8 +141,8 @@ export function MpiPage() {
           subtitle="Linked with no silent deletes"
           onClick={() => { setTab('candidates'); setStatusFilter('MERGED'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Dismissed Pairs"
           value={summary.dismissed ?? 0}
           icon={XCircle}
@@ -148,11 +150,11 @@ export function MpiPage() {
           subtitle="Confirmed distinct patients"
           onClick={() => { setTab('candidates'); setStatusFilter('DISMISSED'); }}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
@@ -193,9 +195,9 @@ export function MpiPage() {
             </Select>
           </div>
         )}
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState
           title="Unable to load MPI candidates"
           message="The identity matching queue could not be retrieved."
@@ -229,8 +231,8 @@ export function MpiPage() {
                       />
                     </td>
                   </tr>
-                ) : filteredCandidates.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredCandidates.map((c, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3 whitespace-nowrap font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                       {c.caseCode}
                     </td>
@@ -271,7 +273,7 @@ export function MpiPage() {
                         {c.status === 'PENDING' ? 'Compare' : 'View'}
                       </Button>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -301,8 +303,8 @@ export function MpiPage() {
                       />
                     </td>
                   </tr>
-                ) : auditTrail.map((entry) => (
-                  <tr key={entry.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : auditTrail.map((entry, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={entry.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <History className="h-3.5 w-3.5 text-slate-400 shrink-0" />
@@ -321,13 +323,13 @@ export function MpiPage() {
                       <p className="text-slate-500 tabular-nums">{fmtDateTime(entry.performedAt)}</p>
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">{entry.note}</td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Side-by-Side Comparison & Safe Merge Modal */}
       {selected && (
@@ -374,15 +376,15 @@ export function MpiPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                  {(selected.fieldComparisons ?? []).map((row: any) => (
-                    <tr key={row.field}>
+                  {(selected.fieldComparisons ?? []).map((row: any, _rowIdx: number) => (
+                    <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={row.field}>
                       <td className="px-3.5 py-2.5 font-medium text-slate-500">{row.field}</td>
                       <td className="px-3.5 py-2.5 text-slate-900 dark:text-slate-100 tabular-nums">{row.valueA}</td>
                       <td className="px-3.5 py-2.5 text-slate-900 dark:text-slate-100 tabular-nums">{row.valueB}</td>
                       <td className="px-3.5 py-2.5">
                         <Badge tone={MATCH_TONE[row.match] ?? 'neutral'}>{fmtEnum(row.match)}</Badge>
                       </td>
-                    </tr>
+                    </motion.tr>
                   ))}
                 </tbody>
               </table>
@@ -431,6 +433,6 @@ export function MpiPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

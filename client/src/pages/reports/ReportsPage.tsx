@@ -23,6 +23,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { downloadAuthFile } from '../../components/ui/QuickModal';
 import { fmtCurrency, fmtNumber, sortByNameAsc } from '../../lib/utils';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const CATEGORIES = [
   'All',
@@ -106,15 +108,15 @@ export function ReportsPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <Stagger className="space-y-5">
       {/* Print-Only Hospital Header */}
-      <div className="hidden print:block p-6 mb-4 border-b border-slate-300 text-center space-y-1">
+      <Item><div className="hidden print:block p-6 mb-4 border-b border-slate-300 text-center space-y-1">
         <h1 className="text-xl font-bold">{isBn ? (profile?.hospitalNameBn ?? 'এভারকেয়ার হসপিটাল ঢাকা') : (profile?.hospitalNameEn ?? 'Evercare Hospital Dhaka')}</h1>
         <p className="text-xs text-slate-600">{profile?.address}, {profile?.city} · Phone: {profile?.primaryPhone}</p>
         <p className="text-xs font-semibold uppercase tracking-wider pt-1">Comprehensive Analytics &amp; Executive Report</p>
-      </div>
+      </div></Item>
 
-      <PageHeader
+      <Item><PageHeader
         className="print:hidden"
         eyebrow="Analytics & Reporting"
         title={t('Reports & Analytics Suite')}
@@ -129,11 +131,11 @@ export function ReportsPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 print:grid-cols-4">
-        <KpiCard
+        <Item><KpiCard
           title={t('Total Patients')}
           value={tn(kpis.totalPatients ?? 0)}
           icon={Users}
@@ -141,8 +143,8 @@ export function ReportsPage() {
           loading={isLoading}
           subtitle="Registered EHR profiles"
           trendIcon="up"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Doctors')}
           value={tn(kpis.totalDoctors ?? 0)}
           icon={Stethoscope}
@@ -154,8 +156,8 @@ export function ReportsPage() {
               : 'Active consultants'
           }
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Total Staff')}
           value={tn(kpis.totalStaff ?? 0)}
           icon={UserCog}
@@ -163,8 +165,8 @@ export function ReportsPage() {
           loading={isLoading}
           subtitle="Active employees & doctors"
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('IPD Admitted')}
           value={tn(kpis.activeAdmissions ?? 0)}
           icon={BedDouble}
@@ -172,8 +174,8 @@ export function ReportsPage() {
           loading={isLoading}
           subtitle="Active inpatient stays"
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Total Billed')}
           value={fmtCurrency(kpis.totalRevenueBdt ?? 0)}
           icon={Receipt}
@@ -181,8 +183,8 @@ export function ReportsPage() {
           loading={isLoading}
           subtitle="Gross invoice value"
           trendIcon="up"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Net Collected')}
           value={fmtCurrency(kpis.collectedRevenueBdt ?? 0)}
           icon={CheckCircle2}
@@ -201,8 +203,8 @@ export function ReportsPage() {
           }
           progressLabel={`${(kpis.totalRevenueBdt ?? 0) > 0 ? Math.round(((kpis.collectedRevenueBdt ?? 0) / (kpis.totalRevenueBdt ?? 1)) * 100) : 0}% collected`}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Outstanding AR')}
           value={fmtCurrency(kpis.outstandingArBdt ?? 0)}
           icon={Wallet}
@@ -216,8 +218,8 @@ export function ReportsPage() {
           }
           badge={(kpis.outstandingArBdt ?? 0) > 0 ? { tone: 'warning', label: 'Receivable' } : { tone: 'ok', label: 'Clear' }}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Ambulances')}
           value={tn(kpis.ambulanceCount ?? 0)}
           icon={Ambulance}
@@ -225,11 +227,11 @@ export function ReportsPage() {
           loading={isLoading}
           subtitle="Emergency dispatch fleet"
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Category Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100/90 dark:bg-[#0F172A] border border-slate-200/80 dark:border-slate-800 overflow-x-auto max-w-full hms-scroll">
           {CATEGORIES.map((cat) => {
             const active = category === cat;
@@ -287,9 +289,9 @@ export function ReportsPage() {
             )}
           </div>
         </div>
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState
           title="Unable to generate analytics reports."
           message="Please verify your connection and try refreshing the dataset."
@@ -442,13 +444,13 @@ export function ReportsPage() {
                   </thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {filteredPharmacyRows.map((m: any, idx: number) => (
-                      <tr key={idx} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                      <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={idx} key={idx} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                         <td className="px-3.5 py-2.5 font-medium">{m.name} <span className="text-slate-400">({m.generic})</span></td>
                         <td className="px-3.5 py-2.5 whitespace-nowrap">{m.category}</td>
                         <td className="px-3.5 py-2.5 text-right tabular-nums whitespace-nowrap">{fmtCurrency(m.unitPrice)}</td>
                         <td className="px-3.5 py-2.5 text-right tabular-nums font-semibold whitespace-nowrap">{m.inStock}</td>
                         <td className="px-3.5 py-2.5 text-center whitespace-nowrap"><Badge tone={m.risk === 'LOW_STOCK' ? 'rose' : 'emerald'}>{m.risk}</Badge></td>
-                      </tr>
+                      </motion.tr>
                     ))}
                   </tbody>
                 </table>
@@ -532,7 +534,7 @@ export function ReportsPage() {
             </Card>
           )}
         </div>
-      )}
-    </div>
+      )}</Item>
+    </Stagger>
   );
 }

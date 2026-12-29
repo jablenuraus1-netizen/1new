@@ -19,6 +19,7 @@ import { downloadAuthFile } from '../../components/ui/QuickModal';
 import { Badge, Button, Input } from '../../components/ui/Primitives';
 import { fmtDateTime, fmtEnum } from '../../lib/utils';
 import { useAuthStore } from '../../store/auth.store';
+import { Item, Stagger } from "../../motion";
 
 export interface ImagingStudyItem {
   id: string;
@@ -197,18 +198,18 @@ export function ImagingStudyViewer({ order, onStudiesChanged }: ImagingStudyView
   };
 
   return (
-    <div className="space-y-3">
-      <input
+    <Stagger className="space-y-3">
+      <Item><input
         ref={fileInputRef}
         type="file"
         accept=".dcm,application/dicom,image/jpeg,image/png,image/webp"
         className="hidden"
         data-testid="radiology-series-input"
         onChange={(e) => handleFileSelected(e.target.files?.[0])}
-      />
+      /></Item>
 
       {/* Main Viewport */}
-      <div className="rounded-xl bg-slate-950 text-slate-100 border border-slate-800 overflow-hidden">
+      <Item><div className="rounded-xl bg-slate-950 text-slate-100 border border-slate-800 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-slate-800/90 bg-slate-900/70 text-[11px]">
           <div className="flex items-center gap-2 min-w-0">
             <Badge tone="indigo">{fmtEnum(order.modality)}</Badge>
@@ -404,10 +405,10 @@ export function ImagingStudyViewer({ order, onStudiesChanged }: ImagingStudyView
             </div>
           )}
         </div>
-      </div>
+      </div></Item>
 
       {/* Upload validation / format error recovery banner */}
-      {uploadError && (
+      <Item>{uploadError && (
         <div
           className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 p-3 text-xs text-rose-700 dark:text-rose-300"
           data-testid="radiology-upload-error"
@@ -420,10 +421,10 @@ export function ImagingStudyViewer({ order, onStudiesChanged }: ImagingStudyView
             Choose Supported File
           </Button>
         </div>
-      )}
+      )}</Item>
 
       {/* Optional upload toolbar & series list */}
-      {(canUpload || studies.length > 0) && (
+      <Item>{(canUpload || studies.length > 0) && (
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0F172A] p-3 space-y-2.5 text-xs">
           {canUpload && (
             <div className="flex flex-wrap items-center gap-2">
@@ -509,7 +510,7 @@ export function ImagingStudyViewer({ order, onStudiesChanged }: ImagingStudyView
             </div>
           )}
         </div>
-      )}
-    </div>
+      )}</Item>
+    </Stagger>
   );
 }

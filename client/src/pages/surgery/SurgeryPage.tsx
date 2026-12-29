@@ -19,6 +19,7 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
+import { Item, Stagger } from "../../motion";
 
 function toLocalDateTimeInput(iso: string) {
   const d = new Date(iso);
@@ -294,8 +295,8 @@ export function SurgeryPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Surgery & Operating Theater"
         description="Specialty-matched OT scheduling, surgical teams, pre-op/post-op checklists, and timeline view."
         actions={
@@ -332,10 +333,10 @@ export function SurgeryPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
+        <Item><KpiCard
           title="Total OT Cases"
           value={kpis.total}
           icon={Scissors}
@@ -343,8 +344,8 @@ export function SurgeryPage() {
           loading={isLoading}
           sparkData={buildSeriesFromDates(items, (s: any) => s.scheduledAt, 7)}
           subtitle={`${new Set(items.map((s: any) => s.theater?.name).filter(Boolean)).size} theaters assigned`}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Scheduled"
           value={kpis.scheduled}
           icon={Clock}
@@ -354,8 +355,8 @@ export function SurgeryPage() {
           progressLabel={`${kpis.total > 0 ? Math.round((kpis.scheduled / kpis.total) * 100) : 0}% upcoming`}
           subtitle="Pre-op checklist pending/done"
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="In Theater Now"
           value={kpis.inProgress}
           icon={ClipboardCheck}
@@ -364,8 +365,8 @@ export function SurgeryPage() {
           subtitle={kpis.inProgress > 0 ? 'Active surgical procedure' : 'No active case right now'}
           badge={kpis.inProgress > 0 ? { tone: 'warning', label: 'Live OT' } : null}
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Completed Cases"
           value={kpis.completed}
           icon={CheckCircle2}
@@ -375,10 +376,10 @@ export function SurgeryPage() {
           progressLabel={`${kpis.total > 0 ? Math.round((kpis.completed / kpis.total) * 100) : 0}% finished`}
           subtitle="Post-op recovery logged"
           badge={{ tone: 'ok', label: 'Cleared' }}
-        />
+        /></Item>
       </div>
 
-      {view === 'list' ? (
+      <Item>{view === 'list' ? (
         <MasterTable
           tableId="surgery"
           data={items}
@@ -481,7 +482,7 @@ export function SurgeryPage() {
             </div>
           )}
         </Card>
-      )}
+      )}</Item>
 
       {open && (
         <QuickModal title={editing ? 'Edit / Reschedule Surgery' : 'Schedule Surgery'} onClose={() => setOpen(false)} size="lg">
@@ -599,6 +600,6 @@ export function SurgeryPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

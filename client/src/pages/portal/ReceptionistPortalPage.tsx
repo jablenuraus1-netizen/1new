@@ -33,6 +33,8 @@ import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 function toLocalDateTimeInput(d: Date) {
   const pad = (n: number) => String(n).padStart(2, '0');
@@ -317,9 +319,9 @@ export function ReceptionistPortalPage() {
   const profile = data.profile;
 
   return (
-    <div className="space-y-5">
+    <Stagger className="space-y-5">
       {/* Front-Desk Header */}
-      <Card className="p-5">
+      <Item><Card className="p-5">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
             <Avatar
@@ -375,11 +377,11 @@ export function ReceptionistPortalPage() {
             </Button>
           </div>
         </div>
-      </Card>
+      </Card></Item>
 
       {/* 4 KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title={t('Checked-In Tokens')}
           value={tn(data.kpis.checkedInCount)}
           icon={BadgeCheck}
@@ -388,8 +390,8 @@ export function ReceptionistPortalPage() {
           meta={`${data.callingTokens?.length ?? 0} calling now`}
           trendIcon="activity"
           onClick={() => setDeskTab('QUEUE')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Awaiting Check-In')}
           value={tn(data.kpis.upcomingQueueCount)}
           icon={Users}
@@ -397,8 +399,8 @@ export function ReceptionistPortalPage() {
           subtitle={t('Scheduled & confirmed')}
           trendIcon="none"
           onClick={() => setDeskTab('QUEUE')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Active Visitor Passes')}
           value={tn(data.kpis.activeVisitorsCount)}
           icon={IdCard}
@@ -406,8 +408,8 @@ export function ReceptionistPortalPage() {
           subtitle={t('Currently inside facility')}
           trendIcon="none"
           onClick={() => setDeskTab('VISITORS')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Pending Invoices')}
           value={tn(data.kpis.pendingInvoicesCount)}
           icon={Receipt}
@@ -416,11 +418,11 @@ export function ReceptionistPortalPage() {
           badge={data.kpis.pendingInvoicesCount > 0 ? { tone: 'warning', label: 'Collect' } : { tone: 'ok', label: 'Clear' }}
           trendIcon="none"
           onClick={() => setDeskTab('BILLING')}
-        />
+        /></Item>
       </div>
 
       {/* Live Token Display Strip */}
-      <Card className="p-4 space-y-3">
+      <Item><Card className="p-4 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t('Live Token Display Board')}</h2>
           <span className="text-xs text-slate-500 tabular-nums">{t(`${data.callingTokens?.length ?? 0} active tokens`)}</span>
@@ -450,10 +452,10 @@ export function ReceptionistPortalPage() {
         ) : (
           <p className="text-xs text-slate-400 py-2">{t('No patients checked in yet. Check in a scheduled patient below to issue a queue token.')}</p>
         )}
-      </Card>
+      </Card></Item>
 
       {/* Main Front-Desk Workspace Tabs */}
-      <Card className="p-5 space-y-4">
+      <Item><Card className="p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100/90 dark:bg-[#0F172A] border border-slate-200/80 dark:border-slate-800 overflow-x-auto max-w-full hms-scroll">
             {[
@@ -532,8 +534,8 @@ export function ReceptionistPortalPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filteredQueue.slice(0, 15).map((a: any) => (
-                  <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                {filteredQueue.slice(0, 15).map((a: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="py-2.5 pr-3 font-mono font-semibold tabular-nums whitespace-nowrap">
                       {fmtQueueToken(a.queueNumber, a.doctor)}
                     </td>
@@ -593,7 +595,7 @@ export function ReceptionistPortalPage() {
                         )}
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -615,8 +617,8 @@ export function ReceptionistPortalPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {(data.visitors ?? []).map((v: any) => (
-                  <tr key={v.id}>
+                {(data.visitors ?? []).map((v: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={v.id}>
                     <td className="py-2.5 pr-3 font-mono font-semibold">{v.badgeNumber || 'PASS'}</td>
                     <td className="py-2.5 pr-3">
                       <div className="flex items-center gap-2.5">
@@ -640,7 +642,7 @@ export function ReceptionistPortalPage() {
                         <span className="text-[11px] text-slate-400 tabular-nums">{fmtDateTime(v.checkOut)}</span>
                       )}
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -663,8 +665,8 @@ export function ReceptionistPortalPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filteredInvoices.slice(0, 15).map((inv: any) => (
-                  <tr key={inv.id}>
+                {filteredInvoices.slice(0, 15).map((inv: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={inv.id}>
                     <td className="py-2.5 pr-3">
                       <div className="font-medium text-slate-900 dark:text-slate-100">
                         {inv.patient?.firstName} {inv.patient?.lastName}
@@ -706,13 +708,13 @@ export function ReceptionistPortalPage() {
                         )}
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* Fast Front-Desk Patient Registration Modal */}
       {regOpen && (
@@ -1036,6 +1038,6 @@ export function ReceptionistPortalPage() {
         )}
       </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

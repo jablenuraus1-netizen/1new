@@ -15,6 +15,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { DOSAGE_ROUTES } from '../../lib/options';
 import { fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const marTone = (s: string) => {
   switch (String(s).toUpperCase()) {
@@ -100,8 +102,8 @@ export function NursingPage() {
   });
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Nursing Station"
         description="Full care plans, structured MAR with co-sign attribution, vitals flowsheet, and SBAR shift handovers."
         actions={
@@ -117,11 +119,11 @@ export function NursingPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Active Care Plans"
           value={carePlans.filter((c) => c.status === 'ACTIVE').length}
           icon={ClipboardList}
@@ -130,8 +132,8 @@ export function NursingPage() {
           subtitle={`${carePlans.length} total care plans`}
           trendIcon="none"
           onClick={() => setTab('plans')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="MAR Doses Given"
           value={mar.filter((m) => m.status === 'GIVEN').length}
           icon={CheckCircle2}
@@ -141,8 +143,8 @@ export function NursingPage() {
           progress={mar.length > 0 ? Math.round((mar.filter((m) => m.status === 'GIVEN').length / mar.length) * 100) : 0}
           trendIcon="none"
           onClick={() => setTab('mar')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Co-Signed Entries"
           value={mar.filter((m) => Boolean(m.coSignedBy)).length}
           icon={ShieldCheck}
@@ -151,8 +153,8 @@ export function NursingPage() {
           subtitle="Dual-nurse verified"
           trendIcon="none"
           onClick={() => setTab('mar')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="SBAR Handovers"
           value={handovers.length}
           icon={ClipboardList}
@@ -161,11 +163,11 @@ export function NursingPage() {
           subtitle={`${vitals.length} vitals logged`}
           trendIcon="activity"
           onClick={() => setTab('handover')}
-        />
+        /></Item>
       </div>
 
       {/* Tabs + Search */}
-      <Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
+      <Item><Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-[#0F172A] p-0.5">
           {([
             ['plans', `Care Plans (${carePlans.length})`],
@@ -184,9 +186,9 @@ export function NursingPage() {
             <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, med, plan..." className="pl-9" />
           </div>
         )}
-      </Card>
+      </Card></Item>
 
-      {isLoading ? (
+      <Item>{isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'plans' ? (
         <Card className="overflow-x-auto">
@@ -200,8 +202,8 @@ export function NursingPage() {
               </tr>
             </thead>
             <tbody>
-              {filteredPlans.map((c: any) => (
-                <tr key={c.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+              {filteredPlans.map((c: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={c.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
                   <td className="px-3.5 py-2.5 whitespace-nowrap">
                     <div className="font-medium">{c.patientName}</div>
                     {c.bedLabel && <div className="text-xs text-slate-500">{c.bedLabel}</div>}
@@ -209,7 +211,7 @@ export function NursingPage() {
                   <td className="px-3.5 py-2.5 text-sm text-slate-700 dark:text-slate-200 whitespace-normal leading-relaxed">{c.plan}</td>
                   <td className="px-3.5 py-2.5"><Badge tone={c.status === 'ACTIVE' ? 'emerald' : c.status === 'HOLD' ? 'amber' : 'blue'}>{fmtEnum(c.status)}</Badge></td>
                   <td className="px-3.5 py-2.5 text-xs text-slate-500 whitespace-nowrap">{fmtDateTime(c.createdAt)}</td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
@@ -230,8 +232,8 @@ export function NursingPage() {
               </tr>
             </thead>
             <tbody>
-              {filteredMar.map((m: any) => (
-                <tr key={m.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+              {filteredMar.map((m: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={m.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
                   <td className="px-3.5 py-2.5 whitespace-nowrap">
                     <div className="font-medium">{m.patientName}</div>
                   </td>
@@ -271,7 +273,7 @@ export function NursingPage() {
                       )}
                     </div>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
@@ -291,8 +293,8 @@ export function NursingPage() {
               </tr>
             </thead>
             <tbody>
-              {vitals.map((v: any) => (
-                <tr key={v.id} className="border-b border-slate-200 dark:border-slate-800">
+              {vitals.map((v: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={v.id} className="border-b border-slate-200 dark:border-slate-800">
                   <td className="px-3.5 py-2.5"><div className="font-medium">{v.patientName}</div></td>
                   <td className="px-3.5 py-2.5 font-mono text-xs">{v.temperatureC ?? '—'}°C</td>
                   <td className="px-3.5 py-2.5 font-mono text-xs">{v.heartRate ?? '—'} bpm</td>
@@ -300,7 +302,7 @@ export function NursingPage() {
                   <td className="px-3.5 py-2.5 font-mono text-xs">{v.respRate ?? '—'}/min</td>
                   <td className="px-3.5 py-2.5"><Badge tone={v.spo2 == null ? 'neutral' : v.spo2 < 94 ? 'rose' : 'emerald'}>{v.spo2 != null ? `${v.spo2}%` : '—'}</Badge></td>
                   <td className="px-3.5 py-2.5 text-xs text-slate-500 whitespace-nowrap">{fmtDateTime(v.recordedAt)}</td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
@@ -327,7 +329,7 @@ export function NursingPage() {
             </Card>
           ))}
         </div>
-      )}
+      )}</Item>
 
       {planOpen && (
         <QuickModal title="New Nursing Care Plan" onClose={() => setPlanOpen(false)}>
@@ -401,6 +403,6 @@ export function NursingPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

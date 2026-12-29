@@ -23,6 +23,7 @@ import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useAuthStore } from '../../store/auth.store';
+import { Item, Stagger } from "../../motion";
 
 const AVAILABLE_ROLES = [
   'SUPER_ADMIN',
@@ -296,8 +297,8 @@ export function SuperAdminUsersPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="System Administration"
         title="Super Admin & System Users"
         subtitle="Master directory of all platform accounts, including Super Admin accounts, role assignments, and authentication security."
@@ -311,11 +312,11 @@ export function SuperAdminUsersPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
+        <Item><KpiCard
           title={t('Total System Users')}
           value={tn(users.length)}
           icon={Users}
@@ -323,8 +324,8 @@ export function SuperAdminUsersPage() {
           loading={isLoading}
           subtitle={t('Registered accounts')}
           onClick={() => setRoleFilter('ALL')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Super Admins')}
           value={tn(superAdminCount)}
           icon={ShieldAlert}
@@ -332,8 +333,8 @@ export function SuperAdminUsersPage() {
           loading={isLoading}
           subtitle={t('Highest privilege level')}
           onClick={() => setRoleFilter('SUPER_ADMIN')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Administrators')}
           value={tn(adminCount)}
           icon={Shield}
@@ -341,18 +342,18 @@ export function SuperAdminUsersPage() {
           loading={isLoading}
           subtitle={t('Hospital management role')}
           onClick={() => setRoleFilter('ADMIN')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('MFA Secured')}
           value={tn(mfaCount)}
           icon={ShieldCheck}
           tone="lime"
           loading={isLoading}
           subtitle={t('TOTP 2FA enabled')}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="super-admin-users"
         columns={columns}
         data={filteredUsers}
@@ -382,7 +383,7 @@ export function SuperAdminUsersPage() {
         emptyTitle="No users found"
         emptyDescription="No system users or Super Admin accounts match the current filters."
         exportFilename="evercare-system-users"
-      />
+      /></Item>
 
       {/* Add / Edit User Modal */}
       {modalOpen && (
@@ -515,7 +516,7 @@ export function SuperAdminUsersPage() {
         </QuickModal>
       )}
 
-      <ConfirmDialog
+      <Item><ConfirmDialog
         open={Boolean(deleteTarget)}
         title="Delete User Account"
         message={deleteTarget ? `Delete account ${deleteTarget.firstName} ${deleteTarget.lastName} (${deleteTarget.email})? This action is permanent and cannot be undone.` : ''}
@@ -523,7 +524,7 @@ export function SuperAdminUsersPage() {
         loading={deleteMut.isPending}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => deleteTarget && deleteMut.mutate(deleteTarget.id)}
-      />
-    </div>
+      /></Item>
+    </Stagger>
   );
 }

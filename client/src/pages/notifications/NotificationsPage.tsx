@@ -22,6 +22,7 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtDateTime } from '../../lib/utils';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { Item, Stagger } from "../../motion";
 
 const CATEGORIES = ['All', 'Critical Clinical', 'System', 'Billing', 'HR', 'Approvals'] as const;
 const SEVERITIES = ['Critical', 'Warning', 'Info', 'Success'] as const;
@@ -129,8 +130,8 @@ export function NotificationsPage() {
   const unreadInTab = filtered.filter((n) => !n.isRead).length;
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Communications & Alerts"
         title="Notifications & Alert Center"
         subtitle="Unified clinical, billing, HR, approval, and system alerts with channel routing policies and hospital announcements."
@@ -152,11 +153,11 @@ export function NotificationsPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title={t('Unread Alerts')}
           value={tn(summary.unread ?? 0)}
           icon={Bell}
@@ -166,8 +167,8 @@ export function NotificationsPage() {
           badge={(summary.unread ?? 0) > 0 ? { tone: 'info', label: 'Action' } : { tone: 'ok', label: 'Clear' }}
           trendIcon="none"
           onClick={() => setReadFilter('UNREAD')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Critical Clinical')}
           value={tn(summary.criticalUnread ?? 0)}
           icon={AlertTriangle}
@@ -180,8 +181,8 @@ export function NotificationsPage() {
             setCategory('Critical Clinical');
             setReadFilter('UNREAD');
           }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Pending Approvals')}
           value={tn(summary.approvalsPending ?? 0)}
           icon={Clock}
@@ -194,8 +195,8 @@ export function NotificationsPage() {
             setCategory('Approvals');
             setReadFilter('ALL');
           }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Routing Channels')}
           value={tn(routingRules.length || 3)}
           icon={Radio}
@@ -203,8 +204,8 @@ export function NotificationsPage() {
           loading={isLoading}
           subtitle={t('In-App, Email & SMS')}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Announcements')}
           value={tn(summary.announcementsCount ?? announcements.length)}
           icon={Megaphone}
@@ -212,11 +213,11 @@ export function NotificationsPage() {
           loading={isLoading}
           subtitle={t('Active notices')}
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Category Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100/90 dark:bg-[#0F172A] border border-slate-200/80 dark:border-slate-800 overflow-x-auto max-w-full hms-scroll">
           {CATEGORIES.map((cat) => {
             const count = cat === 'All'
@@ -259,9 +260,9 @@ export function NotificationsPage() {
             <option value="READ">Acknowledged</option>
           </Select>
         </div>
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState
           title="Unable to load notifications."
           message="Please check your connection and try refreshing the feed."
@@ -391,7 +392,7 @@ export function NotificationsPage() {
             </Card>
           </div>
         </div>
-      )}
+      )}</Item>
 
       {/* Post Announcement Modal */}
       {open && (
@@ -426,6 +427,6 @@ export function NotificationsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

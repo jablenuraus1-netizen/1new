@@ -19,6 +19,7 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
+import { Item, Stagger } from "../../motion";
 
 const STATUS_OPTIONS = ['WAITING', 'TRIAGED', 'IN_TREATMENT', 'ADMITTED', 'DISCHARGED', 'DECEASED'];
 const ACUITY_RANK: Record<string, number> = { RED: 0, ORANGE: 1, YELLOW: 2, GREEN: 3, BLACK: 4 };
@@ -282,8 +283,8 @@ export function EmergencyPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Emergency Board (ER)"
         description="Live triage board sorted by acuity (RED first) with wait timers, bays, and rapid disposition."
         actions={
@@ -292,10 +293,10 @@ export function EmergencyPage() {
             New ER Case
           </Button>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total ER Cases"
           value={items.length}
           icon={Siren}
@@ -303,8 +304,8 @@ export function EmergencyPage() {
           loading={isLoading}
           sparkData={buildSeriesFromDates(items, (c: any) => c.arrivedAt, 7)}
           subtitle={`${items.filter((i: any) => !['DISCHARGED', 'ADMITTED', 'DECEASED'].includes(i.status)).length} active in bays`}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Resus (RED)"
           value={items.filter((i: any) => i.triageLevel === 'RED').length}
           icon={AlertTriangle}
@@ -313,8 +314,8 @@ export function EmergencyPage() {
           subtitle="Life-saving"
           badge={items.some((i: any) => i.triageLevel === 'RED') ? { tone: 'critical', label: 'Critical' } : { tone: 'ok', label: 'None' }}
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Emergent (ORANGE)"
           value={items.filter((i: any) => i.triageLevel === 'ORANGE').length}
           icon={AlertTriangle}
@@ -323,8 +324,8 @@ export function EmergencyPage() {
           subtitle="Target < 10 min"
           badge={items.some((i: any) => i.triageLevel === 'ORANGE') ? { tone: 'warning', label: 'High' } : null}
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Urgent (YELLOW)"
           value={items.filter((i: any) => i.triageLevel === 'YELLOW').length}
           icon={Clock}
@@ -332,8 +333,8 @@ export function EmergencyPage() {
           loading={isLoading}
           subtitle="Standard acute"
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item className="sm:col-span-2 lg:col-span-1"><KpiCard
           title="Stable (GREEN)"
           value={items.filter((i: any) => i.triageLevel === 'GREEN').length}
           icon={CheckCircle2}
@@ -342,10 +343,10 @@ export function EmergencyPage() {
           subtitle="Fast-track"
           badge={{ tone: 'ok', label: 'Low Acuity' }}
           className="sm:col-span-2 lg:col-span-1"
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="emergency"
         data={items}
         columns={columns}
@@ -417,7 +418,7 @@ export function EmergencyPage() {
             </div>
           </div>
         )}
-      />
+      /></Item>
 
       {open && (
         <QuickModal title="New Emergency Case" onClose={() => setOpen(false)}>
@@ -497,6 +498,6 @@ export function EmergencyPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

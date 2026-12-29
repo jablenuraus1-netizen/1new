@@ -23,6 +23,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
+import { Item, Stagger } from "../../motion";
 
 const DOCTOR_RE =
   /doctor|dr\.|physician|surgeon|consultant|cardiolog|neurolog|pediatr|orthop|gynecol|dermat|radiolog|anesthes|oncolog|pulmon|gastro/i;
@@ -396,8 +397,8 @@ export function DoctorsPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Doctors Management"
         description="Manage clinical physicians, specialties, licenses, qualifications, shift availability, and consultation fees."
         actions={
@@ -412,11 +413,11 @@ export function DoctorsPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <KpiCard
+        <Item><KpiCard
           title={onlyDoctors ? 'Clinical Doctors' : 'All Staff Shown'}
           value={doctors.length}
           icon={Stethoscope}
@@ -424,8 +425,8 @@ export function DoctorsPage() {
           loading={isLoading}
           subtitle={onlyDoctors ? 'Filtered to physicians & consultants' : 'Including support staff'}
           meta={`Avg fee ${fmtCurrency(doctors.length > 0 ? doctors.reduce((s: number, d: any) => s + Number(d.consultationFee ?? 0), 0) / doctors.length : 0, 0)}`}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active Physicians"
           value={activeCount}
           icon={CheckCircle2}
@@ -435,8 +436,8 @@ export function DoctorsPage() {
           progressLabel={`${doctors.length > 0 ? Math.round((activeCount / doctors.length) * 100) : 0}% active on roster`}
           subtitle={`${Math.max(0, doctors.length - activeCount)} inactive or on leave`}
           badge={{ tone: 'ok', label: 'Roster Ready' }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Medical Specialties"
           value={specCount}
           icon={Award}
@@ -445,10 +446,10 @@ export function DoctorsPage() {
           subtitle="Distinct clinical departments & specialties"
           trendIcon="activity"
           onClick={() => navigate('/departments')}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="doctors"
         data={doctors}
         columns={columns}
@@ -573,7 +574,7 @@ export function DoctorsPage() {
             </div>
           );
         }}
-      />
+      /></Item>
 
       {modalOpen && (
         <QuickModal title={editing ? 'Edit Doctor' : 'Add Doctor'} onClose={() => setModalOpen(false)}>
@@ -737,6 +738,6 @@ export function DoctorsPage() {
           onCancel={() => setRemoveTarget(null)}
         />
       )}
-    </div>
+    </Stagger>
   );
 }

@@ -18,6 +18,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateTime, fmtDoctorName, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
+import { Item, Stagger } from "../../motion";
 
 type ResultDraft = {
   itemId: string;
@@ -324,8 +325,8 @@ export function LabPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Laboratory (LIS)"
         description="Order diagnostic panels, track specimens, enter results, and flag abnormal findings."
         actions={
@@ -333,10 +334,10 @@ export function LabPage() {
             <Plus className="h-4 w-4" /> New Lab Order
           </Button>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Total Lab Orders"
           value={kpis.total}
@@ -345,8 +346,8 @@ export function LabPage() {
           sparkData={kpis.orderSpark}
           subtitle={`${kpis.stat} STAT · ${kpis.total - kpis.stat} routine/urgent`}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="butter"
           title="Pending Results"
           value={kpis.pending}
@@ -362,8 +363,8 @@ export function LabPage() {
           }
           trendIcon="activity"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="aqua"
           title="Completed"
           value={kpis.completed}
@@ -372,8 +373,8 @@ export function LabPage() {
           progressLabel={`${kpis.completionPct}% completed`}
           subtitle={`${Math.max(0, kpis.completed - kpis.abnormal)} normal · ${kpis.abnormal} abnormal`}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="butter"
           title="Abnormal Orders"
           value={kpis.abnormal}
@@ -388,8 +389,8 @@ export function LabPage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="lime"
           title="STAT Priority"
           value={kpis.stat}
@@ -402,10 +403,10 @@ export function LabPage() {
           }
           trendIcon="activity"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="lab-orders"
         data={orders}
         columns={columns}
@@ -485,7 +486,7 @@ export function LabPage() {
             </div>
           );
         }}
-      />
+      /></Item>
 
       {createOpen && (
         <QuickModal title="New Laboratory Order" size="lg" onClose={() => setCreateOpen(false)}>
@@ -643,6 +644,6 @@ export function LabPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

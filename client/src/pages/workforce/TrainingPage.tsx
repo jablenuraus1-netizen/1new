@@ -9,6 +9,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
 import { TRAINING_CATEGORIES } from '../../lib/options';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 const COURSE_PRESETS = [
   { title: 'BLS / Basic Life Support Renewal', category: 'Clinical Safety', mandatory: true },
@@ -168,8 +170,8 @@ export function TrainingPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Workforce & Talent"
         title="Training & Competency"
         subtitle="Track mandatory clinical certifications, course completions, scores, expiry dates, and department compliance."
@@ -178,11 +180,11 @@ export function TrainingPage() {
             <Plus className="h-4 w-4" /> Assign Training
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Assignments"
           value={kpis.total}
           icon={GraduationCap}
@@ -191,8 +193,8 @@ export function TrainingPage() {
           subtitle={`${complianceByDept.length} departments tracked`}
           trendIcon="none"
           onClick={() => setStatusFilter('ALL')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Completed"
           value={kpis.completed}
           icon={CheckCircle2}
@@ -202,10 +204,10 @@ export function TrainingPage() {
           progress={kpis.pct}
           trendIcon="none"
           onClick={() => setStatusFilter('COMPLETED')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Overall Compliance"
-          value={`${kpis.pct}%`}
+          value={<NumberTicker value={Number(kpis.pct ?? 0)} suffix="%" />}
           icon={ShieldCheck}
           tone="aqua"
           loading={isLoading}
@@ -213,21 +215,21 @@ export function TrainingPage() {
           progress={kpis.pct}
           badge={kpis.pct >= 80 ? { tone: 'ok', label: 'On Target' } : { tone: 'warning', label: 'Needs Push' }}
           trendIcon="up"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Mandatory Done"
-          value={`${kpis.mandatoryDone} / ${kpis.mandatory}`}
+          value={<><NumberTicker value={Number(kpis.mandatoryDone ?? 0)} /> / <NumberTicker value={Number(kpis.mandatory ?? 0)} /></>}
           icon={Paperclip}
           tone="butter"
           loading={isLoading}
           subtitle="Required safety trainings"
           progress={kpis.mandatory > 0 ? Math.round((kpis.mandatoryDone / kpis.mandatory) * 100) : 0}
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Department Compliance Breakdown */}
-      {complianceByDept.length > 0 && (
+      <Item>{complianceByDept.length > 0 && (
         <Card className="p-4">
           <div className="flex items-center gap-2 mb-3">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
@@ -250,10 +252,10 @@ export function TrainingPage() {
             ))}
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Filters */}
-      <Card className="p-3">
+      <Item><Card className="p-3">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div className="relative">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
@@ -275,9 +277,9 @@ export function TrainingPage() {
             ))}
           </Select>
         </div>
-      </Card>
+      </Card></Item>
 
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         <div className="w-full overflow-x-auto hms-scroll">
           {isLoading ? (
             <TableSkeleton rows={5} cols={6} />
@@ -303,8 +305,8 @@ export function TrainingPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filtered.map((r: any) => (
-                  <tr key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                {filtered.map((r: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 font-medium text-slate-900 dark:text-slate-100 max-w-[140px] leading-tight">
                       {r.employeeName}
                     </td>
@@ -337,13 +339,13 @@ export function TrainingPage() {
                         <Pencil className="h-3 w-3" /> Edit
                       </Button>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           )}
         </div>
-      </Card>
+      </Card></Item>
 
       {open && (
         <QuickModal title={editing ? 'Edit Training Record' : 'Assign Training'} onClose={() => setOpen(false)}>
@@ -453,6 +455,6 @@ export function TrainingPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

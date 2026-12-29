@@ -17,6 +17,8 @@ import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '.
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtDateOnly, fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from 'framer-motion';
+import { Item, Stagger, rowVariants } from '../../motion';
 
 const LIS_ANALYZERS = ['Abbott Architect i2000', 'Beckman AU680', 'Roche Cobas c311', 'Sysmex XN-1000'] as const;
 const LIS_ANALYTES = ['ALT', 'Creatinine', 'Glucose', 'Hemoglobin', 'Potassium', 'Troponin I'] as const;
@@ -106,16 +108,18 @@ export function LisQcPage() {
   const warnCount = rows.filter((r) => (r.westgardFlags ?? []).includes('1-2s')).length;
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        title="LIS Analyzer QC"
-        description="Levey-Jennings QC control charts (Mean, ±1SD, ±2SD, ±3SD), Westgard rules (1-2s, 1-3s, 2-2s), calibration status, and corrective action log."
-        actions={
-          <Button onClick={() => setOpen(true)}>
-            <Plus className="h-4 w-4" /> Log QC Run
-          </Button>
-        }
-      />
+    <Stagger className="space-y-5">
+      <Item>
+        <PageHeader
+          title="LIS Analyzer QC"
+          description="Levey-Jennings QC control charts (Mean, ±1SD, ±2SD, ±3SD), Westgard rules (1-2s, 1-3s, 2-2s), calibration status, and corrective action log."
+          actions={
+            <Button onClick={() => setOpen(true)}>
+              <Plus className="h-4 w-4" /> Log QC Run
+            </Button>
+          }
+        />
+      </Item>
 
       {/* KPIs */}
       {(() => {
@@ -123,119 +127,134 @@ export function LisQcPage() {
         const passPct = rows.length > 0 ? Math.round((inControl / rows.length) * 100) : 0;
         return (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <KpiCard
-              tone="sky"
-              title="Total QC Runs"
-              value={rows.length}
-              icon={Activity}
-              subtitle={`${analyzers.length} ${analyzers.length === 1 ? 'analyzer' : 'analyzers'} monitored`}
-              sparkData={buildSeriesFromDates(rows, (r) => r.testedAt)}
-              trendIcon="activity"
-              loading={isLoading}
-              onClick={() => { setAnalyzerFilter('ALL'); setLevelFilter('ALL'); }}
-            />
-            <KpiCard
-              tone="aqua"
-              title="In Control (Pass)"
-              value={inControl}
-              icon={CheckCircle2}
-              subtitle="Within Westgard limits"
-              progress={rows.length > 0 ? passPct : undefined}
-              progressLabel={rows.length > 0 ? `${passPct}% pass rate` : undefined}
-              badge={rows.length > 0 && oocCount === 0 ? { tone: 'ok', label: 'Nominal' } : undefined}
-              trendIcon="up"
-              loading={isLoading}
-            />
-            <KpiCard
-              tone="butter"
-              title="Out of Control"
-              value={oocCount}
-              icon={AlertTriangle}
-              subtitle="1-3s / 2-2s violations"
-              trendIcon="none"
-              badge={oocCount > 0 ? { tone: 'critical', label: 'CAPA Needed' } : { tone: 'ok', label: 'None' }}
-              loading={isLoading}
-            />
-            <KpiCard
-              tone="lime"
-              title="Warning (1-2s)"
-              value={warnCount}
-              icon={ShieldAlert}
-              subtitle={warnCount > 0 ? 'Monitor repeat control runs' : 'Single 2SD warning threshold'}
-              trendIcon="none"
-              badge={warnCount > 0 ? { tone: 'warning', label: 'Watch' } : { tone: 'ok', label: 'Stable' }}
-              loading={isLoading}
-            />
+            <Item>
+              <KpiCard
+                tone="sky"
+                title="Total QC Runs"
+                value={rows.length}
+                icon={Activity}
+                subtitle={`${analyzers.length} ${analyzers.length === 1 ? 'analyzer' : 'analyzers'} monitored`}
+                sparkData={buildSeriesFromDates(rows, (r) => r.testedAt)}
+                trendIcon="activity"
+                loading={isLoading}
+                onClick={() => { setAnalyzerFilter('ALL'); setLevelFilter('ALL'); }}
+              />
+            </Item>
+            <Item>
+              <KpiCard
+                tone="aqua"
+                title="In Control (Pass)"
+                value={inControl}
+                icon={CheckCircle2}
+                subtitle="Within Westgard limits"
+                progress={rows.length > 0 ? passPct : undefined}
+                progressLabel={rows.length > 0 ? `${passPct}% pass rate` : undefined}
+                badge={rows.length > 0 && oocCount === 0 ? { tone: 'ok', label: 'Nominal' } : undefined}
+                trendIcon="up"
+                loading={isLoading}
+              />
+            </Item>
+            <Item>
+              <KpiCard
+                tone="butter"
+                title="Out of Control"
+                value={oocCount}
+                icon={AlertTriangle}
+                subtitle="1-3s / 2-2s violations"
+                trendIcon="none"
+                badge={oocCount > 0 ? { tone: 'critical', label: 'CAPA Needed' } : { tone: 'ok', label: 'None' }}
+                loading={isLoading}
+              />
+            </Item>
+            <Item>
+              <KpiCard
+                tone="lime"
+                title="Warning (1-2s)"
+                value={warnCount}
+                icon={ShieldAlert}
+                subtitle={warnCount > 0 ? 'Monitor repeat control runs' : 'Single 2SD warning threshold'}
+                trendIcon="none"
+                badge={warnCount > 0 ? { tone: 'warning', label: 'Watch' } : { tone: 'ok', label: 'Stable' }}
+                loading={isLoading}
+              />
+            </Item>
           </div>
         );
       })()}
 
       {/* Filters */}
-      <Card className="p-3 flex flex-wrap gap-2.5">
-        <Select value={analyzerFilter} onChange={(e) => setAnalyzerFilter(e.target.value)} className="w-full sm:w-56">
-          <option value="ALL">All Analyzers ({analyzers.length})</option>
-          {analyzers.map((a) => <option key={a} value={a}>{a}</option>)}
-        </Select>
-        <Select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="w-full sm:w-40">
-          <option value="ALL">All Levels</option>
-          <option value="L1">Level 1 (Low)</option>
-          <option value="L2">Level 2 (Normal)</option>
-          <option value="L3">Level 3 (High)</option>
-        </Select>
-        <div className="relative flex-1 min-w-[180px] max-w-xs">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
-          <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search lot, analyte, flag..." className="pl-9" />
-        </div>
-      </Card>
+      <Item>
+        <Card className="p-3 flex flex-wrap gap-2.5">
+          <Select value={analyzerFilter} onChange={(e) => setAnalyzerFilter(e.target.value)} className="w-full sm:w-56">
+            <option value="ALL">All Analyzers ({analyzers.length})</option>
+            {analyzers.map((a) => <option key={a} value={a}>{a}</option>)}
+          </Select>
+          <Select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="w-full sm:w-40">
+            <option value="ALL">All Levels</option>
+            <option value="L1">Level 1 (Low)</option>
+            <option value="L2">Level 2 (Normal)</option>
+            <option value="L3">Level 3 (High)</option>
+          </Select>
+          <div className="relative flex-1 min-w-[180px] max-w-xs">
+            <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search lot, analyte, flag..." className="pl-9" />
+          </div>
+        </Card>
+      </Item>
 
       {/* Levey-Jennings Chart */}
       {chartData.length > 0 && (
-        <Card className="p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div className="flex items-center gap-2">
-              <Activity className="h-4 w-4 text-emerald-600" />
-              <h2 className="text-sm font-semibold">Levey-Jennings Control Chart (SDI / Z-Score) — {chartAnalyzer || 'All'}</h2>
+        <Item>
+          <Card className="p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                <Activity className="h-4 w-4 text-emerald-600" />
+                <h2 className="text-sm font-semibold">Levey-Jennings Control Chart (SDI / Z-Score) — {chartAnalyzer || 'All'}</h2>
+              </div>
+              <div className="flex gap-2 text-[11px] font-mono">
+                <span className="text-emerald-600">— Mean</span>
+                <span className="text-blue-500">-- ±1SD</span>
+                <span className="text-amber-500">-- ±2SD</span>
+                <span className="text-rose-600">-- ±3SD</span>
+              </div>
             </div>
-            <div className="flex gap-2 text-[11px] font-mono">
-              <span className="text-emerald-600">— Mean</span>
-              <span className="text-blue-500">-- ±1SD</span>
-              <span className="text-amber-500">-- ±2SD</span>
-              <span className="text-rose-600">-- ±3SD</span>
+            <div className="h-60 min-w-0">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartData} margin={{ top: 10, right: 20, left: -12, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.25)" />
+                  <XAxis dataKey="run" tick={{ fontSize: 10 }} />
+                  <YAxis domain={[-4, 4]} ticks={[-3, -2, -1, 0, 1, 2, 3]} tick={{ fontSize: 11 }} />
+                  <Tooltip />
+                  <ReferenceLine y={0} stroke="#059669" strokeWidth={1.5} />
+                  <ReferenceLine y={1} stroke="#3b82f6" strokeDasharray="3 3" />
+                  <ReferenceLine y={-1} stroke="#3b82f6" strokeDasharray="3 3" />
+                  <ReferenceLine y={2} stroke="#d97706" strokeDasharray="4 4" />
+                  <ReferenceLine y={-2} stroke="#d97706" strokeDasharray="4 4" />
+                  <ReferenceLine y={3} stroke="#e11d48" strokeDasharray="4 4" />
+                  <ReferenceLine y={-3} stroke="#e11d48" strokeDasharray="4 4" />
+                  <Line
+                    type="monotone"
+                    dataKey="z"
+                    name="Z-Score (SD)"
+                    stroke="#0f766e"
+                    strokeWidth={2}
+                    animationDuration={900}
+                    animationEasing="ease-out"
+                    dot={(props: any) => {
+                      const { cx, cy, payload } = props;
+                      const color = Math.abs(payload.z) > 3 ? '#e11d48' : Math.abs(payload.z) > 2 ? '#d97706' : '#059669';
+                      return <circle key={`dot-${cx}-${cy}`} cx={cx} cy={cy} r={4.5} fill={color} stroke="#fff" strokeWidth={1.5} />;
+                    }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
             </div>
-          </div>
-          <div className="h-60 min-w-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData} margin={{ top: 10, right: 20, left: -12, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.25)" />
-                <XAxis dataKey="run" tick={{ fontSize: 10 }} />
-                <YAxis domain={[-4, 4]} ticks={[-3, -2, -1, 0, 1, 2, 3]} tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <ReferenceLine y={0} stroke="#059669" strokeWidth={1.5} />
-                <ReferenceLine y={1} stroke="#3b82f6" strokeDasharray="3 3" />
-                <ReferenceLine y={-1} stroke="#3b82f6" strokeDasharray="3 3" />
-                <ReferenceLine y={2} stroke="#d97706" strokeDasharray="4 4" />
-                <ReferenceLine y={-2} stroke="#d97706" strokeDasharray="4 4" />
-                <ReferenceLine y={3} stroke="#e11d48" strokeDasharray="4 4" />
-                <ReferenceLine y={-3} stroke="#e11d48" strokeDasharray="4 4" />
-                <Line
-                  type="monotone"
-                  dataKey="z"
-                  name="Z-Score (SD)"
-                  stroke="#0f766e"
-                  strokeWidth={2}
-                  dot={(props: any) => {
-                    const { cx, cy, payload } = props;
-                    const color = Math.abs(payload.z) > 3 ? '#e11d48' : Math.abs(payload.z) > 2 ? '#d97706' : '#059669';
-                    return <circle key={`dot-${cx}-${cy}`} cx={cx} cy={cy} r={4.5} fill={color} stroke="#fff" strokeWidth={1.5} />;
-                  }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </Card>
+          </Card>
+        </Item>
       )}
 
       {/* Table */}
+      <Item>
       <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
@@ -254,8 +273,8 @@ export function LisQcPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {filtered.map((r: any) => (
-                <tr key={r.id} className={`border-b border-slate-200 dark:border-slate-800 align-top ${r.outOfControl ? 'bg-rose-50/30 dark:bg-rose-950/10' : ''}`}>
+              {filtered.map((r: any, idx: number) => (
+                <motion.tr key={r.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className={`border-b border-slate-200 dark:border-slate-800 align-top ${r.outOfControl ? 'bg-rose-50/30 dark:bg-rose-950/10' : ''}`}>
                   <td className="px-3.5 py-3">
                     <div className="font-semibold text-slate-900 dark:text-slate-100">{r.analyzer}</div>
                     <div className="text-xs text-slate-500">{r.analyte} ({r.unit})</div>
@@ -305,13 +324,14 @@ export function LisQcPage() {
                     )}
                   </td>
                   <td className="px-3.5 py-3 text-xs text-slate-500 whitespace-nowrap">{fmtDateTime(r.testedAt)}</td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
             </table>
           </div>
         )}
       </Card>
+      </Item>
 
       {/* Log QC Sample Modal */}
       {open && (
@@ -374,6 +394,6 @@ export function LisQcPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

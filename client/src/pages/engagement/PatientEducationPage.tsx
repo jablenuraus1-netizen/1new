@@ -20,6 +20,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { downloadCsvFile, fmtDateOnly, fmtDateTime, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 const FORMAT_TONE: Record<string, 'blue' | 'indigo' | 'teal'> = {
   Article: 'blue',
@@ -153,8 +155,8 @@ export function PatientEducationPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Health Literacy"
         title="Patient Education Library"
         subtitle="Clinician-reviewed guides for post-op recovery, diabetes diet, asthma inhalers, and prenatal care with multilingual patient assignment tracking."
@@ -171,11 +173,11 @@ export function PatientEducationPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Resources"
           value={summary.totalResources ?? 0}
           icon={BookOpen}
@@ -183,8 +185,8 @@ export function PatientEducationPage() {
           subtitle={`${summary.languagesCount ?? 0} ${summary.languagesCount === 1 ? 'language' : 'languages'}`}
           onClick={() => { setTab('library'); setStatusFilter('ALL'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Clinician Approved"
           value={summary.approvedCount ?? 0}
           icon={CheckCircle2}
@@ -192,8 +194,8 @@ export function PatientEducationPage() {
           subtitle="Ready for handout"
           onClick={() => { setTab('library'); setStatusFilter('Approved'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="In Review / Draft"
           value={summary.inReviewCount ?? 0}
           icon={Clock}
@@ -206,8 +208,8 @@ export function PatientEducationPage() {
           }
           onClick={() => { setTab('library'); setStatusFilter('In Review'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Patient Assignments"
           value={(summary.totalAssigned ?? 0).toLocaleString()}
           icon={Send}
@@ -215,20 +217,20 @@ export function PatientEducationPage() {
           subtitle="Total handouts sent"
           onClick={() => setTab('assignments')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Avg Completion"
-          value={`${summary.avgCompletionPct ?? 0}%`}
+          value={<NumberTicker value={Number(summary.avgCompletionPct ?? 0)} suffix="%" />}
           icon={GraduationCap}
           tone="lime"
           subtitle="Read / watched rate"
           progress={summary.avgCompletionPct ?? 0}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
@@ -281,9 +283,9 @@ export function PatientEducationPage() {
             </Select>
           )}
         </div>
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState message="Unable to load patient education library." onRetry={() => refetch()} />
       ) : isLoading ? (
         <CardGridSkeleton count={4} />
@@ -377,8 +379,8 @@ export function PatientEducationPage() {
                   <tr>
                     <td colSpan={7}><EmptyState title="No patient assignments match your filters." /></td>
                   </tr>
-                ) : filteredAssignments.map((a) => (
-                  <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredAssignments.map((a, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <p className="font-semibold text-slate-900 dark:text-slate-100">{a.patientName}</p>
                     </td>
@@ -388,13 +390,13 @@ export function PatientEducationPage() {
                     <td className="px-3.5 py-2.5 whitespace-nowrap text-slate-600 dark:text-slate-300">{a.assignedBy}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap tabular-nums text-slate-500">{fmtDateTime(a.assignedAt)}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={ASSIGN_TONE[a.status] ?? 'blue'}>{a.status}</Badge></td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Assign Resource Modal */}
       {assignTarget && (
@@ -485,6 +487,6 @@ export function PatientEducationPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

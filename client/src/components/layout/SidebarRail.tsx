@@ -4,7 +4,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
   HeartPulse,
   LogOut,
   Search,
@@ -12,12 +11,15 @@ import {
   X,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { AnimatePresence, motion } from 'framer-motion';
+import { EASE } from '../../motion';
 import { isNavItemActive, NAV_GROUPS, NAV_ITEMS, NavGroupId, NavItem } from '../../lib/constants';
 import { getNavIcon } from '../../lib/navIcons';
 import { useAuthStore } from '../../store/auth.store';
 import { useFavoritesStore } from '../../store/favorites.store';
 import { useUiStore } from '../../store/ui.store';
 import { usePermission } from '../../hooks/usePermission';
+import { useLanguage } from '../../i18n/LanguageContext';
 import { Avatar } from '../ui/Avatar';
 
 const COLLAPSE_STORAGE_KEY = 'evercare_sidebar_collapsed_v2';
@@ -40,6 +42,7 @@ export function SidebarRail() {
   const { hasRole } = usePermission();
   const { pinned, togglePin } = useFavoritesStore();
   const openUniversalSearch = useUiStore((s) => s.openUniversalSearch);
+  const { isBn, t, tn } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -228,33 +231,33 @@ export function SidebarRail() {
   return (
     <div ref={containerRef} className="hidden md:flex shrink-0 z-40 relative h-full min-h-0">
       <aside
-        aria-label="Primary navigation"
+        aria-label={isBn ? 'প্রধান নেভিগেশন' : 'Primary navigation'}
         className={`${
-          collapsed ? 'w-[68px]' : 'w-[264px]'
-        } h-full bg-[#08090D] text-[#D8DCE5] border-r border-black/[0.08] dark:border-white/[0.08] flex flex-col overflow-hidden transition-[width] duration-200 ease-out backdrop-blur-2xl`}
+          collapsed ? 'w-[68px]' : 'w-[272px]'
+        } h-full bg-[#0D131C] text-[#CBD5E1] border-r border-[rgba(148,163,184,0.14)] flex flex-col overflow-hidden transition-[width] duration-200 ease-out`}
       >
         {/* Brand Header */}
         <div
-          className={`h-16 border-b border-black/[0.08] dark:border-white/[0.08] flex items-center shrink-0 ${
+          className={`h-16 border-b border-[rgba(148,163,184,0.14)] flex items-center shrink-0 ${
             collapsed ? 'justify-center px-2' : 'justify-between px-4'
           }`}
         >
           <button
             type="button"
             onClick={() => navigate('/')}
-            title="Evercare Hospital Management System"
-            className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF] rounded-xl group"
+            title={isBn ? 'এভারকেয়ার হাসপাতাল ব্যবস্থাপনা সিস্টেম' : 'Evercare Hospital Management System'}
+            className="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-xl group"
           >
-            <span className="h-8 w-8 rounded-xl bg-[#2997FF] text-white flex items-center justify-center shrink-0 shadow-[0_0_16px_rgba(41,151,255,0.4)]">
+            <span className="h-8 w-8 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shrink-0">
               <HeartPulse className="h-4.5 w-4.5" />
             </span>
             {!collapsed && (
               <div className="min-w-0">
-                <span className="block text-[14px] font-bold tracking-tight text-[#F5F5F7] group-hover:text-[#2997FF] transition-colors truncate">
-                  Evercare HMS
+                <span className="block text-[14px] font-bold tracking-tight text-[#F1F5F9] group-hover:text-[#60A5FA] transition-colors truncate leading-snug">
+                  {isBn ? 'এভারকেয়ার এইচএমএস' : 'Evercare HMS'}
                 </span>
-                <span className="block text-[11px] font-medium text-[#A7A9B1] truncate">
-                  Clinical Operating System
+                <span className="block text-[11px] font-medium text-[#8492A6] truncate leading-snug">
+                  {isBn ? 'ক্লিনিক্যাল অপারেটিং সিস্টেম' : 'Clinical Operating System'}
                 </span>
               </div>
             )}
@@ -264,9 +267,9 @@ export function SidebarRail() {
             <button
               type="button"
               onClick={toggleCollapsed}
-              aria-label="Collapse sidebar"
-              title="Collapse sidebar"
-              className="h-7 w-7 rounded-lg flex items-center justify-center text-[#7E828E] hover:text-[#F5F5F7] hover:bg-white/[0.06] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]"
+              aria-label={isBn ? 'সাইডবার ছোট করুন' : 'Collapse sidebar'}
+              title={isBn ? 'সাইডবার ছোট করুন' : 'Collapse sidebar'}
+              className="h-7 w-7 rounded-lg flex items-center justify-center text-[#8492A6] hover:text-[#F1F5F9] hover:bg-white/[0.06] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -277,7 +280,7 @@ export function SidebarRail() {
         <div className={`py-3 shrink-0 ${collapsed ? 'px-2 flex flex-col items-center gap-2' : 'px-3'}`}>
           {!collapsed ? (
             <div className="relative">
-              <Search className="h-3.5 w-3.5 text-[#7E828E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="h-3.5 w-3.5 text-[#8492A6] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={quickFilter}
@@ -288,9 +291,9 @@ export function SidebarRail() {
                     setQuickFilter('');
                   }
                 }}
-                placeholder="Filter modules…"
-                aria-label="Filter sidebar modules"
-                className="w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] pl-8 pr-7 text-xs text-[#F5F5F7] placeholder:text-[#A7A9B1]/50 outline-none focus:border-[#2997FF] focus:ring-2 focus:ring-[#2997FF]/20 transition"
+                placeholder={isBn ? 'মডিউল খুঁজুন…' : 'Filter modules…'}
+                aria-label={isBn ? 'সাইডবার মডিউল খুঁজুন' : 'Filter sidebar modules'}
+                className="w-full h-9 rounded-xl bg-[#111822] border border-[rgba(148,163,184,0.14)] pl-8 pr-7 text-xs text-[#F1F5F9] placeholder:text-[#8492A6] outline-none focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 transition"
               />
               {quickFilter && (
                 <button
@@ -366,13 +369,20 @@ export function SidebarRail() {
                   onBlur={() => setHoveredCollapsedGroup((c) => (c?.id === group.id ? null : c))}
                   aria-label={group.label}
                   aria-expanded={collapsedFlyoutGroup === group.id}
-                  className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
+                  className={`relative h-10 w-10 rounded-xl flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
                     isCollapsedActive
-                      ? 'bg-teal-600 text-white shadow-xs'
-                      : 'text-slate-400 hover:bg-slate-800/80 hover:text-white'
+                      ? 'text-white'
+                      : 'text-[#94A3B8] hover:bg-white/[0.06] hover:text-[#F1F5F9]'
                   }`}
                 >
-                  <GroupIcon className="h-[18px] w-[18px]" />
+                  {isCollapsedActive && (
+                    <motion.span
+                      layoutId="sidebar-collapsed-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-xl bg-[#2563EB]"
+                    />
+                  )}
+                  <GroupIcon className="relative z-10 h-[18px] w-[18px]" />
                 </button>
               );
             }
@@ -383,38 +393,48 @@ export function SidebarRail() {
                   type="button"
                   onClick={() => handleGroupClick(group.id)}
                   aria-expanded={isExpanded}
-                  title={group.description}
-                  className={`w-full flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF] ${
+                  title={t(group.description)}
+                  className={`w-full flex items-center justify-between gap-2 rounded-xl px-2.5 py-2.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
                     isExpanded
-                      ? 'bg-white/[0.08] text-[#F5F5F7] font-semibold'
+                      ? 'bg-[#161F2C] text-[#F1F5F9] font-semibold'
                       : isActiveGroup
-                        ? 'bg-[#2997FF]/15 text-[#2997FF] font-semibold'
-                        : 'text-[#D8DCE5]/80 hover:bg-white/[0.05] hover:text-[#F5F5F7] font-medium'
+                        ? 'bg-[#2563EB]/12 text-[#60A5FA] font-semibold'
+                        : 'text-[#CBD5E1] hover:bg-white/[0.05] hover:text-[#F1F5F9] font-medium'
                   }`}
                 >
-                  <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="flex items-center gap-2.5 min-w-0 flex-1">
                     <GroupIcon
                       className={`h-4 w-4 shrink-0 ${
-                        isExpanded || isActiveGroup ? 'text-[#2997FF]' : 'text-[#7E828E]'
+                        isExpanded || isActiveGroup ? 'text-[#38BDF8]' : 'text-[#8492A6]'
                       }`}
                     />
-                    <span className="text-[13px] truncate">{group.label}</span>
+                    <span className="text-[13px] leading-[1.35] line-clamp-2">{t(group.label)}</span>
                   </span>
 
                   <span className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[11px] font-medium tabular-nums text-[#7E828E]">
-                      {rawItems.length}
+                    <span className="text-[11px] font-medium tabular-nums text-[#8492A6]">
+                      {tn(rawItems.length)}
                     </span>
-                    {isExpanded ? (
-                      <ChevronUp className="h-3.5 w-3.5 text-[#7E828E]" />
-                    ) : (
-                      <ChevronDown className="h-3.5 w-3.5 text-[#7E828E]" />
-                    )}
+                    <motion.span
+                      animate={{ rotate: isExpanded ? 180 : 0 }}
+                      transition={{ duration: 0.3, ease: EASE }}
+                      className="inline-flex items-center justify-center"
+                    >
+                      <ChevronDown className="h-3.5 w-3.5 text-[#8492A6]" />
+                    </motion.span>
                   </span>
                 </button>
 
-                {isExpanded && (
-                  <div className="mt-1 mb-2 ml-3 pl-2.5 space-y-0.5 border-l border-white/[0.08]">
+                <AnimatePresence initial={false}>
+                  {isExpanded && (
+                    <motion.div
+                      key="submenu"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1, transition: { duration: 0.3, ease: EASE } }}
+                      exit={{ height: 0, opacity: 0, transition: { duration: 0.25, ease: EASE } }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <div className="mt-1 mb-2 ml-3 pl-2.5 space-y-0.5 border-l border-white/[0.08]">
                     {rawItems.length > 8 && (
                       <div className="mb-1.5 pr-1">
                         <div className="relative">
@@ -445,26 +465,33 @@ export function SidebarRail() {
                             return (
                               <div
                                 key={item.to}
-                                className={`group flex items-center justify-between rounded-xl transition-all ${
+                                className={`relative group flex items-center justify-between rounded-xl transition-colors ${
                                   isCurrent
-                                    ? 'bg-[#2997FF] text-white shadow-[0_2px_12px_rgba(41,151,255,0.3)]'
+                                    ? 'text-white'
                                     : 'text-[#D8DCE5]/80 hover:bg-white/[0.06] hover:text-[#F5F5F7]'
                                 }`}
                               >
+                                  {isCurrent && (
+                                  <motion.span
+                                    layoutId="active-pill"
+                                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                                    className="absolute inset-0 rounded-xl bg-[#2563EB]"
+                                  />
+                                )}
                                 <button
                                   ref={isCurrent ? activeItemRef : undefined}
                                   type="button"
                                   onClick={() => selectRoute(item.to)}
-                                  title={item.description}
-                                  className="flex-1 min-w-0 flex items-center gap-2 py-1.5 pl-2 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg"
+                                  title={t(item.description)}
+                                  className="relative z-10 flex-1 min-w-0 flex items-center gap-2 py-2 pl-2.5 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-xl"
                                 >
                                   <ItemIcon
                                     className={`h-3.5 w-3.5 shrink-0 ${
-                                      isCurrent ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
+                                      isCurrent ? 'text-white' : 'text-[#8492A6] group-hover:text-[#CBD5E1]'
                                     }`}
                                   />
-                                  <span className={`text-[13px] truncate ${isCurrent ? 'font-semibold' : 'font-medium'}`}>
-                                    {item.label}
+                                  <span className={`text-[12.5px] leading-[1.35] line-clamp-2 ${isCurrent ? 'font-semibold' : 'font-medium'}`}>
+                                    {t(item.label)}
                                   </span>
                                 </button>
                                 <button
@@ -473,16 +500,16 @@ export function SidebarRail() {
                                     e.stopPropagation();
                                     togglePin(item.to);
                                   }}
-                                  title={isPin ? 'Unpin' : 'Pin'}
+                                  title={isPin ? (isBn ? 'আনপিন করুন' : 'Unpin') : (isBn ? 'পিন করুন' : 'Pin')}
                                   aria-label={isPin ? `Unpin ${item.label}` : `Pin ${item.label}`}
-                                  className={`h-6 w-6 mr-1 rounded flex items-center justify-center shrink-0 transition-opacity ${
+                                  className={`relative z-10 h-6 w-6 mr-1 rounded flex items-center justify-center shrink-0 transition-opacity ${
                                     isPin
                                       ? isCurrent
                                         ? 'opacity-100 text-amber-200'
                                         : 'opacity-100 text-amber-400'
                                       : isCurrent
                                         ? 'opacity-0 group-hover:opacity-100 text-white/75 hover:text-white'
-                                        : 'opacity-0 group-hover:opacity-100 text-slate-400 hover:text-slate-200'
+                                        : 'opacity-0 group-hover:opacity-100 text-[#8492A6] hover:text-[#CBD5E1]'
                                   }`}
                                 >
                                   <Star className={`h-3 w-3 ${isPin ? 'fill-current' : ''}`} />
@@ -500,26 +527,33 @@ export function SidebarRail() {
                         return (
                           <div
                             key={item.to}
-                            className={`group flex items-center justify-between rounded-lg transition-colors ${
+                            className={`relative group flex items-center justify-between rounded-xl transition-colors ${
                               isCurrent
-                                ? 'bg-teal-600 text-white shadow-xs'
-                                : 'text-slate-300 hover:bg-slate-800/75 hover:text-white'
+                                ? 'text-white'
+                                : 'text-[#CBD5E1] hover:bg-white/[0.06] hover:text-[#F1F5F9]'
                             }`}
                           >
+                            {isCurrent && (
+                              <motion.span
+                                layoutId="active-pill"
+                                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                                className="absolute inset-0 rounded-xl bg-[#2563EB]"
+                              />
+                            )}
                             <button
                               ref={isCurrent ? activeItemRef : undefined}
                               type="button"
                               onClick={() => selectRoute(item.to)}
-                              title={item.description}
-                              className="flex-1 min-w-0 flex items-center gap-2 py-1.5 pl-2 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg"
+                              title={t(item.description)}
+                              className="relative z-10 flex-1 min-w-0 flex items-center gap-2 py-2 pl-2.5 pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-xl"
                             >
                               <ItemIcon
                                 className={`h-3.5 w-3.5 shrink-0 ${
-                                  isCurrent ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
+                                  isCurrent ? 'text-white' : 'text-[#8492A6] group-hover:text-[#CBD5E1]'
                                 }`}
                               />
-                              <span className={`text-[13px] truncate ${isCurrent ? 'font-semibold' : 'font-medium'}`}>
-                                {item.label}
+                              <span className={`text-[12.5px] leading-[1.35] line-clamp-2 ${isCurrent ? 'font-semibold' : 'font-medium'}`}>
+                                {t(item.label)}
                               </span>
                             </button>
                             <button
@@ -528,16 +562,16 @@ export function SidebarRail() {
                                 e.stopPropagation();
                                 togglePin(item.to);
                               }}
-                              title={isPin ? 'Unpin' : 'Pin'}
+                              title={isPin ? (isBn ? 'আনপিন করুন' : 'Unpin') : (isBn ? 'পিন করুন' : 'Pin')}
                               aria-label={isPin ? `Unpin ${item.label}` : `Pin ${item.label}`}
-                              className={`h-6 w-6 mr-1 rounded flex items-center justify-center shrink-0 transition-opacity ${
+                              className={`relative z-10 h-6 w-6 mr-1 rounded flex items-center justify-center shrink-0 transition-opacity ${
                                 isPin
                                   ? isCurrent
                                     ? 'opacity-100 text-amber-200'
                                     : 'opacity-100 text-amber-400'
                                   : isCurrent
                                     ? 'opacity-0 group-hover:opacity-100 text-white/75 hover:text-white'
-                                    : 'opacity-0 group-hover:opacity-100 text-slate-400 hover:text-slate-200'
+                                    : 'opacity-0 group-hover:opacity-100 text-[#8492A6] hover:text-[#CBD5E1]'
                               }`}
                             >
                               <Star className={`h-3 w-3 ${isPin ? 'fill-current' : ''}`} />
@@ -546,8 +580,10 @@ export function SidebarRail() {
                         );
                       })
                     )}
-                  </div>
-                )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
@@ -562,7 +598,7 @@ export function SidebarRail() {
                 <button
                   type="button"
                   onClick={() => openUniversalSearch(quickFilter.trim())}
-                  className="text-xs font-semibold text-teal-400 hover:underline"
+                  className="text-xs font-semibold text-[#60A5FA] hover:underline"
                 >
                   Search records instead
                 </button>
@@ -572,13 +608,13 @@ export function SidebarRail() {
 
         {/* Bottom User Profile & Sign Out */}
         {collapsed ? (
-          <div className="p-2.5 border-t border-white/[0.08] flex flex-col items-center gap-1.5 shrink-0 bg-[#08090D]">
+          <div className="p-2.5 border-t border-[rgba(148,163,184,0.14)] flex flex-col items-center gap-1.5 shrink-0 bg-[#0D131C]">
             <button
               type="button"
               onClick={() => navigate('/profile')}
               title={`${user?.firstName ?? 'Super'} ${user?.lastName ?? 'User'}`}
-              aria-label="Profile"
-              className="rounded-xl hover:ring-2 hover:ring-[#2997FF] transition"
+              aria-label={isBn ? 'প্রোফাইল' : 'Profile'}
+              className="rounded-xl hover:ring-2 hover:ring-[#3B82F6] transition"
             >
               <Avatar
                 src={user?.avatarUrl}
@@ -590,15 +626,15 @@ export function SidebarRail() {
             <button
               type="button"
               onClick={handleLogout}
-              title="Sign out"
-              aria-label="Sign out"
-              className="h-9 w-9 rounded-xl flex items-center justify-center text-[#7E828E] hover:text-[#FF375F] hover:bg-[#FF375F]/10 transition-colors"
+              title={isBn ? 'সাইন আউট' : 'Sign out'}
+              aria-label={isBn ? 'সাইন আউট' : 'Sign out'}
+              className="h-9 w-9 rounded-xl flex items-center justify-center text-[#8492A6] hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
             >
               <LogOut className="h-4 w-4" />
             </button>
           </div>
         ) : (
-          <div className="p-3 shrink-0 border-t border-white/[0.08] bg-[#08090D] flex items-center justify-between gap-2">
+          <div className="p-3 shrink-0 border-t border-[rgba(148,163,184,0.14)] bg-[#0D131C] flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => navigate('/profile')}
@@ -611,20 +647,20 @@ export function SidebarRail() {
                 shape="rounded"
               />
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#F5F5F7] truncate">
+                <p className="text-xs font-semibold text-[#F1F5F9] truncate">
                   {user?.firstName ?? 'Super'} {user?.lastName ?? 'User'}
                 </p>
-                <p className="text-[11px] text-[#A7A9B1] truncate">
-                  Account &amp; Security
+                <p className="text-[11px] text-[#8492A6] truncate">
+                  {isBn ? 'অ্যাকাউন্ট ও নিরাপত্তা' : 'Account & Security'}
                 </p>
               </div>
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              title="Sign out"
-              aria-label="Sign out"
-              className="h-8 w-8 rounded-xl flex items-center justify-center text-[#7E828E] hover:text-[#FF375F] hover:bg-[#FF375F]/10 transition-colors shrink-0"
+              title={isBn ? 'সাইন আউট' : 'Sign out'}
+              aria-label={isBn ? 'সাইন আউট' : 'Sign out'}
+              className="h-8 w-8 rounded-xl flex items-center justify-center text-[#8492A6] hover:text-rose-400 hover:bg-rose-500/10 transition-colors shrink-0"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -644,12 +680,17 @@ export function SidebarRail() {
       )}
 
       {/* Collapsed Flyout Drawer */}
-      {collapsed && collapsedFlyoutGroup && collapsedFlyoutMeta && (
-        <div
-          role="menu"
-          aria-label={collapsedFlyoutMeta.label}
-          className="fixed top-2 bottom-2 left-[76px] z-50 w-[272px] rounded-2xl bg-[#12141B]/95 text-[#F5F5F7] border border-white/[0.1] shadow-2xl flex flex-col overflow-hidden backdrop-blur-2xl"
-        >
+      <AnimatePresence>
+        {collapsed && collapsedFlyoutGroup && collapsedFlyoutMeta && (
+          <motion.div
+            key={collapsedFlyoutGroup}
+            role="menu"
+            aria-label={collapsedFlyoutMeta.label}
+            initial={{ opacity: 0, x: -10, scale: 0.98 }}
+            animate={{ opacity: 1, x: 0, scale: 1, transition: { duration: 0.2, ease: EASE } }}
+            exit={{ opacity: 0, x: -8, scale: 0.98, transition: { duration: 0.16, ease: EASE } }}
+            className="fixed top-2 bottom-2 left-[76px] z-50 w-[272px] rounded-2xl bg-[#12141B]/95 text-[#F5F5F7] border border-white/[0.1] shadow-2xl flex flex-col overflow-hidden backdrop-blur-2xl"
+          >
           <div className="px-4 py-3 border-b border-white/[0.08] flex items-start justify-between gap-2 shrink-0">
             <div className="min-w-0">
               <p className="text-sm font-bold text-[#F5F5F7] leading-snug">{collapsedFlyoutMeta.label}</p>
@@ -691,30 +732,31 @@ export function SidebarRail() {
                   key={item.to}
                   type="button"
                   onClick={() => selectRoute(item.to)}
-                  className={`w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                  className={`w-full flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors ${
                     isCurrent
-                      ? 'bg-teal-600 text-white'
-                      : 'hover:bg-slate-800/80 text-slate-200'
+                      ? 'bg-[#2563EB] text-white'
+                      : 'hover:bg-white/[0.06] text-[#CBD5E1]'
                   }`}
                 >
-                  <Icon className={`h-4 w-4 shrink-0 ${isCurrent ? 'text-white' : 'text-slate-400'}`} />
+                  <Icon className={`h-4 w-4 shrink-0 ${isCurrent ? 'text-white' : 'text-[#8492A6]'}`} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1 min-w-0">
                       {pinned.includes(item.to) && (
                         <Star className={`h-3 w-3 shrink-0 fill-current ${isCurrent ? 'text-amber-200' : 'text-amber-400'}`} />
                       )}
-                      <p className="text-xs font-semibold truncate">{item.label}</p>
+                      <p className="text-xs font-semibold leading-snug truncate">{t(item.label)}</p>
                     </div>
-                    <p className={`text-[11px] truncate ${isCurrent ? 'text-teal-50' : 'text-slate-400'}`}>
-                      {item.description}
+                    <p className={`text-[11px] truncate ${isCurrent ? 'text-blue-100' : 'text-[#8492A6]'}`}>
+                      {t(item.description)}
                     </p>
                   </div>
                 </button>
               );
             })}
           </div>
-        </div>
-      )}
+        </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

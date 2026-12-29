@@ -6,6 +6,8 @@ import { Badge, Button, PageHeader } from '../../components/ui/Primitives';
 import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterTable } from '../../components/ui/MasterTable';
 import { downloadCsvFile, fmtDateTime, fmtPlural } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const ACTION_TONE: Record<string, 'emerald' | 'blue' | 'rose' | 'indigo' | 'teal' | 'amber' | 'neutral'> = {
   CREATE: 'emerald',
@@ -141,8 +143,8 @@ export function AuditPage() {
   ], [modules]);
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Governance & Security"
         title="Audit Logs & Security Trail"
         subtitle="Tamper-evident record of clinical changes, logins, exports, merges, and approvals with field-level before/after diffs."
@@ -156,11 +158,11 @@ export function AuditPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Total Events"
           value={totalEvents}
@@ -169,9 +171,9 @@ export function AuditPage() {
           meta={`${fmtPlural(uniqueActors, 'active actor')}`}
           subtitle={`${fmtPlural(modules.length, 'module')} tracked`}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="aqua"
           title="Creates & Updates"
           value={summary.createsUpdates ?? 0}
@@ -180,9 +182,9 @@ export function AuditPage() {
           progressLabel={`${sharePct(summary.createsUpdates ?? 0)}% of audit trail`}
           subtitle="Record modifications"
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="butter"
           title="Deletes & Merges"
           value={summary.deletesMerges ?? 0}
@@ -195,9 +197,9 @@ export function AuditPage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="lime"
           title="Exports & Approvals"
           value={summary.exportsApprovals ?? 0}
@@ -206,9 +208,9 @@ export function AuditPage() {
           progressLabel={`${sharePct(summary.exportsApprovals ?? 0)}% of audit trail`}
           subtitle="Governance & PHI access"
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Auth Events"
           value={summary.authEvents ?? 0}
@@ -218,10 +220,10 @@ export function AuditPage() {
           subtitle="Sign-ins & sign-outs"
           trendIcon="activity"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="audit-logs"
         data={logs}
         columns={columns}
@@ -279,16 +281,16 @@ export function AuditPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                      {computeDiffKeys(l.beforeObj, l.afterObj).map((k) => {
+                      {computeDiffKeys(l.beforeObj, l.afterObj).map((k, _rowIdx: number) => {
                         const b = fmtVal(l.beforeObj?.[k]);
                         const a = fmtVal(l.afterObj?.[k]);
                         const changed = b !== a;
                         return (
-                          <tr key={k} className={changed ? 'bg-amber-50/40 dark:bg-amber-950/15' : ''}>
+                          <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={k} className={changed ? 'bg-amber-50/40 dark:bg-amber-950/15' : ''}>
                             <td className="px-3.5 py-2.5 font-mono font-medium text-slate-700 dark:text-slate-300">{k}</td>
                             <td className="px-3.5 py-2.5 text-rose-700 dark:text-rose-300 break-all">{b}</td>
                             <td className="px-3.5 py-2.5 text-emerald-700 dark:text-emerald-300 font-medium break-all">{a}</td>
-                          </tr>
+                          </motion.tr>
                         );
                       })}
                     </tbody>
@@ -302,7 +304,7 @@ export function AuditPage() {
             )}
           </div>
         )}
-      />
-    </div>
+      /></Item>
+    </Stagger>
   );
 }

@@ -21,6 +21,7 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtDateOnly, fmtEnum } from '../../lib/utils';
+import { Item, Stagger } from "../../motion";
 
 const docStatusTone = (s: string): 'emerald' | 'blue' | 'amber' | 'rose' | 'neutral' => {
   if (s === 'ISSUED') return 'emerald';
@@ -371,8 +372,8 @@ export function HrDocumentsPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="HR Letters & Documents"
         description="Centralized document register, 27 formal HR letter types, full Bangla / English / Bilingual templates, approvals, and Unicode PDF generation."
         actions={
@@ -385,17 +386,17 @@ export function HrDocumentsPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-        <KpiCard title="Document Types" value={catalog.length || 27} icon={FileText} tone="sky" subtitle="Official templates" />
-        <KpiCard title="Total Records" value={kpis.total} icon={FileText} tone="aqua" subtitle="Saved HR letters" loading={isLoading} />
-        <KpiCard title="Pending Approval" value={kpis.pending} icon={Send} tone="butter" subtitle="Awaiting sign-off" loading={isLoading} />
-        <KpiCard title="Issued" value={kpis.issued} icon={CheckCircle2} tone="lime" subtitle="Finalized & released" loading={isLoading} />
-        <KpiCard title="Bangla / Bilingual" value={kpis.bilingual} icon={Languages} tone="sky" subtitle={`${kpis.sepPendingClearance} clearance open`} loading={isLoading} />
+        <Item><KpiCard title="Document Types" value={catalog.length || 27} icon={FileText} tone="sky" subtitle="Official templates" /></Item>
+        <Item><KpiCard title="Total Records" value={kpis.total} icon={FileText} tone="aqua" subtitle="Saved HR letters" loading={isLoading} /></Item>
+        <Item><KpiCard title="Pending Approval" value={kpis.pending} icon={Send} tone="butter" subtitle="Awaiting sign-off" loading={isLoading} /></Item>
+        <Item><KpiCard title="Issued" value={kpis.issued} icon={CheckCircle2} tone="lime" subtitle="Finalized & released" loading={isLoading} /></Item>
+        <Item><KpiCard title="Bangla / Bilingual" value={kpis.bilingual} icon={Languages} tone="sky" subtitle={`${kpis.sepPendingClearance} clearance open`} loading={isLoading} /></Item>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+      <Item><div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
         {[
           { id: 'register', label: `Document Register (${docs.length})` },
           { id: 'generator', label: 'Letter Generator' },
@@ -414,9 +415,9 @@ export function HrDocumentsPage() {
             {t.label}
           </button>
         ))}
-      </div>
+      </div></Item>
 
-      {tab === 'register' && (
+      <Item>{tab === 'register' && (
         <MasterTable
           tableId="hr-documents"
           data={docs}
@@ -444,9 +445,9 @@ export function HrDocumentsPage() {
           emptyTitle="No HR letters generated yet"
           emptyDescription="Use the Letter Generator tab to issue appointment, experience, salary, termination, or trainee certificates in Bangla, English, or Bilingual mode."
         />
-      )}
+      )}</Item>
 
-      {tab === 'generator' && (
+      <Item>{tab === 'generator' && (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
           <Card className="p-4 space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -615,9 +616,9 @@ export function HrDocumentsPage() {
             )}
           </Card>
         </div>
-      )}
+      )}</Item>
 
-      {tab === 'templates' && (
+      <Item>{tab === 'templates' && (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {catalog.map((c: any) => (
             <Card key={c.docType} className="p-4 flex flex-col justify-between gap-3">
@@ -654,7 +655,7 @@ export function HrDocumentsPage() {
             </Card>
           ))}
         </div>
-      )}
+      )}</Item>
 
       {previewDoc && (
         <QuickModal title={`${previewDoc.referenceNumber} — ${previewDoc.title}`} size="xl" onClose={() => setPreviewDoc(null)}>
@@ -820,6 +821,6 @@ export function HrDocumentsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

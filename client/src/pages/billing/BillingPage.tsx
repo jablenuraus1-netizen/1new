@@ -20,6 +20,8 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtCurrency, fmtDateOnly, fmtDoctorName, fmtEnum, fmtPlural, getDoctorVisitFee, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 type LineItem = { description: string; category: string; quantity: number; unitPrice: number };
 
@@ -414,8 +416,8 @@ export function BillingPage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Billing &amp; Invoices"
         description="Create itemized invoices with configurable tax, discounts, payer linkage, and PDF exports."
         actions={
@@ -428,11 +430,11 @@ export function BillingPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Total Billed"
           value={fmtCurrency(kpis.totalBilled)}
@@ -441,9 +443,9 @@ export function BillingPage() {
           meta={kpis.voidCount > 0 ? `${kpis.voidCount} voided excluded` : 'All active invoices'}
           subtitle={fmtPlural(kpis.totalCount, 'active invoice')}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="aqua"
           title="Net Collected"
           value={fmtCurrency(kpis.netCollected)}
@@ -458,9 +460,9 @@ export function BillingPage() {
           progressLabel={`${kpis.collectionPct}% collected`}
           subtitle="Realized collections"
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="butter"
           title="Outstanding"
           value={fmtCurrency(kpis.outstanding)}
@@ -473,21 +475,21 @@ export function BillingPage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="lime"
           title="Paid Invoices"
-          value={`${kpis.paidCount} / ${kpis.totalCount}`}
+          value={<><NumberTicker value={Number(kpis.paidCount ?? 0)} /> / <NumberTicker value={Number(kpis.totalCount ?? 0)} /></>}
           icon={FileCheck}
           progress={kpis.paidPct}
           progressLabel={`${kpis.paidPct}% settled in full`}
           subtitle={kpis.openCount > 0 ? `${kpis.openCount} awaiting balance` : 'No pending balances'}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="billing-invoices"
         data={invoices}
         columns={columns}
@@ -545,8 +547,8 @@ export function BillingPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                      {(inv.items ?? []).map((it: any) => (
-                        <tr key={it.id}>
+                      {(inv.items ?? []).map((it: any, _rowIdx: number) => (
+                        <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={it.id}>
                           <td className="px-3.5 py-2.5">
                             <div className="font-medium">{it.description}</div>
                             <div className="text-[11px] text-slate-500">{fmtEnum(it.category)}</div>
@@ -554,7 +556,7 @@ export function BillingPage() {
                           <td className="px-3.5 py-2.5 text-right tabular-nums whitespace-nowrap">{it.quantity}</td>
                           <td className="px-3.5 py-2.5 text-right font-mono tabular-nums whitespace-nowrap">{fmtCurrency(Number(it.unitPrice))}</td>
                           <td className="px-3.5 py-2.5 text-right font-mono font-semibold tabular-nums whitespace-nowrap">{fmtCurrency(Number(it.totalPrice))}</td>
-                        </tr>
+                        </motion.tr>
                       ))}
                       {(inv.items ?? []).length === 0 && (
                         <tr><td colSpan={4} className="px-3 py-4 text-center text-slate-400">No line items.</td></tr>
@@ -610,7 +612,7 @@ export function BillingPage() {
             </div>
           );
         }}
-      />
+      /></Item>
 
       {modalOpen && (
         <QuickModal title={editing ? `Edit Invoice — ${editing.invoiceCode}` : 'Create Invoice'} size="xl" onClose={() => setModalOpen(false)}>
@@ -816,6 +818,6 @@ export function BillingPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

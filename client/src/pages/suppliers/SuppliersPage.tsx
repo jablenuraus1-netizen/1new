@@ -19,6 +19,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtCurrency, fmtDateOnly, fmtEnum, fmtPlural } from '../../lib/utils';
+import { Item, Stagger } from "../../motion";
 
 type PoLine = { medicineId: string; quantity: number; unitCost: number };
 const EMPTY_SUP = { name: '', contact: '', email: '', phone: '', address: '', rating: '4.5' };
@@ -380,8 +381,8 @@ export function SuppliersPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Suppliers &amp; POs"
         description="Vendor directory and strict Draft → Approved → Received purchase order workflow."
         actions={
@@ -394,10 +395,10 @@ export function SuppliersPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Suppliers"
           value={kpis.suppliers}
@@ -406,8 +407,8 @@ export function SuppliersPage() {
           subtitle={`${fmtPlural(kpis.activeSuppliers, 'vendor', 'vendors')} with orders`}
           onClick={() => setTab('suppliers')}
           loading={loadingSups}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="butter"
           title="Draft POs"
           value={kpis.draft}
@@ -422,8 +423,8 @@ export function SuppliersPage() {
           }
           onClick={() => setTab('pos')}
           loading={loadingPos}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="lime"
           title="Approved POs"
           value={kpis.approved}
@@ -438,8 +439,8 @@ export function SuppliersPage() {
           onClick={() => setTab('pos')}
           trendIcon="activity"
           loading={loadingPos}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="aqua"
           title="Received Spend"
           value={fmtCurrency(kpis.receivedSpend)}
@@ -449,10 +450,10 @@ export function SuppliersPage() {
           progressLabel={`${kpis.fulfilledPct}% active POs fulfilled`}
           subtitle={fmtPlural(kpis.received, 'received PO', 'received POs')}
           loading={loadingPos}
-        />
+        /></Item>
       </div>
 
-      <div className="overflow-x-auto max-w-full hms-scroll">
+      <Item><div className="overflow-x-auto max-w-full hms-scroll">
         <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
           <button
             type="button"
@@ -477,9 +478,9 @@ export function SuppliersPage() {
             Suppliers ({suppliers.length})
           </button>
         </div>
-      </div>
+      </div></Item>
 
-      {tab === 'pos' ? (
+      <Item>{tab === 'pos' ? (
         <MasterTable
           tableId="purchase-orders"
           persistInUrl={false}
@@ -557,7 +558,7 @@ export function SuppliersPage() {
           itemLabel={['supplier', 'suppliers']}
           exportFilename="evercare-suppliers"
         />
-      )}
+      )}</Item>
 
       {supModal && (
         <QuickModal title={editSup ? 'Edit Supplier' : 'Add Supplier'} onClose={() => setSupModal(false)}>
@@ -652,6 +653,6 @@ export function SuppliersPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

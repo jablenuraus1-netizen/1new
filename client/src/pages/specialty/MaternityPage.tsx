@@ -8,6 +8,8 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 function addDaysIso(dateStr: string, days: number): string {
   if (!dateStr) return '';
@@ -160,8 +162,8 @@ export function MaternityPage() {
   const selectedPreg = pregnancies.find((p) => p.id === selectedPregId) ?? null;
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Specialty Care"
         title="Maternity / Antenatal Care"
         subtitle="Auto-calculated EDD from LMP (+280 days), high-risk flags, linked antenatal visits, ultrasound logs, and delivery APGAR records."
@@ -183,11 +185,11 @@ export function MaternityPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Pregnancies"
           value={pregnancies.length}
           icon={Baby}
@@ -195,8 +197,8 @@ export function MaternityPage() {
           loading={isLoading}
           subtitle={`${pregnancies.filter((p) => p.status !== 'DELIVERED' && p.status !== 'CLOSED').length} active cases`}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="High-Risk Cases"
           value={pregnancies.filter((p) => p.highRisk).length}
           icon={AlertTriangle}
@@ -205,8 +207,8 @@ export function MaternityPage() {
           subtitle="Close obstetric follow-up"
           badge={pregnancies.some((p) => p.highRisk) ? { tone: 'critical', label: 'High Risk' } : { tone: 'ok', label: 'Routine' }}
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Antenatal Visits"
           value={visits.length}
           icon={Stethoscope}
@@ -215,8 +217,8 @@ export function MaternityPage() {
           subtitle="Logged clinical checkups"
           sparkData={buildSeriesFromDates(visits, (v: any) => v.visitDate ?? v.createdAt)}
           trendIcon="up"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Delivered"
           value={pregnancies.filter((p) => p.status === 'DELIVERED').length}
           icon={CalendarPlus}
@@ -229,11 +231,11 @@ export function MaternityPage() {
               : 0
           }
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Search */}
-      <Card className="p-3 flex flex-wrap items-center gap-2.5">
+      <Item><Card className="p-3 flex flex-wrap items-center gap-2.5">
         <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, risk factors, ultrasound..." className="pl-9" />
@@ -244,12 +246,12 @@ export function MaternityPage() {
             <Button variant="ghost" className="px-2 py-1 text-xs" onClick={() => setSelectedPregId('ALL')}>Show All Visits</Button>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* Master-Detail Split */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Master: Pregnancy Records */}
-        <Card className="xl:col-span-5 overflow-hidden">
+        <Item className="xl:col-span-5"><Card className="xl:col-span-5 overflow-hidden">
           <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 bg-slate-50 dark:bg-[#0F172A]/70">
             <Baby className="h-4 w-4 text-emerald-600" />
             <h2 className="text-sm font-semibold">Pregnancy Registry ({filteredPreg.length})</h2>
@@ -305,10 +307,10 @@ export function MaternityPage() {
               {filteredPreg.length === 0 && <p className="p-6 text-center text-sm text-slate-500">No pregnancy records found.</p>}
             </div>
           )}
-        </Card>
+        </Card></Item>
 
         {/* Detail: Antenatal Visits */}
-        <Card className="xl:col-span-7 overflow-hidden">
+        <Item className="xl:col-span-7"><Card className="xl:col-span-7 overflow-hidden">
           <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-[#0F172A]/70">
             <div className="flex items-center gap-2">
               <Stethoscope className="h-4 w-4 text-emerald-600" />
@@ -328,8 +330,8 @@ export function MaternityPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filteredVisits.map((v: any) => (
-                  <tr key={v.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                {filteredVisits.map((v: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={v.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight whitespace-nowrap">
                       <div className="font-medium text-slate-900 dark:text-slate-100">{v.patientName}</div>
                     </td>
@@ -350,7 +352,7 @@ export function MaternityPage() {
                     <td className="px-3.5 py-2.5 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed min-w-[180px]">
                       {v.notes || 'Routine antenatal assessment completed.'}
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
                 {filteredVisits.length === 0 && (
                   <tr><td colSpan={5} className="px-4 py-8 text-center text-sm text-slate-500">No antenatal visits logged yet.</td></tr>
@@ -358,7 +360,7 @@ export function MaternityPage() {
               </tbody>
             </table>
           </div>
-        </Card>
+        </Card></Item>
       </div>
 
       {/* New Pregnancy Modal */}
@@ -482,6 +484,6 @@ export function MaternityPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

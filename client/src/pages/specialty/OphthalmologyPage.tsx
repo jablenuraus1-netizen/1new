@@ -8,6 +8,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 export function OphthalmologyPage() {
   const qc = useQueryClient();
@@ -90,8 +92,8 @@ export function OphthalmologyPage() {
   const elevatedCount = rows.filter((r) => r.elevatedIop).length;
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         className="print:hidden"
         eyebrow="Specialty Care"
         title="Ophthalmology / Refraction"
@@ -101,11 +103,11 @@ export function OphthalmologyPage() {
             <Plus className="h-4 w-4" /> New Eye Exam
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 print:hidden">
-        <KpiCard
+        <Item><KpiCard
           title="Total Eye Exams"
           value={rows.length}
           icon={Eye}
@@ -114,8 +116,8 @@ export function OphthalmologyPage() {
           subtitle="Acuity, tonometry & fundus"
           trendIcon="none"
           onClick={() => setIopFilter('ALL')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Elevated IOP (>21)"
           value={elevatedCount}
           icon={AlertTriangle}
@@ -125,8 +127,8 @@ export function OphthalmologyPage() {
           badge={elevatedCount > 0 ? { tone: 'critical', label: 'Screen' } : { tone: 'ok', label: 'Clear' }}
           trendIcon="none"
           onClick={() => setIopFilter('ELEVATED')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Normal IOP (≤21)"
           value={Math.max(0, rows.length - elevatedCount)}
           icon={CheckCircle2}
@@ -135,8 +137,8 @@ export function OphthalmologyPage() {
           subtitle="Within normal mmHg range"
           progress={rows.length > 0 ? Math.round(((rows.length - elevatedCount) / rows.length) * 100) : 0}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Distinct Rx Issued"
           value={new Set(rows.map((r) => r.prescription).filter(Boolean)).size}
           icon={Printer}
@@ -144,11 +146,11 @@ export function OphthalmologyPage() {
           loading={isLoading}
           subtitle="Optical refraction scripts"
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Filters */}
-      <Card className="p-3 flex flex-wrap gap-2.5 print:hidden">
+      <Item><Card className="p-3 flex flex-wrap gap-2.5 print:hidden">
         <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, Rx, slit-lamp, fundus..." className="pl-9" />
@@ -157,10 +159,10 @@ export function OphthalmologyPage() {
           <option value="ALL">All IOP Readings</option>
           <option value="ELEVATED">Elevated IOP (&gt;21 mmHg)</option>
         </Select>
-      </Card>
+      </Card></Item>
 
       {/* Table */}
-      <Card className="overflow-hidden print:hidden">
+      <Item><Card className="overflow-hidden print:hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={6} />
         ) : (
@@ -177,8 +179,8 @@ export function OphthalmologyPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filtered.map((r: any) => (
-                  <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                {filtered.map((r: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight whitespace-nowrap">
                       <div className="font-medium text-slate-900 dark:text-slate-100">{r.patientName}</div>
                       <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">{fmtDateOnly(r.recordedAt)}</div>
@@ -211,7 +213,7 @@ export function OphthalmologyPage() {
                         <Printer className="h-3 w-3" /> Print Rx
                       </Button>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
                 {filtered.length === 0 && (
                   <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-slate-500">No ophthalmology records found.</td></tr>
@@ -220,7 +222,7 @@ export function OphthalmologyPage() {
             </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* New Eye Exam Modal */}
       {open && (
@@ -344,6 +346,6 @@ export function OphthalmologyPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

@@ -17,6 +17,8 @@ import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select,
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtDateTime, fmtEnum } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 const STATUS_LABEL: Record<string, string> = {
   DELIVERED: 'Delivered',
@@ -139,8 +141,8 @@ export function InteropPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Health Information Exchange"
         title="Interop Engine (HL7 / FHIR)"
         subtitle="Endpoint connectivity, HL7 v2 (ADT, ORU, ORM) & FHIR R4 message queues, delivery throughput, and payload inspection."
@@ -154,20 +156,20 @@ export function InteropPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Active Endpoints"
-          value={`${summary.activeEndpoints ?? 0}/${summary.totalEndpoints ?? 0}`}
+          value={<><NumberTicker value={Number(summary.activeEndpoints ?? 0)} />/<NumberTicker value={Number(summary.totalEndpoints ?? 0)} /></>}
           icon={Network}
           tone="sky"
           subtitle="HL7 MLLP & FHIR R4"
           onClick={() => setTab('endpoints')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Throughput Today"
           value={(summary.throughputToday ?? 0).toLocaleString()}
           icon={Activity}
@@ -175,8 +177,8 @@ export function InteropPage() {
           subtitle="Exchanged messages"
           onClick={() => setTab('messages')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Delivered Queue"
           value={summary.delivered ?? 0}
           icon={CheckCircle2}
@@ -184,8 +186,8 @@ export function InteropPage() {
           subtitle={`${summary.queued ?? 0} queued`}
           onClick={() => { setTab('messages'); setStatusFilter('DELIVERED'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Retrying / Failed"
           value={(summary.failed ?? 0) + (summary.retrying ?? 0)}
           icon={AlertTriangle}
@@ -200,20 +202,20 @@ export function InteropPage() {
           }
           onClick={() => { setTab('messages'); setStatusFilter('FAILED'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Error Rate"
-          value={`${summary.errorRatePct ?? 0}%`}
+          value={<NumberTicker value={Number(summary.errorRatePct ?? 0)} decimals={1} suffix="%" />}
           icon={Gauge}
           tone={(summary.errorRatePct ?? 0) > 10 ? 'butter' : 'aqua'}
           subtitle="Across monitored window"
           progress={Math.min(100, Number(summary.errorRatePct ?? 0))}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
@@ -260,9 +262,9 @@ export function InteropPage() {
             </Select>
           )}
         </div>
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState
           title="Unable to load interoperability monitor"
           message="The HL7 / FHIR endpoint and message queue telemetry could not be fetched."
@@ -296,8 +298,8 @@ export function InteropPage() {
                       />
                     </td>
                   </tr>
-                ) : filteredMessages.map((m) => (
-                  <tr key={`${m.protocol}-${m.id}`} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredMessages.map((m, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={`${m.protocol}-${m.id}`} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <p className="text-xs font-medium tabular-nums text-slate-700 dark:text-slate-200">{fmtDateTime(m.createdAt)}</p>
                     </td>
@@ -338,7 +340,7 @@ export function InteropPage() {
                         )}
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -371,8 +373,8 @@ export function InteropPage() {
                       />
                     </td>
                   </tr>
-                ) : filteredEndpoints.map((ep) => (
-                  <tr key={ep.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredEndpoints.map((ep, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={ep.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 max-w-[220px]">
                       <div className="flex items-start gap-2">
                         <Network className="h-4 w-4 text-slate-400 mt-0.5 shrink-0" />
@@ -404,13 +406,13 @@ export function InteropPage() {
                         {ep.isActive ? 'Pause' : 'Enable'}
                       </Button>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Payload Inspection Modal */}
       {inspectMsg && (
@@ -496,6 +498,6 @@ export function InteropPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

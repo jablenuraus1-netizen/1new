@@ -19,6 +19,7 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
+import { Item, Stagger, NumberTicker } from "../../motion";
 
 export function AdmissionsPage() {
   const qc = useQueryClient();
@@ -329,8 +330,8 @@ export function AdmissionsPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Admissions & Discharges"
         description="Track inpatient stays, attending physicians, length of stay, accrued bed charges, transfers, and discharges."
         actions={
@@ -339,11 +340,11 @@ export function AdmissionsPage() {
             Admit Patient
           </Button>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
+        <Item><KpiCard
           title="Active Inpatients"
           value={kpis.active}
           icon={BedDouble}
@@ -353,8 +354,8 @@ export function AdmissionsPage() {
           subtitle={`${items.length} total admissions tracked`}
           badge={kpis.active > 0 ? { tone: 'info', label: 'Occupied' } : null}
           onClick={() => navigate('/wards')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Discharged"
           value={kpis.discharged}
           icon={CheckCircle2}
@@ -364,17 +365,17 @@ export function AdmissionsPage() {
           progressLabel={`${items.length > 0 ? Math.round((kpis.discharged / items.length) * 100) : 0}% discharged`}
           subtitle={`${kpis.discharged} completed stays`}
           badge={{ tone: 'ok', label: 'Cleared' }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Avg. Length of Stay"
-          value={`${kpis.avgLos} d`}
+          value={<NumberTicker value={Number(kpis.avgLos ?? 0)} decimals={1} suffix=" d" />}
           icon={Clock}
           tone="sky"
           loading={isLoading}
           subtitle="Across all inpatient episodes"
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Accrued Bed Charges"
           value={fmtCurrency(kpis.totalAccrued)}
           icon={Banknote}
@@ -383,10 +384,10 @@ export function AdmissionsPage() {
           sparkData={buildSeriesFromDates(items, (a: any) => a.admittedAt, 7, (a: any) => Number(a.accruedCharges ?? 0))}
           subtitle="Pending inpatient bed billing"
           onClick={() => navigate('/billing')}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="admissions"
         data={items}
         columns={columns}
@@ -469,7 +470,7 @@ export function AdmissionsPage() {
             </div>
           </div>
         )}
-      />
+      /></Item>
 
       {admitOpen && (
         <QuickModal title="Admit Patient" onClose={() => setAdmitOpen(false)}>
@@ -613,6 +614,6 @@ export function AdmissionsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

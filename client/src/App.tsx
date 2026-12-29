@@ -7,7 +7,6 @@ import { ErrorBoundary } from './components/ui/Primitives';
 import { lazyNamed } from './lib/lazyNamed';
 const ProfilePage = lazyNamed(() => import('./pages/auth/ProfilePage'), 'ProfilePage');
 const LoginPage = lazyNamed(() => import('./pages/auth/LoginPage'), 'LoginPage');
-const RegisterPage = lazyNamed(() => import('./pages/auth/RegisterPage'), 'RegisterPage');
 const DashboardPage = lazyNamed(() => import('./pages/dashboard/DashboardPage'), 'DashboardPage');
 const OperationsOverviewPage = lazyNamed(() => import('./pages/dashboard/OperationsOverviewPage'), 'OperationsOverviewPage');
 const EmployeesPage = lazyNamed(() => import('./pages/employees/EmployeesPage'), 'EmployeesPage');
@@ -92,8 +91,17 @@ function SessionBootstrapper({ onReady }: { onReady: () => void }) {
           useAuthStore.setState({ user: userObj });
         }
       })
-      .catch(() => {
-        if (active) logout();
+      .catch((err: unknown) => {
+        if (!active) return;
+        const msg = err instanceof Error ? err.message : String(err ?? '');
+        const status = (err as { status?: number })?.status;
+        const isAuthFailure =
+          status === 401 ||
+          status === 403 ||
+          /\b(401|unauthorized|invalid token|jwt expired|session expired|missing token)\b/i.test(msg);
+        if (isAuthFailure) {
+          logout();
+        }
       })
       .finally(() => {
         if (active) onReady();
@@ -102,22 +110,23 @@ function SessionBootstrapper({ onReady }: { onReady: () => void }) {
     return () => {
       active = false;
     };
-  }, [logout, onReady]);
+  }, [logout, setSession, onReady]);
 
   return null;
 }
 
 function AuthenticatedLayout({ ready }: { ready: boolean }) {
   const user = useAuthStore((s) => s.user);
+  // Render immediately if we have a persisted session while /auth/me validates in the background
+  if (user) return <AppLayout />;
   if (!ready) {
     return (
-      <div className="min-h-dvh flex items-center justify-center text-sm text-slate-500">
+      <div className="min-h-dvh flex items-center justify-center bg-[#F4F6F9] dark:bg-[#090D12] text-sm text-slate-500 dark:text-[#94A3B8]">
         Verifying session…
       </div>
     );
   }
-  if (!user) return <Navigate to="/login" replace />;
-  return <AppLayout />;
+  return <Navigate to="/login" replace />;
 }
 
 function RolePortalGuard({ roles, children }: { roles: string[]; children: React.ReactNode }) {
@@ -188,7 +197,7 @@ export default function App() {
         <React.Suspense fallback={<RouteLoadingFallback />}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/register" element={<LoginPage />} />
           <Route element={<AuthenticatedLayout ready={sessionReady} />}>
             <Route path="/" element={<RoleLandingRoute />} />
             <Route path="/dashboard" element={<OperationsOverviewPage />} />

@@ -26,6 +26,7 @@ import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { fmtCurrency, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { Item, Stagger } from "../../motion";
 
 const STATUS_OPTIONS = [
   'APPLIED',
@@ -411,8 +412,8 @@ export function TraineesPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Trainee Management"
         description="Dedicated trainee lifecycle tracking: enrollment, attendance, supervisor evaluations, completion certificates, and conversion to staff."
         actions={
@@ -428,24 +429,24 @@ export function TraineesPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-        <KpiCard title="Total Trainees" value={summary?.total ?? trainees.length} icon={Users} tone="sky" subtitle="Registered records" loading={isLoading} />
-        <KpiCard title="Active Trainees" value={summary?.active ?? 0} icon={GraduationCap} tone="aqua" subtitle="Enrolled / Active" loading={isLoading} />
-        <KpiCard title="Completed" value={summary?.completed ?? 0} icon={CheckCircle2} tone="lime" subtitle="Finished / Converted" loading={isLoading} />
-        <KpiCard title="Due in 30 Days" value={summary?.upcomingCompletions ?? 0} icon={Clock} tone="butter" subtitle="Upcoming completion" loading={isLoading} />
-        <KpiCard
+        <Item><KpiCard title="Total Trainees" value={summary?.total ?? trainees.length} icon={Users} tone="sky" subtitle="Registered records" loading={isLoading} /></Item>
+        <Item><KpiCard title="Active Trainees" value={summary?.active ?? 0} icon={GraduationCap} tone="aqua" subtitle="Enrolled / Active" loading={isLoading} /></Item>
+        <Item><KpiCard title="Completed" value={summary?.completed ?? 0} icon={CheckCircle2} tone="lime" subtitle="Finished / Converted" loading={isLoading} /></Item>
+        <Item><KpiCard title="Due in 30 Days" value={summary?.upcomingCompletions ?? 0} icon={Clock} tone="butter" subtitle="Upcoming completion" loading={isLoading} /></Item>
+        <Item><KpiCard
           title="Pending Reviews"
           value={summary?.pendingEvaluations ?? 0}
           icon={ClipboardList}
           tone="butter"
           subtitle={summary?.attendanceRatePct !== null && summary?.attendanceRatePct !== undefined ? `Attendance ${summary.attendanceRatePct}%` : 'No attendance yet'}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      {summary?.departmentBreakdown?.length > 0 && (
+      <Item>{summary?.departmentBreakdown?.length > 0 && (
         <Card className="p-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">Department Distribution</p>
           <div className="flex flex-wrap gap-2">
@@ -457,9 +458,9 @@ export function TraineesPage() {
             ))}
           </div>
         </Card>
-      )}
+      )}</Item>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="trainees"
         data={trainees}
         columns={columns}
@@ -475,7 +476,7 @@ export function TraineesPage() {
         }
         emptyTitle="No trainees registered yet"
         emptyDescription="Register your first trainee to manage rotations, evaluations, attendance, and completion certificates."
-      />
+      /></Item>
 
       {modalOpen && (
         <QuickModal title={editing ? `Edit Trainee — ${editing.traineeCode}` : 'Register Trainee'} size="lg" onClose={() => setModalOpen(false)}>
@@ -768,7 +769,7 @@ export function TraineesPage() {
         </QuickModal>
       )}
 
-      <ConfirmDialog
+      <Item><ConfirmDialog
         open={Boolean(delTarget)}
         title="Delete Trainee"
         message={delTarget ? `Remove trainee ${delTarget.firstName} ${delTarget.lastName} (${delTarget.traineeCode})?` : ''}
@@ -776,7 +777,7 @@ export function TraineesPage() {
         loading={delMut.isPending}
         onCancel={() => setDelTarget(null)}
         onConfirm={() => delTarget && delMut.mutate(delTarget.id)}
-      />
-    </div>
+      /></Item>
+    </Stagger>
   );
 }

@@ -6,6 +6,8 @@ import {
   TrendingUp,
   type LucideIcon,
 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { AnimatedProgress, EASE, NumberTicker } from '../../motion';
 import { cn } from '../../lib/utils';
 import { Skeleton } from './Primitives';
 
@@ -36,17 +38,24 @@ export interface KpiCardProps {
 }
 
 const STROKE_TONE: Record<KpiTone, string> = {
-  butter: '#FF9F0A',
-  sky: '#2997FF',
-  aqua: '#64D2FF',
-  lime: '#30D158',
+  butter: '#F59E0B',
+  sky: '#38BDF8',
+  aqua: '#0EA5E9',
+  lime: '#34D399',
+};
+
+const NEON_FOR_TONE: Record<KpiTone, KpiNeon> = {
+  butter: 'amber',
+  sky: 'cyan',
+  aqua: 'cyan',
+  lime: 'emerald',
 };
 
 const BADGE_STYLE: Record<KpiBadge['tone'], string> = {
-  critical: 'text-[#FF375F]',
-  warning: 'text-[#FF9F0A]',
-  ok: 'text-[#30D158]',
-  info: 'text-[#7E828E] dark:text-[#A7A9B1]',
+  critical: 'text-rose-600 dark:text-rose-400',
+  warning: 'text-amber-600 dark:text-amber-400',
+  ok: 'text-emerald-600 dark:text-emerald-400',
+  info: 'text-slate-600 dark:text-[#B0BAC9]',
 };
 
 function MiniSparkline({ data, id, color }: { data: number[]; id: string; color: string }) {
@@ -57,10 +66,10 @@ function MiniSparkline({ data, id, color }: { data: number[]; id: string; color:
   const min = Math.min(...points);
   const max = Math.max(...points);
   const range = max - min || 1;
-  const width = 72;
-  const height = 26;
-  const padX = 2;
-  const padY = 4;
+  const width = 76;
+  const height = 30;
+  const padX = 3;
+  const padY = 5;
 
   const coords = points.map((v, idx) => {
     const x = padX + (idx / (points.length - 1)) * (width - padX * 2);
@@ -69,7 +78,7 @@ function MiniSparkline({ data, id, color }: { data: number[]; id: string; color:
   });
 
   const linePath = coords.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-  const areaPath = `${linePath} L${coords[coords.length - 1].x.toFixed(1)},${height} L${coords[0].x.toFixed(1)},${height} Z`;
+  const areaPath = `${linePath} L${coords[coords.length - 1].x.toFixed(1)},${height - 2} L${coords[0].x.toFixed(1)},${height - 2} Z`;
   const gradId = `kpi-grad-${id}`;
 
   return (
@@ -77,23 +86,26 @@ function MiniSparkline({ data, id, color }: { data: number[]; id: string; color:
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}
-      className="shrink-0 overflow-visible"
+      className="shrink-0 block"
       aria-hidden="true"
     >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="var(--neon-hex, #06B6D4)" stopOpacity="0.24" />
-          <stop offset="100%" stopColor="var(--neon-hex, #06B6D4)" stopOpacity="0.0" />
+          <stop offset="0%" stopColor={color} stopOpacity="0.22" />
+          <stop offset="100%" stopColor={color} stopOpacity="0.0" />
         </linearGradient>
       </defs>
       <path d={areaPath} fill={`url(#${gradId})`} />
-      <path
+      <motion.path
         d={linePath}
         fill="none"
-        stroke="var(--neon-hex, #06B6D4)"
+        stroke={color}
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
+        initial={{ pathLength: 0, opacity: 0.4 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
       />
     </svg>
   );
@@ -184,48 +196,54 @@ export function KpiCard({
       : undefined;
 
   const accentColor = STROKE_TONE[tone];
+  const resolvedNeon = neon ?? NEON_FOR_TONE[tone];
 
   const content = (
     <>
-      <div className="flex items-start justify-between gap-2.5">
-        <p className="text-[13px] font-medium text-[#7E828E] dark:text-[#A7A9B1] leading-snug">
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-[13px] font-medium text-slate-600 dark:text-[#B0BAC9] leading-snug">
           {title}
         </p>
-        <span className="h-8 w-8 rounded-xl flex items-center justify-center shrink-0 neon-kpi-icon">
+        <span className="h-9 w-9 rounded-xl flex items-center justify-center shrink-0 neon-kpi-icon">
           <Icon className="h-4 w-4" />
         </span>
       </div>
 
-      <div className="mt-2.5 flex items-end justify-between gap-3">
-        <div className="min-w-0">
+      <div className="mt-3 flex items-end justify-between gap-3 min-w-0">
+        <div className="min-w-0 flex-1">
           {loading ? (
             <Skeleton className="h-8 w-24 rounded-lg" />
           ) : (
-            <div className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums leading-tight text-[#08090D] dark:text-[#F5F5F7] break-words">
-              {value}
+            <div className="text-[26px] sm:text-[28px] font-bold tracking-tight tabular-nums leading-[1.2] text-[#0B1220] dark:text-[#F1F5F9]">
+              {typeof value === 'number' && Number.isFinite(value) ? (
+                <NumberTicker value={value} decimals={Number.isInteger(value) ? 0 : 1} />
+              ) : (
+                value
+              )}
             </div>
           )}
           {meta && !loading && (
-            <p className="mt-1 text-xs font-mono tabular-nums text-[#7E828E] dark:text-[#A7A9B1] leading-snug">
+            <p className="mt-1.5 text-xs tabular-nums text-slate-500 dark:text-[#8492A6] leading-snug">
               {meta}
             </p>
           )}
         </div>
         {!loading && sparkData && sparkData.length >= 2 && (
-          <MiniSparkline data={sparkData} id={reactId} color={accentColor} />
+          <div className="pb-0.5 shrink-0">
+            <MiniSparkline data={sparkData} id={reactId} color={accentColor} />
+          </div>
         )}
       </div>
 
       {clampedProgress !== undefined && !loading && (
-        <div className="mt-3 space-y-1">
-          <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
-            <div
-              className="h-full rounded-full transition-all duration-300 neon-progress-bar"
-              style={{ width: `${clampedProgress}%` }}
-            />
-          </div>
+        <div className="mt-3.5 space-y-1.5">
+          <AnimatedProgress
+            value={clampedProgress}
+            className="h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-slate-700/60"
+            barClassName="rounded-full neon-progress-bar"
+          />
           {progressLabel && (
-            <p className="text-[11px] font-medium text-[#7E828E] dark:text-[#A7A9B1] tabular-nums text-right">
+            <p className="text-[11px] font-medium text-slate-500 dark:text-[#8492A6] tabular-nums text-right leading-none">
               {progressLabel}
             </p>
           )}
@@ -233,9 +251,9 @@ export function KpiCard({
       )}
 
       {(subtitle || badge || onClick) && (
-        <div className="mt-3 pt-2.5 border-t border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 text-xs text-[#7E828E] dark:text-[#A7A9B1] leading-snug min-w-0">
-            {TrendIcon && <TrendIcon className="h-3.5 w-3.5 shrink-0 opacity-70" />}
+        <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/40 flex items-center justify-between gap-2 min-w-0">
+          <div className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-[#94A3B8] leading-snug min-w-0">
+            {TrendIcon && <TrendIcon className="h-3.5 w-3.5 shrink-0 opacity-75" />}
             {loading ? <Skeleton className="h-3.5 w-28 rounded" /> : <span className="truncate">{subtitle}</span>}
           </div>
           {badge && !loading ? (
@@ -243,7 +261,7 @@ export function KpiCard({
               {badge.label}
             </span>
           ) : onClick ? (
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#7E828E] dark:text-[#A7A9B1] group-hover:text-[#2997FF] transition-colors shrink-0" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 dark:text-[#8492A6] group-hover:text-[#38BDF8] transition-colors shrink-0" />
           ) : null}
         </div>
       )}
@@ -251,28 +269,31 @@ export function KpiCard({
   );
 
   const baseClass = cn(
-    'neon-kpi neon-sheen rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-4 sm:p-5 text-left flex flex-col justify-between h-full',
-    neon && `neon-tone-${neon}`,
+    'neon-kpi neon-sheen rounded-2xl border bg-white dark:bg-[#111822] p-5 text-left flex flex-col justify-between h-full w-full min-h-[156px]',
+    `neon-tone-${resolvedNeon}`,
     onClick &&
-      'group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]',
+      'group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]',
     className,
   );
 
   if (onClick) {
     return (
-      <button
+      <motion.button
         type="button"
         onClick={onClick}
-        data-neon-fixed={neon ? 'true' : undefined}
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.99 }}
+        transition={{ duration: 0.18, ease: EASE }}
+        data-neon-fixed="true"
         className={baseClass}
       >
         {content}
-      </button>
+      </motion.button>
     );
   }
 
   return (
-    <div data-neon-fixed={neon ? 'true' : undefined} className={baseClass}>
+    <div data-neon-fixed="true" className={baseClass}>
       {content}
     </div>
   );

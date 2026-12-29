@@ -7,6 +7,8 @@ import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '.
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtCurrency, fmtDateOnly, fmtEnum, fmtPlural } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 export function ArApPage() {
   const qc = useQueryClient();
@@ -80,15 +82,15 @@ export function ArApPage() {
   const agingTone = (b: string) => (b === '90+' ? 'rose' : b === '61-90' ? 'orange' : b === '31-60' ? 'amber' : 'emerald');
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="AR / AP Ledger"
         description="Open patient receivables and approved/received vendor payables (DRAFT POs excluded)."
         actions={<Button variant="secondary" onClick={handleExport}><FileDown className="h-4 w-4" /> Export CSV</Button>}
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Open Receivables (AR)"
           value={fmtCurrency(totalAr)}
           icon={ArrowDownLeft}
@@ -97,8 +99,8 @@ export function ArApPage() {
           subtitle={fmtPlural(receivables.length, 'invoice')}
           trendIcon="up"
           onClick={() => setTab('ar')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Open Payables (AP)"
           value={fmtCurrency(totalAp)}
           icon={ArrowUpRight}
@@ -107,8 +109,8 @@ export function ArApPage() {
           subtitle={fmtPlural(payables.length, 'approved/received PO', 'approved/received POs')}
           trendIcon="down"
           onClick={() => setTab('ap')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Net Working Position"
           value={fmtCurrency(totalAr - totalAp)}
           icon={CreditCard}
@@ -118,8 +120,8 @@ export function ArApPage() {
           badge={totalAr - totalAp >= 0 ? { tone: 'ok', label: 'Positive' } : { tone: 'warning', label: 'Deficit' }}
           trendIcon="none"
           onClick={() => setTab('all')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="AR Over 30 Days"
           value={overdueAr}
           icon={AlertCircle}
@@ -129,10 +131,10 @@ export function ArApPage() {
           badge={overdueAr > 0 ? { tone: 'warning', label: 'Aged' } : { tone: 'ok', label: 'Current' }}
           trendIcon="none"
           onClick={() => setTab('ar')}
-        />
+        /></Item>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
+      <Item><div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="overflow-x-auto max-w-full hms-scroll">
           <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
             {([
@@ -159,9 +161,9 @@ export function ArApPage() {
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search invoice, patient, supplier..." className="pl-8" />
         </div>
-      </div>
+      </div></Item>
 
-      {isLoading ? (
+      <Item>{isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : (
         <div className="space-y-4">
@@ -172,8 +174,8 @@ export function ArApPage() {
                 <table className="w-full text-[13px] text-left">
                   <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Patient</th><th className="px-3.5 py-2.5">Due Date</th><th className="px-3.5 py-2.5">Aging</th><th className="px-3.5 py-2.5 text-right">Total</th><th className="px-3.5 py-2.5 text-right">Balance Due</th><th className="px-3.5 py-2.5">Status</th><th className="px-3.5 py-2.5 text-right">Action</th></tr></thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
-                    {filteredAr.map((r) => (
-                      <tr key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                    {filteredAr.map((r, _rowIdx: number) => (
+                      <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                         <td className="px-3.5 py-2.5 font-medium">{r.patientName ?? `${r.patient?.firstName ?? ''} ${r.patient?.lastName ?? ''}`}</td>
                         <td className="px-3.5 py-2.5 text-xs whitespace-nowrap">{fmtDateOnly(r.dueDate)}</td>
                         <td className="px-3.5 py-2.5"><Badge tone={agingTone(r.agingBucket)}>{r.agingBucket}d</Badge></td>
@@ -181,7 +183,7 @@ export function ArApPage() {
                         <td className="px-3.5 py-2.5 text-right font-semibold text-rose-600">{fmtCurrency(Number(r.balanceDue))}</td>
                         <td className="px-3.5 py-2.5"><Badge tone={r.status === 'PARTIAL' ? 'amber' : 'rose'}>{fmtEnum(r.status)}</Badge></td>
                         <td className="px-3.5 py-2.5 text-right whitespace-nowrap"><Button size="sm" onClick={() => { setArTarget(r); setArForm({ amount: Number(r.balanceDue).toFixed(2), method: 'BANK_TRANSFER', reference: '' }); }}>Record Payment</Button></td>
-                      </tr>
+                      </motion.tr>
                     ))}
                     {filteredAr.length === 0 && <tr><td colSpan={7} className="py-6 text-center text-xs text-slate-400">No open receivables.</td></tr>}
                   </tbody>
@@ -197,8 +199,8 @@ export function ArApPage() {
                 <table className="w-full text-[13px] text-left">
                   <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Supplier</th><th className="px-3.5 py-2.5">PO Status</th><th className="px-3.5 py-2.5">Due Date</th><th className="px-3.5 py-2.5">Aging</th><th className="px-3.5 py-2.5 text-right">Total</th><th className="px-3.5 py-2.5 text-right">Balance Due</th><th className="px-3.5 py-2.5 text-right">Action</th></tr></thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
-                    {filteredAp.map((p) => (
-                      <tr key={p.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                    {filteredAp.map((p, _rowIdx: number) => (
+                      <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={p.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                         <td className="px-3.5 py-2.5 font-medium">{p.supplierName ?? p.supplier?.name ?? '—'}</td>
                         <td className="px-3.5 py-2.5"><Badge tone={p.status === 'RECEIVED' ? 'emerald' : 'blue'}>{fmtEnum(p.status)}</Badge></td>
                         <td className="px-3.5 py-2.5 text-xs whitespace-nowrap">{fmtDateOnly(p.dueDate)}</td>
@@ -212,7 +214,7 @@ export function ArApPage() {
                             <Badge tone="emerald">Settled</Badge>
                           )}
                         </td>
-                      </tr>
+                      </motion.tr>
                     ))}
                     {filteredAp.length === 0 && <tr><td colSpan={7} className="py-6 text-center text-xs text-slate-400">No open approved/received payables.</td></tr>}
                   </tbody>
@@ -221,7 +223,7 @@ export function ArApPage() {
             </Card>
           )}
         </div>
-      )}
+      )}</Item>
 
       {arTarget && (
         <QuickModal title={`Record Receivable Payment — ${arTarget.invoiceCode}`} onClose={() => setArTarget(null)}>
@@ -245,6 +247,6 @@ export function ArApPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

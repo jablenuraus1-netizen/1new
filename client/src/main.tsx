@@ -1,10 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { FirebaseProvider } from './components/firebase/FirebaseProvider';
-import { MapsProvider } from './components/maps/HospitalCampusMap';
 import App from './App';
 import './index.css';
 
@@ -36,7 +36,15 @@ window.addEventListener('vite:preloadError', () => {
 });
 
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
+  defaultOptions: {
+    queries: {
+      staleTime: 60_000,
+      gcTime: 10 * 60_000,
+      retry: 1,
+      refetchOnWindowFocus: false,
+      networkMode: 'offlineFirst',
+    },
+  },
 });
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -44,10 +52,10 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
         <FirebaseProvider>
-          <MapsProvider>
+          <MotionConfig reducedMotion="user">
             <App />
             <Toaster richColors position="top-right" />
-          </MapsProvider>
+          </MotionConfig>
         </FirebaseProvider>
       </LanguageProvider>
     </QueryClientProvider>

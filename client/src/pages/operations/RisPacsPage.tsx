@@ -8,6 +8,8 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const STATUS_TONE: Record<string, 'emerald' | 'teal' | 'blue' | 'amber' | 'indigo' | 'rose'> = {
   APPROVED: 'emerald',
@@ -92,8 +94,8 @@ export function RisPacsPage() {
   });
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="RIS / PACS Archive"
         description="Accession-tracked imaging studies, series/image counts, referring & reporting physicians, simulated DICOM viewer, and PDF report export."
         actions={
@@ -101,10 +103,10 @@ export function RisPacsPage() {
             <Plus className="h-4 w-4" /> Archive Imaging Study
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
-      {(() => {
+      <Item>{(() => {
         const reportedCount = rows.filter((r) => ['REPORTED', 'APPROVED'].includes(r.status)).length;
         const ctMriCount = rows.filter((r) => ['CT', 'MRI'].includes(r.modality)).length;
         const totalImages = rows.reduce((s, r) => s + Number(r.imageCount ?? 0), 0);
@@ -157,10 +159,10 @@ export function RisPacsPage() {
             />
           </div>
         );
-      })()}
+      })()}</Item>
 
       {/* Filters */}
-      <Card className="p-3 flex flex-wrap gap-2.5">
+      <Item><Card className="p-3 flex flex-wrap gap-2.5">
         <div className="relative flex-1 min-w-[200px] max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, accession #, study, finding..." className="pl-9" />
@@ -173,10 +175,10 @@ export function RisPacsPage() {
           <option value="ULTRASOUND">Ultrasound</option>
           <option value="XRAY">X-Ray</option>
         </Select>
-      </Card>
+      </Card></Item>
 
       {/* Table */}
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
@@ -193,8 +195,8 @@ export function RisPacsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {filtered.map((r: any) => (
-                <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+              {filtered.map((r: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
                   <td className="px-3.5 py-3 whitespace-nowrap">
                     <div className="font-medium text-xs text-slate-700 dark:text-slate-300">{fmtDateOnly(r.studyDate)}</div>
                   </td>
@@ -230,7 +232,7 @@ export function RisPacsPage() {
                       </Button>
                     </div>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
               {filtered.length === 0 && (
                 <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-slate-500">No imaging studies found.</td></tr>
@@ -239,7 +241,7 @@ export function RisPacsPage() {
             </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* Simulated DICOM Viewer Modal */}
       {viewer && (
@@ -343,6 +345,6 @@ export function RisPacsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

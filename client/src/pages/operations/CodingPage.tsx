@@ -23,6 +23,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtCurrency, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 const STATUS_TONE: Record<string, 'neutral' | 'blue' | 'indigo' | 'teal' | 'emerald'> = {
   UN_CODED: 'neutral',
@@ -411,8 +413,8 @@ export function CodingPage() {
   });
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Health Information Management"
         title="Medical Coding & DRG"
         subtitle="Encounter ICD-10-CM & CPT/ICD-10-PCS coding, MS-DRG assignment, Case Mix Index (CMI), reimbursement variance, and query tracking."
@@ -427,46 +429,46 @@ export function CodingPage() {
             </Button>
           )
         }
-      />
+      /></Item>
 
-      {isError && (
+      <Item>{isError && (
         <ErrorState
           title="Failed to load coding workbench"
           message="Could not retrieve coded encounters and DRG catalog."
           onRetry={() => refetch()}
         />
-      )}
+      )}</Item>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Case Mix Index (CMI)"
-          value={summary ? summary.cmi.toFixed(3) : '0.000'}
+          value={<NumberTicker value={Number(summary?.cmi ?? 0)} decimals={3} />}
           icon={FileCode2}
           tone="sky"
           subtitle={`Avg DRG weight · ${drgCodes.length} DRGs`}
           onClick={() => setTab('DRG')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Coding Progress"
-          value={`${summary?.codedCount ?? 0} / ${summary?.totalEncounters ?? 0}`}
+          value={<><NumberTicker value={Number(summary?.codedCount ?? 0)} /> / <NumberTicker value={Number(summary?.totalEncounters ?? 0)} /></>}
           icon={ClipboardCheck}
           tone="aqua"
           subtitle={`${summary?.uncodedCount ?? 0} un-coded · ${summary?.inReviewCount ?? 0} in review`}
           progress={summary?.totalEncounters ? Math.round(((summary?.codedCount ?? 0) / summary.totalEncounters) * 100) : 0}
           onClick={() => setTab('ENCOUNTERS')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Actual vs Expected"
           value={fmtCurrency(summary?.totalActual ?? 0)}
           icon={Wallet}
           tone="lime"
           subtitle={`Expected ${fmtCurrency(summary?.totalExpected ?? 0)} · Var ${(summary?.netVariance ?? 0) >= 0 ? '+' : ''}${fmtCurrency(summary?.netVariance ?? 0)}`}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Queries & Rejections"
           value={summary?.openQueries ?? 0}
           icon={MessageSquareWarning}
@@ -479,11 +481,11 @@ export function CodingPage() {
           }
           onClick={() => { setTab('ENCOUNTERS'); setAlertFilter('HAS_OPEN_QUERY'); setPage(1); }}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* Sub-tabs */}
-      <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <Item><div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
         <button
           type="button"
           onClick={() => setTab('ENCOUNTERS')}
@@ -498,9 +500,9 @@ export function CodingPage() {
         >
           DRG Weight Catalog ({drgCodes.length})
         </button>
-      </div>
+      </div></Item>
 
-      {tab === 'ENCOUNTERS' ? (
+      <Item>{tab === 'ENCOUNTERS' ? (
         <>
           {/* Filter Bar */}
           <Card className="p-3 flex flex-wrap gap-2.5 items-center">
@@ -557,10 +559,10 @@ export function CodingPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                    {paged.map((enc) => {
+                    {paged.map((enc, _rowIdx: number) => {
                       const nextStep = NEXT_STATUS[enc.status];
                       return (
-                        <tr key={enc.id} className="border-b border-slate-200 dark:border-slate-800 align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                        <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={enc.id} className="border-b border-slate-200 dark:border-slate-800 align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                           <td className="px-3.5 py-2.5 whitespace-nowrap">
                             <div className="font-semibold text-xs text-slate-900 dark:text-slate-100">{fmtDateOnly(enc.admittedAt)}</div>
                             <div className="text-[11px] text-slate-500 mt-0.5 truncate max-w-[115px]">{enc.attendingDoctor}</div>
@@ -646,7 +648,7 @@ export function CodingPage() {
                               </Button>
                             </div>
                           </td>
-                        </tr>
+                        </motion.tr>
                       );
                     })}
                     {paged.length === 0 && (
@@ -692,8 +694,8 @@ export function CodingPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {drgCodes.map((d) => (
-                <tr key={d.id} className="border-b border-slate-200 dark:border-slate-800">
+              {drgCodes.map((d, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={d.id} className="border-b border-slate-200 dark:border-slate-800">
                   <td className="px-4 py-3 font-mono font-bold text-emerald-700 dark:text-emerald-400">{d.code}</td>
                   <td className="px-4 py-3 font-medium">{d.description}</td>
                   <td className="px-4 py-3 font-mono"><Badge tone="indigo">{Number(d.weight).toFixed(2)}</Badge></td>
@@ -718,13 +720,13 @@ export function CodingPage() {
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Encounter Coding Modal (Singular Titles + Searchable Pickers) */}
       {encModalOpen && (
@@ -1004,6 +1006,6 @@ export function CodingPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

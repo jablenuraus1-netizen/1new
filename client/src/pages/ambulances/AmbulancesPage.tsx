@@ -20,6 +20,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
+import { Item, Stagger } from "../../motion";
 
 export function AmbulancesPage() {
   const qc = useQueryClient();
@@ -314,8 +315,8 @@ export function AmbulancesPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Ambulances & Fleet"
         description="Manage emergency vehicles, active dispatches, crew contacts, and service logs."
         actions={
@@ -324,18 +325,18 @@ export function AmbulancesPage() {
             Add Ambulance
           </Button>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
+        <Item><KpiCard
           title="Total Fleet"
           value={kpis.total}
           icon={Ambulance}
           tone="sky"
           loading={isLoading}
           subtitle={`${items.reduce((s: number, a: any) => s + (a.maintenanceLog?.length ?? 0), 0)} total service logs`}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Available Units"
           value={kpis.available}
           icon={CheckCircle2}
@@ -345,8 +346,8 @@ export function AmbulancesPage() {
           progressLabel={`${kpis.total > 0 ? Math.round((kpis.available / kpis.total) * 100) : 0}% fleet ready`}
           subtitle="Standing by for dispatch"
           badge={{ tone: 'ok', label: 'Ready' }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Dispatched"
           value={kpis.dispatched}
           icon={Send}
@@ -355,8 +356,8 @@ export function AmbulancesPage() {
           subtitle={kpis.dispatched > 0 ? 'Active emergency transport' : 'No units on road'}
           badge={kpis.dispatched > 0 ? { tone: 'warning', label: 'En Route' } : null}
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="In Maintenance"
           value={kpis.maintenance}
           icon={Wrench}
@@ -365,10 +366,10 @@ export function AmbulancesPage() {
           subtitle={kpis.maintenance > 0 ? 'Temporarily out of service' : 'All vehicles serviced'}
           badge={kpis.maintenance > 0 ? { tone: 'critical', label: 'Offline' } : { tone: 'ok', label: '100% Fit' }}
           trendIcon="activity"
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="ambulances"
         data={items}
         columns={columns}
@@ -434,7 +435,7 @@ export function AmbulancesPage() {
             </div>
           </div>
         )}
-      />
+      /></Item>
 
       {open && (
         <QuickModal title={editing ? `Edit Ambulance — ${editing.plateNumber}` : 'Add Ambulance'} onClose={() => setOpen(false)}>
@@ -552,6 +553,6 @@ export function AmbulancesPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

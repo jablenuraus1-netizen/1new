@@ -23,6 +23,8 @@ import { getNavIcon } from '../../lib/navIcons';
 import { fmtCurrency, fmtDateOnly, fmtEnum } from '../../lib/utils';
 import { useFavoritesStore } from '../../store/favorites.store';
 import { usePermission } from '../../hooks/usePermission';
+import { AnimatePresence, motion } from 'framer-motion';
+import { EASE } from '../../motion';
 import { Skeleton } from '../ui/Primitives';
 
 const RECENT_KEY = 'evercare_recent_searches_v1';
@@ -506,8 +508,6 @@ export function UniversalSearchModal({
     activeRowRef.current?.scrollIntoView({ block: 'nearest' });
   }, [safeActiveIdx]);
 
-  if (!open) return null;
-
   const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.platform);
   const showLoading = Boolean(q) && (isFetching || isTyping) && flatItems.filter((i) => i.category !== 'Pages & Modules').length === 0;
 
@@ -581,20 +581,29 @@ export function UniversalSearchModal({
   let runningIndex = -1;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/50 backdrop-blur-[3px] p-3 sm:p-4 pt-6 sm:pt-16 overflow-y-auto"
-      onClick={() => {
-        onClose();
-        window.setTimeout(() => restoreFocusRef?.current?.focus(), 10);
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Universal search"
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]"
-      >
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="universal-search-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: 0.2 } }}
+          exit={{ opacity: 0, transition: { duration: 0.18 } }}
+          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/50 backdrop-blur-[3px] p-3 sm:p-4 pt-6 sm:pt-16 overflow-y-auto"
+          onClick={() => {
+            onClose();
+            window.setTimeout(() => restoreFocusRef?.current?.focus(), 10);
+          }}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Universal search"
+            initial={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(6px)' }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', transition: { duration: 0.35, ease: EASE } }}
+            exit={{ opacity: 0, y: 8, scale: 0.97, filter: 'blur(4px)', transition: { duration: 0.2, ease: EASE } }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]"
+          >
         {/* Search Input Header */}
         <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
           <Search className="h-5 w-5 text-slate-500 dark:text-slate-400 shrink-0" />
@@ -781,7 +790,9 @@ export function UniversalSearchModal({
             Shortcut: <kbd className="font-mono font-semibold">{isMac ? '⌘K' : 'Ctrl+K'}</kbd> · Modules · Patients · Staff · Records
           </span>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

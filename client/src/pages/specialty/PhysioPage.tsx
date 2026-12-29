@@ -8,6 +8,8 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const ATT_TONE: Record<string, 'emerald' | 'blue' | 'amber' | 'rose' | 'neutral'> = {
   ATTENDED: 'emerald',
@@ -142,8 +144,8 @@ export function PhysioPage() {
         : `+${Math.abs(rawAvgDrop).toFixed(1)}`;
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Specialty Care"
         title="Physiotherapy & Rehab"
         subtitle="Staff-linked therapists, VAS pain tracking, ROM metrics, session progress, attendance status, and home exercise plans."
@@ -152,11 +154,11 @@ export function PhysioPage() {
             <Plus className="h-4 w-4" /> New Rehab Session
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Sessions"
           value={rows.length}
           icon={Activity}
@@ -166,8 +168,8 @@ export function PhysioPage() {
           sparkData={buildSeriesFromDates(rows, (r: any) => r.sessionAt)}
           trendIcon="activity"
           onClick={() => setStatusFilter('ALL')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Attended"
           value={rows.filter((r) => r.attendanceStatus === 'ATTENDED').length}
           icon={CheckCircle2}
@@ -181,8 +183,8 @@ export function PhysioPage() {
           }
           trendIcon="none"
           onClick={() => setStatusFilter('ATTENDED')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Scheduled"
           value={rows.filter((r) => r.attendanceStatus === 'SCHEDULED').length}
           icon={Calendar}
@@ -191,8 +193,8 @@ export function PhysioPage() {
           subtitle="Upcoming visits"
           trendIcon="none"
           onClick={() => setStatusFilter('SCHEDULED')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Avg VAS Pain Drop"
           value={avgDropLabel}
           icon={Activity}
@@ -201,11 +203,11 @@ export function PhysioPage() {
           subtitle="Points (0–10 scale)"
           badge={rawAvgDrop !== null && rawAvgDrop > 0 ? { tone: 'ok', label: 'Improving' } : undefined}
           trendIcon="down"
-        />
+        /></Item>
       </div>
 
       {/* Filters */}
-      <Card className="p-3 flex flex-wrap gap-2.5">
+      <Item><Card className="p-3 flex flex-wrap gap-2.5">
         <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, therapist, plan, ROM..." className="pl-9" />
@@ -217,10 +219,10 @@ export function PhysioPage() {
           <option value="MISSED">Missed</option>
           <option value="SCHEDULED">Scheduled</option>
         </Select>
-      </Card>
+      </Card></Item>
 
       {/* Table */}
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
@@ -238,10 +240,10 @@ export function PhysioPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {filtered.map((r: any) => {
+              {filtered.map((r: any, _rowIdx: number) => {
                 const drop = Number(r.vasPre ?? 0) - Number(r.vasPost ?? 0);
                 return (
-                  <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight">
                       <div className="font-medium text-slate-900 dark:text-slate-100">{r.patientName}</div>
                       <div className="text-[10px] text-slate-500 mt-0.5">
@@ -291,7 +293,7 @@ export function PhysioPage() {
                         <Button variant="ghost" className="px-1.5 py-1 text-[11px] text-rose-600" onClick={() => setDeleteTarget(r)}><Trash2 className="h-3.5 w-3.5" /></Button>
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 );
               })}
               {filtered.length === 0 && (
@@ -301,7 +303,7 @@ export function PhysioPage() {
           </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* New Session Modal */}
       {open && (
@@ -393,6 +395,6 @@ export function PhysioPage() {
           onCancel={() => setDeleteTarget(null)}
         />
       )}
-    </div>
+    </Stagger>
   );
 }

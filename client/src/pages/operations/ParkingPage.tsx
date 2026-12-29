@@ -18,6 +18,8 @@ import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select,
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtCurrency, fmtDateTime, fmtEnum } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const ZONES = ['Ambulances', 'Emergency', 'Patients / Visitors', 'Staff'] as const;
 const PASS_TYPES = ['Ambulance Bay', 'Emergency Pass', 'Hourly Visitor', 'Reserved VIP', 'Staff Permit'] as const;
@@ -120,8 +122,8 @@ export function ParkingPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Campus Access Control"
         title="Parking & Gate Management"
         subtitle="Live gate and zone capacity across Staff, Visitors, Emergency, and Ambulance bays with permits, fees, and reserved slot control."
@@ -135,18 +137,18 @@ export function ParkingPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
-      {isError && (
+      <Item>{isError && (
         <ErrorState
           title="Failed to load parking & gate capacity"
           message="Could not retrieve campus gate occupancy and slot assignments."
           onRetry={() => refetch()}
         />
-      )}
+      )}</Item>
 
       {/* KPI Strip */}
-      {(() => {
+      <Item>{(() => {
         const totalSlots = summary.totalSlots ?? 0;
         const freeSlots = summary.free ?? 0;
         const occSlots = summary.occupied ?? 0;
@@ -212,10 +214,10 @@ export function ParkingPage() {
             />
           </div>
         );
-      })()}
+      })()}</Item>
 
       {/* Visual Gate / Zone Capacity Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <Item><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {zones.map((z) => {
           const meta = ZONE_META[z.zone] ?? ZONE_META.Staff;
           const isSelected = zoneFilter === z.zone;
@@ -259,10 +261,10 @@ export function ParkingPage() {
             </button>
           );
         })}
-      </div>
+      </div></Item>
 
       {/* Search & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <div className="relative w-full sm:w-56">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -293,10 +295,10 @@ export function ParkingPage() {
             Clear Filters
           </Button>
         )}
-      </div>
+      </div></Item>
 
       {/* Active Vehicle / Slot Table */}
-      {isLoading ? (
+      <Item>{isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : (
         <Card className="overflow-hidden">
@@ -319,10 +321,10 @@ export function ParkingPage() {
                   <tr>
                     <td colSpan={8}><EmptyState title="No parking slots match your filters" description="Adjust the zone, status filter, or search term." /></td>
                   </tr>
-                ) : filteredSlots.map((slot) => {
+                ) : filteredSlots.map((slot, _rowIdx: number) => {
                   const zMeta = ZONE_META[slot.zone] ?? ZONE_META.Staff;
                   return (
-                    <tr key={slot.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                    <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={slot.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                       <td className="px-4 py-3 whitespace-nowrap font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                         {slot.slotCode}
                       </td>
@@ -404,14 +406,14 @@ export function ParkingPage() {
                           )}
                         </div>
                       </td>
-                    </tr>
+                    </motion.tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Add Parking Slot Modal */}
       {newOpen && (
@@ -538,6 +540,6 @@ export function ParkingPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

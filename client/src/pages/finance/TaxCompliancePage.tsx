@@ -7,6 +7,8 @@ import { Badge, Button, Card, Input, PageHeader, Select, TableSkeleton } from '.
 import { KpiCard } from '../../components/ui/KpiCard';
 import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtCurrency, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 function DeterministicQr({ value }: { value: string }) {
   const size = 21;
@@ -134,8 +136,8 @@ export function TaxCompliancePage() {
   }, [summary, filings, form.period]);
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="e-Invoicing &amp; Tax"
         description="Dynamic quarterly VAT from Billing & Invoices, IRN/UUID generation, QR previews, and XML/JSON exports."
         actions={
@@ -149,10 +151,10 @@ export function TaxCompliancePage() {
             }}><Plus className="h-4 w-4" /> Add Filing</Button>
           </>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Live Invoice VAT Total"
           value={fmtCurrency(totalLiveVat)}
           icon={Banknote}
@@ -160,8 +162,8 @@ export function TaxCompliancePage() {
           loading={isLoading}
           subtitle={`${summary.length} billing quarters`}
           trendIcon="up"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Filed / Paid Returns"
           value={filings.filter((f) => f.status === 'FILED' || f.status === 'PAID').length}
           icon={CheckCircle2}
@@ -174,8 +176,8 @@ export function TaxCompliancePage() {
               : 0
           }
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="IRN Generated"
           value={filings.filter((f) => Boolean(f.irn)).length}
           icon={KeyRound}
@@ -183,8 +185,8 @@ export function TaxCompliancePage() {
           loading={isLoading}
           subtitle="Signed e-invoice UUIDs"
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Pending Returns"
           value={filings.filter((f) => f.status === 'PENDING').length}
           icon={FileText}
@@ -193,10 +195,10 @@ export function TaxCompliancePage() {
           subtitle="Awaiting submission"
           badge={filings.some((f) => f.status === 'PENDING') ? { tone: 'warning', label: 'Due' } : { tone: 'ok', label: 'Filed' }}
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
-      {summary.length > 0 && (
+      <Item>{summary.length > 0 && (
         <Card className="p-4 space-y-2">
           <h2 className="text-sm font-semibold">Live Quarterly VAT Calculated from Billing &amp; Invoices</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
@@ -209,9 +211,9 @@ export function TaxCompliancePage() {
             ))}
           </div>
         </Card>
-      )}
+      )}</Item>
 
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         {isLoading ? <TableSkeleton rows={5} cols={5} /> : (
           <div className="w-full overflow-x-auto hms-scroll">
             <table className="w-full text-[13px] text-left">
@@ -226,8 +228,8 @@ export function TaxCompliancePage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {filings.map((f) => (
-                <tr key={f.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
+              {filings.map((f, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={f.id} className="border-b border-slate-200 dark:border-slate-800 align-top">
                   <td className="px-3.5 py-2.5 font-medium text-xs whitespace-nowrap">{f.period}</td>
                   <td className="px-3.5 py-2.5"><Badge tone="indigo">{fmtEnum(f.taxType)}</Badge></td>
                   <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
@@ -257,14 +259,14 @@ export function TaxCompliancePage() {
                       <Button variant="ghost" className="py-1 px-1.5 text-rose-600" onClick={() => setDelTarget(f)}><Trash2 className="h-3.5 w-3.5" /></Button>
                     </div>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
               {filings.length === 0 && <tr><td colSpan={6} className="py-8 text-center text-sm text-slate-400">No tax filings found.</td></tr>}
               </tbody>
             </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {modalOpen && (
         <QuickModal title={editing ? `Edit Tax Filing — ${editing.period}` : 'New Tax Filing'} onClose={() => setModalOpen(false)}>
@@ -304,7 +306,7 @@ export function TaxCompliancePage() {
         </QuickModal>
       )}
 
-      <ConfirmDialog
+      <Item><ConfirmDialog
         open={Boolean(delTarget)}
         title="Delete Tax Filing"
         message={delTarget ? `Delete the ${delTarget.period} ${delTarget.taxType} filing?` : ''}
@@ -315,7 +317,7 @@ export function TaxCompliancePage() {
         onConfirm={() => {
           if (delTarget) delMut.mutate(delTarget.id);
         }}
-      />
-    </div>
+      /></Item>
+    </Stagger>
   );
 }

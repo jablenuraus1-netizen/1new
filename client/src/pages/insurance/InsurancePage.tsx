@@ -9,6 +9,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtCurrency, fmtDateOnly, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
+import { Item, Stagger } from "../../motion";
 
 const statusTone = (s: string) =>
   s === 'APPROVED' || s === 'PAID'
@@ -277,8 +278,8 @@ export function InsurancePage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Insurance Claims"
         description="Submit payer claims with ICD-10/CPT coding, pre-auth numbers, partial approvals, and denial tracking."
         actions={
@@ -291,11 +292,11 @@ export function InsurancePage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Total Claimed"
           value={fmtCurrency(kpis.claimed)}
@@ -304,9 +305,9 @@ export function InsurancePage() {
           meta={`${fmtPlural(kpis.providerCount, 'payer', 'payers')} active`}
           subtitle={fmtPlural(kpis.total, 'total claim')}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="aqua"
           title="Approved"
           value={fmtCurrency(kpis.approved)}
@@ -315,9 +316,9 @@ export function InsurancePage() {
           progressLabel={`${kpis.approvalRatePct}% of claimed value`}
           subtitle={`${fmtPlural(kpis.approvedCount, 'full', 'full')} · ${kpis.partialCount} partial`}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="butter"
           title="Pending / Review"
           value={kpis.pendingCount}
@@ -331,9 +332,9 @@ export function InsurancePage() {
           }
           trendIcon="activity"
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="lime"
           title="Rejected / Denied"
           value={kpis.rejectedCount}
@@ -347,10 +348,10 @@ export function InsurancePage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="insurance-claims"
         data={claims}
         columns={columns}
@@ -448,7 +449,7 @@ export function InsurancePage() {
             </div>
           );
         }}
-      />
+      /></Item>
 
       {open && (
         <QuickModal title="Submit Insurance Claim" size="lg" onClose={() => setOpen(false)}>
@@ -538,6 +539,6 @@ export function InsurancePage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

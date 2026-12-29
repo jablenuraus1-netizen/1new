@@ -12,6 +12,7 @@ import { PlaceAutocompleteInput } from '../../components/maps/PlaceAutocompleteI
 import { DEFAULT_HOSPITAL_COORDS } from '../../lib/googleMaps';
 import { useFirebase } from '../../components/firebase/FirebaseProvider';
 import { createSavedLocation } from '../../lib/firebase';
+import { Item, Stagger } from "../../motion";
 
 export function HospitalProfilePage() {
   const qc = useQueryClient();
@@ -89,8 +90,8 @@ export function HospitalProfilePage() {
   }
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
-      <PageHeader
+    <Stagger className="space-y-6 max-w-4xl mx-auto">
+      <Item><PageHeader
         eyebrow="Facility Governance"
         title={isBn ? 'হাসপাতালের প্রোফাইল ও ব্র্যান্ডিং' : 'Hospital Profile & Branding'}
         subtitle={
@@ -103,11 +104,11 @@ export function HospitalProfilePage() {
             <RefreshCw className="h-4 w-4" /> {t('Refresh')}
           </Button>
         }
-      />
+      /></Item>
 
       {/* Institutional Snapshot KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="License ID"
           value={form.licenseNo || '—'}
           icon={ShieldCheck}
@@ -115,16 +116,16 @@ export function HospitalProfilePage() {
           subtitle="DGHS / BMDC registered"
           badge={form.licenseNo ? { tone: 'ok', label: 'Verified' } : { tone: 'warning', label: 'Missing' }}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Emergency Line"
           value={form.emergencyHotline || '—'}
           icon={Phone}
           tone="butter"
           subtitle={form.emergencyHours || '24/7 Care'}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Tax / BIN"
           value={form.tinBinNo ? form.tinBinNo.split('-')[1] || form.tinBinNo : '—'}
           icon={Building2}
@@ -132,8 +133,8 @@ export function HospitalProfilePage() {
           meta={form.tinBinNo || undefined}
           subtitle={`${form.city || 'Dhaka'}, ${form.country || 'BD'}`}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="OPD Window"
           value="Open"
           icon={Clock}
@@ -141,10 +142,10 @@ export function HospitalProfilePage() {
           meta={form.visitingHours || undefined}
           subtitle={form.opdHours || 'Sat–Thu'}
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
-      <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
+      <Item><form className="space-y-5" onSubmit={(e) => { e.preventDefault(); saveMut.mutate(); }}>
         {/* Branding & Logo */}
         <Card className="p-5 space-y-4">
           <h2 className="font-semibold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
@@ -337,7 +338,7 @@ export function HospitalProfilePage() {
             <Check className="h-4 w-4" /> {saveMut.isPending ? t('Saving...') : t('Save Hospital Profile')}
           </Button>
         </div>
-      </form>
-    </div>
+      </form></Item>
+    </Stagger>
   );
 }

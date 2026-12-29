@@ -20,6 +20,7 @@ import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtCurrency, fmtDateTime, fmtDoctorName, fmtEnum, fmtPlural } from '../../lib/utils';
 import { ImagingStudyViewer } from './ImagingStudyViewer';
+import { Item, Stagger } from "../../motion";
 
 export function RadiologyPage() {
   const qc = useQueryClient();
@@ -291,8 +292,8 @@ export function RadiologyPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Radiology (RIS)"
         description="Imaging orders, clinical gender validation, report viewer, and PDF export."
         actions={
@@ -300,10 +301,10 @@ export function RadiologyPage() {
             <Plus className="h-4 w-4" /> New Imaging Order
           </Button>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Total Studies"
           value={kpis.total}
@@ -312,8 +313,8 @@ export function RadiologyPage() {
           sparkData={kpis.orderSpark}
           subtitle={fmtPlural(kpis.modalities, 'active modality', 'active modalities')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="butter"
           title="Ordered / Pending"
           value={kpis.ordered}
@@ -329,8 +330,8 @@ export function RadiologyPage() {
           }
           trendIcon="activity"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="aqua"
           title="Reported"
           value={kpis.reported}
@@ -339,8 +340,8 @@ export function RadiologyPage() {
           progressLabel={`${kpis.reportedPct}% reported`}
           subtitle={fmtPlural(kpis.reported, 'finalized report', 'finalized reports')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="lime"
           title="STAT / Urgent"
           value={kpis.urgent}
@@ -353,10 +354,10 @@ export function RadiologyPage() {
           }
           trendIcon="activity"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="radiology"
         data={orders}
         columns={columns}
@@ -405,7 +406,7 @@ export function RadiologyPage() {
             </div>
           </div>
         )}
-      />
+      /></Item>
 
       {createOpen && (
         <QuickModal title="New Radiology / Imaging Order" onClose={() => setCreateOpen(false)}>
@@ -563,6 +564,6 @@ export function RadiologyPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

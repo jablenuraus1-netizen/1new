@@ -9,6 +9,8 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtCurrency, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const EMPTY = { code: '', name: '', description: '', budget: '250000', headId: '', costCenter: '', location: '' };
 
@@ -193,8 +195,8 @@ export function DepartmentsPage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Human Resources"
         title="Departments"
         subtitle="Clinical and operational units, department heads, budgets, cost centers, and assigned staff."
@@ -203,11 +205,11 @@ export function DepartmentsPage() {
             <Plus className="h-4 w-4" /> Add Department
           </Button>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="aqua"
           title="Total Departments"
           value={departments.length}
@@ -216,9 +218,9 @@ export function DepartmentsPage() {
           progressLabel={`${headPct}% have assigned head`}
           subtitle={`${staffedCount} staffed · ${departments.length - staffedCount} empty`}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Assigned Staff"
           value={totalStaff}
@@ -226,9 +228,9 @@ export function DepartmentsPage() {
           meta={`Avg ${avgStaff} members / department`}
           subtitle={`${withHeadCount} of ${departments.length} with HOD`}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="butter"
           title="Combined Annual Budget"
           value={fmtCurrency(totalBudget)}
@@ -237,10 +239,10 @@ export function DepartmentsPage() {
           subtitle={fmtPlural(departments.length, 'cost center')}
           trendIcon="activity"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="departments-list"
         data={departments}
         columns={columns}
@@ -307,7 +309,7 @@ export function DepartmentsPage() {
             </div>
           );
         }}
-      />
+      /></Item>
 
       {modalOpen && (
         <QuickModal title={editing ? `Edit Department — ${editing.code}` : 'Add Department'} onClose={() => setModalOpen(false)}>
@@ -349,12 +351,12 @@ export function DepartmentsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                  {sortByNameAsc(staffDept.employees ?? [], (e: any) => `${e.firstName} ${e.lastName}`).map((e: any) => (
-                    <tr key={e.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                  {sortByNameAsc(staffDept.employees ?? [], (e: any) => `${e.firstName} ${e.lastName}`).map((e: any, _rowIdx: number) => (
+                    <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={e.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                       <td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{e.firstName} {e.lastName}</td>
                       <td className="px-3.5 py-2.5 whitespace-nowrap">{e.designation}</td>
                       <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={e.status === 'ACTIVE' ? 'emerald' : 'amber'}>{fmtEnum(e.status)}</Badge></td>
-                    </tr>
+                    </motion.tr>
                   ))}
                 </tbody>
               </table>
@@ -363,7 +365,7 @@ export function DepartmentsPage() {
         </QuickModal>
       )}
 
-      <ConfirmDialog
+      <Item><ConfirmDialog
         open={Boolean(delTarget)}
         title="Delete Department"
         message={delTarget ? `Delete department ${delTarget.name}?` : ''}
@@ -371,7 +373,7 @@ export function DepartmentsPage() {
         loading={delMut.isPending}
         onCancel={() => setDelTarget(null)}
         onConfirm={() => delTarget && delMut.mutate(delTarget.id)}
-      />
-    </div>
+      /></Item>
+    </Stagger>
   );
 }

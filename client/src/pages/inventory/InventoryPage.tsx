@@ -10,6 +10,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtCurrency, fmtDateOnly, fmtEnum, fmtPlural } from '../../lib/utils';
+import { Item, Stagger } from "../../motion";
 
 export function InventoryPage() {
   const qc = useQueryClient();
@@ -291,14 +292,14 @@ export function InventoryPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Inventory Alerts"
         description="Monitor low/out-of-stock deficits, near-expiry FEFO batches, and create reorder POs in one click."
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="butter"
           title="Low Stock Items"
           value={kpis.lowCount}
@@ -313,8 +314,8 @@ export function InventoryPage() {
           onClick={() => setTab('low')}
           trendIcon="none"
           loading={loadingLow}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="sky"
           title="Out of Stock"
           value={kpis.outCount}
@@ -330,8 +331,8 @@ export function InventoryPage() {
           onClick={() => setTab('low')}
           trendIcon="none"
           loading={loadingLow}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="lime"
           title="Expiring ≤ 90d"
           value={kpis.exp90}
@@ -348,8 +349,8 @@ export function InventoryPage() {
           onClick={() => setTab('expiring')}
           trendIcon="none"
           loading={loadingExp}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="aqua"
           title="Est. Reorder Value"
           value={fmtCurrency(kpis.estReorder)}
@@ -358,10 +359,10 @@ export function InventoryPage() {
           subtitle={`${kpis.totalSuggestedUnits.toLocaleString()} suggested units`}
           trendIcon="activity"
           loading={loadingLow}
-        />
+        /></Item>
       </div>
 
-      <div className="overflow-x-auto max-w-full hms-scroll">
+      <Item><div className="overflow-x-auto max-w-full hms-scroll">
         <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
           <button
             type="button"
@@ -386,9 +387,9 @@ export function InventoryPage() {
             Expiring Batches ({expiring.length})
           </button>
         </div>
-      </div>
+      </div></Item>
 
-      {tab === 'low' ? (
+      <Item>{tab === 'low' ? (
         <MasterTable
           tableId="inventory-low"
           persistInUrl={false}
@@ -419,7 +420,7 @@ export function InventoryPage() {
           itemLabel={['batch', 'batches']}
           exportFilename="evercare-expiring-batches"
         />
-      )}
+      )}</Item>
 
       {poItem && (
         <QuickModal title={`Create Reorder PO — ${poItem.name}`} onClose={() => setPoItem(null)}>
@@ -464,6 +465,6 @@ export function InventoryPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

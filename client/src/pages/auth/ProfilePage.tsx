@@ -26,6 +26,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { GoogleSignInButton } from '../../components/ui/GoogleSignInButton';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 interface SessionRow {
   id: string;
@@ -320,15 +322,15 @@ export function ProfilePage() {
   const pwMismatch = confirmPassword.length > 0 && newPassword !== confirmPassword;
 
   return (
-    <div className="space-y-6 max-w-4xl">
-      <PageHeader
+    <Stagger className="space-y-6 max-w-4xl">
+      <Item><PageHeader
         eyebrow="Account & Security"
         title="Profile & Security"
         subtitle="Manage your profile photo, contact details, email, password, two-factor authentication, and active sessions."
-      />
+      /></Item>
 
       {/* Account & Security Snapshot */}
-      {(() => {
+      <Item>{(() => {
         const rolesCount = user?.roles?.length ?? 1;
         const primaryRole = fmtEnum(user?.roles?.[0] ?? 'SUPER_ADMIN');
         const activeCount = sessions.filter((s) => s.isCurrent).length;
@@ -374,10 +376,10 @@ export function ProfilePage() {
             />
           </div>
         );
-      })()}
+      })()}</Item>
 
       {/* Profile & Avatar Card */}
-      <Card className="p-6 space-y-5">
+      <Item><Card className="p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
           <div>
             <p className="font-semibold text-slate-900 dark:text-slate-100">
@@ -427,10 +429,10 @@ export function ProfilePage() {
             </Button>
           </div>
         </form>
-      </Card>
+      </Card></Item>
 
       {/* Firebase Cloud Sync & Google Account */}
-      <Card className="p-6">
+      <Item><Card className="p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="rounded-lg bg-teal-50 dark:bg-teal-950/55 p-2.5 text-teal-800 dark:text-teal-400">
@@ -519,10 +521,10 @@ export function ProfilePage() {
             )}
           </div>
         </div>
-      </Card>
+      </Card></Item>
 
       {/* Two-Factor Authentication */}
-      <Card className="p-6">
+      <Item><Card className="p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/60 p-2.5 text-emerald-700 dark:text-emerald-300">
@@ -557,10 +559,10 @@ export function ProfilePage() {
             )}
           </div>
         </div>
-      </Card>
+      </Card></Item>
 
       {/* Email Change */}
-      <Card className="p-6 space-y-4">
+      <Item><Card className="p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Mail className="h-4 w-4 text-emerald-600" />
           <h2 className="font-semibold text-slate-900 dark:text-slate-100">Change Email Address</h2>
@@ -603,10 +605,10 @@ export function ProfilePage() {
             </Button>
           </div>
         </form>
-      </Card>
+      </Card></Item>
 
       {/* Change Password */}
-      <Card className="p-6 space-y-4">
+      <Item><Card className="p-6 space-y-4">
         <h2 className="font-semibold text-slate-900 dark:text-slate-100">Change Password</h2>
         <form onSubmit={changePassword} className="space-y-3">
           <div>
@@ -696,10 +698,10 @@ export function ProfilePage() {
             </Button>
           </div>
         </form>
-      </Card>
+      </Card></Item>
 
       {/* Active Sessions & Login History */}
-      <Card className="p-6 space-y-4">
+      <Item><Card className="p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Laptop className="h-4 w-4 text-emerald-600" />
           <h2 className="font-semibold text-slate-900 dark:text-slate-100">Active Sessions &amp; Login History</h2>
@@ -721,8 +723,8 @@ export function ProfilePage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {sessions.map((s) => (
-                  <tr key={s.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                {sessions.map((s, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={s.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 font-medium text-slate-900 dark:text-slate-100">{s.device}</td>
                     <td className="px-3.5 py-2.5">
                       <Badge tone={s.action === 'LOGIN' ? 'blue' : 'neutral'}>{fmtEnum(s.action)}</Badge>
@@ -738,13 +740,13 @@ export function ProfilePage() {
                         <span className="text-xs text-slate-400">Past</span>
                       )}
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* 2FA Setup Modal */}
       {twoFaModalOpen && twoFaSetup && (
@@ -848,6 +850,6 @@ export function ProfilePage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

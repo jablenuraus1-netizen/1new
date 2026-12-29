@@ -34,6 +34,7 @@ import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { Avatar } from '../../components/ui/Avatar';
 import { GoogleCalendarWorkspace } from '../../components/calendar/GoogleCalendarWorkspace';
+import { Item, Stagger } from "../../motion";
 
 const STATUS_OPTIONS = [
   'SCHEDULED',
@@ -609,8 +610,8 @@ export function AppointmentsPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Appointments"
         description="Schedule OPD visits, switch list and calendar views, reschedule slots, and manage queue transitions."
         actions={
@@ -630,11 +631,11 @@ export function AppointmentsPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
+        <Item><KpiCard
           title="Total Appointments"
           value={kpis.total}
           icon={CalendarIcon}
@@ -642,8 +643,8 @@ export function AppointmentsPage() {
           loading={isLoading}
           sparkData={buildSeriesFromDates(items, (a: any) => a.scheduledAt, 7)}
           subtitle={`${fmtPlural(items.filter((a: any) => a.visitType === 'FOLLOW_UP').length, 'follow-up')} · ${items.filter((a: any) => a.visitType !== 'FOLLOW_UP').length} OPD`}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active Queue"
           value={kpis.active}
           icon={Clock}
@@ -654,8 +655,8 @@ export function AppointmentsPage() {
           subtitle={`${items.filter((a: any) => a.status === 'CHECKED_IN' || a.status === 'IN_PROGRESS').length} checked-in or in consult`}
           badge={kpis.active > 0 ? { tone: 'warning', label: 'In Progress' } : { tone: 'ok', label: 'All Clear' }}
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Completed Visits"
           value={kpis.completed}
           icon={CheckCircle2}
@@ -665,8 +666,8 @@ export function AppointmentsPage() {
           progressLabel={`${kpis.total > 0 ? Math.round((kpis.completed / kpis.total) * 100) : 0}% completion rate`}
           subtitle={`${kpis.completed} of ${kpis.total} visits closed`}
           badge={{ tone: 'ok', label: 'Finished' }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Cancelled / No-Show"
           value={kpis.cancelled}
           icon={XCircle}
@@ -677,10 +678,10 @@ export function AppointmentsPage() {
           subtitle={`${items.filter((a: any) => a.status === 'NO_SHOW').length} no-show · ${items.filter((a: any) => a.status === 'CANCELLED').length} cancelled`}
           badge={kpis.cancelled > 0 && kpis.total > 0 && kpis.cancelled / kpis.total >= 0.2 ? { tone: 'warning', label: 'High Rate' } : null}
           trendIcon="down"
-        />
+        /></Item>
       </div>
 
-      {view === 'list' ? (
+      <Item>{view === 'list' ? (
         <MasterTable
           tableId="appointments"
           data={items}
@@ -927,7 +928,7 @@ export function AppointmentsPage() {
             </div>
           )}
         </Card>
-      )}
+      )}</Item>
 
       {open && (
         <QuickModal
@@ -1087,6 +1088,6 @@ export function AppointmentsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

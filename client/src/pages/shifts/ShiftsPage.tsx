@@ -10,6 +10,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const SHIFT_HOURS: Record<string, { startTime: string; endTime: string; label: string }> = {
   MORNING: { startTime: '08:00', endTime: '16:00', label: '08:00 – 16:00' },
@@ -270,8 +272,8 @@ export function ShiftsPage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Human Resources"
         title="Shift Roster"
         subtitle="Schedule clinical and support shifts with standardized hours and automatic leave conflict detection."
@@ -302,11 +304,11 @@ export function ShiftsPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="butter"
           title="Morning Shift"
           value={coverage.MORNING}
@@ -316,8 +318,8 @@ export function ShiftsPage() {
           subtitle="08:00–16:00 block"
           trendIcon="none"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="sky"
           title="Evening Shift"
           value={coverage.EVENING}
@@ -327,8 +329,8 @@ export function ShiftsPage() {
           subtitle="16:00–00:00 block"
           trendIcon="none"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="aqua"
           title="Night Shift"
           value={coverage.NIGHT}
@@ -338,8 +340,8 @@ export function ShiftsPage() {
           subtitle="00:00–08:00 block"
           trendIcon="none"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="lime"
           title="On Call"
           value={coverage.ON_CALL}
@@ -349,8 +351,8 @@ export function ShiftsPage() {
           subtitle="Flexible standby duty"
           trendIcon="activity"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="butter"
           title="Leave Conflicts"
           value={coverage.conflicts}
@@ -363,10 +365,10 @@ export function ShiftsPage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      {view === 'list' ? (
+      <Item>{view === 'list' ? (
         <MasterTable
           tableId="shift-roster"
           persistInUrl={false}
@@ -407,8 +409,8 @@ export function ShiftsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                  {(['MORNING', 'EVENING', 'NIGHT', 'ON_CALL'] as const).map((type) => (
-                    <tr key={type} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/30">
+                  {(['MORNING', 'EVENING', 'NIGHT', 'ON_CALL'] as const).map((type, _rowIdx: number) => (
+                    <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={type} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/30">
                       <td className="px-3.5 py-2.5 whitespace-nowrap">
                         <Badge tone={shiftTone(type)}>{fmtEnum(type)}</Badge>
                         <div className="text-[10px] font-mono text-slate-500 mt-1">{SHIFT_HOURS[type].label}</div>
@@ -456,14 +458,14 @@ export function ShiftsPage() {
                         </td>
                       );
                     })}
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
             </div>
           )}
         </Card>
-      )}
+      )}</Item>
 
       {open && (
         <QuickModal title={editing ? 'Edit / Reassign Shift' : 'Assign Shift'} onClose={() => setOpen(false)}>
@@ -539,6 +541,6 @@ export function ShiftsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

@@ -21,6 +21,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { downloadCsvFile, fmtCurrency, fmtDateOnly, fmtNumber, sortByNameAsc } from '../../lib/utils';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const BOOKING_TONE: Record<string, 'emerald' | 'amber' | 'blue' | 'neutral'> = {
   Open: 'emerald',
@@ -160,8 +162,8 @@ export function HealthPackagesPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Preventive Care"
         title="Health & Wellness Packages"
         subtitle="Preventive screening bundles with included lab & radiology tests, transparent pricing, active enrollments, and booking availability."
@@ -178,11 +180,11 @@ export function HealthPackagesPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Bundles"
           value={summary.totalPackages ?? 0}
           icon={Package}
@@ -190,8 +192,8 @@ export function HealthPackagesPage() {
           subtitle={`${summary.openForBooking ?? 0} open for booking`}
           onClick={() => setTab('catalog')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active Enrollments"
           value={summary.activeEnrollments ?? 0}
           icon={Users}
@@ -199,24 +201,24 @@ export function HealthPackagesPage() {
           subtitle="Scheduled screenings"
           onClick={() => setTab('enrollments')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Completed YTD"
           value={fmtNumber(summary.completedScreenings ?? 0)}
           icon={CheckCircle2}
           tone="lime"
           subtitle="Finished packages"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Projected Revenue"
           value={fmtCurrency(summary.projectedRevenue ?? 0, 0)}
           icon={Wallet}
           tone="butter"
           subtitle="From active bookings"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Recent Bookings"
           value={enrollments.length}
           icon={CalendarCheck}
@@ -224,11 +226,11 @@ export function HealthPackagesPage() {
           subtitle="Latest queue"
           onClick={() => setTab('enrollments')}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
@@ -276,9 +278,9 @@ export function HealthPackagesPage() {
             </>
           )}
         </div>
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState message="Unable to load health packages." onRetry={() => refetch()} />
       ) : isLoading ? (
         <CardGridSkeleton count={4} />
@@ -380,8 +382,8 @@ export function HealthPackagesPage() {
                   <tr>
                     <td colSpan={5}><EmptyState title="No enrollments found." /></td>
                   </tr>
-                ) : filteredEnrollments.map((e) => (
-                  <tr key={e.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredEnrollments.map((e, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={e.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <p className="font-semibold text-slate-900 dark:text-slate-100">{e.patientName}</p>
                     </td>
@@ -389,13 +391,13 @@ export function HealthPackagesPage() {
                     <td className="px-3.5 py-2.5 text-right whitespace-nowrap tabular-nums font-semibold">{fmtCurrency(Number(e.pricePaid), 0)}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap tabular-nums text-slate-600 dark:text-slate-300">{fmtDateOnly(e.scheduledDate)}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={ENROLL_TONE[e.status] ?? 'blue'}>{e.status}</Badge></td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Enroll Patient Modal */}
       {enrollTarget && (
@@ -485,6 +487,6 @@ export function HealthPackagesPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

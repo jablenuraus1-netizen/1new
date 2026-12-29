@@ -9,6 +9,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtCurrency, fmtDateOnly, fmtEnum, fmtPlural } from '../../lib/utils';
+import { Item, Stagger } from "../../motion";
 
 const statusTone = (s: string) => (s === 'REFUNDED' ? 'rose' : s === 'PARTIAL' ? 'amber' : 'emerald');
 
@@ -242,8 +243,8 @@ export function PaymentsPage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Payments &amp; Cash"
         description="Record collections, issue refunds, print receipts, and reconcile daily cash drawers."
         actions={
@@ -256,11 +257,11 @@ export function PaymentsPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="aqua"
           title="Net Collected"
           value={fmtCurrency(kpis.net)}
@@ -273,9 +274,9 @@ export function PaymentsPage() {
           }
           subtitle={fmtPlural(kpis.totalCount, 'receipt')}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="lime"
           title="Cash Total (Net)"
           value={fmtCurrency(kpis.cash)}
@@ -284,9 +285,9 @@ export function PaymentsPage() {
           progressLabel={`${kpis.cashPct}% of net collections`}
           subtitle={fmtPlural(kpis.cashCount, 'cash receipt')}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Card Total (Net)"
           value={fmtCurrency(kpis.card)}
@@ -295,9 +296,9 @@ export function PaymentsPage() {
           progressLabel={`${kpis.cardPct}% of net collections`}
           subtitle={fmtPlural(kpis.cardCount, 'card payment')}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="butter"
           title="Bank / Transfer / Other"
           value={fmtCurrency(kpis.bank)}
@@ -306,11 +307,11 @@ export function PaymentsPage() {
           progressLabel={`${kpis.bankPct}% of net collections`}
           subtitle={fmtPlural(kpis.bankCount, 'digital/other payment')}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* End-of-Day Reconciliation Summary */}
-      <Card className="p-4 rounded-xl space-y-3 text-xs">
+      <Item><Card className="p-4 rounded-xl space-y-3 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-semibold uppercase tracking-wide text-slate-500">End-of-Day Reconciliation Summary</p>
@@ -332,9 +333,9 @@ export function PaymentsPage() {
             <div><span className="text-slate-500 font-sans">All-Time Net Collected:</span> <strong className="ml-1 text-emerald-600">{fmtCurrency(kpis.net)}</strong></div>
           </div>
         </div>
-      </Card>
+      </Card></Item>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="payments-ledger"
         data={payments}
         columns={columns}
@@ -419,7 +420,7 @@ export function PaymentsPage() {
             </div>
           );
         }}
-      />
+      /></Item>
 
       {payOpen && (
         <QuickModal title="Record Payment" onClose={() => setPayOpen(false)}>
@@ -505,6 +506,6 @@ export function PaymentsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

@@ -8,6 +8,7 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { fmtCurrency, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
+import { Item, Stagger } from "../../motion";
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const formatPeriod = (m: number, y: number) => `${MONTHS[m - 1] ?? m} ${y}`;
@@ -252,8 +253,8 @@ export function PayrollPage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Human Resources"
         title="Payroll"
         subtitle="Generate monthly payroll runs with overtime & deductions, approve payouts, download payslips, and export bank CSV."
@@ -267,11 +268,11 @@ export function PayrollPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Gross Payroll"
           value={fmtCurrency(totals.gross)}
@@ -279,9 +280,9 @@ export function PayrollPage() {
           meta={`Base ${fmtCurrency(totals.base, 0)}`}
           subtitle={`${fmtPlural(items.length, 'payslip')} across ${fmtPlural(periods.length, 'period')}`}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="aqua"
           title="Net Payable"
           value={fmtCurrency(totals.net)}
@@ -290,9 +291,9 @@ export function PayrollPage() {
           progressLabel={`${items.length > 0 ? Math.round((totals.paidCount / items.length) * 100) : 0}% disbursed (${totals.paidCount} paid)`}
           subtitle={totals.approvedCount > 0 ? `${totals.approvedCount} approved · ${totals.pendingCount} draft` : 'After tax & PF'}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="lime"
           title="Overtime & Allowances"
           value={fmtCurrency(totals.allowances + totals.overtime)}
@@ -300,9 +301,9 @@ export function PayrollPage() {
           meta={`OT ${fmtCurrency(totals.overtime)} · Allow. ${fmtCurrency(totals.allowances)}`}
           subtitle={totals.gross > 0 ? `${Math.round(((totals.allowances + totals.overtime) / totals.gross) * 100)}% of gross payroll` : 'Earnings supplement'}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="butter"
           title="Total Deductions"
           value={fmtCurrency(totals.deductions)}
@@ -312,10 +313,10 @@ export function PayrollPage() {
           subtitle={`Tax ${fmtCurrency(totals.tax)} · PF ${fmtCurrency(totals.pf)}`}
           trendIcon="down"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="payroll-runs"
         data={items}
         columns={columns}
@@ -395,7 +396,7 @@ export function PayrollPage() {
             </div>
           );
         }}
-      />
+      /></Item>
 
       {open && (
         <QuickModal title="Generate Monthly Payroll" onClose={() => setOpen(false)}>
@@ -426,6 +427,6 @@ export function PayrollPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

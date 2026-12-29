@@ -34,6 +34,8 @@ import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 type Tab =
   | 'overview'
@@ -356,8 +358,8 @@ export function EmrPage() {
   const latestVital = history?.vitals?.[0];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Patient History & EMR"
         description="Longitudinal chart with SOAP notes, vitals, labs, imaging, documents, discharge summaries, and immunizations."
         actions={
@@ -387,10 +389,10 @@ export function EmrPage() {
             </>
           ) : undefined
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <Card className="lg:col-span-3 p-3 space-y-2 max-h-[78dvh] overflow-y-auto hms-scroll overscroll-contain">
+        <Item className="lg:col-span-3"><Card className="lg:col-span-3 p-3 space-y-2 max-h-[78dvh] overflow-y-auto hms-scroll overscroll-contain">
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -425,9 +427,9 @@ export function EmrPage() {
               })}
             </div>
           )}
-        </Card>
+        </Card></Item>
 
-        <div className="lg:col-span-9 space-y-4">
+        <Item className="lg:col-span-9"><div className="lg:col-span-9 space-y-4">
           {loadingHistory || !history ? (
             <Card className="p-6 text-sm text-slate-500">Select a patient to view full medical history.</Card>
           ) : (
@@ -872,8 +874,8 @@ export function EmrPage() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
-                          {history.vitals.map((v: any) => (
-                            <tr key={v.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                          {history.vitals.map((v: any, _rowIdx: number) => (
+                            <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={v.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                               <td className="px-3.5 py-2.5 whitespace-nowrap text-xs">{fmtDateTime(v.recordedAt)}</td>
                               <td className="px-3.5 py-2.5 whitespace-nowrap">{v.temperatureC ?? '—'} &deg;C</td>
                               <td className="px-3.5 py-2.5 whitespace-nowrap">{v.heartRate ?? '—'} bpm</td>
@@ -883,7 +885,7 @@ export function EmrPage() {
                               <td className="px-3.5 py-2.5 whitespace-nowrap">{v.spo2 ?? '—'}%</td>
                               <td className="px-3.5 py-2.5 whitespace-nowrap">{v.respRate ?? '—'}</td>
                               <td className="px-3.5 py-2.5 whitespace-nowrap">{v.weightKg ?? '—'} kg</td>
-                            </tr>
+                            </motion.tr>
                           ))}
                         </tbody>
                       </table>
@@ -922,8 +924,8 @@ export function EmrPage() {
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                              {(order.items ?? []).map((it: any) => (
-                                <tr key={it.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                              {(order.items ?? []).map((it: any, _rowIdx: number) => (
+                                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={it.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                                   <td className="px-3.5 py-2.5 font-medium">{it.labTest?.name ?? 'Lab Test'}</td>
                                   <td className="px-3.5 py-2.5 font-mono tabular-nums whitespace-nowrap">{it.resultValue ?? 'Pending'}</td>
                                   <td className="px-3.5 py-2.5 text-slate-500 whitespace-nowrap">{it.labTest?.normalRange ?? '—'}</td>
@@ -940,7 +942,7 @@ export function EmrPage() {
                                       {fmtEnum(it.abnormalFlag ?? 'NORMAL')}
                                     </Badge>
                                   </td>
-                                </tr>
+                                </motion.tr>
                               ))}
                             </tbody>
                           </table>
@@ -1143,14 +1145,14 @@ export function EmrPage() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                          {history.appointments.map((a: any) => (
-                            <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                          {history.appointments.map((a: any, _rowIdx: number) => (
+                            <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                               <td className="px-3.5 py-2.5 whitespace-nowrap text-xs tabular-nums">{fmtDateTime(a.scheduledAt)}</td>
                               <td className="px-3.5 py-2.5">{fmtDoctorName(a.doctor)}</td>
                               <td className="px-3.5 py-2.5 whitespace-nowrap">
                                 <Badge tone={appointmentStatusTone(a.status)}>{fmtEnum(a.status)}</Badge>
                               </td>
-                            </tr>
+                            </motion.tr>
                           ))}
                         </tbody>
                       </table>
@@ -1207,8 +1209,8 @@ export function EmrPage() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
-                          {history.invoices.map((inv: any) => (
-                            <tr key={inv.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                          {history.invoices.map((inv: any, _rowIdx: number) => (
+                            <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={inv.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                               <td className="px-3.5 py-2.5 text-xs whitespace-nowrap">{fmtDateOnly(inv.createdAt)}</td>
                               <td className="px-3.5 py-2.5 text-right font-mono whitespace-nowrap">{fmtCurrency(Number(inv.totalAmount))}</td>
                               <td className="px-3.5 py-2.5 text-right font-mono whitespace-nowrap">{fmtCurrency(Number(inv.paidAmount))}</td>
@@ -1217,7 +1219,7 @@ export function EmrPage() {
                                   {fmtEnum(inv.status)}
                                 </Badge>
                               </td>
-                            </tr>
+                            </motion.tr>
                           ))}
                         </tbody>
                       </table>
@@ -1227,7 +1229,7 @@ export function EmrPage() {
               )}
             </>
           )}
-        </div>
+        </div></Item>
       </div>
 
       {/* SOAP Note Modal */}
@@ -1609,6 +1611,6 @@ export function EmrPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

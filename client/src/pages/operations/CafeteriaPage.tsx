@@ -18,6 +18,8 @@ import { Badge, Button, Card, ErrorState, Input, PageHeader, Select, TableSkelet
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtCurrency, fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const DIET_TYPES = ['Diabetic', 'Low-Sodium', 'Regular', 'Soft'] as const;
 const MEAL_SLOTS = ['All Day', 'Breakfast', 'Dinner', 'Lunch'] as const;
@@ -212,8 +214,8 @@ export function CafeteriaPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Nutrition & Hospitality"
         title="Cafeteria & Dietary"
         subtitle="Patient diet-synced meal plans, NPO tray holds, staff/visitor POS summary, kitchen prep batches, and food safety logs."
@@ -230,18 +232,18 @@ export function CafeteriaPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
-      {isError && (
+      <Item>{isError && (
         <ErrorState
           title="Failed to load cafeteria & dietary data"
           message="Could not retrieve dietary menus, batches, and NPO hold alerts."
           onRetry={() => refetch()}
         />
-      )}
+      )}</Item>
 
       {/* NPO Safety Banner */}
-      {npoChecks.length > 0 && (
+      <Item>{npoChecks.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/90 dark:bg-rose-950/40 px-4 py-3">
           <div className="flex items-center gap-2.5 text-sm text-rose-800 dark:text-rose-200">
             <ShieldAlert className="h-4 w-4 shrink-0 text-rose-600" />
@@ -257,11 +259,11 @@ export function CafeteriaPage() {
             Review NPO Check
           </Button>
         </div>
-      )}
+      )}</Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="POS Revenue Today"
           value={fmtCurrency(summary.totalPosRevenue ?? 0)}
           icon={Wallet}
@@ -269,8 +271,8 @@ export function CafeteriaPage() {
           subtitle={`Avg ticket ${fmtCurrency(summary.avgTicket ?? 0)}`}
           onClick={() => setTab('menu')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Staff / Visitor Orders"
           value={summary.staffOrdersCount ?? 0}
           icon={ShoppingBag}
@@ -278,8 +280,8 @@ export function CafeteriaPage() {
           subtitle={`${summary.availableItems ?? 0} of ${summary.menuItems ?? 0} items active`}
           onClick={() => setTab('menu')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Patient Trays"
           value={summary.patientTrays ?? 0}
           icon={Utensils}
@@ -287,8 +289,8 @@ export function CafeteriaPage() {
           subtitle={`${batches.length} kitchen prep ${batches.length === 1 ? 'batch' : 'batches'}`}
           onClick={() => setTab('batches')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="NPO Safety Holds"
           value={summary.npoFlagged ?? 0}
           icon={ShieldAlert}
@@ -301,8 +303,8 @@ export function CafeteriaPage() {
           }
           onClick={() => setTab('npo')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Temp Alerts"
           value={summary.tempAlerts ?? 0}
           icon={Thermometer}
@@ -315,11 +317,11 @@ export function CafeteriaPage() {
           }
           onClick={() => setTab('temps')}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
@@ -382,9 +384,9 @@ export function CafeteriaPage() {
             </Select>
           )}
         </div>
-      </div>
+      </div></Item>
 
-      {isLoading ? (
+      <Item>{isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'menu' ? (
         <Card className="overflow-hidden">
@@ -406,8 +408,8 @@ export function CafeteriaPage() {
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No menu items match the selected filters.</td>
                   </tr>
-                ) : filteredMenu.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredMenu.map((item, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={item.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3">
                       <div className="flex items-start gap-2">
                         <Utensils className="h-4 w-4 text-slate-400 mt-0.5 shrink-0" />
@@ -446,7 +448,7 @@ export function CafeteriaPage() {
                         {item.available ? 'Set Unavailable' : 'Set Available'}
                       </Button>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -472,8 +474,8 @@ export function CafeteriaPage() {
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No kitchen prep batches match the current filters.</td>
                   </tr>
-                ) : filteredBatches.map((b) => (
-                  <tr key={b.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredBatches.map((b, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={b.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <Flame className="h-4 w-4 text-amber-500 shrink-0" />
@@ -511,7 +513,7 @@ export function CafeteriaPage() {
                         ))}
                       </Select>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -537,8 +539,8 @@ export function CafeteriaPage() {
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-500">No temperature logs recorded.</td>
                   </tr>
-                ) : filteredTemps.map((t) => (
-                  <tr key={t.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredTemps.map((t, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={t.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3 font-medium text-slate-900 dark:text-slate-100">{t.station}</td>
                     <td className="px-3 py-3 whitespace-nowrap text-slate-600 dark:text-slate-300">{t.zone}</td>
                     <td className={`px-3 py-3 text-right whitespace-nowrap tabular-nums font-bold ${t.status === 'ALERT' ? 'text-rose-600' : 'text-emerald-600'}`}>
@@ -552,7 +554,7 @@ export function CafeteriaPage() {
                     </td>
                     <td className="px-3 py-3 whitespace-nowrap text-slate-600 dark:text-slate-300">{t.checkedBy}</td>
                     <td className="px-4 py-3 text-right whitespace-nowrap text-xs text-slate-500">{fmtDateTime(t.checkedAt)}</td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -578,8 +580,8 @@ export function CafeteriaPage() {
                       No active NPO holds flagged in patient diet orders.
                     </td>
                   </tr>
-                ) : filteredNpo.map((n) => (
-                  <tr key={n.id} className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20">
+                ) : filteredNpo.map((n, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={n.id} className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <p className="font-medium text-slate-900 dark:text-slate-100">{n.patientName}</p>
                     </td>
@@ -593,13 +595,13 @@ export function CafeteriaPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right whitespace-nowrap text-xs text-slate-500">{fmtDateTime(n.createdAt)}</td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Add Menu Item Modal */}
       {newOpen && (
@@ -742,6 +744,6 @@ export function CafeteriaPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

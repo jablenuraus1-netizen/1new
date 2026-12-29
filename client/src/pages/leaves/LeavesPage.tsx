@@ -21,6 +21,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
+import { Item, Stagger } from "../../motion";
 
 const LEAVE_TYPES = ['ANNUAL', 'SICK', 'EMERGENCY', 'MATERNITY', 'PATERNITY', 'UNPAID'];
 
@@ -365,8 +366,8 @@ export function LeavesPage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Human Resources"
         title="Leave Requests"
         subtitle="Manage staff leave requests, check shift roster conflicts, inspect balances, and view the team calendar."
@@ -397,11 +398,11 @@ export function LeavesPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Total Requests"
           value={kpis.total}
@@ -410,8 +411,8 @@ export function LeavesPage() {
           meta={`${fmtPlural(kpis.totalDays, 'day')} requested`}
           subtitle={fmtPlural(departments.length, 'department')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="butter"
           title="Pending Review"
           value={kpis.pending}
@@ -424,8 +425,8 @@ export function LeavesPage() {
           }
           trendIcon="activity"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="aqua"
           title="Approved"
           value={kpis.approved}
@@ -434,8 +435,8 @@ export function LeavesPage() {
           progressLabel={`${kpis.approvedPct}% approval rate`}
           subtitle={`${fmtPlural(kpis.approvedDays, 'day')} granted`}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="lime"
           title="Rejected"
           value={kpis.rejected}
@@ -443,8 +444,8 @@ export function LeavesPage() {
           subtitle={kpis.rejected > 0 ? 'Declined requests' : 'Zero rejections'}
           trendIcon="none"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="butter"
           title="Shift Conflicts"
           value={kpis.conflicts}
@@ -457,10 +458,10 @@ export function LeavesPage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      {view === 'list' ? (
+      <Item>{view === 'list' ? (
         <MasterTable
           tableId="leave-requests"
           persistInUrl={false}
@@ -603,7 +604,7 @@ export function LeavesPage() {
             </div>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {open && (
         <QuickModal title={editing ? 'Edit Pending Leave Request' : 'Apply Leave'} onClose={() => setOpen(false)}>
@@ -762,6 +763,6 @@ export function LeavesPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

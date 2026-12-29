@@ -8,6 +8,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const UNIVERSAL_TO_FDI: Record<number, number> = {
   1: 18, 2: 17, 3: 16, 4: 15, 5: 14, 6: 13, 7: 12, 8: 11,
@@ -220,8 +222,8 @@ export function DentalPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Specialty Care"
         title="Dental / Odontogram"
         subtitle="Interactive Universal (1–32) / FDI tooth chart, M/O/D/B/L surface selector, CDT procedure codes, provider tracking, and X-ray attachments."
@@ -239,11 +241,11 @@ export function DentalPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Charted Findings"
           value={scoped.length}
           icon={FileImage}
@@ -251,8 +253,8 @@ export function DentalPage() {
           loading={isLoading}
           subtitle={`${toothMap.size} distinct teeth mapped`}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Caries / Fractured"
           value={scoped.filter((r) => ['Caries', 'Fractured'].includes(r.condition)).length}
           icon={AlertTriangle}
@@ -261,8 +263,8 @@ export function DentalPage() {
           subtitle="Requires restorative care"
           badge={scoped.some((r) => ['Caries', 'Fractured'].includes(r.condition)) ? { tone: 'warning', label: 'Treat' } : { tone: 'ok', label: 'Healthy' }}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Planned Procedures"
           value={scoped.filter((r) => r.status === 'PLANNED').length}
           icon={Clock}
@@ -270,8 +272,8 @@ export function DentalPage() {
           loading={isLoading}
           subtitle="Scheduled CDT treatments"
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Completed"
           value={scoped.filter((r) => r.status === 'COMPLETED').length}
           icon={CheckCircle2}
@@ -280,11 +282,11 @@ export function DentalPage() {
           subtitle="Finished procedures"
           progress={scoped.length > 0 ? Math.round((scoped.filter((r) => r.status === 'COMPLETED').length / scoped.length) * 100) : 0}
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Interactive Visual Odontogram */}
-      <Card className="p-4 space-y-4">
+      <Item><Card className="p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold">Interactive Visual Tooth Chart ({numbering === 'UNIVERSAL' ? 'Universal 1–32' : 'FDI 11–48'}) — click any tooth to edit</h2>
           <Select value={patientFilter} onChange={(e) => setPatientFilter(e.target.value)} className="w-full sm:w-64">
@@ -301,18 +303,18 @@ export function DentalPage() {
             <span key={cond} className={`inline-flex items-center px-2 py-0.5 rounded border ${COND_TILE[cond]}`}>{cond}</span>
           ))}
         </div>
-      </Card>
+      </Card></Item>
 
       {/* Search */}
-      <Card className="p-3">
+      <Item><Card className="p-3">
         <div className="relative max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, tooth #, CDT code, condition..." className="pl-9" />
         </div>
-      </Card>
+      </Card></Item>
 
       {/* Table */}
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
@@ -330,8 +332,8 @@ export function DentalPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {filtered.map((r: any) => (
-                <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+              {filtered.map((r: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                   <td className="px-3.5 py-2.5">
                     <div className="font-medium">{r.patientName}</div>
                   </td>
@@ -373,7 +375,7 @@ export function DentalPage() {
                       <Button variant="ghost" className="px-2 py-1 text-xs text-rose-600" onClick={() => setDeleteTarget(r)}><Trash2 className="h-3.5 w-3.5" /></Button>
                     </div>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
               {filtered.length === 0 && (
                 <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-slate-500">No dental records found.</td></tr>
@@ -382,7 +384,7 @@ export function DentalPage() {
           </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* Tooth Record Modal */}
       {open && (
@@ -491,6 +493,6 @@ export function DentalPage() {
           onCancel={() => setDeleteTarget(null)}
         />
       )}
-    </div>
+    </Stagger>
   );
 }

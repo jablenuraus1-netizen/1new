@@ -10,6 +10,8 @@ import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { downloadCsvFile, fmtCurrency, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
 import { ASSET_CATEGORIES } from '../../lib/options';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const EMPTY = {
   assetTag: '',
@@ -106,8 +108,8 @@ export function FixedAssetsPage() {
   const statusTone = (s: string) => (s === 'ACTIVE' ? 'emerald' : s === 'DISPOSED' ? 'rose' : s === 'MAINTENANCE' ? 'amber' : 'blue');
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Fixed Assets"
         description="Capital asset register, Net Book Value, depreciation schedules, transfers, and disposals."
         actions={
@@ -116,10 +118,10 @@ export function FixedAssetsPage() {
             <Button onClick={() => { setEditing(null); setForm(EMPTY); setModalOpen(true); }}><Plus className="h-4 w-4" /> Add Asset</Button>
           </>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Assets"
           value={kpis.count}
           icon={Box}
@@ -129,8 +131,8 @@ export function FixedAssetsPage() {
           progress={kpis.count > 0 ? Math.round((kpis.activeCount / kpis.count) * 100) : 0}
           trendIcon="none"
           onClick={() => setStatusFilter('')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Gross Acquisition Cost"
           value={fmtCurrency(kpis.grossCost)}
           icon={Landmark}
@@ -138,8 +140,8 @@ export function FixedAssetsPage() {
           loading={isLoading}
           subtitle="Original purchase value"
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Accum. Depreciation"
           value={fmtCurrency(kpis.accumDep)}
           icon={Archive}
@@ -148,8 +150,8 @@ export function FixedAssetsPage() {
           subtitle={kpis.grossCost > 0 ? `${Math.round((kpis.accumDep / kpis.grossCost) * 100)}% depreciated` : 'Straight-line basis'}
           progress={kpis.grossCost > 0 ? Math.round((kpis.accumDep / kpis.grossCost) * 100) : 0}
           trendIcon="down"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Total Net Book Value"
           value={fmtCurrency(kpis.nbv)}
           icon={Wallet}
@@ -157,10 +159,10 @@ export function FixedAssetsPage() {
           loading={isLoading}
           subtitle="Current carrying value"
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
-      <Card className="p-4 space-y-3">
+      <Item><Card className="p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[200px] max-w-sm">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
@@ -179,8 +181,8 @@ export function FixedAssetsPage() {
             <table className="w-full text-[13px] ">
               <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Asset</th><th className="px-3.5 py-2.5">Dept / Location</th><th className="px-3.5 py-2.5">Serial / Warranty</th><th className="px-3.5 py-2.5 text-right">Cost / NBV</th><th className="px-3.5 py-2.5">Depreciation Terms</th><th className="px-3.5 py-2.5">Status</th><th className="px-3.5 py-2.5 text-right">Actions</th></tr></thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filtered.map((a) => (
-                  <tr key={a.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                {filtered.map((a, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={a.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5">
                       <div className="flex items-start gap-2.5">
                         {a.photoUrl ? (
@@ -226,14 +228,14 @@ export function FixedAssetsPage() {
                         <Button variant="ghost" className="py-1 px-1.5 text-rose-600" onClick={() => setDelTarget(a)}><Trash2 className="h-3.5 w-3.5" /></Button>
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
                 {filtered.length === 0 && <tr><td colSpan={7} className="py-8 text-center text-sm text-slate-400">No fixed assets match your filters.</td></tr>}
               </tbody>
             </table>
           )}
         </div>
-      </Card>
+      </Card></Item>
 
       {modalOpen && (
         <QuickModal title={editing ? `Edit Fixed Asset — ${editing.assetTag}` : 'Register Fixed Asset'} size="lg" onClose={() => setModalOpen(false)}>
@@ -294,14 +296,14 @@ export function FixedAssetsPage() {
               <table className="w-full text-[13px] ">
                 <thead className="sticky top-0 z-10 bg-slate-50 dark:bg-slate-900 whitespace-nowrap"><tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400"><th className="px-3.5 py-2.5 text-left">Year</th><th className="px-3.5 py-2.5 text-right">Opening NBV</th><th className="px-3.5 py-2.5 text-right">Annual Dep.</th><th className="px-3.5 py-2.5 text-right">Accumulated</th><th className="px-3.5 py-2.5 text-right">Closing NBV</th></tr></thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
-                  {(schedAsset.schedule ?? []).map((row: any) => (
-                    <tr key={row.year} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                  {(schedAsset.schedule ?? []).map((row: any, _rowIdx: number) => (
+                    <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={row.year} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                       <td className="px-3.5 py-2.5 font-mono font-semibold whitespace-nowrap">{row.year}</td>
                       <td className="px-3.5 py-2.5 text-right whitespace-nowrap">{fmtCurrency(Number(row.openingNbv))}</td>
                       <td className="px-3.5 py-2.5 text-right text-amber-600 whitespace-nowrap">{fmtCurrency(Number(row.depreciation))}</td>
                       <td className="px-3.5 py-2.5 text-right whitespace-nowrap">{fmtCurrency(Number(row.accumulated))}</td>
                       <td className="px-3.5 py-2.5 text-right font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">{fmtCurrency(Number(row.closingNbv))}</td>
-                    </tr>
+                    </motion.tr>
                   ))}
                 </tbody>
               </table>
@@ -334,7 +336,7 @@ export function FixedAssetsPage() {
         </QuickModal>
       )}
 
-      <ConfirmDialog
+      <Item><ConfirmDialog
         open={Boolean(delTarget)}
         title="Delete Fixed Asset"
         message={delTarget ? `Delete ${delTarget.name} (${delTarget.assetTag})?` : ''}
@@ -345,7 +347,7 @@ export function FixedAssetsPage() {
         onConfirm={() => {
           if (delTarget) delMut.mutate(delTarget.id);
         }}
-      />
+      /></Item>
 
       {photoPreview && (
         <QuickModal title={photoPreview.title} size="lg" onClose={() => setPhotoPreview(null)}>
@@ -354,6 +356,6 @@ export function FixedAssetsPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

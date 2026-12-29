@@ -8,6 +8,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const CHEMO_REGIMENS = ['AC-T', 'CHOP', 'FOLFOX-6', 'Gemcitabine + Cisplatin', 'Paclitaxel + Carboplatin', 'R-CHOP'] as const;
 const INFUSION_CHAIRS = ['Chair A-01', 'Chair A-02', 'Chair A-03', 'Chair A-04', 'Chair A-05', 'Chair A-06', 'Chair B-01', 'Chair B-02', 'Chair B-03', 'Chair B-04'] as const;
@@ -158,8 +160,8 @@ export function OncologyPage() {
   const holdCount = rows.filter((r) => !r.labCleared || r.status === 'ON_HOLD' || Number(r.ctcaeGrade ?? 0) >= 3).length;
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Specialty Care"
         title="Oncology / Chemotherapy"
         subtitle="TNM staging, Mosteller BSA dosing, pre-chemo lab clearance gates, cycle progress, CTCAE toxicity grading, and pharmacy sign-off."
@@ -168,11 +170,11 @@ export function OncologyPage() {
             <Plus className="h-4 w-4" /> New Chemo Protocol
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Active Protocols"
           value={rows.length}
           icon={FileCheck2}
@@ -181,8 +183,8 @@ export function OncologyPage() {
           subtitle={`${rows.filter((r) => r.status === 'ACTIVE').length} currently active`}
           trendIcon="none"
           onClick={() => setStatusFilter('ALL')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Lab Cleared"
           value={clearedCount}
           icon={CheckCircle2}
@@ -191,8 +193,8 @@ export function OncologyPage() {
           subtitle="ANC ≥1.5 · Plt ≥100"
           progress={rows.length > 0 ? Math.round((clearedCount / rows.length) * 100) : 0}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Needs Hold / Review"
           value={holdCount}
           icon={AlertTriangle}
@@ -202,8 +204,8 @@ export function OncologyPage() {
           badge={holdCount > 0 ? { tone: 'critical', label: 'Hold' } : { tone: 'ok', label: 'Clear' }}
           trendIcon="none"
           onClick={() => setStatusFilter('ON_HOLD')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Pharmacy Signed Off"
           value={signedCount}
           icon={ShieldCheck}
@@ -212,11 +214,11 @@ export function OncologyPage() {
           subtitle="Verified dose & diluent"
           progress={rows.length > 0 ? Math.round((signedCount / rows.length) * 100) : 0}
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Filters */}
-      <Card className="p-3 flex flex-wrap gap-2.5">
+      <Item><Card className="p-3 flex flex-wrap gap-2.5">
         <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, diagnosis, regimen, chair..." className="pl-9" />
@@ -228,9 +230,9 @@ export function OncologyPage() {
           <option value="DISCONTINUED">Discontinued</option>
           <option value="ON_HOLD">On Hold</option>
         </Select>
-      </Card>
+      </Card></Item>
 
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
@@ -249,7 +251,7 @@ export function OncologyPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {filtered.map((r: any) => {
+              {filtered.map((r: any, _rowIdx: number) => {
                 const cycle = Number(r.cycle ?? 1);
                 const total = Math.max(1, Number(r.totalCycles ?? 6));
                 const pct = Math.min(100, Math.round((cycle / total) * 100));
@@ -265,7 +267,7 @@ export function OncologyPage() {
                       ? Math.round(Number(r.bsaM2) * Number(r.doseMgPerM2))
                       : null;
                 return (
-                  <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight">
                       <div className="font-medium text-slate-900 dark:text-slate-100">{r.patientName}</div>
                       <div className="text-[11px] text-slate-500 mt-0.5">{r.infusionChair ?? '—'}</div>
@@ -363,7 +365,7 @@ export function OncologyPage() {
                         )}
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 );
               })}
               {filtered.length === 0 && (
@@ -373,7 +375,7 @@ export function OncologyPage() {
           </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* New Protocol Modal */}
       {open && (
@@ -504,6 +506,6 @@ export function OncologyPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

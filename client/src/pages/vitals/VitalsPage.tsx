@@ -13,6 +13,7 @@ import { Badge, Button, Input, PageHeader, Select } from '../../components/ui/Pr
 import { KpiCard } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal } from '../../components/ui/QuickModal';
+import { Item, Stagger } from "../../motion";
 
 interface VitalSampleRecord {
   id: string;
@@ -368,8 +369,8 @@ export function VitalsPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Clinical Vitals Monitor"
         description="Real-time bedside observations, NEWS2 early-warning triage, and nursing shift checks (sample telemetry)."
         actions={
@@ -377,11 +378,11 @@ export function VitalsPage() {
             <Plus className="h-4 w-4" /> Record Vitals
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
+        <Item><KpiCard
           title="Total Readings"
           value={counts.total}
           icon={Activity}
@@ -389,8 +390,8 @@ export function VitalsPage() {
           sparkData={records.map((r) => r.news2)}
           meta="NEWS2 trend (latest)"
           subtitle="Active ward & ICU charts"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Stable (NEWS2 0–3)"
           value={counts.normal}
           icon={CheckCircle2}
@@ -399,8 +400,8 @@ export function VitalsPage() {
           progressLabel={`${counts.total > 0 ? Math.round((counts.normal / counts.total) * 100) : 0}% nominal`}
           subtitle="Routine q4h observation"
           badge={{ tone: 'ok', label: 'Stable' }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Watch (NEWS2 4–6)"
           value={counts.warning}
           icon={AlertTriangle}
@@ -410,8 +411,8 @@ export function VitalsPage() {
           subtitle="Clinical review recommended"
           badge={counts.warning > 0 ? { tone: 'warning', label: 'Monitor' } : null}
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Critical (NEWS2 ≥7)"
           value={counts.critical}
           icon={HeartPulse}
@@ -420,10 +421,10 @@ export function VitalsPage() {
           meta={counts.critical > 0 ? 'Rapid response required' : 'No critical patients'}
           badge={counts.critical > 0 ? { tone: 'critical', label: 'Escalate' } : { tone: 'ok', label: 'Clear' }}
           trendIcon="activity"
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="vitals"
         data={records}
         columns={columns}
@@ -481,7 +482,7 @@ export function VitalsPage() {
             </div>
           </div>
         )}
-      />
+      /></Item>
 
       {modalOpen && (
         <QuickModal title="Record Patient Vitals" onClose={() => setModalOpen(false)}>
@@ -545,6 +546,6 @@ export function VitalsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

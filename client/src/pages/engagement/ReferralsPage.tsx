@@ -19,6 +19,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { downloadCsvFile, fmtDateOnly, sortByNameAsc } from '../../lib/utils';
 import { DOCTOR_SPECIALTIES } from '../../lib/options';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 const URGENCY_TONE: Record<string, 'rose' | 'amber' | 'neutral'> = {
   Stat: 'rose',
@@ -120,8 +122,8 @@ export function ReferralsPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Care Coordination"
         title="Referrals Tracker"
         subtitle="Inbound and outbound provider referral management with urgency prioritization, pipeline stages, and turnaround tracking."
@@ -138,11 +140,11 @@ export function ReferralsPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Referrals"
           value={summary.total ?? 0}
           icon={ArrowRightLeft}
@@ -150,8 +152,8 @@ export function ReferralsPage() {
           subtitle={`${summary.completedCount ?? 0} completed`}
           onClick={() => { setDirFilter('ALL'); setStatusFilter('ALL'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Inbound"
           value={summary.inbound ?? 0}
           icon={ArrowDownLeft}
@@ -159,8 +161,8 @@ export function ReferralsPage() {
           subtitle="External to Evercare"
           onClick={() => setDirFilter(dirFilter === 'Inbound' ? 'ALL' : 'Inbound')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Outbound"
           value={summary.outbound ?? 0}
           icon={ArrowUpRight}
@@ -168,8 +170,8 @@ export function ReferralsPage() {
           subtitle="Evercare to partners"
           onClick={() => setDirFilter(dirFilter === 'Outbound' ? 'ALL' : 'Outbound')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Stat / Urgent Open"
           value={summary.statUrgentOpen ?? 0}
           icon={AlertTriangle}
@@ -182,19 +184,19 @@ export function ReferralsPage() {
           }
           onClick={() => setUrgencyFilter(urgencyFilter === 'Stat' ? 'ALL' : 'Stat')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Avg Turnaround"
-          value={`${summary.avgTurnaroundHours ?? 0}h`}
+          value={<NumberTicker value={Number(summary.avgTurnaroundHours ?? 0)} suffix="h" />}
           icon={Clock}
           tone="aqua"
           subtitle="Intake to disposition"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* Pipeline Summary Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+      <Item><div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
         {chartData.map((p) => {
           const active = statusFilter === p.stage;
           return (
@@ -213,10 +215,10 @@ export function ReferralsPage() {
             </button>
           );
         })}
-      </div>
+      </div></Item>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-2">
+      <Item><div className="flex flex-wrap items-center gap-2">
         <div className="relative w-full sm:w-56">
           <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
@@ -241,9 +243,9 @@ export function ReferralsPage() {
           <option value="ALL">All Stages</option>
           {PIPELINE.map((st) => <option key={st} value={st}>{st}</option>)}
         </Select>
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState message="Unable to load referrals tracker." onRetry={() => refetch()} />
       ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
@@ -268,8 +270,8 @@ export function ReferralsPage() {
                   <tr>
                     <td colSpan={8}><EmptyState title="No referrals match your filters." /></td>
                   </tr>
-                ) : filtered.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filtered.map((r, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <span className="inline-flex items-center gap-1 font-medium text-slate-700 dark:text-slate-200">
                         {r.direction === 'Inbound' ? <ArrowDownLeft className="h-3.5 w-3.5 text-indigo-500" /> : <ArrowUpRight className="h-3.5 w-3.5 text-blue-500" />}
@@ -317,13 +319,13 @@ export function ReferralsPage() {
                         </Button>
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Details Modal */}
       {selected && (
@@ -435,6 +437,6 @@ export function ReferralsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

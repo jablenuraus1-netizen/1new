@@ -1,4 +1,5 @@
 import { getCurrentLang } from './langState';
+import { BN_EXTRA, WORD_BN } from './bnExtra';
 
 const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
 
@@ -1379,7 +1380,7 @@ export const EXTENDED_BN: Record<string, string> = {
   'Completed YTD': 'এ বছর সম্পন্ন',
 };
 
-// Merged lookup dictionary
+// Merged lookup dictionary (BN_EXTRA supplies newer labels & descriptions)
 export const PHRASE_BN: Record<string, string> = {
   ...GROUPS_BN,
   ...MODULES_BN,
@@ -1387,6 +1388,7 @@ export const PHRASE_BN: Record<string, string> = {
   ...STATUS_BN,
   ...APP_BN,
   ...EXTENDED_BN,
+  ...BN_EXTRA,
 };
 
 // Lowercase normalized map for case-insensitive fallback
@@ -1535,6 +1537,27 @@ export function translateText(text: string, lang = getCurrentLang()): string {
     return `অডিট ইভেন্ট — ${translateText(m[1], 'bn')}`;
   }
 
+  // "ER (3)" or "Notifications (3 unread)"
+  m = /^ER\s*\((\d+)\)$/i.exec(trimmed);
+  if (m) return `জরুরি (${toBnDigits(m[1])})`;
+
+  m = /^Notifications\s*\((\d+)\s+unread\)$/i.exec(trimmed);
+  if (m) return `বিজ্ঞপ্তি (${toBnDigits(m[1])}টি অপঠিত)`;
+
+  m = /^(\d+)\s+active\s+ER\s+trauma\s+cases$/i.exec(trimmed);
+  if (m) return `${toBnDigits(m[1])}টি সক্রিয় জরুরি ট্রমা কেস`;
+
+  // Relative times: "5m ago", "2h ago", "3d ago", "just now"
+  if (/^just now$/i.test(trimmed)) return 'এইমাত্র';
+  m = /^(\d+)\s*(s|sec|secs|second|seconds)\s+ago$/i.exec(trimmed);
+  if (m) return `${toBnDigits(m[1])} সে. আগে`;
+  m = /^(\d+)\s*(m|min|mins|minute|minutes)\s+ago$/i.exec(trimmed);
+  if (m) return `${toBnDigits(m[1])} মি. আগে`;
+  m = /^(\d+)\s*(h|hr|hrs|hour|hours)\s+ago$/i.exec(trimmed);
+  if (m) return `${toBnDigits(m[1])} ঘন্টা আগে`;
+  m = /^(\d+)\s*(d|day|days)\s+ago$/i.exec(trimmed);
+  if (m) return `${toBnDigits(m[1])} দিন আগে`;
+
   // "Receipt · INV-101" or "Collect Payment · INV-101"
   m = /^(Receipt|Collect Payment)\s*·\s*(.+)$/i.exec(trimmed);
   if (m) {
@@ -1542,6 +1565,72 @@ export function translateText(text: string, lang = getCurrentLang()): string {
     return `${prefix} · ${m[2]}`;
   }
 
+  // Standalone numbers, percentages, fractions, currency (e.g. "94%", "1,250", "৳45,000", "5 / 12", "9+")
+  if (/^[\d\s.,:%+\-–—/()৳$]+$/.test(trimmed) && /\d/.test(trimmed)) {
+    return toBnDigits(text);
+  }
+
+  // Clock time like "10:30 AM" / "03:15 PM"
+  m = /^(\d{1,2}:\d{2})\s*(AM|PM)$/i.exec(trimmed);
+  if (m) {
+    const suffix = m[2].toUpperCase() === 'AM' ? 'পূর্বাহ্ণ' : 'অপরাহ্ণ';
+    return `${toBnDigits(m[1])} ${suffix}`;
+  }
+
+  // Short date like "Dec 29" / "Dec 29, 2026" / "Mon, Dec 29"
+  const MONTH_BN: Record<string, string> = {
+    jan: 'জানু', january: 'জানুয়ারি',
+    feb: 'ফেব্রু', february: 'ফেব্রুয়ারি',
+    mar: 'মার্চ', march: 'মার্চ',
+    apr: 'এপ্রিল', april: 'এপ্রিল',
+    may: 'মে',
+    jun: 'জুন', june: 'জুন',
+    jul: 'জুলাই', july: 'জুলাই',
+    aug: 'আগস্ট', august: 'আগস্ট',
+    sep: 'সেপ্টে', sept: 'সেপ্টে', september: 'সেপ্টেম্বর',
+    oct: 'অক্টো', october: 'অক্টোবর',
+    nov: 'নভে', november: 'নভেম্বর',
+    dec: 'ডিসে', december: 'ডিসেম্বর',
+  };
+  const DAY_BN: Record<string, string> = {
+    sun: 'রবি', sunday: 'রবিবার',
+    mon: 'সোম', monday: 'সোমবার',
+    tue: 'মঙ্গল', tuesday: 'মঙ্গলবার',
+    wed: 'বুধ', wednesday: 'বুধবার',
+    thu: 'বৃহঃ', thursday: 'বৃহস্পতিবার',
+    fri: 'শুক্র', friday: 'শুক্রবার',
+    sat: 'শনি', saturday: 'শনিবার',
+  };
+  m = /^(?:(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*,?\s+)?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})(?:,?\s+(\d{4}))?$/i.exec(trimmed);
+  if (m) {
+    const dPart = m[1] ? `${DAY_BN[m[1].toLowerCase()] ?? m[1]}, ` : '';
+    const moPart = MONTH_BN[m[2].toLowerCase()] ?? m[2];
+    const dayNum = toBnDigits(m[3]);
+    const yrPart = m[4] ? `, ${toBnDigits(m[4])}` : '';
+    return `${dPart}${dayNum} ${moPart}${yrPart}`;
+  }
+
+  // Last-resort safe word-by-word translation for unrecognized UI phrases
+  // (Only triggers if >= 60% of alpha tokens exist in WORD_BN so proper names stay intact)
+  if (/^[A-Za-z0-9\s&/,.:;()\-–—+৳%]+$/.test(trimmed) && trimmed.length <= 120) {
+    const words = trimmed.match(/[A-Za-z]+/g) ?? [];
+    if (words.length >= 1 && words.length <= 12) {
+      let matched = 0;
+      for (const w of words) {
+        if (w.toLowerCase() in WORD_BN) matched++;
+      }
+      if (matched > 0 && matched / words.length >= 0.6) {
+        const replaced = trimmed.replace(/[A-Za-z]+/g, (w) => {
+          const hit = WORD_BN[w.toLowerCase()];
+          return hit !== undefined ? hit : w;
+        });
+        const cleaned = replaced.replace(/\s{2,}/g, ' ').trim();
+        if (cleaned && cleaned !== trimmed) {
+          return toBnDigits(cleaned);
+        }
+      }
+    }
+  }
+
   return text;
 }
-

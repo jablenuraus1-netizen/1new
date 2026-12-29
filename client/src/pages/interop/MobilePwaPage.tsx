@@ -17,6 +17,8 @@ import { apiFetch } from '../../lib/api';
 import { Badge, Button, Card, CardGridSkeleton, EmptyState, ErrorState, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { downloadCsvFile, fmtDateTime, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 const STATUS_TONE: Record<string, 'emerald' | 'amber' | 'rose'> = {
   Operational: 'emerald',
@@ -114,8 +116,8 @@ export function MobilePwaPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Patient & Clinician Mobility"
         title="Mobile Apps & PWA"
         subtitle="Patient & clinician portal health, release channels, offline-cache readiness, push notification delivery, and feature flags."
@@ -129,55 +131,55 @@ export function MobilePwaPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Operational Portals"
-          value={`${summary.operationalApps ?? 0}/${summary.totalApps ?? 0}`}
+          value={<><NumberTicker value={Number(summary.operationalApps ?? 0)} />/<NumberTicker value={Number(summary.totalApps ?? 0)} /></>}
           icon={CheckCircle2}
           tone="aqua"
           subtitle="All clients monitored"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active Devices"
           value={(summary.totalDevices ?? 0).toLocaleString()}
           icon={Smartphone}
           tone="sky"
           subtitle="Last 24 hours"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Offline Cache Ready"
-          value={`${summary.avgOfflineCachePct ?? 0}%`}
+          value={<NumberTicker value={Number(summary.avgOfflineCachePct ?? 0)} suffix="%" />}
           icon={HardDriveDownload}
           tone="lime"
           subtitle="Avg service-worker fill"
           progress={summary.avgOfflineCachePct ?? 0}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Push Delivery Rate"
-          value={`${summary.pushDeliveryRate ?? 0}%`}
+          value={<NumberTicker value={Number(summary.pushDeliveryRate ?? 0)} decimals={1} suffix="%" />}
           icon={Bell}
           tone="aqua"
           subtitle={`${(summary.pushDelivered24h ?? 0).toLocaleString()} / ${(summary.pushSent24h ?? 0).toLocaleString()} sent`}
           progress={summary.pushDeliveryRate ?? 0}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active Feature Flags"
-          value={`${summary.enabledFlags ?? 0}/${summary.totalFlags ?? 0}`}
+          value={<><NumberTicker value={Number(summary.enabledFlags ?? 0)} />/<NumberTicker value={Number(summary.totalFlags ?? 0)} /></>}
           icon={Flag}
           tone="butter"
           subtitle={`${summary.pushFailed24h ?? 0} push ${summary.pushFailed24h === 1 ? 'retry' : 'retries'}`}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState
           title="Unable to load mobile portal metrics"
           message="Portal release status and push notification metrics could not be fetched."
@@ -339,8 +341,8 @@ export function MobilePwaPage() {
                         />
                       </td>
                     </tr>
-                  ) : filteredFlags.map((flag) => (
-                    <tr key={flag.key} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                  ) : filteredFlags.map((flag, _rowIdx: number) => (
+                    <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={flag.key} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                       <td className="px-4 py-3">
                         <p className="font-medium text-slate-900 dark:text-slate-100">{flag.label}</p>
                         <p className="text-xs text-slate-500">{flag.description}</p>
@@ -364,14 +366,14 @@ export function MobilePwaPage() {
                           {flag.enabled ? 'Disable' : 'Enable'}
                         </Button>
                       </td>
-                    </tr>
+                    </motion.tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </Card>
         </>
-      )}
-    </div>
+      )}</Item>
+    </Stagger>
   );
 }

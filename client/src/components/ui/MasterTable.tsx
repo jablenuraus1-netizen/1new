@@ -25,6 +25,8 @@ import {
   X,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { AnimatePresence, motion } from 'framer-motion';
+import { EASE, rowVariants } from '../../motion';
 import { usePermission } from '../../hooks/usePermission';
 import { useAuthStore } from '../../store/auth.store';
 import { cn, downloadCsvFile, fmtPlural } from '../../lib/utils';
@@ -1370,14 +1372,18 @@ export function MasterTable<T extends { id: string }>({
                 </thead>
 
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/75">
-                  {pageData.map((row) => {
+                  {pageData.map((row, rowIdx) => {
                     const isSelected = selectedIds.has(row.id);
                     return (
-                      <tr
+                      <motion.tr
                         key={row.id}
+                        variants={rowVariants}
+                        initial="hidden"
+                        animate="show"
+                        custom={rowIdx}
                         onClick={() => openRowDrawer(row)}
                         className={cn(
-                          'group transition-all',
+                          'group transition-colors',
                           (renderDrawer || onRowClick) && 'cursor-pointer',
                           isSelected
                             ? 'bg-emerald-500/10 dark:bg-emerald-500/15 shadow-[inset_3px_0_0_#10B981]'
@@ -1480,7 +1486,7 @@ export function MasterTable<T extends { id: string }>({
                             </div>
                           </td>
                         )}
-                      </tr>
+                      </motion.tr>
                     );
                   })}
                 </tbody>
@@ -1639,18 +1645,26 @@ export function MasterTable<T extends { id: string }>({
       </div>
 
       {/* Column Filters Slide-Over Drawer */}
-      {filtersOpen && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[2px]"
-          onClick={() => setFiltersOpen(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Column filters"
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm h-full bg-white dark:bg-[#0F172A] border-l border-slate-200 dark:border-slate-700/80 shadow-2xl flex flex-col"
+      <AnimatePresence>
+        {filtersOpen && (
+          <motion.div
+            key="mt-filters-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.22 } }}
+            exit={{ opacity: 0, transition: { duration: 0.18 } }}
+            className="fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[2px]"
+            onClick={() => setFiltersOpen(false)}
           >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Column filters"
+              initial={{ x: '100%' }}
+              animate={{ x: 0, transition: { duration: 0.35, ease: EASE } }}
+              exit={{ x: '100%', transition: { duration: 0.25, ease: EASE } }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm h-full bg-white dark:bg-[#0F172A] border-l border-slate-200 dark:border-slate-700/80 shadow-2xl flex flex-col"
+            >
             <div className="shrink-0 px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="h-5 w-5 text-teal-700 dark:text-teal-400" />
@@ -1761,82 +1775,101 @@ export function MasterTable<T extends { id: string }>({
                 Apply Filters ({sortedData.length})
               </Button>
             </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Row Detail Slide-Over Drawer */}
-      {drawerRow && renderDrawer && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[2px]"
-          onClick={() => setDrawerRow(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={drawerTitle ? drawerTitle(drawerRow) : 'Record details'}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl h-full bg-white dark:bg-[#0F172A] border-l border-slate-200 dark:border-slate-700/80 shadow-2xl flex flex-col overflow-hidden"
+      <AnimatePresence>
+        {drawerRow && renderDrawer && (
+          <motion.div
+            key="mt-drawer-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.22 } }}
+            exit={{ opacity: 0, transition: { duration: 0.18 } }}
+            className="fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[2px]"
+            onClick={() => setDrawerRow(null)}
           >
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
-              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 truncate">
-                {drawerTitle ? drawerTitle(drawerRow) : 'Record Details'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setDrawerRow(null)}
-                aria-label="Close drawer"
-                className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-slate-100/80 dark:hover:bg-slate-800/70 shrink-0"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="flex-1 min-h-0 overflow-y-auto hms-scroll overscroll-contain p-5">
-              {renderDrawer(drawerRow, () => setDrawerRow(null))}
-            </div>
-          </div>
-        </div>
-      )}
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={drawerTitle ? drawerTitle(drawerRow) : 'Record details'}
+              initial={{ x: '100%' }}
+              animate={{ x: 0, transition: { duration: 0.35, ease: EASE } }}
+              exit={{ x: '100%', transition: { duration: 0.25, ease: EASE } }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-xl h-full bg-white dark:bg-[#0F172A] border-l border-slate-200 dark:border-slate-700/80 shadow-2xl flex flex-col overflow-hidden"
+            >
+              <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 truncate">
+                  {drawerTitle ? drawerTitle(drawerRow) : 'Record Details'}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setDrawerRow(null)}
+                  aria-label="Close drawer"
+                  className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-slate-100/80 dark:hover:bg-slate-800/70 shrink-0"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <div className="flex-1 min-h-0 overflow-y-auto hms-scroll overscroll-contain p-5">
+                {renderDrawer(drawerRow, () => setDrawerRow(null))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Confirmation Dialog */}
-      {confirmState && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-4 overflow-y-auto"
-          onClick={() => setConfirmState(null)}
-        >
-          <div
-            role="alertdialog"
-            aria-modal="true"
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0F172A] p-6 shadow-2xl space-y-4"
+      <AnimatePresence>
+        {confirmState && (
+          <motion.div
+            key="mt-confirm-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.2 } }}
+            exit={{ opacity: 0, transition: { duration: 0.16 } }}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-4 overflow-y-auto"
+            onClick={() => setConfirmState(null)}
           >
-            <div className="flex items-start gap-3">
-              <span className="h-10 w-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-                <AlertTriangle className="h-5 w-5" />
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{confirmState.title}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{confirmState.message}</p>
+            <motion.div
+              role="alertdialog"
+              aria-modal="true"
+              initial={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', transition: { duration: 0.3, ease: EASE } }}
+              exit={{ opacity: 0, y: 8, scale: 0.97, filter: 'blur(4px)', transition: { duration: 0.18, ease: EASE } }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0F172A] p-6 shadow-2xl space-y-4"
+            >
+              <div className="flex items-start gap-3">
+                <span className="h-10 w-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                  <AlertTriangle className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{confirmState.title}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{confirmState.message}</p>
+                </div>
               </div>
-            </div>
-            <div className="flex justify-end gap-2 pt-2">
-              <Button type="button" variant="secondary" onClick={() => setConfirmState(null)}>
-                Cancel
-              </Button>
-              <Button
-                type="button"
-                variant="danger"
-                onClick={async () => {
-                  await confirmState.onConfirm();
-                  setConfirmState(null);
-                }}
-              >
-                {confirmState.confirmLabel}
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="flex justify-end gap-2 pt-2">
+                <Button type="button" variant="secondary" onClick={() => setConfirmState(null)}>
+                  Cancel
+                </Button>
+                <Button
+                  type="button"
+                  variant="danger"
+                  onClick={async () => {
+                    await confirmState.onConfirm();
+                    setConfirmState(null);
+                  }}
+                >
+                  {confirmState.confirmLabel}
+                </Button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -26,6 +26,8 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtDateTime, fmtPlural, sortByNameAsc } from '../../lib/utils';
+import { motion } from 'framer-motion';
+import { Item, NumberTicker, Stagger, rowVariants } from '../../motion';
 
 const roundFio2 = (v: number) => Math.round(Number(v || 0) * 100) / 100;
 const ICU_BEDS = ['ICU Wing · B-11', 'ICU Wing · B-12', 'ICU Wing · B-13', 'ICU Wing · B-14', 'ICU Wing · B-15'] as const;
@@ -166,108 +168,125 @@ export function IcuPage() {
   const newsTone = (s: number) => (s >= 7 ? 'rose' : s >= 5 ? 'amber' : 'emerald');
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        title="ICU / Critical Care"
-        description="SOFA & NEWS2 auto-scoring with critical alerts, ABGs, vasopressor infusions, I/O balance, and ventilator telemetry."
-        actions={
-          <>
-            <Button variant="secondary" onClick={() => { setVentForm({ ...ventForm, patientId: patientOptions[0]?.value ?? '' }); setVentOpen(true); }}>
-              <Wind className="h-4 w-4" /> Log Ventilator
-            </Button>
-            <Button onClick={() => { setRecForm({ ...recForm, patientId: patientOptions[0]?.value ?? '' }); setRecOpen(true); }}>
-              <Plus className="h-4 w-4" /> New ICU Assessment
-            </Button>
-          </>
-        }
-      />
+    <Stagger className="space-y-5">
+      <Item>
+        <PageHeader
+          title="ICU / Critical Care"
+          description="SOFA & NEWS2 auto-scoring with critical alerts, ABGs, vasopressor infusions, I/O balance, and ventilator telemetry."
+          actions={
+            <>
+              <Button variant="secondary" onClick={() => { setVentForm({ ...ventForm, patientId: patientOptions[0]?.value ?? '' }); setVentOpen(true); }}>
+                <Wind className="h-4 w-4" /> Log Ventilator
+              </Button>
+              <Button onClick={() => { setRecForm({ ...recForm, patientId: patientOptions[0]?.value ?? '' }); setRecOpen(true); }}>
+                <Plus className="h-4 w-4" /> New ICU Assessment
+              </Button>
+            </>
+          }
+        />
+      </Item>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
-          title="ICU Assessments"
-          value={kpis.total}
-          icon={Activity}
-          tone="sky"
-          loading={isLoading}
-          subtitle="Active critical care charts"
-          sparkData={buildSeriesFromDates(records, (r: any) => r.recordedAt)}
-          trendIcon="activity"
-          onClick={() => setTab('records')}
-        />
-        <KpiCard
-          title="Critical SOFA (≥8)"
-          value={kpis.criticalSofa}
-          icon={AlertTriangle}
-          tone="butter"
-          loading={isLoading}
-          subtitle="Multi-organ risk threshold"
-          badge={kpis.criticalSofa > 0 ? { tone: 'critical', label: 'Critical' } : { tone: 'ok', label: 'Stable' }}
-          trendIcon="none"
-          onClick={() => setTab('records')}
-        />
-        <KpiCard
-          title="High NEWS2 (≥7)"
-          value={kpis.highNews}
-          icon={Droplets}
-          tone="aqua"
-          loading={isLoading}
-          subtitle="Urgent clinical escalation"
-          badge={kpis.highNews > 0 ? { tone: 'warning', label: 'Escalate' } : { tone: 'ok', label: 'Normal' }}
-          trendIcon="none"
-        />
-        <KpiCard
-          title="Ventilator Avg FiO₂"
-          value={`${kpis.avgFio2}%`}
-          icon={Wind}
-          tone="lime"
-          loading={isLoading}
-          subtitle={fmtPlural(kpis.vents, 'ventilator log', 'ventilator logs')}
-          progress={kpis.avgFio2}
-          trendIcon="none"
-          onClick={() => setTab('ventilators')}
-        />
+        <Item>
+          <KpiCard
+            title="ICU Assessments"
+            value={kpis.total}
+            icon={Activity}
+            tone="sky"
+            loading={isLoading}
+            subtitle="Active critical care charts"
+            sparkData={buildSeriesFromDates(records, (r: any) => r.recordedAt)}
+            trendIcon="activity"
+            onClick={() => setTab('records')}
+          />
+        </Item>
+        <Item>
+          <KpiCard
+            title="Critical SOFA (≥8)"
+            value={kpis.criticalSofa}
+            icon={AlertTriangle}
+            tone="butter"
+            loading={isLoading}
+            subtitle="Multi-organ risk threshold"
+            badge={kpis.criticalSofa > 0 ? { tone: 'critical', label: 'Critical' } : { tone: 'ok', label: 'Stable' }}
+            trendIcon="none"
+            onClick={() => setTab('records')}
+          />
+        </Item>
+        <Item>
+          <KpiCard
+            title="High NEWS2 (≥7)"
+            value={kpis.highNews}
+            icon={Droplets}
+            tone="aqua"
+            loading={isLoading}
+            subtitle="Urgent clinical escalation"
+            badge={kpis.highNews > 0 ? { tone: 'warning', label: 'Escalate' } : { tone: 'ok', label: 'Normal' }}
+            trendIcon="none"
+          />
+        </Item>
+        <Item>
+          <KpiCard
+            title="Ventilator Avg FiO₂"
+            value={<NumberTicker value={kpis.avgFio2} suffix="%" />}
+            icon={Wind}
+            tone="lime"
+            loading={isLoading}
+            subtitle={fmtPlural(kpis.vents, 'ventilator log', 'ventilator logs')}
+            progress={kpis.avgFio2}
+            trendIcon="none"
+            onClick={() => setTab('ventilators')}
+          />
+        </Item>
       </div>
 
       {/* Trend Chart */}
       {trendData.length > 0 && (
-        <Card className="p-4">
-          <div className="flex items-center gap-2 mb-3">
-            <Activity className="h-4 w-4 text-emerald-600" />
-            <h2 className="text-sm font-semibold">SOFA &amp; NEWS2 Acuity Trend</h2>
-          </div>
-          <div className="h-56 min-w-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={trendData} margin={{ top: 6, right: 16, left: -12, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" />
-                <XAxis dataKey="label" tick={{ fontSize: 10 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line type="monotone" dataKey="sofa" name="SOFA Score" stroke="#e11d48" strokeWidth={2} dot={{ r: 3 }} />
-                <Line type="monotone" dataKey="news2" name="NEWS2 Score" stroke="#f59e0b" strokeWidth={2} dot={{ r: 3 }} />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </Card>
+        <Item>
+          <Card className="p-4">
+            <div className="flex items-center gap-2 mb-3">
+              <Activity className="h-4 w-4 text-emerald-600" />
+              <h2 className="text-sm font-semibold">SOFA &amp; NEWS2 Acuity Trend</h2>
+            </div>
+            <div className="h-56 min-w-0">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={trendData} margin={{ top: 6, right: 16, left: -12, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.22)" />
+                  <XAxis dataKey="label" tick={{ fontSize: 10 }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 12 }} />
+                  <Line type="monotone" dataKey="sofa" name="SOFA Score" stroke="#e11d48" strokeWidth={2} dot={{ r: 3 }} animationDuration={900} animationEasing="ease-out" />
+                  <Line type="monotone" dataKey="news2" name="NEWS2 Score" stroke="#f59e0b" strokeWidth={2} dot={{ r: 3 }} animationDuration={900} animationBegin={120} animationEasing="ease-out" />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+        </Item>
       )}
 
       {/* Tabs + Search */}
-      <Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-[#0F172A] p-0.5">
-          <button type="button" onClick={() => setTab('records')} className={`px-3 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap shrink-0 ${tab === 'records' ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}>
-            ICU Records ({records.length})
-          </button>
-          <button type="button" onClick={() => setTab('ventilators')} className={`px-3 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap shrink-0 ${tab === 'ventilators' ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}>
-            Ventilator Logs ({ventilators.length})
-          </button>
-        </div>
-        <div className="relative w-full max-w-xs">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
-          <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, bed, infusion..." className="pl-9" />
-        </div>
-      </Card>
+      <Item>
+        <Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-[#0F172A] p-0.5">
+            <button type="button" onClick={() => setTab('records')} className={`relative px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${tab === 'records' ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}>
+              {tab === 'records' && <motion.span layoutId="icu-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-md bg-white dark:bg-[#1E293B] shadow-sm" />}
+              <span className="relative z-10">ICU Records ({records.length})</span>
+            </button>
+            <button type="button" onClick={() => setTab('ventilators')} className={`relative px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${tab === 'ventilators' ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}>
+              {tab === 'ventilators' && <motion.span layoutId="icu-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-md bg-white dark:bg-[#1E293B] shadow-sm" />}
+              <span className="relative z-10">Ventilator Logs ({ventilators.length})</span>
+            </button>
+          </div>
+          <div className="relative w-full max-w-xs">
+            <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, bed, infusion..." className="pl-9" />
+          </div>
+        </Card>
+      </Item>
 
+      <Item>
       {tab === 'records' ? (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
@@ -287,10 +306,10 @@ export function IcuPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredRecords.map((r: any) => {
+                  {filteredRecords.map((r: any, idx: number) => {
                     const bal = Number(r.fluidBalanceMl ?? 0);
                     return (
-                      <tr key={r.id} className="border-b border-slate-200 dark:border-slate-800 align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                      <motion.tr key={r.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className="border-b border-slate-200 dark:border-slate-800 align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                         <td className="px-3.5 py-2.5">
                           <div className="font-medium text-slate-900 dark:text-slate-100">{r.patientName}</div>
                           {(r.patientAge !== null || r.patientGender) && (
@@ -324,7 +343,7 @@ export function IcuPage() {
                           <div className="text-[11px] text-slate-500">In {r.fluidInMl ?? 0} / Out {r.fluidOutMl ?? 0}</div>
                         </td>
                         <td className="px-3.5 py-2.5 text-xs whitespace-nowrap text-slate-500">{fmtDateTime(r.recordedAt)}</td>
-                      </tr>
+                      </motion.tr>
                     );
                   })}
                 </tbody>
@@ -347,11 +366,11 @@ export function IcuPage() {
                 </tr>
               </thead>
               <tbody>
-                {filteredVents.map((v: any) => {
+                {filteredVents.map((v: any, idx: number) => {
                   const fio = roundFio2(v.fio2);
                   const pct = Math.round(fio * 100);
                   return (
-                    <tr key={v.id} className="border-b border-slate-200 dark:border-slate-800">
+                    <motion.tr key={v.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className="border-b border-slate-200 dark:border-slate-800">
                       <td className="px-3.5 py-2.5">
                         <div className="font-medium">{v.patientName}</div>
                       </td>
@@ -364,7 +383,7 @@ export function IcuPage() {
                       <td className="px-3.5 py-2.5 font-mono text-xs">{v.peep} cmH₂O</td>
                       <td className="px-3.5 py-2.5 font-mono text-xs">{v.tidalVolume} mL</td>
                       <td className="px-3.5 py-2.5 text-xs text-slate-500 whitespace-nowrap">{fmtDateTime(v.recordedAt)}</td>
-                    </tr>
+                    </motion.tr>
                   );
                 })}
               </tbody>
@@ -372,6 +391,7 @@ export function IcuPage() {
           </div>
         </Card>
       )}
+      </Item>
 
       {/* New ICU Assessment Modal with SOFA & NEWS2 Calculators */}
       {recOpen && (
@@ -494,6 +514,6 @@ export function IcuPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

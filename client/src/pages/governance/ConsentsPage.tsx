@@ -20,6 +20,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { downloadCsvFile, fmtDateOnly, fmtDateTime, fmtDoctorName, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 const STATUS_TONE: Record<string, 'emerald' | 'amber' | 'rose' | 'neutral'> = {
   SIGNED: 'emerald',
@@ -147,8 +149,8 @@ export function ConsentsPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Clinical Governance"
         title="Consent Management"
         subtitle="Digital surgical, anesthesia, blood transfusion, AMA discharge, and contrast imaging consents with witness & clinician verification."
@@ -162,11 +164,11 @@ export function ConsentsPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Consents"
           value={summary.total ?? 0}
           icon={FileSignature}
@@ -175,8 +177,8 @@ export function ConsentsPage() {
           subtitle={`${templates.length} active templates`}
           trendIcon="none"
           onClick={() => setStatusFilter('ALL')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Signed"
           value={summary.signed ?? 0}
           icon={CheckCircle2}
@@ -186,8 +188,8 @@ export function ConsentsPage() {
           progress={summary.total > 0 ? Math.round(((summary.signed ?? 0) / summary.total) * 100) : 0}
           trendIcon="none"
           onClick={() => setStatusFilter('SIGNED')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Pending Signature"
           value={summary.pending ?? 0}
           icon={Clock}
@@ -197,8 +199,8 @@ export function ConsentsPage() {
           badge={(summary.pending ?? 0) > 0 ? { tone: 'warning', label: 'Pending' } : { tone: 'ok', label: 'Clear' }}
           trendIcon="none"
           onClick={() => setStatusFilter('PENDING')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Revoked / Expired"
           value={(summary.revoked ?? 0) + (summary.expired ?? 0)}
           icon={ShieldAlert}
@@ -207,21 +209,21 @@ export function ConsentsPage() {
           subtitle={`${summary.revoked ?? 0} revoked · ${summary.expired ?? 0} expired`}
           badge={(summary.revoked ?? 0) > 0 ? { tone: 'critical', label: 'Revoked' } : undefined}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Clinician Verified"
-          value={`${summary.total > 0 ? Math.round(((summary.verifiedCount ?? 0) / summary.total) * 100) : 0}%`}
+          value={<NumberTicker value={summary.total > 0 ? Math.round(((summary.verifiedCount ?? 0) / summary.total) * 100) : 0} suffix="%" />}
           icon={ShieldCheck}
           tone="sky"
           loading={isLoading}
           subtitle={`${summary.verifiedCount ?? 0} countersigned`}
           progress={summary.total > 0 ? Math.round(((summary.verifiedCount ?? 0) / summary.total) * 100) : 0}
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
@@ -262,9 +264,9 @@ export function ConsentsPage() {
             </Select>
           </div>
         )}
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState message="Unable to load consent register." onRetry={() => refetch()} />
       ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
@@ -284,8 +286,8 @@ export function ConsentsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filtered.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                {filtered.map((c, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-2.5 align-top max-w-[130px]">
                       <p className="font-medium text-slate-900 dark:text-slate-100">{c.patientName}</p>
                       <p className="text-[11px] text-slate-500">{c.department || (TEMPLATE_LABELS[c.templateType] ?? fmtEnum(c.templateType))}</p>
@@ -345,7 +347,7 @@ export function ConsentsPage() {
                         )}
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
                 {filtered.length === 0 && (
                   <tr><td colSpan={7}><EmptyState title="No consent records match your filters." /></td></tr>
@@ -394,7 +396,7 @@ export function ConsentsPage() {
             );
           })}
         </div>
-      )}
+      )}</Item>
 
       {/* Issue Consent Modal */}
       {issueOpen && (
@@ -647,6 +649,6 @@ export function ConsentsPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

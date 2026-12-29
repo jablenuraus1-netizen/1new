@@ -35,6 +35,8 @@ import {
   QUALITY_INDICATOR_CATEGORIES,
   QUALITY_INDICATOR_UNITS,
 } from '../../lib/options';
+import { motion } from 'framer-motion';
+import { AnimatedProgress, Item, NumberTicker, Stagger, rowVariants } from '../../motion';
 
 const INCIDENT_TYPES = [
   'Equipment Malfunction',
@@ -215,7 +217,8 @@ export function QualityPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <Stagger className="space-y-5">
+      <Item>
       <PageHeader
         eyebrow="Quality & Safety"
         title="Quality & Accreditation"
@@ -234,12 +237,14 @@ export function QualityPage() {
           </>
         }
       />
+      </Item>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+        <Item>
         <KpiCard
           title="Accreditation Readiness"
-          value={`${summary.overallReadiness ?? 0}%`}
+          value={<NumberTicker value={Number(summary.overallReadiness ?? 0)} suffix="%" />}
           icon={ShieldCheck}
           tone="aqua"
           subtitle={`${summary.checklistMet ?? checklist.filter((i) => i.status === 'MET').length} met, ${summary.checklistInProgress ?? checklist.filter((i) => i.status === 'IN_PROGRESS').length} in progress of ${summary.checklistTotal ?? checklist.length} (weighted)`}
@@ -248,9 +253,11 @@ export function QualityPage() {
           onClick={() => { setTab('checklist'); setStatusFilter('ALL'); }}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Avg Audit Score"
-          value={`${summary.avgCompliance ?? 0}%`}
+          value={<NumberTicker value={Number(summary.avgCompliance ?? 0)} suffix="%" />}
           icon={ClipboardCheck}
           tone="sky"
           subtitle={`Across ${audits.length} formal ${audits.length === 1 ? 'audit' : 'audits'}`}
@@ -258,15 +265,19 @@ export function QualityPage() {
           onClick={() => { setTab('audits'); setStatusFilter('ALL'); }}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Indicators On Track"
-          value={`${summary.indicatorsOnTrack ?? 0}/${summary.indicatorsTotal ?? 0}`}
+          value={<><NumberTicker value={Number(summary.indicatorsOnTrack ?? 0)} />/<NumberTicker value={Number(summary.indicatorsTotal ?? 0)} /></>}
           icon={CheckCircle2}
           tone="lime"
           subtitle="Infection, fall & med safety"
           onClick={() => { setTab('overview'); setStatusFilter('ON_TRACK'); }}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Open CAPA Items"
           value={summary.openCapas ?? 0}
@@ -281,6 +292,8 @@ export function QualityPage() {
           onClick={() => { setTab('capa'); setStatusFilter('OPEN'); }}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Upcoming Mock Audits"
           value={summary.upcomingMockAudits ?? 0}
@@ -290,12 +303,14 @@ export function QualityPage() {
           onClick={() => { setTab('incidents'); setStatusFilter('ALL'); }}
           loading={isLoading}
         />
+        </Item>
       </div>
 
       {/* Standard Readiness Strip */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        {(summary.byStandard ?? []).map((std: any) => (
-          <Card key={std.standard} className="p-4">
+        {(summary.byStandard ?? []).map((std: any, idx: number) => (
+          <Item key={std.standard}>
+          <Card className="p-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <ShieldCheck className="h-4 w-4 text-slate-500 shrink-0" />
@@ -303,11 +318,14 @@ export function QualityPage() {
                   {std.standard} Readiness
                 </span>
               </div>
-              <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">{std.readinessPct}%</span>
+              <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100"><NumberTicker value={Number(std.readinessPct ?? 0)} suffix="%" /></span>
             </div>
-            <div className="mt-2.5 h-2 w-full rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
-              <div className={`h-full rounded-full transition-all ${STD_COLORS[std.standard] ?? 'bg-emerald-600'}`} style={{ width: `${std.readinessPct}%` }} />
-            </div>
+            <AnimatedProgress
+              value={Number(std.readinessPct ?? 0)}
+              delay={0.3 + idx * 0.08}
+              className="mt-2.5 h-2 w-full rounded-full bg-slate-50 dark:bg-[#0F172A]"
+              barClassName={`rounded-full ${STD_COLORS[std.standard] ?? 'bg-emerald-600'}`}
+            />
             <div className="mt-2 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
               <span>{std.met} Met</span>
               <span aria-hidden="true">·</span>
@@ -316,10 +334,12 @@ export function QualityPage() {
               <span className={std.gaps > 0 ? 'text-rose-600 font-medium' : ''}>{std.gaps} {std.gaps === 1 ? 'Gap' : 'Gaps'}</span>
             </div>
           </Card>
+          </Item>
         ))}
       </div>
 
       {/* Tabs & Filters */}
+      <Item>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           {([
@@ -333,13 +353,14 @@ export function QualityPage() {
               key={k}
               type="button"
               onClick={() => { setTab(k); setStatusFilter('ALL'); }}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
+              className={`relative px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 tab === k
-                  ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs'
+                  ? 'text-slate-900 dark:text-slate-100'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
-              {label}
+              {tab === k && <motion.span layoutId="quality-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-md bg-white dark:bg-[#0F172A] shadow-xs" />}
+              <span className="relative z-10">{label}</span>
             </button>
           ))}
         </div>
@@ -390,7 +411,9 @@ export function QualityPage() {
           </div>
         )}
       </div>
+      </Item>
 
+      <Item>
       {isError ? (
         <ErrorState message="Unable to load quality & accreditation metrics." onRetry={() => refetch()} />
       ) : isLoading ? (
@@ -407,7 +430,7 @@ export function QualityPage() {
                 </div>
               </div>
               <div className="space-y-3.5">
-                {departmentScores.map((d) => (
+                {departmentScores.map((d, idx) => (
                   <div key={d.department}>
                     <div className="flex items-center justify-between gap-2 text-xs mb-1">
                       <div className="flex items-center gap-2 min-w-0">
@@ -422,9 +445,11 @@ export function QualityPage() {
                       </div>
                     </div>
                     <div className="relative h-2.5 w-full rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${d.score >= 90 ? 'bg-emerald-500' : d.score >= 80 ? 'bg-amber-500' : 'bg-rose-500'}`}
-                        style={{ width: `${Math.min(100, d.score)}%` }}
+                      <AnimatedProgress
+                        value={Math.min(100, d.score)}
+                        delay={0.3 + idx * 0.08}
+                        className="h-full w-full"
+                        barClassName={`rounded-full ${d.score >= 90 ? 'bg-emerald-500' : d.score >= 80 ? 'bg-amber-500' : 'bg-rose-500'}`}
                       />
                       <div className="absolute top-0 bottom-0 w-0.5 bg-slate-400/70" style={{ left: '90%' }} title="Target 90%" />
                     </div>
@@ -448,7 +473,7 @@ export function QualityPage() {
                     <XAxis dataKey="department" tick={{ fontSize: 11 }} angle={-18} textAnchor="end" interval={0} height={54} />
                     <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} unit="%" />
                     <Tooltip formatter={(val: number) => [`${val}%`, 'Compliance']} />
-                    <Bar dataKey="score" radius={[4, 4, 0, 0]}>
+                    <Bar dataKey="score" radius={[4, 4, 0, 0]} animationDuration={900} animationEasing="ease-out">
                       {departmentScores.map((entry) => (
                         <Cell key={entry.department} fill={entry.score >= 90 ? '#10b981' : entry.score >= 80 ? '#f59e0b' : '#e11d48'} />
                       ))}
@@ -483,8 +508,8 @@ export function QualityPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                  {filteredIndicators.map((ind) => (
-                    <tr key={ind.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                  {filteredIndicators.map((ind, idx) => (
+                    <motion.tr key={ind.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                       <td className="px-4 py-3">
                         <p className="font-medium text-slate-900 dark:text-slate-100">{ind.name}</p>
                         <p className="text-xs text-slate-500">{ind.period} · {ind.direction === 'LOWER_BETTER' ? 'Lower is better' : 'Higher is better'}</p>
@@ -512,7 +537,7 @@ export function QualityPage() {
                       <td className="px-4 py-3 whitespace-nowrap">
                         <Badge tone={INDICATOR_TONE[ind.status] ?? 'neutral'}>{fmtEnum(ind.status)}</Badge>
                       </td>
-                    </tr>
+                    </motion.tr>
                   ))}
                   {filteredIndicators.length === 0 && (
                     <tr><td colSpan={6}><EmptyState title="No indicators match your filters." /></td></tr>
@@ -784,6 +809,7 @@ export function QualityPage() {
           </div>
         </Card>
       )}
+      </Item>
 
       {/* Modals */}
       {capaModal && (
@@ -993,6 +1019,6 @@ export function QualityPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

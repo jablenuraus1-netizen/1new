@@ -17,6 +17,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
 import { STAFF_DESIGNATIONS } from '../../lib/options';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 type Stage = 'APPLIED' | 'SCREENING' | 'INTERVIEW' | 'OFFER' | 'HIRED' | 'REJECTED';
 const STAGES: Stage[] = ['APPLIED', 'SCREENING', 'INTERVIEW', 'OFFER', 'HIRED', 'REJECTED'];
@@ -264,8 +266,8 @@ export function RecruitmentPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Workforce & Talent"
         title="Recruitment & ATS"
         subtitle="Manage open requisitions, candidate pipelines, interview schedules, and direct onboarding into Employees."
@@ -274,11 +276,11 @@ export function RecruitmentPage() {
             <Plus className="h-4 w-4" /> New Requisition
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Active Requisitions"
           value={kpis.openRoles}
           icon={Briefcase}
@@ -286,8 +288,8 @@ export function RecruitmentPage() {
           loading={isLoading}
           subtitle="Open & Interviewing"
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Total Openings"
           value={kpis.totalOpenings}
           icon={UserPlus}
@@ -295,8 +297,8 @@ export function RecruitmentPage() {
           loading={isLoading}
           subtitle="Across Open & Interviewing"
           trendIcon="up"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Pipeline Candidates"
           value={kpis.totalApplicants}
           icon={Users}
@@ -304,8 +306,8 @@ export function RecruitmentPage() {
           loading={isLoading}
           subtitle="Applicants in review"
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Department Mapping"
           value={kpis.invalidDepts > 0 ? `${kpis.invalidDepts} Unmapped` : '100% Valid'}
           icon={kpis.invalidDepts > 0 ? AlertTriangle : UserCheck}
@@ -314,11 +316,11 @@ export function RecruitmentPage() {
           subtitle="Requisition department links"
           badge={kpis.invalidDepts > 0 ? { tone: 'warning', label: 'Fix Dept' } : { tone: 'ok', label: 'Aligned' }}
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Filters */}
-      <Card className="p-3">
+      <Item><Card className="p-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div className="relative">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
@@ -336,10 +338,10 @@ export function RecruitmentPage() {
             ))}
           </Select>
         </div>
-      </Card>
+      </Card></Item>
 
       {/* Requisitions Table */}
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         <div className="w-full overflow-x-auto hms-scroll">
           {isLoading ? (
             <TableSkeleton rows={5} cols={6} />
@@ -363,8 +365,8 @@ export function RecruitmentPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filtered.map((j: any) => (
-                  <tr key={j.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                {filtered.map((j: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={j.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 max-w-[200px]">
                       <div className="font-medium text-slate-900 dark:text-slate-100 flex items-center gap-1.5 leading-tight">
                         <Briefcase className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
@@ -404,13 +406,13 @@ export function RecruitmentPage() {
                         </Button>
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           )}
         </div>
-      </Card>
+      </Card></Item>
 
       {/* Create / Edit Requisition Modal */}
       {jobOpen && (
@@ -619,6 +621,6 @@ export function RecruitmentPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

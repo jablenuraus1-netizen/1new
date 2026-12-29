@@ -68,6 +68,8 @@ export interface AiMessage {
   content: string;
   timestamp: number;
   engineUsed?: string;
+  dataSource?: 'live' | 'offline';
+  syncedAt?: string | null;
   suggestedActions?: AiAction[];
   blocks?: AiStructuredBlock[];
   tablesRead?: string[];
@@ -87,6 +89,8 @@ export interface AiConversation {
 export interface AiQueryResult {
   content: string;
   engineUsed: string;
+  dataSource?: 'live' | 'offline';
+  syncedAt?: string | null;
   suggestedActions?: AiAction[];
   blocks?: AiStructuredBlock[];
   tablesRead?: string[];

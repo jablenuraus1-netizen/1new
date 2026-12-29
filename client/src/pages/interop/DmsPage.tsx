@@ -25,6 +25,8 @@ import { downloadCsvFile, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/
 import { useFirebase } from '../../components/firebase/FirebaseProvider';
 import { openGoogleDrivePicker, type PickedDriveFile } from '../../lib/googlePicker';
 import { GoogleDrivePickerSection } from '../../components/drive/GoogleDrivePickerSection';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const CATEGORIES = [
   'Clinical Reports',
@@ -233,8 +235,8 @@ export function DmsPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Records Repository"
         title="Document Management (DMS)"
         subtitle="Version-controlled clinical and administrative repository covering Discharge Summaries, Lab PDFs, Consent Scans, Insurance Policies, and SOPs."
@@ -248,11 +250,11 @@ export function DmsPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Documents"
           value={summary.total ?? 0}
           icon={FileText}
@@ -260,8 +262,8 @@ export function DmsPage() {
           subtitle={`${summary.clinicalCount ?? 0} core clinical docs`}
           onClick={() => { setAccessFilter('ALL'); setRetFilter('ALL'); setCatFilter('ALL'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Restricted PHI"
           value={summary.restrictedPhi ?? 0}
           icon={ShieldAlert}
@@ -269,8 +271,8 @@ export function DmsPage() {
           subtitle="Role-gated access"
           onClick={() => setAccessFilter(accessFilter === 'RESTRICTED_PHI' ? 'ALL' : 'RESTRICTED_PHI')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Legal Holds"
           value={summary.legalHold ?? 0}
           icon={Lock}
@@ -278,8 +280,8 @@ export function DmsPage() {
           subtitle="Protected from purge"
           onClick={() => setRetFilter(retFilter === 'LEGAL_HOLD' ? 'ALL' : 'LEGAL_HOLD')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Expiring (≤60d)"
           value={summary.expiringSoon ?? 0}
           icon={Clock}
@@ -292,8 +294,8 @@ export function DmsPage() {
           }
           onClick={() => setRetFilter(retFilter === 'EXPIRING_SOON' ? 'ALL' : 'EXPIRING_SOON')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active SOPs"
           value={summary.sopCount ?? 0}
           icon={FileCheck}
@@ -301,13 +303,13 @@ export function DmsPage() {
           subtitle="Hospital-wide access"
           onClick={() => setCatFilter(catFilter === 'SOPs' ? 'ALL' : 'SOPs')}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <GoogleDrivePickerSection onSelectForDms={handleSelectPickedFile} />
+      <Item><GoogleDrivePickerSection onSelectForDms={handleSelectPickedFile} /></Item>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-2">
+      <Item><div className="flex flex-wrap items-center gap-2">
         <div className="relative w-full sm:w-60">
           <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
@@ -335,9 +337,9 @@ export function DmsPage() {
           <option value="EXPIRING_SOON">Expiring Soon</option>
           <option value="LEGAL_HOLD">Legal Hold</option>
         </Select>
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState
           title="Unable to load document repository"
           message="The version-controlled repository could not be fetched."
@@ -371,8 +373,8 @@ export function DmsPage() {
                       />
                     </td>
                   </tr>
-                ) : filtered.map((d) => (
-                  <tr key={d.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filtered.map((d, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={d.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 max-w-[230px]">
                       <div className="flex items-start gap-2">
                         {Boolean(d.fileUrl) && (String(d.mimeType ?? '').startsWith('image/') || String(d.fileUrl).includes('/uploads/') || /\.(jpe?g|png|webp)$/i.test(String(d.fileUrl))) ? (
@@ -431,13 +433,13 @@ export function DmsPage() {
                         </Button>
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Document Inspector Modal */}
       {selected && (
@@ -663,6 +665,6 @@ export function DmsPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

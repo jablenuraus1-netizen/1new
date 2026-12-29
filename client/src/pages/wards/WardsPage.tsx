@@ -19,6 +19,7 @@ import { Badge, Button, Card, CardGridSkeleton, Input, PageHeader, Select } from
 import { KpiCard } from '../../components/ui/KpiCard';
 import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
+import { Item, Stagger, NumberTicker } from "../../motion";
 
 const BED_STATUS_STYLE: Record<
   string,
@@ -200,8 +201,8 @@ export function WardsPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Wards & Beds"
         description="Manage wards, beds, patient occupancy, real-time status updates, and bed transfers."
         actions={
@@ -210,11 +211,11 @@ export function WardsPage() {
             Add Ward
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 hms-kpi-grid">
-        <KpiCard
+        <Item><KpiCard
           title="Total Beds"
           value={kpis.total}
           icon={BedDouble}
@@ -225,8 +226,8 @@ export function WardsPage() {
           meta={kpis.reserved > 0 || kpis.maintenance > 0 ? `${kpis.reserved} reserved · ${kpis.maintenance} maintenance` : undefined}
           trendIcon="none"
           onClick={() => setStatusFilter('')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Occupied"
           value={kpis.occupied}
           icon={BedDouble}
@@ -238,8 +239,8 @@ export function WardsPage() {
           badge={kpis.rate >= 90 ? { tone: 'critical', label: 'Near Full' } : kpis.rate >= 75 ? { tone: 'warning', label: 'High Load' } : undefined}
           trendIcon="activity"
           onClick={() => setStatusFilter('OCCUPIED')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Available"
           value={kpis.available}
           icon={CheckCircle2}
@@ -251,8 +252,8 @@ export function WardsPage() {
           badge={kpis.available > 0 ? { tone: 'ok', label: 'Open' } : { tone: 'critical', label: 'No Beds' }}
           trendIcon="none"
           onClick={() => setStatusFilter('AVAILABLE')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Cleaning"
           value={kpis.cleaning}
           icon={Sparkles}
@@ -263,10 +264,10 @@ export function WardsPage() {
           badge={kpis.cleaning > 0 ? { tone: 'warning', label: 'Turnover' } : undefined}
           trendIcon="none"
           onClick={() => setStatusFilter('CLEANING')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Occupancy Rate"
-          value={`${kpis.rate}%`}
+          value={<NumberTicker value={Number(kpis.rate ?? 0)} suffix="%" />}
           icon={TrendingUp}
           tone="sky"
           neon="violet"
@@ -274,11 +275,11 @@ export function WardsPage() {
           subtitle={`${kpis.occupied} of ${kpis.total} beds filled`}
           progress={kpis.rate}
           trendIcon="up"
-        />
+        /></Item>
       </div>
 
       {/* Filters & Color Legend */}
-      <Card className="p-4 space-y-3 neon-tone-cyan">
+      <Item><Card className="p-4 space-y-3 neon-tone-cyan">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           <div className="relative lg:col-span-2 hms-search-full">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -312,9 +313,9 @@ export function WardsPage() {
             </span>
           ))}
         </div>
-      </Card>
+      </Card></Item>
 
-      {isLoading ? (
+      <Item>{isLoading ? (
         <CardGridSkeleton count={4} />
       ) : filteredWards.length === 0 ? (
         <Card className="p-6 text-sm text-slate-400 text-center">No wards or beds match your current filters.</Card>
@@ -441,7 +442,7 @@ export function WardsPage() {
             </Card>
           ))}
         </div>
-      )}
+      )}</Item>
 
       {/* Add / Edit Ward Modal */}
       {wardModal && (
@@ -560,6 +561,6 @@ export function WardsPage() {
           onCancel={() => setDeleteWardTarget(null)}
         />
       )}
-    </div>
+    </Stagger>
   );
 }

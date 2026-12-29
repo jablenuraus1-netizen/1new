@@ -8,6 +8,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 export function CredentialingPage() {
   const qc = useQueryClient();
@@ -115,8 +117,8 @@ export function CredentialingPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Workforce & Talent"
         title="Credentialing & Privileging"
         subtitle="Verify clinical licenses, track renewal alerts, and oversee committee-approved scope of practice privileges."
@@ -125,11 +127,11 @@ export function CredentialingPage() {
             <Plus className="h-4 w-4" /> Add Credential
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Credentials"
           value={kpis.total}
           icon={Award}
@@ -138,8 +140,8 @@ export function CredentialingPage() {
           subtitle="Tracked staff licenses"
           trendIcon="none"
           onClick={() => { setTab('credentials'); setVerifyFilter('ALL'); }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Verified"
           value={kpis.verified}
           icon={CheckCircle2}
@@ -149,8 +151,8 @@ export function CredentialingPage() {
           progress={kpis.total > 0 ? Math.round((kpis.verified / kpis.total) * 100) : 0}
           trendIcon="none"
           onClick={() => { setTab('credentials'); setVerifyFilter('VERIFIED'); }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Pending Review"
           value={kpis.pending}
           icon={Paperclip}
@@ -160,8 +162,8 @@ export function CredentialingPage() {
           badge={kpis.pending > 0 ? { tone: 'warning', label: 'Review' } : { tone: 'ok', label: 'Clear' }}
           trendIcon="none"
           onClick={() => { setTab('credentials'); setVerifyFilter('PENDING'); }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Expiring ≤ 60d"
           value={kpis.expiring}
           icon={AlertTriangle}
@@ -171,8 +173,8 @@ export function CredentialingPage() {
           badge={kpis.expiring > 0 ? { tone: 'critical', label: 'Renew' } : { tone: 'ok', label: 'Valid' }}
           trendIcon="none"
           onClick={() => { setTab('credentials'); setVerifyFilter('EXPIRING'); }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active Privileges"
           value={kpis.privileges}
           icon={ShieldCheck}
@@ -181,11 +183,11 @@ export function CredentialingPage() {
           subtitle="Approved practice scopes"
           trendIcon="none"
           onClick={() => setTab('privileges')}
-        />
+        /></Item>
       </div>
 
       {/* Tab & Filter Bar */}
-      <Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
+      <Item><Card className="p-3 flex flex-wrap items-center justify-between gap-2.5">
         <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-0.5 overflow-x-auto max-w-full hms-scroll">
           <button
             type="button"
@@ -230,9 +232,9 @@ export function CredentialingPage() {
             </Select>
           )}
         </div>
-      </Card>
+      </Card></Item>
 
-      {tab === 'credentials' ? (
+      <Item>{tab === 'credentials' ? (
         <Card className="overflow-hidden">
           <div className="w-full overflow-x-auto hms-scroll">
             {isLoading ? (
@@ -258,11 +260,11 @@ export function CredentialingPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                  {filteredCreds.map((c: any) => {
+                  {filteredCreds.map((c: any, _rowIdx: number) => {
                     const expired = c.daysToExpiry !== null && c.daysToExpiry < 0;
                     const expiringSoon = c.daysToExpiry !== null && c.daysToExpiry >= 0 && c.daysToExpiry <= 60;
                     return (
-                      <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                      <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                         <td className="px-3.5 py-2.5 font-medium text-slate-900 dark:text-slate-100 max-w-[140px] leading-tight">
                           {c.employeeName}
                         </td>
@@ -324,7 +326,7 @@ export function CredentialingPage() {
                             </Button>
                           )}
                         </td>
-                      </tr>
+                      </motion.tr>
                     );
                   })}
                 </tbody>
@@ -353,21 +355,21 @@ export function CredentialingPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                  {filteredPrivs.map((p: any) => (
-                    <tr key={p.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                  {filteredPrivs.map((p: any, _rowIdx: number) => (
+                    <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={p.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                       <td className="px-3.5 py-2.5 font-medium">{p.employeeName}</td>
                       <td className="px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300">{p.departmentName}</td>
                       <td className="px-3.5 py-2.5">{p.privilege ?? p.scope}</td>
                       <td className="px-3.5 py-2.5"><Badge tone="emerald">{p.status}</Badge></td>
                       <td className="px-3.5 py-2.5 text-xs whitespace-nowrap">{fmtDateOnly(p.createdAt)}</td>
-                    </tr>
+                    </motion.tr>
                   ))}
                 </tbody>
               </table>
             )}
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {open && (
         <QuickModal title="Add Staff Credential" onClose={() => setOpen(false)}>
@@ -432,6 +434,6 @@ export function CredentialingPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

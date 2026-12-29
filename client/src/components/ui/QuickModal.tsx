@@ -3,6 +3,8 @@ import { AlertTriangle, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuthStore } from '../../store/auth.store';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { AnimatePresence, motion } from 'framer-motion';
+import { EASE } from '../../motion';
 import { Button } from './Primitives';
 
 export function QuickModal({
@@ -42,16 +44,22 @@ export function QuickModal({
   }, [onClose]);
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: { duration: 0.22 } }}
+      exit={{ opacity: 0, transition: { duration: 0.18 } }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-3 sm:p-4 overflow-y-auto"
       onClick={() => {
         if (closeOnBackdrop) onClose();
       }}
     >
-      <div
+      <motion.div
         role="dialog"
         aria-modal="true"
         aria-label={t(title)}
+        initial={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(6px)' }}
+        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', transition: { duration: 0.35, ease: EASE } }}
+        exit={{ opacity: 0, y: 8, scale: 0.97, filter: 'blur(4px)', transition: { duration: 0.2, ease: EASE } }}
         onClick={(e) => e.stopPropagation()}
         className={`bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl w-full ${widths[size]} max-h-[92dvh] flex flex-col overflow-hidden`}
       >
@@ -83,8 +91,8 @@ export function QuickModal({
             {footer}
           </div>
         )}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -128,50 +136,59 @@ export function ConfirmDialog({
     return () => window.removeEventListener('keydown', onKey);
   }, [open, handleDismiss]);
 
-  if (!open) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4"
-      onClick={handleDismiss}
-    >
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        aria-label={title}
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 shadow-2xl space-y-4"
-      >
-        <div className="flex items-start gap-3">
-          <span
-            className={`h-10 w-10 rounded-full flex items-center justify-center shrink-0 ${
-              resolvedVariant === 'danger'
-                ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
-                : 'bg-teal-100 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'
-            }`}
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="confirm-dialog-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: 0.2 } }}
+          exit={{ opacity: 0, transition: { duration: 0.16 } }}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4"
+          onClick={handleDismiss}
+        >
+          <motion.div
+            role="alertdialog"
+            aria-modal="true"
+            aria-label={title}
+            initial={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(6px)' }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', transition: { duration: 0.3, ease: EASE } }}
+            exit={{ opacity: 0, y: 8, scale: 0.97, filter: 'blur(4px)', transition: { duration: 0.18, ease: EASE } }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 shadow-2xl space-y-4"
           >
-            <AlertTriangle className="h-5 w-5" />
-          </span>
-          <div className="min-w-0">
-            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
-            <div className="text-sm text-slate-600 dark:text-slate-400 mt-1">{message}</div>
-          </div>
-        </div>
-        <div className="flex justify-end gap-2 pt-2">
-          <Button type="button" variant="secondary" onClick={handleDismiss} disabled={isLoading}>
-            {cancelLabel}
-          </Button>
-          <Button
-            type="button"
-            variant={resolvedVariant === 'danger' ? 'danger' : 'primary'}
-            onClick={onConfirm}
-            disabled={isLoading}
-          >
-            {isLoading ? 'Processing…' : confirmLabel}
-          </Button>
-        </div>
-      </div>
-    </div>
+            <div className="flex items-start gap-3">
+              <span
+                className={`h-10 w-10 rounded-full flex items-center justify-center shrink-0 ${
+                  resolvedVariant === 'danger'
+                    ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+                    : 'bg-teal-100 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'
+                }`}
+              >
+                <AlertTriangle className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
+                <div className="text-sm text-slate-600 dark:text-slate-400 mt-1">{message}</div>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <Button type="button" variant="secondary" onClick={handleDismiss} disabled={isLoading}>
+                {cancelLabel}
+              </Button>
+              <Button
+                type="button"
+                variant={resolvedVariant === 'danger' ? 'danger' : 'primary'}
+                onClick={onConfirm}
+                disabled={isLoading}
+              >
+                {isLoading ? 'Processing…' : confirmLabel}
+              </Button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 

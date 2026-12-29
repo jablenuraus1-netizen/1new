@@ -15,13 +15,9 @@ import {
   FlaskConical,
   HeartPulse,
   Info,
-  Layers,
   RefreshCw,
   Siren,
-  Sparkles,
   Stethoscope,
-  TrendingUp,
-  UserPlus,
   UserRound,
 } from 'lucide-react';
 import {
@@ -33,10 +29,12 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { motion } from 'framer-motion';
 import { apiFetch } from '../../lib/api';
 import { useAuthStore } from '../../store/auth.store';
 import { useUiStore } from '../../store/ui.store';
 import { usePermission } from '../../hooks/usePermission';
+import { useLanguage } from '../../i18n/LanguageContext';
 import {
   fmtCurrency,
   fmtDateTime,
@@ -44,8 +42,9 @@ import {
   fmtEnum,
   fmtNumber,
 } from '../../lib/utils';
-import { Button, Card, ErrorState, Skeleton } from '../../components/ui/Primitives';
+import { Button, ErrorState, Skeleton } from '../../components/ui/Primitives';
 import { KpiCard, type KpiBadge, type KpiTone } from '../../components/ui/KpiCard';
+import { AnimatedProgress, Item, NumberTicker, rowVariants, Stagger } from '../../motion';
 
 interface DashboardSummary {
   lastUpdated?: string;
@@ -127,11 +126,34 @@ interface DashboardSummary {
   }[];
 }
 
-function getTimeGreeting(): string {
+const NAME_BN_MAP: Record<string, string> = {
+  super: 'সুপার',
+  admin: 'অ্যাডমিন',
+  administrator: 'অ্যাডমিনিস্ট্রেটর',
+  doctor: 'চিকিৎসক',
+  nurse: 'নার্স',
+  staff: 'কর্মকর্তা',
+  user: 'ব্যবহারকারী',
+};
+
+function getLocalizedGreeting(isBn: boolean): string {
   const h = new Date().getHours();
+  if (isBn) {
+    if (h < 12) return 'সুপ্রভাত';
+    if (h < 17) return 'শুভ অপরাহ্ণ';
+    return 'শুভ সন্ধ্যা';
+  }
   if (h < 12) return 'Good morning';
   if (h < 17) return 'Good afternoon';
   return 'Good evening';
+}
+
+function getDisplayName(firstName: string | undefined, isBn: boolean): string {
+  const clean = (firstName || '').trim();
+  if (!clean) return isBn ? 'চিকিৎসক' : 'Doctor';
+  if (!isBn) return clean;
+  const mapped = NAME_BN_MAP[clean.toLowerCase()];
+  return mapped || clean;
 }
 
 export function DashboardPage() {
@@ -139,6 +161,7 @@ export function DashboardPage() {
   const user = useAuthStore((s) => s.user);
   const darkMode = useUiStore((s) => s.darkMode);
   const { hasRole } = usePermission();
+  const { isBn, t, tn } = useLanguage();
 
   const [flowRange, setFlowRange] = useState<7 | 30 | 90>(7);
 
@@ -153,57 +176,67 @@ export function DashboardPage() {
     if (hasRole('ACCOUNTANT')) {
       return {
         secondary: [
-          { label: 'AR / AP', to: '/ar-ap' },
-          { label: 'Cash Register', to: '/payments' },
+          { label: isBn ? 'প্রাপ্য ও দেয় হিসাব' : 'AR / AP', to: '/ar-ap' },
+          { label: isBn ? 'ক্যাশ রেজিস্টার' : 'Cash Register', to: '/payments' },
         ],
-        primary: { label: 'Billing & Invoices', to: '/billing' },
+        primary: { label: isBn ? 'বিলিং ও ইনভয়েস' : 'Billing & Invoices', to: '/billing' },
       };
     }
     if (hasRole('HR')) {
       return {
         secondary: [
-          { label: 'Leave Requests', to: '/leaves' },
-          { label: 'Shift Roster', to: '/shifts' },
+          { label: isBn ? 'ছুটির আবেদন' : 'Leave Requests', to: '/leaves' },
+          { label: isBn ? 'শিফট রোস্টার' : 'Shift Roster', to: '/shifts' },
         ],
-        primary: { label: 'Employees', to: '/employees' },
+        primary: { label: isBn ? 'কর্মকর্তা তালিকা' : 'Employees', to: '/employees' },
       };
     }
     if (hasRole('DOCTOR')) {
       return {
         secondary: [
-          { label: 'EMR Portal', to: '/emr' },
-          { label: 'Diagnostics', to: '/lab' },
+          { label: isBn ? 'ইএমআর পোর্টাল' : 'EMR Portal', to: '/emr' },
+          { label: isBn ? 'ডায়াগনস্টিকস' : 'Diagnostics', to: '/lab' },
         ],
-        primary: { label: 'Doctor Portal', to: '/portal/doctor' },
+        primary: { label: isBn ? 'ডাক্তার পোর্টাল' : 'Doctor Portal', to: '/portal/doctor' },
       };
     }
     if (hasRole('NURSE')) {
       return {
         secondary: [
-          { label: 'Vitals Log', to: '/vitals' },
-          { label: 'Wards & Beds', to: '/wards' },
+          { label: isBn ? 'ভাইটাল লগ' : 'Vitals Log', to: '/vitals' },
+          { label: isBn ? 'ওয়ার্ড ও শয্যা' : 'Wards & Beds', to: '/wards' },
         ],
-        primary: { label: 'Nurse Portal', to: '/portal/nurse' },
+        primary: { label: isBn ? 'নার্স পোর্টাল' : 'Nurse Portal', to: '/portal/nurse' },
       };
     }
     return {
       secondary: [
-        { label: 'Analytics', to: '/reports' },
-        { label: 'Patients', to: '/patients' },
+        { label: isBn ? 'রিপোর্ট ও বিশ্লেষণ' : 'Analytics', to: '/reports' },
+        { label: isBn ? 'রোগী তালিকা' : 'Patients', to: '/patients' },
       ],
-      primary: { label: 'Operations Hub', to: '/dashboard' },
+      primary: { label: isBn ? 'বিলিং ও ইনভয়েস' : 'Billing & Invoices', to: '/billing' },
     };
-  }, [hasRole]);
+  }, [hasRole, isBn]);
 
   const flowData = useMemo(() => {
     const raw = data?.flowSeries ?? [];
     if (raw.length === 0) return [];
     const sliced = raw.slice(-flowRange);
+    const localized = sliced.map((pt) => {
+      const d = new Date(pt.date);
+      const label = Number.isNaN(d.getTime())
+        ? tn(pt.label)
+        : d.toLocaleDateString(isBn ? 'bn-BD' : 'en-US', {
+            month: 'short',
+            day: 'numeric',
+          });
+      return { ...pt, label };
+    });
+
     if (flowRange === 90) {
-      // Group 90 days into 15-point 6-day buckets for clean readability
-      const buckets: typeof sliced = [];
-      for (let i = 0; i < sliced.length; i += 6) {
-        const chunk = sliced.slice(i, i + 6);
+      const buckets: typeof localized = [];
+      for (let i = 0; i < localized.length; i += 6) {
+        const chunk = localized.slice(i, i + 6);
         buckets.push({
           date: chunk[0].date,
           label: chunk[0].label,
@@ -215,8 +248,8 @@ export function DashboardPage() {
       }
       return buckets;
     }
-    return sliced;
-  }, [data?.flowSeries, flowRange]);
+    return localized;
+  }, [data?.flowSeries, flowRange, isBn, tn]);
 
   const recentSparkPoints = useMemo(() => {
     const raw = (data?.flowSeries ?? []).slice(-10);
@@ -228,14 +261,14 @@ export function DashboardPage() {
     return (
       <div className="space-y-6">
         <Skeleton className="h-32 w-full rounded-2xl" />
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
           {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-20 rounded-2xl" />
+            <Skeleton key={i} className="h-24 rounded-2xl" />
           ))}
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 hms-kpi-grid">
+        <div className="hms-kpi-grid">
           {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-36 rounded-2xl" />
+            <Skeleton key={i} className="h-40 rounded-2xl" />
           ))}
         </div>
         <div className="hms-dashboard-split">
@@ -249,25 +282,54 @@ export function DashboardPage() {
   if (error || !data) {
     return (
       <ErrorState
-        title="Unable to load hospital telemetry"
-        message="Live hospital operational telemetry could not be retrieved right now."
+        title={isBn ? 'হাসপাতালের তথ্য লোড করা যায়নি' : 'Unable to load hospital telemetry'}
+        message={
+          isBn
+            ? 'এই মুহূর্তে লাইভ অপারেশনাল তথ্য পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।'
+            : 'Live hospital operational telemetry could not be retrieved right now.'
+        }
         onRetry={() => refetch()}
       />
     );
   }
 
   const k = data.kpis;
-  const totalBeds = k.totalBeds ?? 0;
-  const freeBeds = k.freeBeds ?? Math.max(0, totalBeds - (k.occupiedBeds ?? 0));
-  const icuPct = k.icuOccupancyPct ?? 0;
-  const icuOcc = k.icuOccupied ?? 0;
-  const icuTot = k.icuTotal ?? 0;
-  const pendingReports = k.pendingReports ?? k.pendingLabs + (k.pendingRadiology ?? 0);
-
-  const occBeds = Math.max(0, totalBeds - freeBeds);
+  const totalBeds = Math.max(0, k.totalBeds ?? 0);
+  const rawFreeBeds = Math.max(0, k.freeBeds ?? Math.max(0, totalBeds - (k.occupiedBeds ?? 0)));
+  const occBeds = Math.min(
+    totalBeds,
+    Math.max(0, typeof k.occupiedBeds === 'number' ? k.occupiedBeds : Math.max(0, totalBeds - rawFreeBeds)),
+  );
+  const freeBeds = Math.min(totalBeds, rawFreeBeds);
+  const turnoverBeds = Math.max(0, totalBeds - occBeds - freeBeds);
   const occPct = totalBeds > 0 ? Math.round((occBeds / totalBeds) * 100) : 0;
+
+  const icuTot = Math.max(0, k.icuTotal ?? 0);
+  const icuOcc = Math.min(icuTot, Math.max(0, k.icuOccupied ?? 0));
+  const icuFree = Math.max(0, icuTot - icuOcc);
+  const icuPct = icuTot > 0 ? Math.round((icuOcc / icuTot) * 100) : 0;
+
+  const pendingReports = k.pendingReports ?? k.pendingLabs + (k.pendingRadiology ?? 0);
   const refundedAmt = k.refundedAmount ?? 0;
   const grossRev = k.grossRevenue ?? k.totalRevenue;
+  const erCrit = k.erCritical ?? 0;
+  const erStandard = Math.max(0, k.activeEmergency - erCrit);
+
+  const lastSyncLabel = isFetching
+    ? isBn
+      ? 'সিঙ্ক হচ্ছে…'
+      : 'Syncing…'
+    : data.lastUpdated
+      ? tn(
+          new Date(data.lastUpdated).toLocaleTimeString(isBn ? 'bn-BD' : 'en-GB', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          }),
+        )
+      : isBn
+        ? 'লাইভ সিঙ্ক'
+        : 'Live Sync';
 
   const kpiTiles: {
     key: string;
@@ -286,10 +348,14 @@ export function DashboardPage() {
   }[] = [
     {
       key: 'patients',
-      title: "Today's Patients",
-      value: fmtNumber(k.todayPatients ?? k.todayAppointments),
-      subtitle: `${fmtNumber(k.totalPatients)} total registered`,
-      meta: `${fmtNumber(k.activeAdmissions)} admitted`,
+      title: isBn ? 'আজকের রোগী' : "Today's Patients",
+      value: <NumberTicker value={k.todayPatients ?? k.todayAppointments} />,
+      subtitle: isBn
+        ? `${fmtNumber(k.totalPatients)} জন নিবন্ধিত`
+        : `${fmtNumber(k.totalPatients)} total registered`,
+      meta: isBn
+        ? `${fmtNumber(k.activeAdmissions)} জন ভর্তি`
+        : `${fmtNumber(k.activeAdmissions)} admitted`,
       spark: recentSparkPoints,
       tone: 'butter',
       icon: UserRound,
@@ -298,10 +364,14 @@ export function DashboardPage() {
     },
     {
       key: 'appointments',
-      title: "Today's Appointments",
-      value: fmtNumber(k.todayAppointments),
-      subtitle: `${fmtNumber(k.totalAppointments)} total scheduled`,
-      meta: `${fmtNumber(k.availableDoctors ?? k.activeStaff)} doctors available`,
+      title: isBn ? 'আজকের অ্যাপয়েন্টমেন্ট' : "Today's Appointments",
+      value: <NumberTicker value={k.todayAppointments} />,
+      subtitle: isBn
+        ? `মোট ${fmtNumber(k.totalAppointments)} টি নির্ধারিত`
+        : `${fmtNumber(k.totalAppointments)} total scheduled`,
+      meta: isBn
+        ? `${fmtNumber(k.availableDoctors ?? k.activeStaff)} জন চিকিৎসক উপলব্ধ`
+        : `${fmtNumber(k.availableDoctors ?? k.activeStaff)} doctors available`,
       spark: (data.flowSeries ?? []).slice(-7).map((d) => d.appointments),
       tone: 'sky',
       icon: CalendarCheck,
@@ -310,56 +380,84 @@ export function DashboardPage() {
     },
     {
       key: 'beds',
-      title: 'Available Beds',
-      value: `${fmtNumber(freeBeds)} / ${fmtNumber(totalBeds)}`,
-      subtitle: `${occBeds} occupied · ${occPct}% utilization`,
+      title: isBn ? 'উপলব্ধ শয্যা' : 'Available Beds',
+      value: (
+        <>
+          <NumberTicker value={freeBeds} /> / <NumberTicker value={totalBeds} />
+        </>
+      ),
+      subtitle: isBn
+        ? turnoverBeds > 0
+          ? `${fmtNumber(occBeds)} দখল · ${fmtNumber(turnoverBeds)} প্রস্তুত হচ্ছে`
+          : `${fmtNumber(occBeds)} টি দখল · ${fmtNumber(occPct)}% ব্যবহার`
+        : turnoverBeds > 0
+          ? `${fmtNumber(occBeds)} occupied · ${fmtNumber(turnoverBeds)} turnover`
+          : `${fmtNumber(occBeds)} occupied · ${fmtNumber(occPct)}% utilization`,
       progress: occPct,
-      progressLabel: `${occPct}% occupied`,
+      progressLabel: isBn ? `${fmtNumber(occPct)}% ব্যবহৃত` : `${fmtNumber(occPct)}% occupied`,
       tone: 'aqua',
       icon: BedDouble,
       to: '/wards',
-      badge: occPct >= 90 ? { tone: 'warning', label: 'Near Full' } : null,
+      badge:
+        occPct >= 90
+          ? { tone: 'warning', label: isBn ? 'প্রায় পূর্ণ' : 'Near Full' }
+          : null,
       trendIcon: 'activity',
     },
     {
       key: 'icu',
-      title: 'ICU Occupancy',
-      value: `${icuPct}%`,
-      subtitle: `${icuOcc} of ${icuTot} ICU beds in use`,
+      title: isBn ? 'আইসিইউ দখল হার' : 'ICU Occupancy',
+      value: <NumberTicker value={icuPct} suffix="%" />,
+      subtitle: isBn
+        ? `${fmtNumber(icuTot)} টির মধ্যে ${fmtNumber(icuOcc)} টি ব্যবহৃত`
+        : `${fmtNumber(icuOcc)} of ${fmtNumber(icuTot)} ICU beds in use`,
       progress: icuPct,
-      progressLabel: `${Math.max(0, icuTot - icuOcc)} ICU free`,
+      progressLabel: isBn
+        ? `${fmtNumber(icuFree)} টি আইসিইউ খালি`
+        : `${fmtNumber(icuFree)} ICU free`,
       tone: 'lime',
       icon: HeartPulse,
       to: '/icu',
       badge:
         icuPct >= 85
-          ? { tone: 'critical', label: 'High Load' }
-          : { tone: 'ok', label: 'Stable' },
+          ? { tone: 'critical', label: isBn ? 'উচ্চ চাপ' : 'High Load' }
+          : { tone: 'ok', label: isBn ? 'স্থিতিশীল' : 'Stable' },
       trendIcon: 'activity',
     },
     {
       key: 'emergency',
-      title: 'Emergency Cases',
-      value: fmtNumber(k.activeEmergency),
-      subtitle: `${k.erCritical ?? 0} high-acuity`,
-      meta: `${Math.max(0, k.activeEmergency - (k.erCritical ?? 0))} standard`,
+      title: isBn ? 'জরুরি রোগী' : 'Emergency Cases',
+      value: <NumberTicker value={k.activeEmergency} />,
+      subtitle: isBn
+        ? `${fmtNumber(erCrit)} জন অতি গুরুতর`
+        : `${fmtNumber(erCrit)} high-acuity`,
+      meta: isBn
+        ? `${fmtNumber(erStandard)} জন সাধারণ`
+        : `${fmtNumber(erStandard)} standard`,
       spark: (data.flowSeries ?? []).slice(-7).map((d) => d.emergency),
       tone: 'butter',
       icon: Siren,
       to: '/emergency',
       badge:
-        (k.erCritical ?? 0) > 0
-          ? { tone: 'critical', label: 'Critical ER' }
+        erCrit > 0
+          ? { tone: 'critical', label: isBn ? 'গুরুতর ইআর' : 'Critical ER' }
           : k.activeEmergency > 0
-            ? { tone: 'warning', label: 'Active Queue' }
-            : { tone: 'ok', label: 'Clear' },
+            ? { tone: 'warning', label: isBn ? 'সক্রিয় সারি' : 'Active Queue' }
+            : { tone: 'ok', label: isBn ? 'স্বাভাবিক' : 'Clear' },
     },
     {
       key: 'adm-dis',
-      title: 'Admissions & Discharges',
-      value: `${k.admissionsToday ?? 0} / ${k.dischargesToday ?? 0}`,
-      subtitle: `${fmtNumber(k.activeAdmissions)} active inpatients`,
-      meta: 'In / Out today',
+      title: isBn ? 'ভর্তি ও ছাড়পত্র' : 'Admissions & Discharges',
+      value: (
+        <>
+          <NumberTicker value={k.admissionsToday ?? 0} /> /{' '}
+          <NumberTicker value={k.dischargesToday ?? 0} />
+        </>
+      ),
+      subtitle: isBn
+        ? `${fmtNumber(k.activeAdmissions)} জন সক্রিয় ভর্তি রোগী`
+        : `${fmtNumber(k.activeAdmissions)} active inpatients`,
+      meta: isBn ? 'আজ ভর্তি / ছাড়পত্র' : 'In / Out today',
       spark: (data.flowSeries ?? []).slice(-7).map((d) => d.admissions),
       tone: 'sky',
       icon: Activity,
@@ -368,26 +466,37 @@ export function DashboardPage() {
     },
     {
       key: 'reports',
-      title: 'Pending Diagnostics',
-      value: fmtNumber(pendingReports),
-      subtitle: `${k.pendingLabs} lab · ${k.pendingRadiology ?? 0} rad`,
-      meta: 'Pending sign-off',
+      title: isBn ? 'অপেক্ষমাণ ডায়াগনস্টিকস' : 'Pending Diagnostics',
+      value: <NumberTicker value={pendingReports} />,
+      subtitle: isBn
+        ? `${fmtNumber(k.pendingLabs)} ল্যাব · ${fmtNumber(k.pendingRadiology ?? 0)} রেডিওলজি`
+        : `${fmtNumber(k.pendingLabs)} lab · ${fmtNumber(k.pendingRadiology ?? 0)} rad`,
+      meta: isBn ? 'অনুমোদনের অপেক্ষায়' : 'Pending sign-off',
       tone: 'aqua',
       icon: FlaskConical,
       to: '/lab',
-      badge: pendingReports > 6 ? { tone: 'warning', label: 'Backlog' } : null,
+      badge:
+        pendingReports > 6
+          ? { tone: 'warning', label: isBn ? 'জমে আছে' : 'Backlog' }
+          : null,
       trendIcon: 'activity',
     },
     canViewRevenue
       ? {
           key: 'revenue',
-          title: "Today's Net Revenue",
-          value: fmtCurrency(k.todayRevenue ?? 0),
+          title: isBn ? 'আজকের নিট আয়' : "Today's Net Revenue",
+          value: <NumberTicker value={k.todayRevenue ?? 0} prefix="৳" decimals={2} />,
           subtitle:
             refundedAmt > 0
-              ? `Gross ${fmtCurrency(grossRev, 0)} · -${fmtCurrency(refundedAmt, 0)} refund`
-              : `All-time net ${fmtCurrency(k.totalRevenue)}`,
-          meta: `All-time ${fmtCurrency(k.totalRevenue, 0)}`,
+              ? isBn
+                ? `মোট ${fmtCurrency(grossRev, 0)} · -${fmtCurrency(refundedAmt, 0)} রিফান্ড`
+                : `Gross ${fmtCurrency(grossRev, 0)} · -${fmtCurrency(refundedAmt, 0)} refund`
+              : isBn
+                ? `সর্বমোট নিট ${fmtCurrency(k.totalRevenue)}`
+                : `All-time net ${fmtCurrency(k.totalRevenue)}`,
+          meta: isBn
+            ? `সর্বমোট ${fmtCurrency(k.totalRevenue, 0)}`
+            : `All-time ${fmtCurrency(k.totalRevenue, 0)}`,
           tone: 'lime',
           icon: Banknote,
           to: '/billing',
@@ -395,9 +504,11 @@ export function DashboardPage() {
         }
       : {
           key: 'doctors',
-          title: 'Available Doctors',
-          value: fmtNumber(k.availableDoctors ?? k.activeStaff),
-          subtitle: `${fmtNumber(k.activeStaff)} total active staff`,
+          title: isBn ? 'উপলব্ধ চিকিৎসক' : 'Available Doctors',
+          value: <NumberTicker value={k.availableDoctors ?? k.activeStaff} />,
+          subtitle: isBn
+            ? `মোট ${fmtNumber(k.activeStaff)} জন সক্রিয় কর্মী`
+            : `${fmtNumber(k.activeStaff)} total active staff`,
           tone: 'lime',
           icon: Stethoscope,
           to: '/doctors',
@@ -405,581 +516,684 @@ export function DashboardPage() {
         },
   ];
 
+  const quickActions = [
+    {
+      title: isBn ? 'রোগী নিবন্ধন' : 'Register Patient',
+      subtitle: isBn ? 'ভর্তি ও রোগীর তথ্য' : 'Intake & demographics',
+      to: '/patients',
+      icon: UserRound,
+      accent: 'text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/20',
+    },
+    {
+      title: isBn ? 'অ্যাপয়েন্টমেন্ট বুক' : 'Book Visit',
+      subtitle: isBn ? 'বহির্বিভাগ ও চিকিৎসক সূচি' : 'OPD & clinician calendar',
+      to: '/appointments',
+      icon: CalendarCheck,
+      accent: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
+    },
+    {
+      title: isBn ? 'জরুরি ট্রায়াজ' : 'Emergency Triage',
+      subtitle: isBn ? 'তাৎক্ষণিক জরুরি ভর্তি' : 'Immediate acuity intake',
+      to: '/emergency',
+      icon: Siren,
+      accent: 'text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20',
+    },
+    {
+      title: isBn ? 'ওয়ার্ড ও শয্যা' : 'Wards & Census',
+      subtitle: isBn
+        ? `${fmtNumber(freeBeds)} টি শয্যা খালি`
+        : `${fmtNumber(freeBeds)} beds available`,
+      to: '/wards',
+      icon: BedDouble,
+      accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    },
+  ];
+
   const appointmentsList = (data.todayAppointmentsList ?? data.upcomingAppointments ?? []).slice(0, 7);
   const wards = data.wardBreakdown ?? [];
   const tasks = data.pendingTasks ?? [];
 
-  const gridLineColor = darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
-  const tickTextColor = darkMode ? '#A7A9B1' : '#64748B';
+  const gridLineColor = darkMode ? 'rgba(148,163,184,0.1)' : 'rgba(15,23,42,0.06)';
+  const tickTextColor = darkMode ? '#94A3B8' : '#64748B';
+
+  const seriesNames = {
+    appointments: isBn ? 'বহির্বিভাগ অ্যাপয়েন্টমেন্ট' : 'Appointments',
+    admissions: isBn ? 'ভর্তি রোগী' : 'Admissions',
+    emergency: isBn ? 'জরুরি ট্রায়াজ' : 'Emergency',
+  };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Executive Command Hero Ribbon — Apple VisionOS Translucent Surface */}
-      <div className="relative overflow-hidden rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-2xl p-5 sm:p-7 neon-panel-static neon-tone-cyan neon-sheen">
-        {/* Subtle luminous ambient glow behind header */}
-        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#2997FF]/10 dark:bg-[#2997FF]/15 blur-3xl" />
-        <div className="pointer-events-none absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-[#A78BFA]/10 dark:bg-[#A78BFA]/10 blur-3xl" />
-
-        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5">
-          <div className="min-w-0 space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#2997FF] tracking-wide uppercase text-[11px]">
-                <span className="h-2 w-2 rounded-full bg-[#2997FF] animate-pulse" />
-                Project Aurora · Command Center
-              </span>
-              <span className="text-black/20 dark:text-white/20 hidden sm:inline">/</span>
-              <span className="text-slate-500 dark:text-[#A7A9B1] font-medium hidden sm:inline">
-                Level 1 Trauma Center
-              </span>
-              <span className="text-black/20 dark:text-white/20 hidden sm:inline">/</span>
-              <span className="text-slate-500 dark:text-[#A7A9B1] font-mono tabular-nums whitespace-nowrap">
-                Day Shift 07:00–19:00
-              </span>
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-[#F5F5F7]">
-              {getTimeGreeting()}, {user?.firstName || 'Doctor'}
-            </h1>
-
-            <p className="text-xs sm:text-[13px] text-slate-500 dark:text-[#A7A9B1] tabular-nums font-normal">
-              <span className="text-slate-700 dark:text-slate-300 font-semibold">{fmtNumber(k.activeAdmissions)}</span> inpatients ·{' '}
-              <span className="text-slate-700 dark:text-slate-300 font-semibold">{fmtNumber(freeBeds)}</span> beds free ({occPct}% census) ·{' '}
-              <span className="text-slate-700 dark:text-slate-300 font-semibold">{fmtNumber(k.activeEmergency)}</span> ER cases ·{' '}
-              <span className="text-slate-700 dark:text-slate-300 font-semibold">{fmtNumber(pendingReports)}</span> pending diagnostics
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0 hms-action-strip">
-            {/* Live sync pill */}
-            <button
-              type="button"
-              onClick={() => refetch()}
-              disabled={isFetching}
-              title="Refresh live telemetry"
-              className="inline-flex items-center gap-2 rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.03] dark:bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-[#D8DCE5] hover:bg-black/[0.06] dark:hover:bg-white/[0.08] transition-all whitespace-nowrap"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin text-[#2997FF]' : 'text-slate-400 dark:text-[#A7A9B1]'}`} />
-              <span className="tabular-nums font-mono text-[11.5px]">
-                {isFetching
-                  ? 'Syncing…'
-                  : data.lastUpdated
-                    ? new Date(data.lastUpdated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
-                    : 'Live Sync'}
-              </span>
-            </button>
-
-            {roleActions.secondary.map((act) => (
-              <Button key={act.to} variant="secondary" onClick={() => navigate(act.to)}>
-                {act.label}
-              </Button>
-            ))}
-
-            <Button onClick={() => navigate(roleActions.primary.to)}>
-              {roleActions.primary.label}
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      {/* Fast Workflow Island — Apple Segmented Quick Action Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/patients')}
-          className="group text-left rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-4 active:scale-[0.99] neon-panel neon-sheen neon-tone-cyan"
-        >
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="h-9 w-9 rounded-xl flex items-center justify-center neon-kpi-icon">
-              <UserRound className="h-4 w-4" />
-            </div>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
-              P
-            </kbd>
-          </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#06B6D4] dark:group-hover:text-[#22D3EE] transition-colors">
-            Register Patient
-          </p>
-          <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
-            Intake &amp; demographics
-          </p>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('/appointments')}
-          className="group text-left rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-4 active:scale-[0.99] neon-panel neon-sheen neon-tone-violet"
-        >
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="h-9 w-9 rounded-xl flex items-center justify-center neon-kpi-icon">
-              <CalendarCheck className="h-4 w-4" />
-            </div>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
-              A
-            </kbd>
-          </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#8B5CF6] dark:group-hover:text-[#A78BFA] transition-colors">
-            Book Visit
-          </p>
-          <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
-            OPD &amp; clinician calendar
-          </p>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('/emergency')}
-          className="group text-left rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-4 active:scale-[0.99] neon-panel neon-sheen neon-tone-rose"
-        >
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="h-9 w-9 rounded-xl flex items-center justify-center neon-kpi-icon">
-              <Siren className="h-4 w-4" />
-            </div>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
-              E
-            </kbd>
-          </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#F43F5E] dark:group-hover:text-[#FB7185] transition-colors">
-            Emergency Triage
-          </p>
-          <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
-            Immediate acuity intake
-          </p>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('/wards')}
-          className="group text-left rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-4 active:scale-[0.99] neon-panel neon-sheen neon-tone-emerald"
-        >
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="h-9 w-9 rounded-xl flex items-center justify-center neon-kpi-icon">
-              <BedDouble className="h-4 w-4" />
-            </div>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-[#A7A9B1] bg-black/[0.03] dark:bg-white/[0.05] rounded-md border border-black/[0.04] dark:border-white/[0.06]">
-              W
-            </kbd>
-          </div>
-          <p className="text-xs font-semibold text-slate-900 dark:text-[#F5F5F7] group-hover:text-[#10B981] dark:group-hover:text-[#34D399] transition-colors">
-            Wards &amp; Census
-          </p>
-          <p className="text-[11px] text-slate-500 dark:text-[#A7A9B1] truncate mt-0.5">
-            {freeBeds} beds available
-          </p>
-        </button>
-      </div>
-
-      {/* Eight Clickable KPI Tiles (2 rows of 4) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 hms-kpi-grid">
-        {kpiTiles.map((tile) => (
-          <KpiCard
-            key={tile.key}
-            title={tile.title}
-            value={tile.value}
-            icon={tile.icon}
-            tone={tile.tone}
-            subtitle={tile.subtitle}
-            meta={tile.meta}
-            sparkData={tile.spark}
-            progress={tile.progress}
-            progressLabel={tile.progressLabel}
-            badge={tile.badge}
-            trendIcon={tile.trendIcon}
-            onClick={() => navigate(tile.to)}
+    <Stagger className="space-y-6">
+      {/* Executive Command Hero Banner — Calm Dark Slate Surface */}
+      <Item>
+        <section className="relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] bg-white dark:bg-[#111822] p-5 sm:p-7 shadow-sm">
+          {/* Very subtle top radial tint — no harsh neon orbs */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-70 dark:opacity-100"
+            style={{
+              background: darkMode
+                ? 'radial-gradient(640px 220px at 88% -15%, rgba(56, 189, 248, 0.08), transparent 70%)'
+                : 'radial-gradient(640px 220px at 88% -15%, rgba(37, 99, 235, 0.06), transparent 70%)',
+            }}
           />
+
+          <div className="relative z-10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5">
+            <div className="min-w-0 space-y-2">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#2563EB] dark:text-[#38BDF8] tracking-wide">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+                  {isBn ? 'কমান্ড সেন্টার' : 'Command Center'}
+                </span>
+                <span className="text-slate-300 dark:text-slate-600 hidden sm:inline">•</span>
+                <span className="text-slate-600 dark:text-[#B0BAC9] font-medium hidden sm:inline">
+                  {isBn ? 'লেভেল-১ ট্রমা সেন্টার' : 'Level 1 Trauma Center'}
+                </span>
+                <span className="text-slate-300 dark:text-slate-600 hidden sm:inline">•</span>
+                <span className="text-slate-500 dark:text-[#8492A6] tabular-nums whitespace-nowrap">
+                  {isBn ? 'দিবা শিফট ০৭:০০–১৯:০০' : 'Day Shift 07:00–19:00'}
+                </span>
+              </div>
+
+              <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#0B1220] dark:text-[#F1F5F9] leading-tight">
+                {getLocalizedGreeting(isBn)}, {getDisplayName(user?.firstName, isBn)}
+              </h1>
+
+              <p className="text-xs sm:text-[13.5px] text-slate-600 dark:text-[#94A3B8] tabular-nums leading-relaxed">
+                {isBn ? (
+                  <>
+                    <span className="font-semibold text-[#0B1220] dark:text-[#F1F5F9]">
+                      {fmtNumber(k.activeAdmissions)}
+                    </span>{' '}
+                    জন ভর্তি রোগী ·{' '}
+                    <span className="font-semibold text-[#0B1220] dark:text-[#F1F5F9]">
+                      {fmtNumber(freeBeds)}
+                    </span>{' '}
+                    টি শয্যা খালি ({fmtNumber(occPct)}% ব্যবহৃত) ·{' '}
+                    <span className="font-semibold text-[#0B1220] dark:text-[#F1F5F9]">
+                      {fmtNumber(k.activeEmergency)}
+                    </span>{' '}
+                    টি জরুরি কেস ·{' '}
+                    <span className="font-semibold text-[#0B1220] dark:text-[#F1F5F9]">
+                      {fmtNumber(pendingReports)}
+                    </span>{' '}
+                    টি অপেক্ষমাণ ডায়াগনস্টিকস
+                  </>
+                ) : (
+                  <>
+                    <span className="font-semibold text-[#0B1220] dark:text-[#F1F5F9]">
+                      {fmtNumber(k.activeAdmissions)}
+                    </span>{' '}
+                    inpatients ·{' '}
+                    <span className="font-semibold text-[#0B1220] dark:text-[#F1F5F9]">
+                      {fmtNumber(freeBeds)}
+                    </span>{' '}
+                    beds free ({fmtNumber(occPct)}% occupancy) ·{' '}
+                    <span className="font-semibold text-[#0B1220] dark:text-[#F1F5F9]">
+                      {fmtNumber(k.activeEmergency)}
+                    </span>{' '}
+                    ER cases ·{' '}
+                    <span className="font-semibold text-[#0B1220] dark:text-[#F1F5F9]">
+                      {fmtNumber(pendingReports)}
+                    </span>{' '}
+                    pending diagnostics
+                  </>
+                )}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0 hms-action-strip">
+              <button
+                type="button"
+                onClick={() => refetch()}
+                disabled={isFetching}
+                title={isBn ? 'লাইভ তথ্য রিফ্রেশ করুন' : 'Refresh live telemetry'}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50 dark:bg-[#161F2C] px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-[#1E2A3A] transition-colors whitespace-nowrap"
+              >
+                <RefreshCw
+                  className={`h-3.5 w-3.5 ${
+                    isFetching
+                      ? 'animate-spin text-[#38BDF8]'
+                      : 'text-slate-500 dark:text-[#8492A6]'
+                  }`}
+                />
+                <span className="tabular-nums text-xs">{lastSyncLabel}</span>
+              </button>
+
+              {roleActions.secondary.map((act) => (
+                <Button key={act.to} variant="secondary" onClick={() => navigate(act.to)}>
+                  {act.label}
+                </Button>
+              ))}
+
+              <Button variant="primary" onClick={() => navigate(roleActions.primary.to)}>
+                {roleActions.primary.label}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </section>
+      </Item>
+
+      {/* Quick Clinical Action Strip — Clean Cards without Single-Letter Shortcut Boxes */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {quickActions.map((act) => {
+          const Icon = act.icon;
+          return (
+            <Item key={act.to}>
+              <button
+                type="button"
+                onClick={() => navigate(act.to)}
+                className="w-full h-full group text-left rounded-2xl border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] bg-white dark:bg-[#111822] p-4 hover:border-slate-300 dark:hover:border-slate-600/70 hover:bg-slate-50/70 dark:hover:bg-[#161F2C] transition-all flex items-start gap-3.5"
+              >
+                <span
+                  className={`h-10 w-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${act.accent}`}
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-semibold text-[#0B1220] dark:text-[#F1F5F9] leading-snug truncate">
+                      {act.title}
+                    </p>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 dark:text-[#8492A6] group-hover:text-[#38BDF8] transition-colors shrink-0" />
+                  </div>
+                  <p className="text-xs text-slate-500 dark:text-[#8492A6] mt-0.5 leading-snug truncate">
+                    {act.subtitle}
+                  </p>
+                </div>
+              </button>
+            </Item>
+          );
+        })}
+      </div>
+
+      {/* Eight Clickable KPI Tiles — Responsive auto-fit/minmax Grid with Uniform Heights */}
+      <div className="hms-kpi-grid">
+        {kpiTiles.map((tile) => (
+          <Item key={tile.key} className="h-full">
+            <KpiCard
+              title={tile.title}
+              value={tile.value}
+              icon={tile.icon}
+              tone={tile.tone}
+              subtitle={tile.subtitle}
+              meta={tile.meta}
+              sparkData={tile.spark}
+              progress={tile.progress}
+              progressLabel={tile.progressLabel}
+              badge={tile.badge}
+              trendIcon={tile.trendIcon}
+              onClick={() => navigate(tile.to)}
+            />
+          </Item>
         ))}
       </div>
 
-      {/* Main Split Grid: Fluid Left & Slimmer Right Context Panel */}
+      {/* Main Split Grid */}
       <div className="hms-dashboard-split">
-        {/* Left Two-Thirds */}
         <div className="space-y-5 min-w-0">
           {/* Patient Flow Velocity Chart */}
-          <div className="rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 neon-panel-static neon-tone-cyan neon-sheen">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
-                  Patient Flow Velocity
-                </h2>
-                <p className="text-xs text-slate-500 dark:text-[#A7A9B1] mt-0.5">
-                  Daily outpatient visits, inpatient admissions, and emergency arrivals facility-wide.
-                </p>
-              </div>
+          <Item>
+            <section className="rounded-2xl border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] bg-white dark:bg-[#111822] p-5 sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div>
+                  <h2 className="text-base font-bold text-[#0B1220] dark:text-[#F1F5F9] tracking-tight">
+                    {isBn ? 'রোগী প্রবাহের গতি' : 'Patient Flow Velocity'}
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-[#8492A6] mt-1 leading-relaxed">
+                    {isBn
+                      ? 'প্রতিদিনের বহির্বিভাগ ভিজিট, ভর্তি এবং জরুরি রোগীর উপস্থিতি।'
+                      : 'Daily outpatient visits, inpatient admissions, and emergency arrivals facility-wide.'}
+                  </p>
+                </div>
 
-              {/* Apple Segmented Control */}
-              <div
-                role="group"
-                aria-label="Patient flow timeframe"
-                className="inline-flex items-center rounded-xl bg-black/[0.04] dark:bg-white/[0.05] p-1 border border-black/[0.04] dark:border-white/[0.06]"
-              >
-                {([7, 30, 90] as const).map((days) => (
-                  <button
-                    key={days}
-                    type="button"
-                    onClick={() => setFlowRange(days)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap ${
-                      flowRange === days
-                        ? 'bg-white dark:bg-[#1C202B] text-slate-900 dark:text-[#F5F5F7] shadow-sm'
-                        : 'text-slate-600 dark:text-[#A7A9B1] hover:text-slate-900 dark:hover:text-[#F5F5F7]'
-                    }`}
-                  >
-                    {days} Days
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600 dark:text-[#A7A9B1] mb-4">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#2997FF]" /> Outpatient Appointments
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#A78BFA]" /> Inpatient Admissions
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#FF9F0A]" /> Emergency Triage
-              </span>
-            </div>
-
-            <div className="h-68 w-full min-w-0">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={flowData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="gradFlowAppointments" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#2997FF" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#2997FF" stopOpacity={0.0} />
-                    </linearGradient>
-                    <linearGradient id="gradFlowAdmissions" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#A78BFA" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#A78BFA" stopOpacity={0.0} />
-                    </linearGradient>
-                    <linearGradient id="gradFlowEmergency" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#FF9F0A" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="#FF9F0A" stopOpacity={0.0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke={gridLineColor} vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: tickTextColor }} axisLine={false} tickLine={false} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: tickTextColor }} axisLine={false} tickLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: darkMode ? '#12141B' : '#FFFFFF',
-                      borderColor: darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)',
-                      borderRadius: '14px',
-                      color: darkMode ? '#F5F5F7' : '#08090D',
-                      fontSize: '12px',
-                      boxShadow: '0 12px 30px rgba(0,0,0,0.15)',
-                    }}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="appointments"
-                    name="Appointments"
-                    stroke="#2997FF"
-                    strokeWidth={2.5}
-                    fill="url(#gradFlowAppointments)"
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="admissions"
-                    name="Admissions"
-                    stroke="#A78BFA"
-                    strokeWidth={2}
-                    fill="url(#gradFlowAdmissions)"
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="emergency"
-                    name="Emergency"
-                    stroke="#FF9F0A"
-                    strokeWidth={2}
-                    fill="url(#gradFlowEmergency)"
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-
-          {/* Bed Occupancy by Ward */}
-          <div className="rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-4 neon-panel-static neon-tone-emerald neon-sheen">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
-                  Bed Occupancy by Ward
-                </h2>
-                <p className="text-xs text-slate-500 dark:text-[#A7A9B1]">
-                  Real-time ward capacity synchronized with Admissions &amp; Critical Care.
-                </p>
-              </div>
-              <Button variant="secondary" onClick={() => navigate('/wards')}>
-                Manage Wards
-              </Button>
-            </div>
-
-            {wards.length === 0 ? (
-              <p className="text-sm text-slate-500 dark:text-[#A7A9B1] py-8 text-center">
-                No wards currently registered.
-              </p>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {wards.map((w) => {
-                  const isHigh = w.occupancyPct >= 85;
-                  return (
+                <div
+                  role="group"
+                  aria-label={isBn ? 'সময়সীমা নির্বাচন' : 'Patient flow timeframe'}
+                  className="inline-flex items-center rounded-xl bg-slate-100 dark:bg-[#0D131C] p-1 border border-slate-200/70 dark:border-slate-700/60"
+                >
+                  {([7, 30, 90] as const).map((days) => (
                     <button
-                      key={w.id}
+                      key={days}
                       type="button"
-                      onClick={() => navigate(w.wardType === 'ICU' ? '/icu' : '/wards')}
-                      className={`text-left rounded-2xl border bg-black/[0.02] dark:bg-white/[0.025] p-4 space-y-3 group neon-panel neon-sheen ${
-                        isHigh ? 'neon-tone-rose' : 'neon-tone-cyan'
+                      onClick={() => setFlowRange(days)}
+                      className={`relative rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap tabular-nums ${
+                        flowRange === days
+                          ? 'text-[#0B1220] dark:text-[#F1F5F9]'
+                          : 'text-slate-600 dark:text-[#8492A6] hover:text-[#0B1220] dark:hover:text-[#F1F5F9]'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="font-semibold text-sm text-slate-900 dark:text-[#F5F5F7] truncate group-hover:text-[#06B6D4] dark:group-hover:text-[#22D3EE] transition-colors">
-                            {w.name}
-                          </p>
-                          <p className="text-xs text-slate-500 dark:text-[#A7A9B1]">
-                            {w.floor || 'Main Wing'} · {fmtEnum(w.wardType)}
-                          </p>
-                        </div>
-                        {isHigh ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FF453A]/10 text-[#FF453A] border border-[#FF453A]/20 px-2.5 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
-                            <AlertTriangle className="h-3 w-3" /> {w.occupancyPct}%
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center rounded-full bg-[#06B6D4]/12 text-[#06B6D4] dark:text-[#22D3EE] px-2.5 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
-                            {w.occupancyPct}%
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
-                        <div
-                          className="h-full rounded-full transition-all duration-500 neon-progress-bar"
-                          style={{ width: `${Math.min(100, w.occupancyPct)}%` }}
+                      {flowRange === days && (
+                        <motion.span
+                          layoutId="dashboard-flow-range"
+                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                          className="absolute inset-0 rounded-lg bg-white dark:bg-[#1E2A3A] shadow-sm"
                         />
-                      </div>
-
-                      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#A7A9B1] tabular-nums font-mono">
-                        <span>{w.occupied} occupied</span>
-                        <span>{w.available} free of {w.totalBeds}</span>
-                      </div>
+                      )}
+                      <span className="relative z-10">
+                        {isBn ? `${fmtNumber(days)} দিন` : `${days} Days`}
+                      </span>
                     </button>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
-            )}
-          </div>
+
+              <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600 dark:text-[#B0BAC9] mb-4">
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8]" />
+                  {seriesNames.appointments}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#818CF8]" />
+                  {seriesNames.admissions}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]" />
+                  {seriesNames.emergency}
+                </span>
+              </div>
+
+              <div className="h-72 w-full min-w-0">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={flowData} margin={{ top: 8, right: 12, left: -16, bottom: 4 }}>
+                    <defs>
+                      <linearGradient id="gradFlowAppointments" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#38BDF8" stopOpacity={0.28} />
+                        <stop offset="95%" stopColor="#38BDF8" stopOpacity={0.0} />
+                      </linearGradient>
+                      <linearGradient id="gradFlowAdmissions" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#818CF8" stopOpacity={0.24} />
+                        <stop offset="95%" stopColor="#818CF8" stopOpacity={0.0} />
+                      </linearGradient>
+                      <linearGradient id="gradFlowEmergency" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#FBBF24" stopOpacity={0.2} />
+                        <stop offset="95%" stopColor="#FBBF24" stopOpacity={0.0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridLineColor} vertical={false} />
+                    <XAxis
+                      dataKey="label"
+                      tick={{ fontSize: 11, fill: tickTextColor }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      allowDecimals={false}
+                      tickFormatter={(v) => fmtNumber(v)}
+                      tick={{ fontSize: 11, fill: tickTextColor }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip
+                      formatter={(value: any, name: any) => [fmtNumber(Number(value ?? 0)), String(name)]}
+                      contentStyle={{
+                        backgroundColor: darkMode ? '#161F2C' : '#FFFFFF',
+                        borderColor: darkMode ? 'rgba(148,163,184,0.2)' : 'rgba(15,23,42,0.1)',
+                        borderRadius: '12px',
+                        color: darkMode ? '#F1F5F9' : '#0B1220',
+                        fontSize: '12px',
+                        boxShadow: '0 10px 28px rgba(0,0,0,0.25)',
+                      }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="appointments"
+                      name={seriesNames.appointments}
+                      stroke="#38BDF8"
+                      strokeWidth={2.25}
+                      fill="url(#gradFlowAppointments)"
+                      animationDuration={900}
+                      animationEasing="ease-out"
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="admissions"
+                      name={seriesNames.admissions}
+                      stroke="#818CF8"
+                      strokeWidth={2}
+                      fill="url(#gradFlowAdmissions)"
+                      animationDuration={900}
+                      animationBegin={120}
+                      animationEasing="ease-out"
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="emergency"
+                      name={seriesNames.emergency}
+                      stroke="#FBBF24"
+                      strokeWidth={2}
+                      fill="url(#gradFlowEmergency)"
+                      animationDuration={900}
+                      animationBegin={240}
+                      animationEasing="ease-out"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </section>
+          </Item>
+
+          {/* Bed Occupancy by Ward */}
+          <Item>
+            <section className="rounded-2xl border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] bg-white dark:bg-[#111822] p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-bold text-[#0B1220] dark:text-[#F1F5F9] tracking-tight">
+                    {isBn ? 'ওয়ার্ড অনুযায়ী শয্যা দখল হার' : 'Bed Occupancy by Ward'}
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-[#8492A6] mt-0.5">
+                    {isBn
+                      ? 'ভর্তি ও ক্রিটিক্যাল কেয়ারের সাথে তাৎক্ষণিক সমন্বিত শয্যা তথ্য।'
+                      : 'Real-time ward capacity synchronized with Admissions & Critical Care.'}
+                  </p>
+                </div>
+                <Button variant="secondary" onClick={() => navigate('/wards')}>
+                  {isBn ? 'ওয়ার্ড পরিচালনা' : 'Manage Wards'}
+                </Button>
+              </div>
+
+              {wards.length === 0 ? (
+                <p className="text-sm text-slate-500 dark:text-[#8492A6] py-8 text-center">
+                  {isBn ? 'কোনো ওয়ার্ড নিবন্ধিত নেই।' : 'No wards currently registered.'}
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {wards.map((w) => {
+                    const safeTotal = Math.max(0, w.totalBeds);
+                    const safeOcc = Math.min(safeTotal, Math.max(0, w.occupied));
+                    const safeAvail = Math.min(safeTotal, Math.max(0, w.available));
+                    const safePct = safeTotal > 0 ? Math.round((safeOcc / safeTotal) * 100) : 0;
+                    const isHigh = safePct >= 85;
+                    return (
+                      <button
+                        key={w.id}
+                        type="button"
+                        onClick={() => navigate(w.wardType === 'ICU' ? '/icu' : '/wards')}
+                        className="text-left rounded-2xl border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] bg-slate-50/70 dark:bg-[#161F2C]/60 hover:bg-slate-100/70 dark:hover:bg-[#161F2C] hover:border-slate-300 dark:hover:border-slate-600/70 p-4 space-y-3 transition-colors group"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="font-semibold text-sm text-[#0B1220] dark:text-[#F1F5F9] leading-snug truncate group-hover:text-[#38BDF8] transition-colors">
+                              {t(w.name)}
+                            </p>
+                            <p className="text-xs text-slate-500 dark:text-[#8492A6] mt-0.5 leading-snug">
+                              {w.floor ? t(w.floor) : isBn ? 'মূল ভবন' : 'Main Wing'} · {fmtEnum(w.wardType)}
+                            </p>
+                          </div>
+                          {isHigh ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/12 text-rose-600 dark:text-rose-400 border border-rose-500/20 px-2.5 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
+                              <AlertTriangle className="h-3 w-3" /> {fmtNumber(safePct)}%
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center rounded-full bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/20 px-2.5 py-0.5 text-xs font-semibold shrink-0 tabular-nums">
+                              {fmtNumber(safePct)}%
+                            </span>
+                          )}
+                        </div>
+
+                        <AnimatedProgress
+                          value={Math.min(100, safePct)}
+                          className="h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-slate-700/60"
+                          barClassName={`rounded-full ${
+                            isHigh ? 'bg-rose-500' : 'bg-[#38BDF8]'
+                          }`}
+                        />
+
+                        <div className="flex items-center justify-between text-xs text-slate-600 dark:text-[#94A3B8] tabular-nums">
+                          <span>
+                            {isBn
+                              ? `${fmtNumber(safeOcc)} টি দখল`
+                              : `${fmtNumber(safeOcc)} occupied`}
+                          </span>
+                          <span>
+                            {isBn
+                              ? `${fmtNumber(safeTotal)} টির মধ্যে ${fmtNumber(safeAvail)} টি খালি`
+                              : `${fmtNumber(safeAvail)} free of ${fmtNumber(safeTotal)}`}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          </Item>
 
           {/* Today's Scheduled Appointments */}
-          <div className="rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-4 neon-panel-static neon-tone-violet neon-sheen">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
-                  Today&apos;s Appointments
-                </h2>
-                <p className="text-xs text-slate-500 dark:text-[#A7A9B1]">
-                  Upcoming consultations and scheduled outpatient appointments.
-                </p>
+          <Item>
+            <section className="rounded-2xl border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] bg-white dark:bg-[#111822] p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-bold text-[#0B1220] dark:text-[#F1F5F9] tracking-tight">
+                    {isBn ? 'আজকের অ্যাপয়েন্টমেন্ট তালিকা' : "Today's Appointments"}
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-[#8492A6] mt-0.5">
+                    {isBn
+                      ? 'আসন্ন পরামর্শ ও নির্ধারিত বহির্বিভাগ সাক্ষাৎসমূহ।'
+                      : 'Upcoming consultations and scheduled outpatient appointments.'}
+                  </p>
+                </div>
+                <Button variant="secondary" onClick={() => navigate('/appointments')}>
+                  {isBn ? 'পূর্ণ সময়সূচি' : 'Full Schedule'}
+                </Button>
               </div>
-              <Button variant="secondary" onClick={() => navigate('/appointments')}>
-                Full Schedule
-              </Button>
-            </div>
 
-            {appointmentsList.length === 0 ? (
-              <div className="py-10 text-center text-sm text-slate-500 dark:text-[#A7A9B1]">
-                No appointments scheduled for today.
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-[13px] border-collapse">
-                  <thead>
-                    <tr className="border-b border-black/[0.06] dark:border-white/[0.06] text-[11.5px] font-semibold text-slate-500 dark:text-[#A7A9B1] whitespace-nowrap text-left">
-                      <th className="py-2.5 pr-4">Patient</th>
-                      <th className="py-2.5 pr-4">Doctor</th>
-                      <th className="py-2.5 pr-4">Scheduled</th>
-                      <th className="py-2.5 text-right">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-black/[0.04] dark:divide-white/[0.04] tabular-nums">
-                    {appointmentsList.map((a) => {
-                      const isCritical = a.status === 'CANCELLED' || a.status === 'NO_SHOW';
-                      const isWarning = a.status === 'CHECKED_IN';
-                      return (
-                        <tr
-                          key={a.id}
-                          onClick={() => navigate('/appointments')}
-                          className="cursor-pointer"
-                        >
-                          <td className="py-3 pr-4">
-                            <div className="font-semibold text-slate-900 dark:text-[#F5F5F7]">
-                              {a.patient.firstName} {a.patient.lastName}
-                            </div>
-                            <div className="text-xs font-mono text-slate-500 dark:text-[#A7A9B1]">
-                              {a.patient.patientCode}
-                            </div>
-                          </td>
-                          <td className="py-3 pr-4">
-                            <div className="font-medium text-slate-800 dark:text-slate-200">
-                              {fmtDoctorName(a.doctor)}
-                            </div>
-                            {a.doctor.department?.name && (
-                              <div className="text-xs text-slate-500 dark:text-[#A7A9B1]">
-                                {a.doctor.department.name}
+              {appointmentsList.length === 0 ? (
+                <div className="py-10 text-center text-sm text-slate-500 dark:text-[#8492A6]">
+                  {isBn
+                    ? 'আজ কোনো অ্যাপয়েন্টমেন্ট নির্ধারিত নেই।'
+                    : 'No appointments scheduled for today.'}
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-[13px] border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-200/80 dark:border-slate-700/50 text-xs font-semibold text-slate-500 dark:text-[#94A3B8] whitespace-nowrap text-left">
+                        <th className="py-2.5 pr-4">{isBn ? 'রোগী' : 'Patient'}</th>
+                        <th className="py-2.5 pr-4">{isBn ? 'চিকিৎসক' : 'Doctor'}</th>
+                        <th className="py-2.5 pr-4">{isBn ? 'নির্ধারিত সময়' : 'Scheduled'}</th>
+                        <th className="py-2.5 text-right">{isBn ? 'অবস্থা' : 'Status'}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 tabular-nums">
+                      {appointmentsList.map((a, idx) => {
+                        const isCritical = a.status === 'CANCELLED' || a.status === 'NO_SHOW';
+                        const isWarning = a.status === 'CHECKED_IN';
+                        return (
+                          <motion.tr
+                            key={a.id}
+                            variants={rowVariants}
+                            initial="hidden"
+                            animate="show"
+                            custom={idx}
+                            onClick={() => navigate('/appointments')}
+                            className="cursor-pointer"
+                          >
+                            <td className="py-3 pr-4">
+                              <div className="font-semibold text-[#0B1220] dark:text-[#F1F5F9]">
+                                {a.patient.firstName} {a.patient.lastName}
                               </div>
-                            )}
-                          </td>
-                          <td className="py-3 pr-4 whitespace-nowrap text-xs text-slate-600 dark:text-[#A7A9B1] font-mono">
-                            {fmtDateTime(a.scheduledAt)}
-                          </td>
-                          <td className="py-3 text-right">
-                            <span
-                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${
-                                isCritical
-                                  ? 'bg-[#FF453A]/10 text-[#FF453A]'
-                                  : isWarning
-                                    ? 'bg-[#FF9F0A]/10 text-[#FF9F0A]'
-                                    : 'bg-[#2997FF]/10 text-[#2997FF]'
-                              }`}
-                            >
-                              {isCritical ? (
-                                <AlertTriangle className="h-3 w-3" />
-                              ) : isWarning ? (
-                                <Clock className="h-3 w-3" />
-                              ) : (
-                                <CheckCircle2 className="h-3 w-3" />
+                              <div className="text-xs font-mono text-slate-500 dark:text-[#8492A6]">
+                                {a.patient.patientCode}
+                              </div>
+                            </td>
+                            <td className="py-3 pr-4">
+                              <div className="font-medium text-slate-800 dark:text-[#CBD5E1]">
+                                {fmtDoctorName(a.doctor)}
+                              </div>
+                              {a.doctor.department?.name && (
+                                <div className="text-xs text-slate-500 dark:text-[#8492A6]">
+                                  {t(a.doctor.department.name)}
+                                </div>
                               )}
-                              {fmtEnum(a.status)}
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
+                            </td>
+                            <td className="py-3 pr-4 whitespace-nowrap text-xs text-slate-600 dark:text-[#94A3B8]">
+                              {fmtDateTime(a.scheduledAt)}
+                            </td>
+                            <td className="py-3 text-right">
+                              <span
+                                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${
+                                  isCritical
+                                    ? 'bg-rose-500/12 text-rose-600 dark:text-rose-400'
+                                    : isWarning
+                                      ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
+                                      : 'bg-sky-500/12 text-sky-700 dark:text-sky-300'
+                                }`}
+                              >
+                                {isCritical ? (
+                                  <AlertTriangle className="h-3 w-3" />
+                                ) : isWarning ? (
+                                  <Clock className="h-3 w-3" />
+                                ) : (
+                                  <CheckCircle2 className="h-3 w-3" />
+                                )}
+                                {fmtEnum(a.status)}
+                              </span>
+                            </td>
+                          </motion.tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          </Item>
         </div>
 
         {/* Right Context Panel: Urgent Alerts & Pending Tasks */}
         <div className="hms-context-grid min-w-0">
-          {/* Urgent Alerts Island */}
-          <div className="rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-3.5 neon-panel-static neon-tone-rose neon-sheen">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
-                Urgent Alerts
-              </h2>
-              <Button variant="ghost" className="text-xs px-2.5 py-1" onClick={() => navigate('/notifications')}>
-                View All
-              </Button>
-            </div>
+          <Item>
+            <section className="rounded-2xl border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] bg-white dark:bg-[#111822] p-5 sm:p-6 space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-[#0B1220] dark:text-[#F1F5F9] tracking-tight">
+                  {isBn ? 'জরুরি সতর্কতা' : 'Urgent Alerts'}
+                </h2>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => navigate('/notifications')}
+                >
+                  {isBn ? 'সব দেখুন' : 'View All'}
+                </Button>
+              </div>
 
-            <div className="space-y-2.5">
-              {data.alerts.map((alert) => {
-                const isCritical = alert.severity === 'critical';
-                const isWarning = alert.severity === 'warning';
-                return (
-                  <button
-                    key={alert.id}
-                    type="button"
-                    onClick={() => navigate(alert.to || '/notifications')}
-                    className={`w-full text-left rounded-2xl p-3.5 border flex items-start justify-between gap-3 neon-panel neon-sheen ${
-                      isCritical
-                        ? 'neon-tone-rose bg-[#FF453A]/5'
-                        : isWarning
-                          ? 'neon-tone-amber bg-[#FF9F0A]/5'
-                          : 'neon-tone-cyan bg-[#2997FF]/5'
-                    }`}
-                  >
-                    <div className="flex items-start gap-2.5 min-w-0">
-                      {isCritical ? (
-                        <Siren className="h-4 w-4 text-[#FF453A] shrink-0 mt-0.5" />
-                      ) : isWarning ? (
-                        <AlertTriangle className="h-4 w-4 text-[#FF9F0A] shrink-0 mt-0.5" />
-                      ) : (
-                        <Info className="h-4 w-4 text-[#2997FF] shrink-0 mt-0.5" />
-                      )}
-                      <div className="min-w-0">
-                        <span
-                          className={`inline-block text-[11px] font-semibold mb-0.5 ${
-                            isCritical
-                              ? 'text-[#FF453A]'
-                              : isWarning
-                                ? 'text-[#FF9F0A]'
-                                : 'text-[#2997FF]'
-                          }`}
-                        >
-                          {isCritical ? 'Critical' : isWarning ? 'Warning' : 'Notice'}
-                        </span>
-                        <p className="text-sm font-medium text-slate-900 dark:text-[#F5F5F7] leading-snug">
-                          {alert.label}
-                        </p>
-                      </div>
-                    </div>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums shrink-0 ${
+              <div className="space-y-2.5">
+                {data.alerts.map((alert) => {
+                  const isCritical = alert.severity === 'critical';
+                  const isWarning = alert.severity === 'warning';
+                  return (
+                    <button
+                      key={alert.id}
+                      type="button"
+                      onClick={() => navigate(alert.to || '/notifications')}
+                      className={`w-full text-left rounded-xl p-3.5 border flex items-start justify-between gap-3 transition-colors ${
                         isCritical
-                          ? 'bg-[#FF453A] text-white shadow-sm'
+                          ? 'border-rose-500/25 bg-rose-500/[0.06] hover:bg-rose-500/[0.1]'
                           : isWarning
-                            ? 'bg-[#FF9F0A] text-white shadow-sm'
-                            : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                            ? 'border-amber-500/25 bg-amber-500/[0.06] hover:bg-amber-500/[0.1]'
+                            : 'border-sky-500/25 bg-sky-500/[0.06] hover:bg-sky-500/[0.1]'
                       }`}
                     >
-                      {alert.count}
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        {isCritical ? (
+                          <Siren className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
+                        ) : isWarning ? (
+                          <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+                        ) : (
+                          <Info className="h-4 w-4 text-sky-500 shrink-0 mt-0.5" />
+                        )}
+                        <div className="min-w-0">
+                          <span
+                            className={`inline-block text-[11px] font-semibold mb-0.5 ${
+                              isCritical
+                                ? 'text-rose-600 dark:text-rose-400'
+                                : isWarning
+                                  ? 'text-amber-700 dark:text-amber-300'
+                                  : 'text-sky-700 dark:text-sky-300'
+                            }`}
+                          >
+                            {isCritical
+                              ? isBn
+                                ? 'গুরুতর'
+                                : 'Critical'
+                              : isWarning
+                                ? isBn
+                                  ? 'সতর্কতা'
+                                  : 'Warning'
+                                : isBn
+                                  ? 'বিজ্ঞপ্তি'
+                                  : 'Notice'}
+                          </span>
+                          <p className="text-[13px] font-medium text-[#0B1220] dark:text-[#F1F5F9] leading-snug">
+                            {t(alert.label)}
+                          </p>
+                        </div>
+                      </div>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums shrink-0 ${
+                          isCritical
+                            ? 'bg-rose-600 text-white'
+                            : isWarning
+                              ? 'bg-amber-500 text-slate-950'
+                              : 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900'
+                        }`}
+                      >
+                        {fmtNumber(alert.count)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          </Item>
+
+          <Item>
+            <section className="rounded-2xl border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] bg-white dark:bg-[#111822] p-5 sm:p-6 space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-[#0B1220] dark:text-[#F1F5F9] tracking-tight">
+                  {isBn ? 'অপেক্ষমাণ কাজ' : 'Pending Tasks'}
+                </h2>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-[#161F2C] border border-slate-200/80 dark:border-slate-700/60 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-[#CBD5E1] tabular-nums">
+                  <ClipboardCheck className="h-3.5 w-3.5 text-amber-500" />
+                  {isBn
+                    ? `${fmtNumber(tasks.reduce((s, tItem) => s + tItem.count, 0))} টি খোলা`
+                    : `${fmtNumber(tasks.reduce((s, tItem) => s + tItem.count, 0))} open`}
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                {tasks.map((task) => (
+                  <button
+                    key={task.id}
+                    type="button"
+                    onClick={() => navigate(task.to)}
+                    className="w-full text-left rounded-xl border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] bg-slate-50/70 dark:bg-[#161F2C]/60 hover:bg-slate-100/70 dark:hover:bg-[#161F2C] hover:border-slate-300 dark:hover:border-slate-600/70 p-3.5 flex items-center justify-between gap-3 group transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-slate-500 dark:text-[#8492A6]">
+                        {t(task.category)}
+                      </p>
+                      <p className="text-[13px] font-medium text-[#0B1220] dark:text-[#F1F5F9] leading-snug truncate mt-0.5 group-hover:text-[#38BDF8] transition-colors">
+                        {t(task.title)}
+                      </p>
+                    </div>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums shrink-0 ${
+                        task.count > 0
+                          ? 'bg-[#2563EB] text-white'
+                          : 'bg-slate-200/80 dark:bg-slate-700/60 text-slate-600 dark:text-[#94A3B8]'
+                      }`}
+                    >
+                      {fmtNumber(task.count)}
                     </span>
                   </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Pending Tasks Island */}
-          <div className="rounded-2xl border bg-white/85 dark:bg-[#12141B]/80 backdrop-blur-xl p-5 sm:p-6 space-y-3.5 neon-panel-static neon-tone-amber neon-sheen">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F7] tracking-tight">
-                Pending Tasks
-              </h2>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.05] dark:border-white/[0.06] px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-[#D8DCE5] tabular-nums font-mono">
-                <ClipboardCheck className="h-3.5 w-3.5 text-[#F59E0B] dark:text-[#FBBF24]" />
-                {tasks.reduce((s, t) => s + t.count, 0)} open
-              </span>
-            </div>
-
-            <div className="space-y-2">
-              {tasks.map((task) => (
-                <button
-                  key={task.id}
-                  type="button"
-                  onClick={() => navigate(task.to)}
-                  className={`w-full text-left rounded-2xl border bg-black/[0.02] dark:bg-white/[0.025] p-3.5 flex items-center justify-between gap-3 group neon-panel neon-sheen ${
-                    task.count > 0 ? 'neon-tone-amber' : 'neon-tone-cyan'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium text-slate-500 dark:text-[#A7A9B1]">
-                      {task.category}
-                    </p>
-                    <p className="text-sm font-medium text-slate-900 dark:text-[#F5F5F7] truncate mt-0.5 group-hover:text-[#06B6D4] dark:group-hover:text-[#22D3EE] transition-colors">
-                      {task.title}
-                    </p>
-                  </div>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums shrink-0 ${
-                      task.count > 0
-                        ? 'bg-[#2997FF] text-white'
-                        : 'bg-black/[0.04] dark:bg-white/[0.05] text-slate-500 dark:text-[#A7A9B1]'
-                    }`}
-                  >
-                    {task.count}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
+                ))}
+              </div>
+            </section>
+          </Item>
         </div>
       </div>
-    </div>
+    </Stagger>
   );
 }

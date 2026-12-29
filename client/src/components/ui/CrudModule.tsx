@@ -10,6 +10,7 @@ import { QuickModal } from './QuickModal';
 import { Avatar } from './Avatar';
 import { PhotoUploader, UploadCategory } from './PhotoUploader';
 import { MasterColumn, MasterRowAction, MasterTable } from './MasterTable';
+import { Item, Stagger } from '../../motion';
 
 export interface FieldDef {
   name: string;
@@ -527,11 +528,15 @@ export function CrudModulePage({
 }) {
   const { t } = useLanguage();
   return (
-    <div className="space-y-5">
-      <PageHeader title={t(title)} subtitle={t(subtitle)} />
+    <Stagger className="space-y-5">
+      <Item>
+        <PageHeader title={t(title)} subtitle={t(subtitle)} />
+      </Item>
       {resources.map((r) => (
-        <CrudSection key={r.key} config={r} />
+        <Item key={r.key}>
+          <CrudSection config={r} />
+        </Item>
       ))}
-    </div>
+    </Stagger>
   );
 }

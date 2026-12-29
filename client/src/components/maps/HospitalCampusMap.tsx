@@ -105,19 +105,7 @@ function MapsStatusOverlay() {
 }
 
 export function MapsProvider({ children }: { children: React.ReactNode }) {
-  if (!GOOGLE_MAPS_API_KEY) {
-    return <>{children}</>;
-  }
-  return (
-    <APIProvider
-      apiKey={GOOGLE_MAPS_API_KEY}
-      libraries={['marker', 'places', 'routes']}
-      language="en"
-      region="BD"
-    >
-      {children}
-    </APIProvider>
-  );
+  return <>{children}</>;
 }
 
 interface HospitalCampusMapProps {
@@ -166,43 +154,50 @@ export function HospitalCampusMap({
   }
 
   return (
-    <div
-      className={`relative w-full ${heightClassName} rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]`}
+    <APIProvider
+      apiKey={GOOGLE_MAPS_API_KEY}
+      libraries={['marker', 'places', 'routes']}
+      language="en"
+      region="BD"
     >
-      <MapsStatusOverlay />
-      <GoogleMap
-        defaultCenter={center}
-        defaultZoom={zoom}
-        mapId="DEMO_MAP_ID"
-        gestureHandling="greedy"
-        internalUsageAttributionIds={[MAPS_ATTRIBUTION_ID]}
-        style={{ width: '100%', height: '100%' }}
-        onClick={(ev) => {
-          setSelectedMarkerId(null);
-          if (onMapClick && ev.detail?.latLng) {
-            onMapClick({ lat: ev.detail.latLng.lat, lng: ev.detail.latLng.lng });
-          }
-        }}
+      <div
+        className={`relative w-full ${heightClassName} rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A]`}
       >
-        {!routeOrigin && !routeDestination && <MapCameraSync center={center} zoom={zoom} />}
+        <MapsStatusOverlay />
+        <GoogleMap
+          defaultCenter={center}
+          defaultZoom={zoom}
+          mapId="DEMO_MAP_ID"
+          gestureHandling="greedy"
+          internalUsageAttributionIds={[MAPS_ATTRIBUTION_ID]}
+          style={{ width: '100%', height: '100%' }}
+          onClick={(ev) => {
+            setSelectedMarkerId(null);
+            if (onMapClick && ev.detail?.latLng) {
+              onMapClick({ lat: ev.detail.latLng.lat, lng: ev.detail.latLng.lng });
+            }
+          }}
+        >
+          {!routeOrigin && !routeDestination && <MapCameraSync center={center} zoom={zoom} />}
 
-        {markers.map((m) => (
-          <MapMarkerPin
-            key={m.id}
-            item={m}
-            selected={selectedMarkerId === m.id}
-            onSelect={handleSelect}
+          {markers.map((m) => (
+            <MapMarkerPin
+              key={m.id}
+              item={m}
+              selected={selectedMarkerId === m.id}
+              onSelect={handleSelect}
+            />
+          ))}
+
+          <RouteDisplay
+            origin={routeOrigin}
+            destination={routeDestination}
+            travelMode="DRIVING"
+            onRouteSummary={onRouteSummary}
+            onRouteError={onRouteError}
           />
-        ))}
-
-        <RouteDisplay
-          origin={routeOrigin}
-          destination={routeDestination}
-          travelMode="DRIVING"
-          onRouteSummary={onRouteSummary}
-          onRouteError={onRouteError}
-        />
-      </GoogleMap>
-    </div>
+        </GoogleMap>
+      </div>
+    </APIProvider>
   );
 }

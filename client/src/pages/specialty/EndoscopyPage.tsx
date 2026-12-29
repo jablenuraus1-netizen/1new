@@ -8,6 +8,8 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const ENDO_SCOPES = ['ENDO-01', 'ENDO-02', 'ENDO-03', 'ENDO-04', 'ENDO-05', 'ENDO-06'] as const;
 const SEDATION_AGENTS = ['Fentanyl Only', 'Midazolam + Fentanyl', 'No Sedation (Topical)', 'Propofol (MAC)'] as const;
@@ -131,8 +133,8 @@ export function EndoscopyPage() {
   const isColonoForm = form.procedure.toLowerCase().includes('colon');
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Specialty Care"
         title="Endoscopy Unit"
         subtitle="Procedure-accurate findings, Boston bowel prep score, sedation logs, biopsy/histopathology tracking, and IPC/CSSD HLD scope reprocessing."
@@ -141,11 +143,11 @@ export function EndoscopyPage() {
             <Plus className="h-4 w-4" /> Log Procedure
           </Button>
         }
-      />
+      /></Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Procedures"
           value={rows.length}
           icon={Activity}
@@ -154,8 +156,8 @@ export function EndoscopyPage() {
           subtitle="GI & endoscopic studies"
           sparkData={buildSeriesFromDates(rows, (r: any) => r.performedAt)}
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Scopes Sterile / Ready"
           value={rows.filter((r) => ['STERILE_READY', 'PASSED'].includes(r.hldStatus)).length}
           icon={ShieldCheck}
@@ -168,8 +170,8 @@ export function EndoscopyPage() {
               : 0
           }
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="In HLD Reprocessing"
           value={rows.filter((r) => r.hldStatus === 'IN_REPROCESSING').length}
           icon={Clock}
@@ -178,8 +180,8 @@ export function EndoscopyPage() {
           subtitle="CSSD disinfection cycle"
           badge={rows.some((r) => r.hldStatus === 'IN_REPROCESSING') ? { tone: 'warning', label: 'Cleaning' } : { tone: 'ok', label: 'Ready' }}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Biopsies Pending"
           value={rows.filter((r) => r.histopathologyStatus === 'PENDING').length}
           icon={CheckCircle2}
@@ -187,19 +189,19 @@ export function EndoscopyPage() {
           loading={isLoading}
           subtitle="Awaiting histopathology"
           trendIcon="none"
-        />
+        /></Item>
       </div>
 
       {/* Search */}
-      <Card className="p-3">
+      <Item><Card className="p-3">
         <div className="relative max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, scope, procedure, HLD cycle..." className="pl-9" />
         </div>
-      </Card>
+      </Card></Item>
 
       {/* Table */}
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
@@ -216,8 +218,8 @@ export function EndoscopyPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {filtered.map((r: any) => (
-                <tr key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+              {filtered.map((r: any, _rowIdx: number) => (
+                <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                   <td className="px-3.5 py-3">
                     <div className="font-medium">{r.patientName}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5 whitespace-nowrap">{fmtDateTime(r.performedAt)}</div>
@@ -276,7 +278,7 @@ export function EndoscopyPage() {
                     )}
                     {r.hldVerifiedBy && <div className="text-[10px] text-slate-500">By {r.hldVerifiedBy.split('@')[0]}</div>}
                   </td>
-                </tr>
+                </motion.tr>
               ))}
               {filtered.length === 0 && (
                 <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-slate-500">No endoscopy procedures found.</td></tr>
@@ -285,7 +287,7 @@ export function EndoscopyPage() {
           </table>
           </div>
         )}
-      </Card>
+      </Card></Item>
 
       {/* Log Procedure Modal */}
       {open && (
@@ -373,6 +375,6 @@ export function EndoscopyPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

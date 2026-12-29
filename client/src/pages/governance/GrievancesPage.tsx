@@ -32,6 +32,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtDateOnly, fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
 import { HOSPITAL_DEPARTMENT_NAMES } from '../../lib/options';
+import { motion } from 'framer-motion';
+import { Item, NumberTicker, Stagger, rowVariants } from '../../motion';
 
 const CATEGORIES = ['Billing', 'Clinical', 'Hygiene', 'Staff Behavior', 'Wait Time'] as const;
 
@@ -173,7 +175,8 @@ export function GrievancesPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <Stagger className="space-y-5">
+      <Item>
       <PageHeader
         eyebrow="Patient Experience"
         title="Grievances & Feedback"
@@ -192,9 +195,11 @@ export function GrievancesPage() {
           </>
         }
       />
+      </Item>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+        <Item>
         <KpiCard
           title="Active Cases"
           value={(summary.open ?? 0) + (summary.investigating ?? 0) + (summary.escalated ?? 0)}
@@ -204,6 +209,8 @@ export function GrievancesPage() {
           onClick={() => { setTab('queue'); setStatusFilter('OPEN'); }}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="SLA Breached"
           value={summary.slaBreached ?? 0}
@@ -218,6 +225,8 @@ export function GrievancesPage() {
           onClick={() => { setTab('queue'); setStatusFilter('ALL'); }}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Escalated"
           value={summary.escalated ?? 0}
@@ -227,6 +236,8 @@ export function GrievancesPage() {
           onClick={() => { setTab('queue'); setStatusFilter('ESCALATED'); }}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Resolved"
           value={summary.resolved ?? 0}
@@ -236,18 +247,22 @@ export function GrievancesPage() {
           onClick={() => { setTab('queue'); setStatusFilter('RESOLVED'); }}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Net Promoter Score"
-          value={nps.npsScore > 0 ? `+${nps.npsScore}` : nps.npsScore}
+          value={nps.npsScore > 0 ? <NumberTicker value={Number(nps.npsScore)} prefix="+" /> : Number(nps.npsScore ?? 0)}
           icon={TrendingUp}
           tone="lime"
           subtitle={`${nps.totalResponses} ${nps.totalResponses === 1 ? 'response' : 'responses'}`}
           onClick={() => setTab('feedback')}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Avg Satisfaction"
-          value={`${nps.avgRating} / 5`}
+          value={<><NumberTicker value={Number(nps.avgRating ?? 0)} decimals={1} /> / 5</>}
           icon={Star}
           tone="sky"
           subtitle={`${nps.promoterPct}% promoters`}
@@ -255,10 +270,12 @@ export function GrievancesPage() {
           onClick={() => setTab('feedback')}
           loading={isLoading}
         />
+        </Item>
       </div>
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <Item>
         <Card className="p-5">
           <div className="flex items-start justify-between gap-2 mb-3">
             <div>
@@ -270,9 +287,9 @@ export function GrievancesPage() {
             </div>
           </div>
           <div className="h-2 w-full rounded-full overflow-hidden flex mb-4 bg-slate-50 dark:bg-[#0F172A]">
-            <div className="bg-emerald-500" style={{ width: `${nps.promoterPct}%` }} title={`Promoters ${nps.promoterPct}%`} />
-            <div className="bg-amber-400" style={{ width: `${nps.passivePct}%` }} title={`Passives ${nps.passivePct}%`} />
-            <div className="bg-rose-500" style={{ width: `${nps.detractorPct}%` }} title={`Detractors ${nps.detractorPct}%`} />
+            <motion.div className="bg-emerald-500 origin-left" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} style={{ width: `${nps.promoterPct}%` }} title={`Promoters ${nps.promoterPct}%`} />
+            <motion.div className="bg-amber-400 origin-left" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: 0.38, ease: [0.22, 1, 0.36, 1] }} style={{ width: `${nps.passivePct}%` }} title={`Passives ${nps.passivePct}%`} />
+            <motion.div className="bg-rose-500 origin-left" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: 0.46, ease: [0.22, 1, 0.36, 1] }} style={{ width: `${nps.detractorPct}%` }} title={`Detractors ${nps.detractorPct}%`} />
           </div>
           <div className="h-[220px] min-w-0 w-full">
             <ResponsiveContainer width="100%" height={220}>
@@ -283,13 +300,15 @@ export function GrievancesPage() {
                 <YAxis yAxisId="right" orientation="right" domain={[1, 5]} tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar yAxisId="left" dataKey="nps" name="NPS Score" fill="#10b981" radius={[4, 4, 0, 0]} />
-                <Line yAxisId="right" type="monotone" dataKey="satisfaction" name="Avg Rating (1–5)" stroke="#2563eb" strokeWidth={2} dot={{ r: 3 }} />
+                <Bar yAxisId="left" dataKey="nps" name="NPS Score" fill="#10b981" radius={[4, 4, 0, 0]} animationDuration={900} animationEasing="ease-out" />
+                <Line yAxisId="right" type="monotone" dataKey="satisfaction" name="Avg Rating (1–5)" stroke="#2563eb" strokeWidth={2} dot={{ r: 3 }} animationDuration={900} animationBegin={120} animationEasing="ease-out" />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
         </Card>
+        </Item>
 
+        <Item>
         <Card className="p-5">
           <div className="mb-3">
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Complaints by Category</h2>
@@ -303,34 +322,38 @@ export function GrievancesPage() {
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="open" name="Active / Escalated" stackId="a" fill="#f59e0b" />
-                <Bar dataKey="resolved" name="Resolved" stackId="a" fill="#10b981" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="open" name="Active / Escalated" stackId="a" fill="#f59e0b" animationDuration={900} animationEasing="ease-out" />
+                <Bar dataKey="resolved" name="Resolved" stackId="a" fill="#10b981" radius={[4, 4, 0, 0]} animationDuration={900} animationBegin={80} animationEasing="ease-out" />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Card>
+        </Item>
       </div>
 
       {/* Tabs & Filters */}
+      <Item>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('queue')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
-              tab === 'queue' ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
+            className={`relative px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              tab === 'queue' ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            Grievance Queue ({grievances.length})
+            {tab === 'queue' && <motion.span layoutId="grievances-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-md bg-white dark:bg-[#0F172A] shadow-xs" />}
+            <span className="relative z-10">Grievance Queue ({grievances.length})</span>
           </button>
           <button
             type="button"
             onClick={() => setTab('feedback')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
-              tab === 'feedback' ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
+            className={`relative px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              tab === 'feedback' ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            Patient Feedback ({feedback.length})
+            {tab === 'feedback' && <motion.span layoutId="grievances-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-md bg-white dark:bg-[#0F172A] shadow-xs" />}
+            <span className="relative z-10">Patient Feedback ({feedback.length})</span>
           </button>
         </div>
 
@@ -361,7 +384,9 @@ export function GrievancesPage() {
           </div>
         )}
       </div>
+      </Item>
 
+      <Item>
       {isError ? (
         <ErrorState message="Unable to load patient grievances and feedback." onRetry={() => refetch()} />
       ) : isLoading ? (
@@ -382,8 +407,8 @@ export function GrievancesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filtered.map((g) => (
-                  <tr key={g.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                {filtered.map((g, idx) => (
+                  <motion.tr key={g.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-2.5 align-top whitespace-nowrap">
                       <p className="font-medium text-slate-900 dark:text-slate-100">{g.reporterName}</p>
                       <p className="text-[11px] text-slate-500">{fmtEnum(g.reporterType)} · Via {fmtEnum(g.source)}</p>
@@ -420,7 +445,7 @@ export function GrievancesPage() {
                         Manage
                       </Button>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
                 {filtered.length === 0 && (
                   <tr><td colSpan={7}><EmptyState title="No complaints match your filters." /></td></tr>
@@ -458,6 +483,7 @@ export function GrievancesPage() {
           ))}
         </div>
       )}
+      </Item>
 
       {/* New Complaint Modal */}
       {newOpen && (
@@ -645,6 +671,6 @@ export function GrievancesPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

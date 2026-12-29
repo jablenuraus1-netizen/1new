@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { Badge, Card, PageHeader, Skeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { fmtCurrency, fmtDateOnly, fmtDoctorName, fmtEnum, fmtNumber, fmtPlural } from '../../lib/utils';
+import { Item, Stagger } from '../../motion';
 
 export function PortalPage() {
   const { t } = useLanguage();
@@ -37,13 +38,15 @@ export function PortalPage() {
   if (!patient) return <Card className="p-6 text-sm text-slate-400">{t('No patient record found for portal preview.')}</Card>;
 
   return (
-    <div className="space-y-4">
+    <Stagger className="space-y-4">
+      <Item>
       <PageHeader
         eyebrow={t('Patient Portal Preview')}
         title={`${patient.firstName} ${patient.lastName}`}
         subtitle={`${patient.patientCode} · ${fmtEnum(patient.gender)} · ${t('Blood Group')}: ${patient.bloodGroup ?? '—'} · ${patient.phone}`}
         actions={<Badge tone="teal">{patient.patientCode}</Badge>}
       />
+      </Item>
 
       {(() => {
         const appts = patient.appointments ?? [];
@@ -55,6 +58,7 @@ export function PortalPage() {
         const totalDue = invoices.reduce((s: number, inv: any) => s + Number(inv.dueAmount ?? (inv.status === 'PAID' ? 0 : inv.totalAmount ?? 0)), 0);
         return (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <Item>
             <KpiCard
               title={t('Appointments')}
               value={fmtNumber(appts.length)}
@@ -63,6 +67,8 @@ export function PortalPage() {
               subtitle={`${completedAppts} completed`}
               trendIcon="none"
             />
+            </Item>
+            <Item>
             <KpiCard
               title={t('Prescriptions')}
               value={fmtNumber(rxs.length)}
@@ -71,6 +77,8 @@ export function PortalPage() {
               subtitle={`${fmtPlural(rxs.reduce((n: number, rx: any) => n + (rx.items?.length ?? 0), 0), 'medication', 'medications')}`}
               trendIcon="none"
             />
+            </Item>
+            <Item>
             <KpiCard
               title={t('Lab Orders')}
               value={fmtNumber(labs.length)}
@@ -80,6 +88,8 @@ export function PortalPage() {
               badge={pendingLabs > 0 ? { tone: 'warning', label: 'Pending' } : { tone: 'ok', label: 'Ready' }}
               trendIcon="none"
             />
+            </Item>
+            <Item>
             <KpiCard
               title={t('Billing Balance')}
               value={fmtCurrency(totalDue)}
@@ -89,12 +99,14 @@ export function PortalPage() {
               badge={totalDue > 0 ? { tone: 'warning', label: 'Due' } : { tone: 'ok', label: 'Paid' }}
               trendIcon="none"
             />
+            </Item>
           </div>
         );
       })()}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="p-4 space-y-2">
+        <Item>
+        <Card className="p-4 space-y-2 h-full">
           <h2 className="font-semibold text-slate-900 dark:text-slate-100">
             {t('Appointments')} ({fmtNumber(patient.appointments?.length ?? 0)})
           </h2>
@@ -105,8 +117,10 @@ export function PortalPage() {
             </div>
           ))}
         </Card>
+        </Item>
 
-        <Card className="p-4 space-y-2">
+        <Item>
+        <Card className="p-4 space-y-2 h-full">
           <h2 className="font-semibold text-slate-900 dark:text-slate-100">
             {t('Prescriptions')} ({fmtNumber(patient.prescriptions?.length ?? 0)})
           </h2>
@@ -117,8 +131,10 @@ export function PortalPage() {
             </div>
           ))}
         </Card>
+        </Item>
 
-        <Card className="p-4 space-y-2">
+        <Item>
+        <Card className="p-4 space-y-2 h-full">
           <h2 className="font-semibold text-slate-900 dark:text-slate-100">
             {t('Lab Orders')} ({fmtNumber(patient.labOrders?.length ?? 0)})
           </h2>
@@ -129,8 +145,10 @@ export function PortalPage() {
             </div>
           ))}
         </Card>
+        </Item>
 
-        <Card className="p-4 space-y-2">
+        <Item>
+        <Card className="p-4 space-y-2 h-full">
           <h2 className="font-semibold text-slate-900 dark:text-slate-100">
             {t('Invoices')} ({fmtNumber(patient.invoices?.length ?? 0)})
           </h2>
@@ -141,7 +159,8 @@ export function PortalPage() {
             </div>
           ))}
         </Card>
+        </Item>
       </div>
-    </div>
+    </Stagger>
   );
 }

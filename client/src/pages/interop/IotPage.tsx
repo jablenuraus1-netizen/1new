@@ -22,6 +22,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { downloadCsvFile, fmtDateTime, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const CATEGORIES = [
   'Cold-Chain Temp Sensors',
@@ -162,8 +164,8 @@ export function IotPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Connected Telemetry"
         title="IoT & Biomedical Device Feeds"
         subtitle="Connected telemetry across ICU monitors, infusion pumps, cold-chain temperature probes, and oxygen tank pressure sensors."
@@ -180,11 +182,11 @@ export function IotPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Connected Devices"
           value={summary.totalDevices ?? 0}
           icon={Cpu}
@@ -192,8 +194,8 @@ export function IotPage() {
           subtitle={`${summary.totalReadings ?? 0} readings buffered`}
           onClick={() => { setTab('grid'); setStatusFilter('ALL'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Online"
           value={summary.online ?? 0}
           icon={Wifi}
@@ -201,8 +203,8 @@ export function IotPage() {
           subtitle="Within threshold"
           onClick={() => { setTab('grid'); setStatusFilter('Online'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Warning"
           value={summary.warning ?? 0}
           icon={AlertTriangle}
@@ -215,8 +217,8 @@ export function IotPage() {
           }
           onClick={() => { setTab('grid'); setStatusFilter('Warning'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Offline"
           value={summary.offline ?? 0}
           icon={WifiOff}
@@ -229,8 +231,8 @@ export function IotPage() {
           }
           onClick={() => { setTab('grid'); setStatusFilter('Offline'); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active Alert Rules"
           value={summary.activeRules ?? 0}
           icon={BellRing}
@@ -238,11 +240,11 @@ export function IotPage() {
           subtitle="Escalation policies"
           onClick={() => setTab('rules')}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
@@ -296,9 +298,9 @@ export function IotPage() {
             </Select>
           )}
         </div>
-      </div>
+      </div></Item>
 
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState
           title="Unable to load IoT device feeds"
           message="Connected monitor telemetry and threshold alert policies could not be fetched."
@@ -422,8 +424,8 @@ export function IotPage() {
                       />
                     </td>
                   </tr>
-                ) : filteredFeeds.map((f) => (
-                  <tr key={f.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredFeeds.map((f, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={f.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 whitespace-nowrap">
                       <p className="font-medium text-slate-900 dark:text-slate-100">{f.deviceName}</p>
                     </td>
@@ -440,7 +442,7 @@ export function IotPage() {
                       <Badge tone={STATUS_TONE[f.status] ?? 'emerald'}>{f.status}</Badge>
                     </td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap text-xs text-slate-500 tabular-nums">{fmtDateTime(f.recordedAt)}</td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -472,8 +474,8 @@ export function IotPage() {
                       />
                     </td>
                   </tr>
-                ) : filteredRules.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredRules.map((r, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3 whitespace-nowrap font-medium text-slate-900 dark:text-slate-100">{r.category}</td>
                     <td className="px-3 py-3 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">{r.metric}</td>
                     <td className="px-3 py-3 whitespace-nowrap font-mono text-xs text-slate-800 dark:text-slate-200">{r.condition}</td>
@@ -494,13 +496,13 @@ export function IotPage() {
                         {r.active ? 'Pause' : 'Enable'}
                       </Button>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      )}</Item>
 
       {/* Log Reading Modal */}
       {newOpen && (
@@ -541,6 +543,6 @@ export function IotPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

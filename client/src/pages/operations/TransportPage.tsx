@@ -32,6 +32,8 @@ import {
   type LocationCategory,
   type SavedLocationRecord,
 } from '../../lib/firebase';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 const VEH_TONE: Record<string, 'emerald' | 'blue' | 'amber'> = {
   AVAILABLE: 'emerald',
@@ -174,8 +176,8 @@ export function TransportPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Fleet & Logistics"
         title="Transport & Fleet"
         subtitle="Non-ambulance hospital fleet: supply vans, staff shuttles, mobile clinics, trip logs, and service alerts."
@@ -195,18 +197,18 @@ export function TransportPage() {
             </Button>
           </div>
         }
-      />
+      /></Item>
 
-      {isError && (
+      <Item>{isError && (
         <ErrorState
           title="Failed to load transport fleet"
           message="Could not retrieve vehicle status, trip logs, and maintenance data."
           onRetry={() => refetch()}
         />
-      )}
+      )}</Item>
 
       {/* KPI Strip */}
-      {(() => {
+      <Item>{(() => {
         const totalUnits = summary.total ?? 0;
         const availableUnits = summary.available ?? 0;
         const availPct = totalUnits > 0 ? Math.round((availableUnits / totalUnits) * 100) : 0;
@@ -270,10 +272,10 @@ export function TransportPage() {
             />
           </div>
         );
-      })()}
+      })()}</Item>
 
       {/* Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           {([['fleet', `Fleet (${vehicles.length})`], ['trips', `Trip Logs (${trips.length})`], ['fuel', `Fuel & Maint. (${fuelLogs.length})`], ['map', 'Campus & Route Map']] as const).map(([k, label]) => (
             <button
@@ -303,9 +305,9 @@ export function TransportPage() {
             </Select>
           </div>
         )}
-      </div>
+      </div></Item>
 
-      {isLoading ? (
+      <Item>{isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'fleet' ? (
         <Card className="overflow-hidden">
@@ -322,8 +324,8 @@ export function TransportPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filteredVehicles.map((v) => (
-                  <tr key={v.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                {filteredVehicles.map((v, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={v.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-3 whitespace-nowrap">
                       <p className="font-semibold text-slate-900 dark:text-slate-100 font-mono text-xs">{v.plateNumber}</p>
                       <p className="text-xs text-slate-500">{v.type} · {v.capacity}</p>
@@ -358,7 +360,7 @@ export function TransportPage() {
                         <option value="MAINTENANCE">Maintenance</option>
                       </Select>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -379,8 +381,8 @@ export function TransportPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {trips.map((t) => (
-                  <tr key={t.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                {trips.map((t, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={t.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-3 whitespace-nowrap text-xs">
                       <p className="font-mono font-semibold text-slate-900 dark:text-slate-100">{t.plateNumber}</p>
                       <p className="text-slate-500">{t.driverName} · {t.vehicleType}</p>
@@ -401,7 +403,7 @@ export function TransportPage() {
                         </Button>
                       )}
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -422,8 +424,8 @@ export function TransportPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {fuelLogs.map((l) => (
-                  <tr key={l.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                {fuelLogs.map((l, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={l.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-3 font-mono text-xs font-semibold whitespace-nowrap">{l.plateNumber}</td>
                     <td className="px-3.5 py-3 whitespace-nowrap">
                       <Badge tone={l.entryType === 'FUEL' ? 'blue' : 'amber'}>{fmtEnum(l.entryType)}</Badge>
@@ -432,7 +434,7 @@ export function TransportPage() {
                     <td className="px-3.5 py-3 text-right text-xs tabular-nums whitespace-nowrap">{l.odometerKm.toLocaleString()} km</td>
                     <td className="px-3.5 py-3 text-right text-xs font-semibold tabular-nums whitespace-nowrap">{fmtCurrency(l.cost)}</td>
                     <td className="px-3.5 py-3 text-xs text-slate-500 tabular-nums whitespace-nowrap">{fmtDateOnly(l.date)}</td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -688,7 +690,7 @@ export function TransportPage() {
             />
           </Card>
         </div>
-      )}
+      )}</Item>
 
       {vehOpen && (
         <QuickModal title="Register Fleet Vehicle" onClose={() => setVehOpen(false)}>
@@ -814,6 +816,6 @@ export function TransportPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

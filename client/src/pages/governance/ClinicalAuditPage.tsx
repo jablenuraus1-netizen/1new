@@ -27,6 +27,8 @@ import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select,
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtDateOnly, fmtEnum } from '../../lib/utils';
+import { motion } from 'framer-motion';
+import { AnimatedProgress, Item, NumberTicker, Stagger, rowVariants } from '../../motion';
 
 const TOPICS = [
   'Antibiotic Stewardship',
@@ -240,7 +242,8 @@ export function ClinicalAuditPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <Stagger className="space-y-5">
+      <Item>
       <PageHeader
         eyebrow="Clinical Effectiveness"
         title="Clinical Audit & Research"
@@ -259,12 +262,14 @@ export function ClinicalAuditPage() {
           </>
         }
       />
+      </Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+        <Item>
         <KpiCard
           title="Avg Compliance"
-          value={`${summary.avgCompliance ?? 0}%`}
+          value={<NumberTicker value={Number(summary.avgCompliance ?? 0)} suffix="%" />}
           icon={Target}
           tone="aqua"
           subtitle={`Target benchmark ${summary.avgTarget ?? 90}%`}
@@ -277,6 +282,8 @@ export function ClinicalAuditPage() {
           }
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Audits Completed"
           value={summary.totalAudits ?? 0}
@@ -286,6 +293,8 @@ export function ClinicalAuditPage() {
           onClick={() => setTab('audits')}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Cases Sampled"
           value={summary.totalCasesSampled ?? 0}
@@ -294,6 +303,8 @@ export function ClinicalAuditPage() {
           subtitle="Charts & bedside observations"
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Critical / Major"
           value={summary.criticalFindings ?? 0}
@@ -307,6 +318,8 @@ export function ClinicalAuditPage() {
           }
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Open Action Plans"
           value={summary.openActionPlans ?? 0}
@@ -316,9 +329,11 @@ export function ClinicalAuditPage() {
           onClick={() => setTab('actions')}
           loading={isLoading}
         />
+        </Item>
       </div>
 
       {/* Chart: Sample Size vs Target % Compliance */}
+      <Item>
       <Card className="p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
@@ -342,35 +357,39 @@ export function ClinicalAuditPage() {
                   formatter={(value: any, name: string) => [name === 'Sample Size' ? `${value} cases` : `${value}%`, name]}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar yAxisId="left" dataKey="sampleSize" name="Sample Size" fill="#6366f1" fillOpacity={0.28} radius={[4, 4, 0, 0]} maxBarSize={42} />
-                <Line yAxisId="right" type="monotone" dataKey="compliance" name="Actual %" stroke="#0d9488" strokeWidth={2.5} dot={{ r: 4 }} />
-                <Line yAxisId="right" type="monotone" dataKey="target" name="Target %" stroke="#f59e0b" strokeWidth={2} strokeDasharray="5 4" dot={false} />
+                <Bar yAxisId="left" dataKey="sampleSize" name="Sample Size" fill="#6366f1" fillOpacity={0.28} radius={[4, 4, 0, 0]} maxBarSize={42} animationDuration={900} animationEasing="ease-out" />
+                <Line yAxisId="right" type="monotone" dataKey="compliance" name="Actual %" stroke="#0d9488" strokeWidth={2.5} dot={{ r: 4 }} animationDuration={900} animationBegin={100} animationEasing="ease-out" />
+                <Line yAxisId="right" type="monotone" dataKey="target" name="Target %" stroke="#f59e0b" strokeWidth={2} strokeDasharray="5 4" dot={false} animationDuration={900} animationBegin={180} animationEasing="ease-out" />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
         )}
       </Card>
+      </Item>
 
       {/* Tabs & Filters */}
+      <Item>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('audits')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
-              tab === 'audits' ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
+            className={`relative px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              tab === 'audits' ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            Audit Cycles ({audits.length})
+            {tab === 'audits' && <motion.span layoutId="clinical-audit-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-md bg-white dark:bg-[#0F172A] shadow-xs" />}
+            <span className="relative z-10">Audit Cycles ({audits.length})</span>
           </button>
           <button
             type="button"
             onClick={() => setTab('actions')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap shrink-0 ${
-              tab === 'actions' ? 'bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400'
+            className={`relative px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              tab === 'actions' ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            Action Plans ({actionPlans.length})
+            {tab === 'actions' && <motion.span layoutId="clinical-audit-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-md bg-white dark:bg-[#0F172A] shadow-xs" />}
+            <span className="relative z-10">Action Plans ({actionPlans.length})</span>
           </button>
         </div>
 
@@ -401,8 +420,10 @@ export function ClinicalAuditPage() {
           </Select>
         </div>
       </div>
+      </Item>
 
       {/* Main Content */}
+      <Item>
       {isError ? (
         <ErrorState message="Unable to load clinical audit records." onRetry={() => refetch()} />
       ) : isLoading ? (
@@ -428,8 +449,8 @@ export function ClinicalAuditPage() {
                   <tr>
                     <td colSpan={8}><EmptyState title="No clinical audits match your filters." /></td>
                   </tr>
-                ) : filteredAudits.map((a) => (
-                  <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredAudits.map((a, idx) => (
+                  <motion.tr key={a.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3">
                       <div className="flex items-start gap-2">
                         <ClipboardCheck className="h-4 w-4 text-slate-400 mt-0.5 shrink-0" />
@@ -452,12 +473,12 @@ export function ClinicalAuditPage() {
                         </span>
                         <span className="text-slate-400">Target {a.targetPct}%</span>
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
-                        <div
-                          className={a.compliance >= a.targetPct ? 'bg-emerald-500 h-full' : a.variancePct >= -5 ? 'bg-amber-500 h-full' : 'bg-rose-500 h-full'}
-                          style={{ width: `${Math.min(100, Math.max(0, a.compliance))}%` }}
-                        />
-                      </div>
+                      <AnimatedProgress
+                        value={Math.min(100, Math.max(0, a.compliance))}
+                        delay={0.3 + Math.min(idx, 12) * 0.04}
+                        className="h-1.5 w-full rounded-full bg-slate-50 dark:bg-[#0F172A]"
+                        barClassName={a.compliance >= a.targetPct ? 'bg-emerald-500 h-full' : a.variancePct >= -5 ? 'bg-amber-500 h-full' : 'bg-rose-500 h-full'}
+                      />
                     </td>
                     <td className="px-3 py-3 whitespace-nowrap">
                       <Badge tone={SEVERITY_TONE[a.findingSeverity] ?? 'neutral'}>{fmtEnum(a.findingSeverity)}</Badge>
@@ -485,7 +506,7 @@ export function ClinicalAuditPage() {
                         </Button>
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -511,8 +532,8 @@ export function ClinicalAuditPage() {
                   <tr>
                     <td colSpan={7}><EmptyState title="No linked action plans match your filters." /></td>
                   </tr>
-                ) : filteredActions.map((act) => (
-                  <tr key={act.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredActions.map((act, idx) => (
+                  <motion.tr key={act.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-3">
                       <p className="font-medium text-slate-900 dark:text-slate-100">{act.title}</p>
                       {act.notes && <p className="text-xs text-slate-500 mt-0.5">{act.notes}</p>}
@@ -547,13 +568,14 @@ export function ClinicalAuditPage() {
                         <option value="VERIFIED">Verified</option>
                       </Select>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
       )}
+      </Item>
 
       {/* Audit Detail Modal */}
       {selectedAudit && (
@@ -731,6 +753,6 @@ export function ClinicalAuditPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

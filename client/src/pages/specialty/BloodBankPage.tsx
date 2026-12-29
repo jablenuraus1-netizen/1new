@@ -9,6 +9,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtDateTime, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
 import { BLOOD_GROUPS } from '../../lib/options';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 export function BloodBankPage() {
   const qc = useQueryClient();
@@ -104,8 +106,8 @@ export function BloodBankPage() {
   });
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Blood Bank &amp; Transfusion"
         description="Blood group inventory, TTI-screened donor registry, crossmatch logs, transfusion requests, and cold-chain logs."
         actions={
@@ -118,11 +120,11 @@ export function BloodBankPage() {
             <Button onClick={() => setDonorOpen(true)}><Plus className="h-4 w-4" /> Register Donor</Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Blood Bank Summary KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Available Units"
           value={units.filter((u) => u.status === 'AVAILABLE').length}
           icon={Droplet}
@@ -131,8 +133,8 @@ export function BloodBankPage() {
           subtitle={`${units.length} total units tracked`}
           trendIcon="none"
           onClick={() => setTab('units')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Expiring ≤ 14 Days"
           value={expiringSoon}
           icon={AlertTriangle}
@@ -142,8 +144,8 @@ export function BloodBankPage() {
           badge={expiringSoon > 0 ? { tone: 'warning', label: 'FIFO Alert' } : { tone: 'ok', label: 'Fresh' }}
           trendIcon="none"
           onClick={() => setTab('units')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Crossmatches"
           value={crossmatches.length}
           icon={ShieldCheck}
@@ -152,8 +154,8 @@ export function BloodBankPage() {
           subtitle={`${fmtPlural(requests.length, 'request', 'requests')} logged`}
           trendIcon="none"
           onClick={() => setTab('crossmatch')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="TTI-Screened Donors"
           value={donors.length}
           icon={Users}
@@ -162,11 +164,11 @@ export function BloodBankPage() {
           subtitle={`${donors.filter((d) => d.ttiStatus === 'NEGATIVE').length} cleared · ${coldChain.length} temp logs`}
           trendIcon="none"
           onClick={() => setTab('donors')}
-        />
+        /></Item>
       </div>
 
       {/* Blood Group Inventory KPIs */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+      <Item><div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
         {BLOOD_GROUPS.map((g) => {
           const count = inv[g] ?? 0;
           return (
@@ -177,17 +179,17 @@ export function BloodBankPage() {
             </Card>
           );
         })}
-      </div>
+      </div></Item>
 
-      {expiringSoon > 0 && (
+      <Item>{expiringSoon > 0 && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 dark:bg-amber-950/30 px-4 py-2.5 text-xs text-amber-800 dark:text-amber-300 flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span><strong>{expiringSoon}</strong> available blood {expiringSoon === 1 ? 'unit expires' : 'units expire'} within 14 days — prioritize FIFO issue.</span>
         </div>
-      )}
+      )}</Item>
 
       {/* Tab Bar */}
-      <div className="overflow-x-auto max-w-full hms-scroll">
+      <Item><div className="overflow-x-auto max-w-full hms-scroll">
         <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
           {([
             ['units', `Blood Units (${units.length})`],
@@ -210,9 +212,9 @@ export function BloodBankPage() {
             </button>
           ))}
         </div>
-      </div>
+      </div></Item>
 
-      {isLoading ? (
+      <Item>{isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
       ) : tab === 'units' ? (
         <Card className="overflow-hidden">
@@ -229,8 +231,8 @@ export function BloodBankPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {units.map((u: any) => (
-                  <tr key={u.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                {units.map((u: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={u.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 font-mono font-medium whitespace-nowrap">{u.bagCode}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone="rose">{u.bloodGroup}</Badge></td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone="blue">{u.component}</Badge></td>
@@ -241,7 +243,7 @@ export function BloodBankPage() {
                       {u.daysToExpiry < 0 && <Badge tone="rose" className="ml-1.5 text-[10px] py-0 px-1.5">Expired</Badge>}
                     </td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={u.status === 'AVAILABLE' ? 'emerald' : u.status === 'RESERVED' ? 'amber' : 'neutral'}>{fmtEnum(u.status)}</Badge></td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -263,8 +265,8 @@ export function BloodBankPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {crossmatches.map((c: any) => (
-                  <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                {crossmatches.map((c: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><div className="font-medium">{c.patientName}</div></td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><span className="font-mono text-xs">{c.bagCode}</span> <Badge tone="rose" className="ml-1">{c.bloodGroup}</Badge></td>
                     <td className="px-3.5 py-2.5 text-xs whitespace-nowrap">{c.method}</td>
@@ -278,7 +280,7 @@ export function BloodBankPage() {
                         </Button>
                       )}
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -299,15 +301,15 @@ export function BloodBankPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {donors.map((d: any) => (
-                  <tr key={d.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                {donors.map((d: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={d.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{d.fullName}</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone="rose">{d.bloodGroup}</Badge></td>
                     <td className="px-3.5 py-2.5 text-xs font-mono tabular-nums whitespace-nowrap">{d.phone}</td>
                     <td className="px-3.5 py-2.5 text-xs tabular-nums whitespace-nowrap">{d.hemoglobin} g/dL</td>
                     <td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={d.ttiStatus === 'NEGATIVE' ? 'emerald' : 'rose'}>{fmtEnum(d.ttiStatus)}</Badge></td>
                     <td className="px-3.5 py-2.5 text-xs text-slate-500 tabular-nums whitespace-nowrap">{fmtDateOnly(d.lastDonated)}</td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -319,8 +321,8 @@ export function BloodBankPage() {
             <div className="w-full overflow-x-auto hms-scroll">
               <table className="w-full text-[13px] ">
                 <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Patient</th><th className="px-3.5 py-2.5">Group / Component</th><th className="px-3.5 py-2.5 text-right">Units</th><th className="px-3.5 py-2.5">Urgency</th><th className="px-3.5 py-2.5">Requested</th></tr></thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">{requests.map((r: any) => (
-                  <tr key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40"><td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{r.patientName}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone="rose">{r.bloodGroup}</Badge> <Badge tone="blue">{r.component}</Badge></td><td className="px-3.5 py-2.5 text-right tabular-nums whitespace-nowrap">{r.units}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={r.urgency === 'STAT' ? 'rose' : 'amber'}>{fmtEnum(r.urgency)}</Badge></td><td className="px-3.5 py-2.5 text-xs tabular-nums whitespace-nowrap">{fmtDateTime(r.requestedAt)}</td></tr>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">{requests.map((r: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={r.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40"><td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{r.patientName}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone="rose">{r.bloodGroup}</Badge> <Badge tone="blue">{r.component}</Badge></td><td className="px-3.5 py-2.5 text-right tabular-nums whitespace-nowrap">{r.units}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={r.urgency === 'STAT' ? 'rose' : 'amber'}>{fmtEnum(r.urgency)}</Badge></td><td className="px-3.5 py-2.5 text-xs tabular-nums whitespace-nowrap">{fmtDateTime(r.requestedAt)}</td></motion.tr>
                 ))}</tbody>
               </table>
             </div>
@@ -332,14 +334,14 @@ export function BloodBankPage() {
             <div className="w-full overflow-x-auto hms-scroll">
               <table className="w-full text-[13px] ">
                 <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Storage Unit</th><th className="px-3.5 py-2.5 text-right">Temperature</th><th className="px-3.5 py-2.5">Target Range</th><th className="px-3.5 py-2.5">Status</th><th className="px-3.5 py-2.5">Recorded</th></tr></thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">{coldChain.map((c: any) => (
-                  <tr key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40"><td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{c.unitName}</td><td className="px-3.5 py-2.5 text-right font-mono tabular-nums whitespace-nowrap">{c.tempC}°C</td><td className="px-3.5 py-2.5 text-xs text-slate-500 whitespace-nowrap">{c.targetRange}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={c.inRange ? 'emerald' : 'rose'}>{c.inRange ? 'In Range' : 'Excursion'}</Badge></td><td className="px-3.5 py-2.5 text-xs tabular-nums whitespace-nowrap">{fmtDateTime(c.recordedAt)}</td></tr>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">{coldChain.map((c: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={c.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/40"><td className="px-3.5 py-2.5 font-medium whitespace-nowrap">{c.unitName}</td><td className="px-3.5 py-2.5 text-right font-mono tabular-nums whitespace-nowrap">{c.tempC}°C</td><td className="px-3.5 py-2.5 text-xs text-slate-500 whitespace-nowrap">{c.targetRange}</td><td className="px-3.5 py-2.5 whitespace-nowrap"><Badge tone={c.inRange ? 'emerald' : 'rose'}>{c.inRange ? 'In Range' : 'Excursion'}</Badge></td><td className="px-3.5 py-2.5 text-xs tabular-nums whitespace-nowrap">{fmtDateTime(c.recordedAt)}</td></motion.tr>
                 ))}</tbody>
               </table>
             </div>
           )}
         </Card>
-      )}
+      )}</Item>
 
       {donorOpen && (
         <QuickModal title="Register Blood Donor" onClose={() => setDonorOpen(false)}>
@@ -423,6 +425,6 @@ export function BloodBankPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

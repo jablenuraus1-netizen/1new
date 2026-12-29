@@ -21,6 +21,7 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/MasterTable';
 import { QuickModal, downloadAuthFile } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
+import { Item, Stagger } from "../../motion";
 
 interface RxItemDraft {
   medicineName: string;
@@ -414,8 +415,8 @@ export function PrescriptionsPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Prescriptions (Rx)"
         description="Write e-prescriptions, inspect drug-interaction alerts, edit, refill, cancel, dispense, and export PDF."
         actions={
@@ -424,10 +425,10 @@ export function PrescriptionsPage() {
             New Prescription
           </Button>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
+        <Item><KpiCard
           title="Total Prescriptions"
           value={kpis.total}
           icon={Pill}
@@ -435,8 +436,8 @@ export function PrescriptionsPage() {
           loading={isLoading}
           sparkData={buildSeriesFromDates(rxList, (r: any) => r.createdAt, 7)}
           subtitle={`${rxList.reduce((s: number, r: any) => s + (r.items?.length ?? 0), 0)} total medication lines`}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Active Orders"
           value={kpis.active}
           icon={Clock}
@@ -446,8 +447,8 @@ export function PrescriptionsPage() {
           progressLabel={`${kpis.total > 0 ? Math.round((kpis.active / kpis.total) * 100) : 0}% awaiting dispense`}
           subtitle="Open for pharmacy fulfillment"
           trendIcon="activity"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Dispensed"
           value={kpis.dispensed}
           icon={CheckCircle2}
@@ -457,8 +458,8 @@ export function PrescriptionsPage() {
           progressLabel={`${kpis.total > 0 ? Math.round((kpis.dispensed / kpis.total) * 100) : 0}% fulfilled`}
           subtitle={`${kpis.dispensed} of ${kpis.total} completed`}
           badge={{ tone: 'ok', label: 'Fulfilled' }}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Interaction Alerts"
           value={kpis.interactions}
           icon={AlertTriangle}
@@ -467,10 +468,10 @@ export function PrescriptionsPage() {
           subtitle={kpis.interactions > 0 ? 'Review drug-pair warnings' : 'No conflicts detected'}
           badge={kpis.interactions > 0 ? { tone: 'critical', label: 'Action Req.' } : { tone: 'ok', label: 'Safe' }}
           trendIcon="activity"
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="prescriptions"
         data={rxList}
         columns={columns}
@@ -586,7 +587,7 @@ export function PrescriptionsPage() {
             </div>
           );
         }}
-      />
+      /></Item>
 
       {open && (
         <QuickModal
@@ -842,6 +843,6 @@ export function PrescriptionsPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

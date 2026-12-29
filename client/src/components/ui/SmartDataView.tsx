@@ -4,6 +4,7 @@ import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, Skeleton } fro
 import { useLanguage } from '../../i18n/LanguageContext';
 import { fmtCurrency, fmtDateOnly, fmtEnum, fmtNumber, isEnumLikeString, isRawCuid } from '../../lib/utils';
 import { MasterColumn, MasterTable } from './MasterTable';
+import { Item, NumberTicker, Stagger } from '../../motion';
 
 const MONEY_KEY_RE = /(price|cost|amount|budget|salary|fee|balance|revenue|allocated|spent|paid|dailyRate|unitPrice|netWorth|nbv)$/i;
 
@@ -197,56 +198,72 @@ export function SmartDataView({
   }, [data, title]);
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        title={t(title)}
-        subtitle={`${t(subtitle)}${badgeLabel ? ` · ${badgeLabel}` : ''}`}
-        actions={
-          onRefresh ? (
-            <Button type="button" variant="secondary" onClick={onRefresh}>
-              <RefreshCw className="h-4 w-4" />
-              {t('Refresh')}
-            </Button>
-          ) : undefined
-        }
-      />
+    <Stagger className="space-y-5">
+      <Item>
+        <PageHeader
+          title={t(title)}
+          subtitle={`${t(subtitle)}${badgeLabel ? ` · ${badgeLabel}` : ''}`}
+          actions={
+            onRefresh ? (
+              <Button type="button" variant="secondary" onClick={onRefresh}>
+                <RefreshCw className="h-4 w-4" />
+                {t('Refresh')}
+              </Button>
+            ) : undefined
+          }
+        />
+      </Item>
 
       {isLoading && (
-        <div className="space-y-3">
+        <Item className="space-y-3">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((i) => (
               <Skeleton key={i} className="h-24 rounded-xl" />
             ))}
           </div>
           <Skeleton className="h-64 rounded-xl" />
-        </div>
+        </Item>
       )}
 
       {isError && (
-        <ErrorState
-          title={t('Unable to load data')}
-          message={t('Failed to load module data. Please try refreshing.')}
-          onRetry={onRefresh}
-        />
+        <Item>
+          <ErrorState
+            title={t('Unable to load data')}
+            message={t('Failed to load module data. Please try refreshing.')}
+            onRetry={onRefresh}
+          />
+        </Item>
       )}
 
       {!isLoading && !isError && scalars.length > 0 && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {scalars.map(([k, v]) => {
             const text = formatScalar(v, k);
+            const isNumeric = typeof v === 'number' && Number.isFinite(v) && !isStatusKey(k);
+            const isMoney = MONEY_KEY_RE.test(k);
             return (
-              <Card key={k} className="p-4">
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{t(humanize(k))}</p>
-                <div className="mt-1.5">
-                  {isStatusKey(k) && text !== '—' ? (
-                    <Badge tone={statusTone(String(v ?? text))}>{fmtEnum(text)}</Badge>
-                  ) : (
-                    <p className="text-xl font-bold text-slate-900 dark:text-slate-100 break-words tabular-nums">
-                      {t(text)}
-                    </p>
-                  )}
-                </div>
-              </Card>
+              <Item key={k}>
+                <Card className="p-4 h-full">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{t(humanize(k))}</p>
+                  <div className="mt-1.5">
+                    {isStatusKey(k) && text !== '—' ? (
+                      <Badge tone={statusTone(String(v ?? text))}>{fmtEnum(text)}</Badge>
+                    ) : isNumeric ? (
+                      <p className="text-xl font-bold text-slate-900 dark:text-slate-100 break-words tabular-nums">
+                        <NumberTicker
+                          value={v}
+                          decimals={isMoney ? 2 : Number.isInteger(v) ? 0 : 2}
+                          prefix={isMoney ? '৳' : ''}
+                        />
+                      </p>
+                    ) : (
+                      <p className="text-xl font-bold text-slate-900 dark:text-slate-100 break-words tabular-nums">
+                        {t(text)}
+                      </p>
+                    )}
+                  </div>
+                </Card>
+              </Item>
             );
           })}
         </div>
@@ -255,52 +272,60 @@ export function SmartDataView({
       {!isLoading && !isError && nestedObjects.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {nestedObjects.map(([k, obj]) => (
-            <Card key={k} className="p-4 space-y-2.5">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t(humanize(k))}</h2>
-              <div className="grid grid-cols-2 gap-2 text-sm">
-                {Object.entries(obj).map(([subK, subV]) => {
-                  const text = formatScalar(subV, subK);
-                  return (
-                    <div key={subK} className="bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 rounded-lg px-3 py-2">
-                      <p className="text-xs text-slate-500 dark:text-slate-400">{t(humanize(subK))}</p>
-                      <p className="font-semibold text-slate-900 dark:text-slate-100 truncate tabular-nums" title={text}>{t(text)}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </Card>
+            <Item key={k}>
+              <Card className="p-4 space-y-2.5 h-full">
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t(humanize(k))}</h2>
+                <div className="grid grid-cols-2 gap-2 text-sm">
+                  {Object.entries(obj).map(([subK, subV]) => {
+                    const text = formatScalar(subV, subK);
+                    return (
+                      <div key={subK} className="bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 rounded-lg px-3 py-2">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{t(humanize(subK))}</p>
+                        <p className="font-semibold text-slate-900 dark:text-slate-100 truncate tabular-nums" title={text}>{t(text)}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </Card>
+            </Item>
           ))}
         </div>
       )}
 
       {!isLoading && !isError && stringLists.map(([k, items]) => (
-        <Card key={k} className="p-4 space-y-2.5">
-          <div className="flex items-center gap-2">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t(humanize(k))}</h2>
-            <Badge tone="neutral">{items.length}</Badge>
-          </div>
-          <ul className="flex flex-wrap gap-2">
-            {items.map((item, i) => (
-              <li key={i} className="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
-                {t(item)}
-              </li>
-            ))}
-          </ul>
-        </Card>
+        <Item key={k}>
+          <Card className="p-4 space-y-2.5">
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t(humanize(k))}</h2>
+              <Badge tone="neutral">{items.length}</Badge>
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {items.map((item, i) => (
+                <li key={i} className="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                  {t(item)}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </Item>
       ))}
 
       {!isLoading && !isError && tables.map(([k, rows]) => (
-        <SmartMasterSection key={k} title={k} rows={rows} />
+        <Item key={k}>
+          <SmartMasterSection title={k} rows={rows} />
+        </Item>
       ))}
 
       {!isLoading && !isError && scalars.length === 0 && tables.length === 0 && nestedObjects.length === 0 && stringLists.length === 0 && (
-        <Card>
-          <EmptyState
-            title={t('No records available')}
-            description={t('No data available for this module yet.')}
-          />
-        </Card>
+        <Item>
+          <Card>
+            <EmptyState
+              title={t('No records available')}
+              description={t('No data available for this module yet.')}
+            />
+          </Card>
+        </Item>
       )}
-    </div>
+    </Stagger>
   );
 }

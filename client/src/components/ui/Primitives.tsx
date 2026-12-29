@@ -1,7 +1,9 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { AlertTriangle, Inbox, RefreshCw } from 'lucide-react';
 import { cn, humanizeBadgeText } from '../../lib/utils';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { EASE, itemVariants } from '../../motion';
 
 export const Button = React.forwardRef<
   HTMLButtonElement,
@@ -9,16 +11,16 @@ export const Button = React.forwardRef<
     variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
     size?: 'sm' | 'md' | 'lg';
   }
->(({ className, variant = 'primary', size = 'md', ...props }, ref) => {
+>(({ className, variant = 'primary', size = 'md', disabled, ...props }, ref) => {
   const styles = {
     primary:
-      'bg-[#2997FF] text-white hover:bg-[#1A82E2] active:bg-[#0071E3] font-medium shadow-[0_1px_3px_rgba(0,0,0,0.1),0_0_16px_rgba(41,151,255,0.22)]',
+      'bg-[#2563EB] text-white hover:bg-[#1D4ED8] active:bg-[#1E40AF] font-semibold shadow-sm',
     secondary:
-      'border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.03] dark:bg-white/[0.06] text-[#08090D] dark:text-[#F5F5F7] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] backdrop-blur-md',
+      'border border-slate-200 dark:border-slate-700/70 bg-white dark:bg-[#161F2C] text-slate-800 dark:text-[#E2E8F0] hover:bg-slate-50 dark:hover:bg-[#1E2A3A]',
     ghost:
-      'text-[#4A4D57] dark:text-[#A7A9B1] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[#08090D] dark:hover:text-[#F5F5F7]',
+      'text-slate-600 dark:text-[#B0BAC9] hover:bg-slate-100 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-[#F1F5F9]',
     danger:
-      'bg-[#FF375F] text-white hover:bg-[#E0244C] active:bg-[#C91A3E] font-medium shadow-[0_1px_3px_rgba(0,0,0,0.1)]',
+      'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 font-semibold shadow-sm',
   };
   const sizes = {
     sm: 'px-3 py-1.5 text-xs',
@@ -26,15 +28,18 @@ export const Button = React.forwardRef<
     lg: 'px-5 py-2.5 text-sm',
   };
   return (
-    <button
+    <motion.button
       ref={ref}
+      disabled={disabled}
+      whileTap={disabled ? undefined : { scale: 0.98 }}
+      transition={{ duration: 0.12, ease: EASE }}
       className={cn(
-        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F5F7] dark:focus-visible:ring-offset-[#08090D] disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]',
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F6F9] dark:focus-visible:ring-offset-[#090D12] disabled:opacity-50 disabled:pointer-events-none',
         sizes[size],
         styles[variant],
         className,
       )}
-      {...props}
+      {...(props as any)}
     />
   );
 });
@@ -44,7 +49,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'min-w-0 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#12141B]/75 backdrop-blur-xl text-[#08090D] dark:text-[#F5F5F7] neon-panel-static',
+        'min-w-0 rounded-2xl border border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] bg-white dark:bg-[#111822] text-[#0B1220] dark:text-[#F1F5F9] neon-panel-static',
         className,
       )}
       {...props}
@@ -57,7 +62,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       ref={ref}
       className={cn(
-        'w-full rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.02] dark:bg-white/[0.04] text-[#08090D] dark:text-[#F5F5F7] placeholder:text-[#A7A9B1]/60 px-3.5 py-2 text-sm outline-none transition-all focus:border-[#2997FF] focus:ring-2 focus:ring-[#2997FF]/25 disabled:opacity-60 disabled:bg-black/[0.04] dark:disabled:bg-white/[0.04]',
+        'w-full rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50/70 dark:bg-[#0D131C] text-[#0B1220] dark:text-[#F1F5F9] placeholder:text-slate-400 dark:placeholder:text-[#8492A6] px-3.5 py-2 text-sm outline-none transition-all focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 disabled:opacity-60',
         className,
       )}
       {...props}
@@ -71,7 +76,7 @@ export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttrib
     <select
       ref={ref}
       className={cn(
-        'w-full rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.02] dark:bg-white/[0.04] text-[#08090D] dark:text-[#F5F5F7] px-3.5 py-2 text-sm outline-none transition-all focus:border-[#2997FF] focus:ring-2 focus:ring-[#2997FF]/25 disabled:opacity-60 disabled:bg-black/[0.04] dark:disabled:bg-white/[0.04]',
+        'w-full rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50/70 dark:bg-[#0D131C] text-[#0B1220] dark:text-[#F1F5F9] px-3.5 py-2 text-sm outline-none transition-all focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 disabled:opacity-60',
         className,
       )}
       {...props}
@@ -85,7 +90,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
     <textarea
       ref={ref}
       className={cn(
-        'w-full rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.02] dark:bg-white/[0.04] text-[#08090D] dark:text-[#F5F5F7] placeholder:text-[#A7A9B1]/60 px-3.5 py-2 text-sm outline-none transition-all focus:border-[#2997FF] focus:ring-2 focus:ring-[#2997FF]/25 disabled:opacity-60 disabled:bg-black/[0.04] dark:disabled:bg-white/[0.04]',
+        'w-full rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50/70 dark:bg-[#0D131C] text-[#0B1220] dark:text-[#F1F5F9] placeholder:text-slate-400 dark:placeholder:text-[#8492A6] px-3.5 py-2 text-sm outline-none transition-all focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 disabled:opacity-60',
         className,
       )}
       {...props}
@@ -200,7 +205,7 @@ export function SectionCard({
   return (
     <Card className={cn('overflow-hidden neon-sheen', className)}>
       {(title || subtitle || action) && (
-        <div className="px-4 sm:px-5 py-3.5 border-b border-black/[0.06] dark:border-cyan-500/20 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200/80 dark:border-[rgba(148,163,184,0.14)] flex flex-wrap items-center justify-between gap-2.5">
           <div className="min-w-0">
             {title && (
               <h2 className="text-sm sm:text-[15px] font-semibold text-slate-900 dark:text-slate-100 truncate">
@@ -277,7 +282,12 @@ export function EmptyState({
     : <Inbox className="h-5 w-5" />;
 
   return (
-    <div className={cn('py-10 px-4 text-center space-y-2.5', className)}>
+    <motion.div
+      variants={itemVariants}
+      initial="hidden"
+      animate="show"
+      className={cn('py-10 px-4 text-center space-y-2.5', className)}
+    >
       <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-slate-500">
         {renderedIcon}
       </span>
@@ -290,7 +300,7 @@ export function EmptyState({
         )}
       </div>
       {action && <div className="pt-1 flex justify-center">{action}</div>}
-    </div>
+    </motion.div>
   );
 }
 

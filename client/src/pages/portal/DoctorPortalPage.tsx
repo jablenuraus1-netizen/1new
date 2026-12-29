@@ -34,6 +34,8 @@ import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { Avatar } from '../../components/ui/Avatar';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants } from "../../motion";
 
 type RxDraftItem = {
   medicineId: string;
@@ -255,9 +257,9 @@ export function DoctorPortalPage() {
   const nextVital = next?.patient?.vitals?.[0];
 
   return (
-    <div className="space-y-5">
+    <Stagger className="space-y-5">
       {/* Physician Profile Header */}
-      <Card className="p-5">
+      <Item><Card className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0 flex-1">
             <Avatar
@@ -313,11 +315,11 @@ export function DoctorPortalPage() {
             </Button>
           </div>
         </div>
-      </Card>
+      </Card></Item>
 
       {/* 4-Column KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title={t('Active OPD Queue')}
           value={tn(data.kpis.activeQueueCount)}
           icon={Stethoscope}
@@ -330,8 +332,8 @@ export function DoctorPortalPage() {
           }
           trendIcon="activity"
           onClick={() => setQueueFilter('ACTIVE')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Inpatient Rounds')}
           value={tn(data.kpis.inpatientsCount)}
           icon={BedDouble}
@@ -339,8 +341,8 @@ export function DoctorPortalPage() {
           subtitle={t('Active ward admissions')}
           trendIcon="none"
           onClick={() => navigate('/admissions')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('ICU Escalation Alerts')}
           value={tn(data.kpis.icuAlertsCount)}
           icon={AlertTriangle}
@@ -349,8 +351,8 @@ export function DoctorPortalPage() {
           badge={data.kpis.icuAlertsCount > 0 ? { tone: 'critical', label: 'Escalate' } : { tone: 'ok', label: 'Stable' }}
           trendIcon="activity"
           onClick={() => navigate('/icu')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title={t('Results to Review')}
           value={tn(data.kpis.pendingLabsCount + data.kpis.pendingRadCount)}
           icon={FlaskConical}
@@ -363,13 +365,13 @@ export function DoctorPortalPage() {
           }
           trendIcon="none"
           onClick={() => setDiagTab(data.kpis.pendingLabsCount >= data.kpis.pendingRadCount ? 'LAB' : 'RADIOLOGY')}
-        />
+        /></Item>
       </div>
 
       {/* Next Patient Focus + Full-Width Consultation Queue */}
       <div className="grid grid-cols-1 gap-5 items-start">
         {/* Next Patient Card */}
-        <Card className="p-5 space-y-4">
+        <Item><Card className="p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Next Patient in Queue</h2>
             {next && <Badge tone={appointmentStatusTone(next.status)}>{fmtEnum(next.status)}</Badge>}
@@ -446,10 +448,10 @@ export function DoctorPortalPage() {
           ) : (
             <p className="text-sm text-slate-500 py-6 text-center">No active consultations in queue.</p>
           )}
-        </Card>
+        </Card></Item>
 
         {/* Appointment Queue Table */}
-        <Card className="p-5 space-y-4">
+        <Item><Card className="p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Consultation Queue</h2>
@@ -494,8 +496,8 @@ export function DoctorPortalPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filteredQueue.slice(0, 10).map((appt: any) => (
-                  <tr key={appt.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                {filteredQueue.slice(0, 10).map((appt: any, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={appt.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
                     <td className="px-3.5 py-2.5 font-mono font-semibold tabular-nums whitespace-nowrap">
                       {fmtQueueToken(appt.queueNumber, appt.doctor ?? profile)}
                     </td>
@@ -557,7 +559,7 @@ export function DoctorPortalPage() {
                         </Button>
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
                 {filteredQueue.length === 0 && (
                   <tr>
@@ -569,13 +571,13 @@ export function DoctorPortalPage() {
               </tbody>
             </table>
           </div>
-        </Card>
+        </Card></Item>
       </div>
 
       {/* Inpatients & ICU Alerts + Lab/Radiology Results */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
         {/* Inpatients & ICU Alerts */}
-        <Card className="p-5 space-y-4">
+        <Item><Card className="p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Assigned Inpatients & ICU Alerts</h2>
@@ -649,10 +651,10 @@ export function DoctorPortalPage() {
               ))}
             </div>
           </div>
-        </Card>
+        </Card></Item>
 
         {/* Pending Lab & Radiology Results */}
-        <Card className="p-5 space-y-4">
+        <Item><Card className="p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Pending Lab & Radiology Results</h2>
@@ -758,12 +760,12 @@ export function DoctorPortalPage() {
               )}
             </div>
           )}
-        </Card>
+        </Card></Item>
       </div>
 
       {/* Shifts & Leave Summary */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-        <Card className="p-5 space-y-3">
+        <Item><Card className="p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Upcoming Shift Schedule</h2>
             <Button variant="ghost" className="text-xs" onClick={() => navigate('/shifts')}>Full Roster</Button>
@@ -787,9 +789,9 @@ export function DoctorPortalPage() {
               <p className="py-4 text-center text-xs text-slate-400">No upcoming shifts assigned.</p>
             )}
           </div>
-        </Card>
+        </Card></Item>
 
-        <Card className="p-5 space-y-3">
+        <Item><Card className="p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Leave Balances & Requests</h2>
             <Button variant="secondary" className="text-xs px-2.5 py-1" onClick={() => setLeaveOpen(true)}>
@@ -821,7 +823,7 @@ export function DoctorPortalPage() {
               </div>
             ))}
           </div>
-        </Card>
+        </Card></Item>
       </div>
 
       {/* Quick Prescription Modal */}
@@ -1140,6 +1142,6 @@ export function DoctorPortalPage() {
         </div>
       </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

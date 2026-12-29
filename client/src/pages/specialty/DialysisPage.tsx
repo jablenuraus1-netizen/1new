@@ -18,6 +18,8 @@ import { KpiCard, buildSeriesFromDates } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { fmtDateOnly, fmtDateTime, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { Item, NumberTicker, Stagger, rowVariants } from '../../motion';
+import { motion } from 'framer-motion';
 
 const DIALYSIS_MACHINES = ['HD-01', 'HD-02', 'HD-03', 'HD-04', 'HD-05', 'HD-06', 'HD-07', 'HD-08'] as const;
 const DIALYZERS = ['Elisio-17H Polynephron', 'FX-100 High Flux', 'FX-80 High Flux', 'Polyflux 170H', 'Revaclear 400'] as const;
@@ -115,99 +117,114 @@ export function DialysisPage() {
     : '0.00';
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        eyebrow="Specialty Care"
-        title="Dialysis / Renal Care"
-        subtitle="Infectious zone segregation, UF & dry weight tracking, vascular access, intra-dialytic vitals, and Kt/V adequacy trend."
-        actions={
-          <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }} className="whitespace-nowrap shrink-0">
-            <Plus className="h-4 w-4" /> New Dialysis Session
-          </Button>
-        }
-      />
+    <Stagger className="space-y-5">
+      <Item>
+        <PageHeader
+          eyebrow="Specialty Care"
+          title="Dialysis / Renal Care"
+          subtitle="Infectious zone segregation, UF & dry weight tracking, vascular access, intra-dialytic vitals, and Kt/V adequacy trend."
+          actions={
+            <Button onClick={() => { setForm({ ...form, patientId: patients[0]?.id ?? '' }); setOpen(true); }} className="whitespace-nowrap shrink-0">
+              <Plus className="h-4 w-4" /> New Dialysis Session
+            </Button>
+          }
+        />
+      </Item>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
-          title="Total Sessions"
-          value={sessions.length}
-          icon={Activity}
-          tone="sky"
-          loading={isLoading}
-          subtitle="Hemodialysis runs logged"
-          sparkData={buildSeriesFromDates(sessions, (s: any) => s.sessionDate)}
-          trendIcon="activity"
-          onClick={() => setZoneFilter('ALL')}
-        />
-        <KpiCard
-          title="Negative Zone"
-          value={sessions.filter((s) => s.zone === 'NEGATIVE').length}
-          icon={CheckCircle2}
-          tone="lime"
-          loading={isLoading}
-          subtitle="Standard bay allocation"
-          trendIcon="none"
-          onClick={() => setZoneFilter('NEGATIVE')}
-        />
-        <KpiCard
-          title="Positive (Isolation)"
-          value={sessions.filter((s) => s.zone === 'POSITIVE').length}
-          icon={AlertTriangle}
-          tone="butter"
-          loading={isLoading}
-          subtitle="Segregated bay protocol"
-          badge={sessions.some((s) => s.zone === 'POSITIVE') ? { tone: 'warning', label: 'Isolated' } : undefined}
-          trendIcon="none"
-          onClick={() => setZoneFilter('POSITIVE')}
-        />
-        <KpiCard
-          title="Average Kt/V"
-          value={avgKtv}
-          icon={Activity}
-          tone="aqua"
-          loading={isLoading}
-          subtitle="Target ≥ 1.20 adequacy"
-          badge={Number(avgKtv) >= 1.2 ? { tone: 'ok', label: 'On Target' } : { tone: 'warning', label: 'Below' }}
-          trendIcon="none"
-        />
+        <Item>
+          <KpiCard
+            title="Total Sessions"
+            value={sessions.length}
+            icon={Activity}
+            tone="sky"
+            loading={isLoading}
+            subtitle="Hemodialysis runs logged"
+            sparkData={buildSeriesFromDates(sessions, (s: any) => s.sessionDate)}
+            trendIcon="activity"
+            onClick={() => setZoneFilter('ALL')}
+          />
+        </Item>
+        <Item>
+          <KpiCard
+            title="Negative Zone"
+            value={sessions.filter((s) => s.zone === 'NEGATIVE').length}
+            icon={CheckCircle2}
+            tone="lime"
+            loading={isLoading}
+            subtitle="Standard bay allocation"
+            trendIcon="none"
+            onClick={() => setZoneFilter('NEGATIVE')}
+          />
+        </Item>
+        <Item>
+          <KpiCard
+            title="Positive (Isolation)"
+            value={sessions.filter((s) => s.zone === 'POSITIVE').length}
+            icon={AlertTriangle}
+            tone="butter"
+            loading={isLoading}
+            subtitle="Segregated bay protocol"
+            badge={sessions.some((s) => s.zone === 'POSITIVE') ? { tone: 'warning', label: 'Isolated' } : undefined}
+            trendIcon="none"
+            onClick={() => setZoneFilter('POSITIVE')}
+          />
+        </Item>
+        <Item>
+          <KpiCard
+            title="Average Kt/V"
+            value={<NumberTicker value={Number(avgKtv)} decimals={2} />}
+            icon={Activity}
+            tone="aqua"
+            loading={isLoading}
+            subtitle="Target ≥ 1.20 adequacy"
+            badge={Number(avgKtv) >= 1.2 ? { tone: 'ok', label: 'On Target' } : { tone: 'warning', label: 'Below' }}
+            trendIcon="none"
+          />
+        </Item>
       </div>
 
       {/* Kt/V Trend */}
       {trend.length > 0 && (
-        <Card className="p-4">
-          <div className="flex items-center gap-2 mb-3">
-            <Activity className="h-4 w-4 text-emerald-600" />
-            <h2 className="text-sm font-semibold">Kt/V Dialysis Adequacy Trend (Target ≥ 1.20)</h2>
-          </div>
-          <div className="h-52 min-w-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={trend} margin={{ top: 14, right: 16, left: -12, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.25)" />
-                <XAxis dataKey="label" tick={{ fontSize: 10 }} />
-                <YAxis domain={[0.8, 1.8]} tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <ReferenceLine y={1.2} stroke="#e11d48" strokeDasharray="4 4" label={{ value: 'Min 1.2', position: 'insideBottomRight', dy: 12, fontSize: 10, fontWeight: 600, fill: '#e11d48' }} />
-                <Line type="monotone" dataKey="ktv" name="Kt/V" stroke="#059669" strokeWidth={2.5} dot={{ r: 4 }} />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </Card>
+        <Item>
+          <Card className="p-4">
+            <div className="flex items-center gap-2 mb-3">
+              <Activity className="h-4 w-4 text-emerald-600" />
+              <h2 className="text-sm font-semibold">Kt/V Dialysis Adequacy Trend (Target ≥ 1.20)</h2>
+            </div>
+            <div className="h-52 min-w-0">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={trend} margin={{ top: 14, right: 16, left: -12, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.25)" />
+                  <XAxis dataKey="label" tick={{ fontSize: 10 }} />
+                  <YAxis domain={[0.8, 1.8]} tick={{ fontSize: 11 }} />
+                  <Tooltip />
+                  <ReferenceLine y={1.2} stroke="#e11d48" strokeDasharray="4 4" label={{ value: 'Min 1.2', position: 'insideBottomRight', dy: 12, fontSize: 10, fontWeight: 600, fill: '#e11d48' }} />
+                  <Line type="monotone" dataKey="ktv" name="Kt/V" stroke="#059669" strokeWidth={2.5} dot={{ r: 4 }} animationDuration={900} animationEasing="ease-out" />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+        </Item>
       )}
 
       {/* Filters */}
-      <Card className="p-3 flex flex-wrap gap-2.5">
-        <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
-          <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, machine, access..." className="pl-9" />
-        </div>
-        <Select value={zoneFilter} onChange={(e) => setZoneFilter(e.target.value)} className="w-full sm:w-48">
-          <option value="ALL">All Zones</option>
-          <option value="NEGATIVE">Negative (Standard)</option>
-          <option value="POSITIVE">Positive (Isolation)</option>
-        </Select>
-      </Card>
+      <Item>
+        <Card className="p-3 flex flex-wrap gap-2.5">
+          <div className="relative flex-1 min-w-[200px] sm:max-w-sm">
+            <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search patient, machine, access..." className="pl-9" />
+          </div>
+          <Select value={zoneFilter} onChange={(e) => setZoneFilter(e.target.value)} className="w-full sm:w-48">
+            <option value="ALL">All Zones</option>
+            <option value="NEGATIVE">Negative (Standard)</option>
+            <option value="POSITIVE">Positive (Isolation)</option>
+          </Select>
+        </Card>
+      </Item>
 
+      <Item>
       <Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
@@ -227,10 +244,10 @@ export function DialysisPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              {filtered.map((s: any) => {
+              {filtered.map((s: any, idx: number) => {
                 const ktv = Number(s.ktvValue ?? 0);
                 return (
-                  <tr key={s.id} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
+                  <motion.tr key={s.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className="align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/40">
                     <td className="px-3.5 py-2.5 leading-tight">
                       <div className="font-medium text-slate-900 dark:text-slate-100">{s.patientName}</div>
                     </td>
@@ -258,7 +275,7 @@ export function DialysisPage() {
                       <Badge tone={ktv >= 1.2 ? 'emerald' : 'amber'}>{s.ktvValue ? Number(s.ktvValue).toFixed(2) : '—'}</Badge>
                     </td>
                     <td className="px-3.5 py-2.5 text-[11px] text-slate-500 leading-tight">{fmtDateTime(s.sessionDate)}</td>
-                  </tr>
+                  </motion.tr>
                 );
               })}
             </tbody>
@@ -266,6 +283,7 @@ export function DialysisPage() {
           </div>
         )}
       </Card>
+      </Item>
 
       {open && (
         <QuickModal title="New Dialysis Session" onClose={() => setOpen(false)}>
@@ -319,6 +337,6 @@ export function DialysisPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

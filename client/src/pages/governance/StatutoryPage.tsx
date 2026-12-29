@@ -16,6 +16,8 @@ import { Badge, Button, Card, EmptyState, ErrorState, Input, PageHeader, Select,
 import { KpiCard } from '../../components/ui/KpiCard';
 import { QuickModal } from '../../components/ui/QuickModal';
 import { downloadCsvFile, fmtDateOnly, fmtEnum } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 const CATEGORIES = [
   'Biomedical Waste',
@@ -181,8 +183,8 @@ export function StatutoryPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Regulatory Compliance"
         title="Statutory & Regulatory Reporting"
         subtitle="Regulatory filing calendar covering vital events, notifiable diseases, biomedical waste, controlled drugs, and radiation safety returns."
@@ -205,11 +207,11 @@ export function StatutoryPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Filings in Scope"
           value={summary.total ?? 0}
           icon={FileText}
@@ -218,8 +220,8 @@ export function StatutoryPage() {
           subtitle={periodFilter === 'ALL' ? 'Across all periods' : periodFilter}
           trendIcon="none"
           onClick={() => setStatusFilter('ALL')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Acknowledged"
           value={summary.acknowledged ?? 0}
           icon={CheckCircle2}
@@ -228,8 +230,8 @@ export function StatutoryPage() {
           subtitle={`${summary.submitted ?? 0} awaiting ack.`}
           trendIcon="none"
           onClick={() => setStatusFilter('ACKNOWLEDGED')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Drafts Pending"
           value={summary.drafts ?? 0}
           icon={CalendarClock}
@@ -238,8 +240,8 @@ export function StatutoryPage() {
           subtitle={`${summary.dueNext14Days ?? 0} due within 14 days`}
           trendIcon="none"
           onClick={() => setStatusFilter('DRAFT')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Overdue Filings"
           value={summary.overdue ?? 0}
           icon={AlertTriangle}
@@ -249,21 +251,21 @@ export function StatutoryPage() {
           badge={(summary.overdue ?? 0) > 0 ? { tone: 'critical', label: 'Overdue' } : { tone: 'ok', label: 'On Time' }}
           trendIcon="none"
           onClick={() => setStatusFilter('OVERDUE')}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Submission Rate"
-          value={`${summary.onTimeRate ?? 100}%`}
+          value={<NumberTicker value={Number(summary.onTimeRate ?? 100)} suffix="%" />}
           icon={FileCheck2}
           tone="sky"
           loading={isLoading}
           subtitle="Submitted or acknowledged"
           progress={Number(summary.onTimeRate ?? 100)}
           trendIcon="up"
-        />
+        /></Item>
       </div>
 
       {/* Tabs & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Item><div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex max-w-full overflow-x-auto hms-scroll items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <button
             type="button"
@@ -307,10 +309,10 @@ export function StatutoryPage() {
             <option value="SUBMITTED">Submitted</option>
           </Select>
         </div>
-      </div>
+      </div></Item>
 
       {/* Main Content */}
-      {isError ? (
+      <Item>{isError ? (
         <ErrorState message="Unable to load statutory filings." onRetry={() => refetch()} />
       ) : isLoading ? (
         <Card className="overflow-hidden"><TableSkeleton rows={5} cols={5} /></Card>
@@ -336,8 +338,8 @@ export function StatutoryPage() {
                       <EmptyState title="No statutory filings match your selected period or filters." />
                     </td>
                   </tr>
-                ) : filteredFilings.map((f) => (
-                  <tr key={f.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                ) : filteredFilings.map((f, _rowIdx: number) => (
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={f.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 max-w-[205px]">
                       <div className="flex items-start gap-1.5">
                         <FileText className="h-3.5 w-3.5 text-slate-400 mt-0.5 shrink-0" />
@@ -395,7 +397,7 @@ export function StatutoryPage() {
                         )}
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
@@ -441,7 +443,7 @@ export function StatutoryPage() {
             );
           })}
         </div>
-      )}
+      )}</Item>
 
       {/* Summary / Export Preview Modal */}
       {previewFiling && (
@@ -591,6 +593,6 @@ export function StatutoryPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

@@ -12,6 +12,7 @@ import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { fmtCurrency, fmtDateOnly, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
 import { STAFF_DESIGNATIONS } from '../../lib/options';
+import { Item, Stagger } from "../../motion";
 
 const EMPTY = {
   firstName: '',
@@ -260,8 +261,8 @@ export function EmployeesPage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Human Resources"
         title="Employees"
         subtitle="Staff directory, clickable employee profiles, credentials, leave, and payroll history."
@@ -275,11 +276,11 @@ export function EmployeesPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       {/* Pastel KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Total Staff"
           value={kpis.total}
@@ -287,9 +288,9 @@ export function EmployeesPage() {
           meta={`Monthly base ${fmtCurrency(kpis.payrollBase, 0)}`}
           subtitle={`${kpis.fullTime} full-time · ${kpis.total - kpis.fullTime} part/contract`}
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="aqua"
           title="Active Staff"
           value={kpis.active}
@@ -298,9 +299,9 @@ export function EmployeesPage() {
           progressLabel={`${kpis.activePct}% active workforce`}
           subtitle="Currently rostered & active"
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="butter"
           title="On Leave"
           value={kpis.onLeave}
@@ -313,9 +314,9 @@ export function EmployeesPage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
+        /></Item>
 
-        <KpiCard
+        <Item><KpiCard
           tone="lime"
           title="Departments"
           value={kpis.deptCount}
@@ -323,10 +324,10 @@ export function EmployeesPage() {
           meta={`${kpis.avgPerDept} avg staff / unit`}
           subtitle={`Out of ${fmtPlural(departments.length, 'total unit', 'total units')}`}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <MasterTable
+      <Item><MasterTable
         tableId="employees-directory"
         data={items}
         columns={columns}
@@ -392,7 +393,7 @@ export function EmployeesPage() {
             </div>
           </div>
         )}
-      />
+      /></Item>
 
       {modalOpen && (
         <QuickModal title={editing ? `Edit Employee — ${editing.employeeCode}` : 'Add Employee'} size="lg" onClose={() => setModalOpen(false)}>
@@ -556,7 +557,7 @@ export function EmployeesPage() {
         </QuickModal>
       )}
 
-      <ConfirmDialog
+      <Item><ConfirmDialog
         open={Boolean(delTarget)}
         title="Delete Employee"
         message={delTarget ? `Delete employee ${delTarget.firstName} ${delTarget.lastName} (${delTarget.employeeCode})?` : ''}
@@ -564,7 +565,7 @@ export function EmployeesPage() {
         loading={delMut.isPending}
         onCancel={() => setDelTarget(null)}
         onConfirm={() => delTarget && delMut.mutate(delTarget.id)}
-      />
-    </div>
+      /></Item>
+    </Stagger>
   );
 }

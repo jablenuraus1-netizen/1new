@@ -15,6 +15,8 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { fmtDateTime, fmtEnum, fmtPlural, type BadgeTone } from '../../lib/utils';
 import { Badge, Button, Card, ErrorState, PageHeader, Skeleton } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
+import { motion } from 'framer-motion';
+import { AnimatedProgress, Item, NumberTicker, rowVariants, Stagger } from '../../motion';
 
 interface OperationsData {
   kpis: {
@@ -137,7 +139,7 @@ function priorityTone(priority: string): BadgeTone {
 
 export function OperationsOverviewPage() {
   const navigate = useNavigate();
-  const { t, tn } = useLanguage();
+  const { isBn, t, tn } = useLanguage();
   const { data, isLoading, error } = useQuery({
     queryKey: ['dashboard-operations'],
     queryFn: () => apiFetch<OperationsData>('/dashboard/operations'),
@@ -171,76 +173,129 @@ export function OperationsOverviewPage() {
   const { kpis } = data;
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title={t('Operations Overview')}
-        subtitle={t('Live ward capacity, emergency triage, OT schedule, ambulance fleet, and diagnostic bottlenecks.')}
-        actions={
-          <>
-            <Button variant="secondary" onClick={() => navigate('/wards')}>
-              <BedDouble className="h-4 w-4" /> {t('Wards & Beds')}
-            </Button>
-            <Button variant="secondary" onClick={() => navigate('/emergency')}>
-              <Siren className="h-4 w-4" /> {t('Emergency Board')}
-            </Button>
-            <Button variant="secondary" onClick={() => navigate('/surgery')}>
-              <Scissors className="h-4 w-4" /> {t('Operation Theater (OT)')}
-            </Button>
-          </>
-        }
-      />
+    <Stagger className="space-y-6">
+      <Item>
+        <PageHeader
+          title={t('Operations Overview')}
+          subtitle={t('Live ward capacity, emergency triage, OT schedule, ambulance fleet, and diagnostic bottlenecks.')}
+          actions={
+            <>
+              <Button variant="secondary" onClick={() => navigate('/wards')}>
+                <BedDouble className="h-4 w-4" /> {t('Wards & Beds')}
+              </Button>
+              <Button variant="secondary" onClick={() => navigate('/emergency')}>
+                <Siren className="h-4 w-4" /> {t('Emergency Board')}
+              </Button>
+              <Button variant="secondary" onClick={() => navigate('/surgery')}>
+                <Scissors className="h-4 w-4" /> {t('Operation Theater (OT)')}
+              </Button>
+            </>
+          }
+        />
+      </Item>
 
       {/* Operational KPI Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
-          title="Available Beds"
-          value={`${kpis.availableBeds} / ${kpis.totalBeds}`}
-          icon={BedDouble}
-          tone="aqua"
-          progress={kpis.totalBeds > 0 ? Math.round((kpis.occupiedBeds / kpis.totalBeds) * 100) : 0}
-          progressLabel={`${kpis.totalBeds > 0 ? Math.round((kpis.occupiedBeds / kpis.totalBeds) * 100) : 0}% occupied`}
-          subtitle={`${kpis.occupiedBeds} occupied · ${kpis.turnoverBeds} turnover`}
-          trendIcon="activity"
-          badge={kpis.totalBeds > 0 && kpis.occupiedBeds / kpis.totalBeds >= 0.85 ? { tone: 'warning', label: 'Near Full' } : { tone: 'ok', label: 'Capacity OK' }}
-          onClick={() => navigate('/wards')}
-        />
-        <KpiCard
-          title="ER Triage Queue"
-          value={kpis.erActive}
-          icon={Siren}
-          tone="butter"
-          meta={`${kpis.erCritical} Red / Orange priority`}
-          subtitle={`${Math.max(0, kpis.erActive - kpis.erCritical)} standard priority`}
-          trendIcon="up"
-          badge={kpis.erCritical > 0 ? { tone: 'critical', label: 'Critical ER' } : kpis.erActive > 0 ? { tone: 'warning', label: 'Active Queue' } : { tone: 'ok', label: 'Clear' }}
-          onClick={() => navigate('/emergency')}
-        />
-        <KpiCard
-          title="OT & Surgeries"
-          value={kpis.otActive}
-          icon={Scissors}
-          tone="sky"
-          progress={kpis.otTotal > 0 ? Math.round((kpis.otInUse / kpis.otTotal) * 100) : 0}
-          progressLabel={`${kpis.otInUse} of ${kpis.otTotal} theaters in use`}
-          subtitle={`${fmtPlural(kpis.otTotal - kpis.otInUse, 'theater')} ready`}
-          trendIcon="activity"
-          onClick={() => navigate('/surgery')}
-        />
-        <KpiCard
-          title="Ambulance & Diagnostics"
-          value={`${kpis.ambulancesAvailable} / ${kpis.ambulancesTotal}`}
-          icon={Ambulance}
-          tone="lime"
-          progress={kpis.ambulancesTotal > 0 ? Math.round((kpis.ambulancesAvailable / kpis.ambulancesTotal) * 100) : 0}
-          progressLabel="Fleet available"
-          subtitle={`${kpis.labBacklog} lab · ${kpis.radBacklog} radiology pending`}
-          badge={kpis.labBacklog + kpis.radBacklog > 6 ? { tone: 'warning', label: 'Backlog' } : null}
-          onClick={() => navigate('/ambulances')}
-        />
+      <div className="hms-kpi-grid">
+        <Item className="h-full">
+          <KpiCard
+            title={isBn ? 'উপলব্ধ শয্যা' : 'Available Beds'}
+            value={<><NumberTicker value={kpis.availableBeds} /> / <NumberTicker value={kpis.totalBeds} /></>}
+            icon={BedDouble}
+            tone="aqua"
+            progress={kpis.totalBeds > 0 ? Math.round((kpis.occupiedBeds / kpis.totalBeds) * 100) : 0}
+            progressLabel={
+              isBn
+                ? `${tn(kpis.totalBeds > 0 ? Math.round((kpis.occupiedBeds / kpis.totalBeds) * 100) : 0)}% ব্যবহৃত`
+                : `${kpis.totalBeds > 0 ? Math.round((kpis.occupiedBeds / kpis.totalBeds) * 100) : 0}% occupied`
+            }
+            subtitle={
+              isBn
+                ? `${tn(kpis.occupiedBeds)} দখল · ${tn(kpis.turnoverBeds)} প্রস্তুত হচ্ছে`
+                : `${kpis.occupiedBeds} occupied · ${kpis.turnoverBeds} turnover`
+            }
+            trendIcon="activity"
+            badge={
+              kpis.totalBeds > 0 && kpis.occupiedBeds / kpis.totalBeds >= 0.85
+                ? { tone: 'warning', label: isBn ? 'প্রায় পূর্ণ' : 'Near Full' }
+                : { tone: 'ok', label: isBn ? 'ধারণক্ষমতা স্বাভাবিক' : 'Capacity OK' }
+            }
+            onClick={() => navigate('/wards')}
+          />
+        </Item>
+        <Item className="h-full">
+          <KpiCard
+            title={isBn ? 'ইআর ট্রায়াজ সারি' : 'ER Triage Queue'}
+            value={kpis.erActive}
+            icon={Siren}
+            tone="butter"
+            meta={
+              isBn
+                ? `${tn(kpis.erCritical)} জন লাল / কমলা অগ্রাধিকার`
+                : `${kpis.erCritical} Red / Orange priority`
+            }
+            subtitle={
+              isBn
+                ? `${tn(Math.max(0, kpis.erActive - kpis.erCritical))} জন সাধারণ অগ্রাধিকার`
+                : `${Math.max(0, kpis.erActive - kpis.erCritical)} standard priority`
+            }
+            trendIcon="up"
+            badge={
+              kpis.erCritical > 0
+                ? { tone: 'critical', label: isBn ? 'গুরুতর ইআর' : 'Critical ER' }
+                : kpis.erActive > 0
+                  ? { tone: 'warning', label: isBn ? 'সক্রিয় সারি' : 'Active Queue' }
+                  : { tone: 'ok', label: isBn ? 'স্বাভাবিক' : 'Clear' }
+            }
+            onClick={() => navigate('/emergency')}
+          />
+        </Item>
+        <Item className="h-full">
+          <KpiCard
+            title={isBn ? 'ওটি ও অস্ত্রোপচার' : 'OT & Surgeries'}
+            value={kpis.otActive}
+            icon={Scissors}
+            tone="sky"
+            progress={kpis.otTotal > 0 ? Math.round((kpis.otInUse / kpis.otTotal) * 100) : 0}
+            progressLabel={
+              isBn
+                ? `${tn(kpis.otTotal)} টির মধ্যে ${tn(kpis.otInUse)} টি থিয়েটার ব্যবহৃত`
+                : `${kpis.otInUse} of ${kpis.otTotal} theaters in use`
+            }
+            subtitle={
+              isBn
+                ? `${tn(Math.max(0, kpis.otTotal - kpis.otInUse))} টি থিয়েটার প্রস্তুত`
+                : `${fmtPlural(Math.max(0, kpis.otTotal - kpis.otInUse), 'theater')} ready`
+            }
+            trendIcon="activity"
+            onClick={() => navigate('/surgery')}
+          />
+        </Item>
+        <Item className="h-full">
+          <KpiCard
+            title={isBn ? 'অ্যাম্বুলেন্স ও ডায়াগনস্টিকস' : 'Ambulance & Diagnostics'}
+            value={<><NumberTicker value={kpis.ambulancesAvailable} /> / <NumberTicker value={kpis.ambulancesTotal} /></>}
+            icon={Ambulance}
+            tone="lime"
+            progress={kpis.ambulancesTotal > 0 ? Math.round((kpis.ambulancesAvailable / kpis.ambulancesTotal) * 100) : 0}
+            progressLabel={isBn ? 'ফ্লিট উপলব্ধ' : 'Fleet available'}
+            subtitle={
+              isBn
+                ? `${tn(kpis.labBacklog)} ল্যাব · ${tn(kpis.radBacklog)} রেডিওলজি অপেক্ষমাণ`
+                : `${kpis.labBacklog} lab · ${kpis.radBacklog} radiology pending`
+            }
+            badge={
+              kpis.labBacklog + kpis.radBacklog > 6
+                ? { tone: 'warning', label: isBn ? 'জমে আছে' : 'Backlog' }
+                : null
+            }
+            onClick={() => navigate('/ambulances')}
+          />
+        </Item>
       </div>
 
       {/* Ward Occupancy + ER Triage */}
       <div className="grid lg:grid-cols-2 gap-5 items-start">
+        <Item>
         <Card className="p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -270,14 +325,14 @@ export function OperationsOverviewPage() {
                     {tn(w.occupancyPct)}% {t('Full')}
                   </Badge>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all ${
-                      w.occupancyPct >= 85 ? 'bg-rose-500' : w.occupancyPct >= 60 ? 'bg-amber-500' : 'bg-emerald-600'
-                    }`}
-                    style={{ width: `${Math.min(100, w.occupancyPct)}%` }}
-                  />
-                </div>
+                <AnimatedProgress
+                  value={Math.min(100, w.occupancyPct)}
+                  delay={0.25 + data.wardBreakdown.indexOf(w) * 0.08}
+                  className="h-2 w-full rounded-full bg-slate-50 dark:bg-[#0F172A]"
+                  barClassName={`rounded-full ${
+                    w.occupancyPct >= 85 ? 'bg-rose-500' : w.occupancyPct >= 60 ? 'bg-amber-500' : 'bg-emerald-600'
+                  }`}
+                />
                 <div className="flex flex-wrap gap-4 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                   <span>{t('Occupied')}: <strong>{tn(w.occupied)}</strong></span>
                   <span>{t('Available')}: <strong className="text-emerald-600">{tn(w.available)}</strong></span>
@@ -290,7 +345,9 @@ export function OperationsOverviewPage() {
             )}
           </div>
         </Card>
+        </Item>
 
+        <Item>
         <Card className="p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -317,8 +374,8 @@ export function OperationsOverviewPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                  {data.emergencyQueue.map((c) => (
-                    <tr key={c.id}>
+                  {data.emergencyQueue.map((c, idx) => (
+                    <motion.tr key={c.id} variants={rowVariants} initial="hidden" animate="show" custom={idx}>
                       <td className="py-2 pr-2 whitespace-nowrap">
                         <Badge tone={triageTone(c.triageLevel)}>{fmtEnum(c.triageLevel)}</Badge>
                       </td>
@@ -332,17 +389,19 @@ export function OperationsOverviewPage() {
                       <td className="py-2 whitespace-nowrap">
                         <Badge tone="blue">{fmtEnum(c.status)}</Badge>
                       </td>
-                    </tr>
+                    </motion.tr>
                   ))}
                 </tbody>
               </table>
             </div>
           )}
         </Card>
+        </Item>
       </div>
 
       {/* OT Schedule + Ambulance Fleet */}
       <div className="grid lg:grid-cols-2 gap-5 items-start">
+        <Item>
         <Card className="p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -387,7 +446,9 @@ export function OperationsOverviewPage() {
             </div>
           )}
         </Card>
+        </Item>
 
+        <Item>
         <Card className="p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -418,10 +479,12 @@ export function OperationsOverviewPage() {
             </div>
           )}
         </Card>
+        </Item>
       </div>
 
       {/* Diagnostic Bottlenecks */}
       <div className="grid lg:grid-cols-2 gap-5 items-start">
+        <Item>
         <Card className="p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -456,7 +519,9 @@ export function OperationsOverviewPage() {
             </div>
           )}
         </Card>
+        </Item>
 
+        <Item>
         <Card className="p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -488,7 +553,8 @@ export function OperationsOverviewPage() {
             </div>
           )}
         </Card>
+        </Item>
       </div>
-    </div>
+    </Stagger>
   );
 }

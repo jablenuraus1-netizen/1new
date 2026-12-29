@@ -27,6 +27,8 @@ import { apiFetch } from '../../lib/api';
 import { Badge, Button, Card, CardGridSkeleton, EmptyState, ErrorState, Input, PageHeader, Select } from '../../components/ui/Primitives';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { downloadCsvFile, fmtDateOnly, fmtDateTime, sortByNameAsc } from '../../lib/utils';
+import { motion } from 'framer-motion';
+import { AnimatedProgress, Item, NumberTicker, Stagger, rowVariants } from '../../motion';
 
 const DRIFT_TONE: Record<string, 'emerald' | 'amber' | 'indigo'> = {
   Stable: 'emerald',
@@ -109,7 +111,8 @@ export function AiPlatformPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <Stagger className="space-y-5">
+      <Item>
       <PageHeader
         eyebrow="Clinical Intelligence"
         title="AI & Predictive Analytics"
@@ -125,17 +128,21 @@ export function AiPlatformPage() {
           </div>
         }
       />
+      </Item>
 
       {/* Clinical Decision-Support Disclaimer Banner */}
+      <Item>
       <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-3 flex items-start gap-3">
         <ShieldAlert className="h-4 w-4 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
         <p className="text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
           <span className="font-semibold">Clinical Decision-Support Notice:</span> Predictive risk scores are advisory aids intended to support—not replace—independent clinical judgment, bedside assessment, and physician orders. All high-risk alerts require verification by a licensed clinician before action.
         </p>
       </div>
+      </Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+        <Item>
         <KpiCard
           title="Active Models"
           value={summary.activeModels ?? 0}
@@ -144,31 +151,39 @@ export function AiPlatformPage() {
           subtitle={`${summary.driftWatchCount ?? 0} on drift watch`}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Avg Accuracy"
-          value={`${summary.avgAccuracyPct ?? 0}%`}
+          value={<NumberTicker value={Number(summary.avgAccuracyPct ?? 0)} suffix="%" />}
           icon={Target}
           tone="aqua"
           subtitle="Validated holdout"
           progress={summary.avgAccuracyPct ?? 0}
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Mean ROC-AUC"
-          value={Number(summary.avgAuc ?? 0).toFixed(2)}
+          value={<NumberTicker value={Number(summary.avgAuc ?? 0)} decimals={2} />}
           icon={Brain}
           tone="lime"
           subtitle="Discrimination score"
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Predictions (24h)"
-          value={(summary.predictions24h ?? 0).toLocaleString()}
+          value={<NumberTicker value={Number(summary.predictions24h ?? 0)} />}
           icon={Activity}
           tone="sky"
           subtitle="Real-time + batch"
           loading={isLoading}
         />
+        </Item>
+        <Item>
         <KpiCard
           title="Open Alerts"
           value={summary.openAlerts ?? 0}
@@ -183,21 +198,25 @@ export function AiPlatformPage() {
           onClick={() => setStatusFilter(statusFilter === 'Open' ? 'ALL' : 'Open')}
           loading={isLoading}
         />
+        </Item>
       </div>
 
       {isError ? (
+        <Item>
         <ErrorState
           title="Unable to load predictive analytics platform"
           message="Clinical risk models and decision-support alerts could not be loaded."
           onRetry={() => refetch()}
         />
+        </Item>
       ) : isLoading ? (
-        <CardGridSkeleton count={4} />
+        <Item><CardGridSkeleton count={4} /></Item>
       ) : (
         <>
           {/* Model Performance Chart + Cards */}
           <div className="grid grid-cols-1 xl:grid-cols-5 gap-4">
-            <Card className="p-5 xl:col-span-2 flex flex-col">
+            <Item className="xl:col-span-2">
+            <Card className="p-5 flex flex-col h-full">
               <div className="mb-3">
                 <h2 className="font-semibold text-slate-900 dark:text-slate-100">Accuracy vs. ROC-AUC (%)</h2>
                 <p className="text-xs text-slate-500">Comparison across deployed clinical &amp; ops models.</p>
@@ -210,16 +229,18 @@ export function AiPlatformPage() {
                     <YAxis domain={[60, 100]} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
                     <Tooltip contentStyle={{ fontSize: '12px' }} />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar dataKey="accuracy" name="Accuracy %" fill="#0d9488" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="aucPct" name="AUC ×100" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="accuracy" name="Accuracy %" fill="#0d9488" radius={[4, 4, 0, 0]} animationDuration={900} animationEasing="ease-out" />
+                    <Bar dataKey="aucPct" name="AUC ×100" fill="#4f46e5" radius={[4, 4, 0, 0]} animationDuration={900} animationBegin={80} animationEasing="ease-out" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </Card>
+            </Item>
 
             <div className="xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {models.map((m) => (
-                <Card key={m.id} className="p-4 flex flex-col gap-3">
+              {models.map((m, idx) => (
+                <Item key={m.id}>
+                <Card className="p-4 flex flex-col gap-3 h-full">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
@@ -247,12 +268,12 @@ export function AiPlatformPage() {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="h-1.5 w-full rounded-full bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-emerald-600"
-                        style={{ width: `${Math.min(100, m.confidencePct)}%` }}
-                      />
-                    </div>
+                    <AnimatedProgress
+                      value={Math.min(100, m.confidencePct)}
+                      delay={0.3 + idx * 0.08}
+                      className="h-1.5 w-full rounded-full bg-slate-50 dark:bg-[#0F172A]"
+                      barClassName="rounded-full bg-emerald-600"
+                    />
                     <div className="flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
                       <span>{m.predictions24h} runs / 24h</span>
                       <span>Calibrated {fmtDateOnly(m.lastCalibrated)}</span>
@@ -263,11 +284,13 @@ export function AiPlatformPage() {
                     {m.liveSignal}
                   </p>
                 </Card>
+                </Item>
               ))}
             </div>
           </div>
 
           {/* Recent Alert Feed */}
+          <Item>
           <Card className="overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -326,8 +349,8 @@ export function AiPlatformPage() {
                         />
                       </td>
                     </tr>
-                  ) : filteredAlerts.map((a) => (
-                    <tr key={a.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50 align-top">
+                  ) : filteredAlerts.map((a, idx) => (
+                    <motion.tr key={a.id} variants={rowVariants} initial="hidden" animate="show" custom={idx} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/50 align-top">
                       <td className="px-3 py-3 whitespace-nowrap">
                         <p className="font-medium text-slate-900 dark:text-slate-100">{a.patientName}</p>
                       </td>
@@ -383,14 +406,15 @@ export function AiPlatformPage() {
                           )}
                         </div>
                       </td>
-                    </tr>
+                  </motion.tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </Card>
+          </Item>
         </>
       )}
-    </div>
+    </Stagger>
   );
 }

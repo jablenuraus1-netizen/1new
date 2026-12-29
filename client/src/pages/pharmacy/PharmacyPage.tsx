@@ -20,6 +20,7 @@ import { MasterColumn, MasterRowAction, MasterTable } from '../../components/ui/
 import { QuickModal } from '../../components/ui/QuickModal';
 import { fmtCurrency, fmtDateOnly, fmtDateTime, fmtEnum, fmtPlural, sortByNameAsc } from '../../lib/utils';
 import { MEDICATION_CATEGORIES } from '../../lib/options';
+import { Item, Stagger } from "../../motion";
 
 const DOSAGE_FORMS = ['Capsule', 'Drops', 'Inhaler', 'Injection', 'Ointment', 'Powder', 'Solution', 'Syrup', 'Tablet'];
 
@@ -442,8 +443,8 @@ export function PharmacyPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Pharmacy (FEFO)"
         description="First-Expired, First-Out batch inventory, dispensing, and stock movement ledger. Click any row to inspect FEFO batches."
         actions={
@@ -451,10 +452,10 @@ export function PharmacyPage() {
             <Plus className="h-4 w-4" /> Add Medicine
           </Button>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           tone="sky"
           title="Catalog Items"
           value={kpis.count}
@@ -463,8 +464,8 @@ export function PharmacyPage() {
           subtitle={`${fmtPlural(categories.length, 'category', 'categories')} · ${kpis.inStock} healthy`}
           onClick={() => setTab('medicines')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="aqua"
           title="Total Units"
           value={kpis.totalUnits.toLocaleString()}
@@ -475,8 +476,8 @@ export function PharmacyPage() {
           subtitle={fmtPlural(kpis.totalBatches, 'active batch', 'active batches')}
           onClick={() => setTab('movements')}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="butter"
           title="Low / Out of Stock"
           value={kpis.lowStock}
@@ -491,8 +492,8 @@ export function PharmacyPage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           tone="lime"
           title="Expiring ≤ 90d"
           value={kpis.expiringSoon}
@@ -508,10 +509,10 @@ export function PharmacyPage() {
           }
           trendIcon="none"
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
-      <div className="overflow-x-auto max-w-full hms-scroll">
+      <Item><div className="overflow-x-auto max-w-full hms-scroll">
         <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
           <button
             type="button"
@@ -536,9 +537,9 @@ export function PharmacyPage() {
             Stock Movements ({movements.length})
           </button>
         </div>
-      </div>
+      </div></Item>
 
-      {tab === 'medicines' ? (
+      <Item>{tab === 'medicines' ? (
         <MasterTable
           tableId="pharmacy-medicines"
           persistInUrl={tab === 'medicines'}
@@ -624,7 +625,7 @@ export function PharmacyPage() {
           itemLabel={['movement', 'movements']}
           exportFilename="evercare-stock-movements"
         />
-      )}
+      )}</Item>
 
       {medModalOpen && (
         <QuickModal title={editingMed ? `Edit Medicine — ${editingMed.code}` : 'Add Medicine'} size="lg" onClose={() => setMedModalOpen(false)}>
@@ -707,6 +708,6 @@ export function PharmacyPage() {
           </form>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }

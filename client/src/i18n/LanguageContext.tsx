@@ -13,13 +13,15 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE']);
+const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE', 'KBD']);
 const ATTRS_TO_TRANSLATE = ['placeholder', 'title', 'aria-label'] as const;
 
 function shouldSkipText(str: string): boolean {
   const trimmed = str.trim();
-  if (!trimmed || trimmed.length < 2) return true;
-  if (/^[\d\s.,:%+\-–—/()৳$]+$/.test(trimmed)) return true;
+  if (!trimmed) return true;
+  // Allow standalone numbers/percentages/currency to convert to Bengali digits
+  if (/\d/.test(trimmed) && /^[\d\s.,:%+\-–—/()৳$]+$/.test(trimmed)) return false;
+  if (trimmed.length < 2) return true;
   if (/^[A-Z]{2,}-\d+/.test(trimmed)) return true; // codes like PAT-001, INV-004
   if (/^https?:\/\//i.test(trimmed)) return true;
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return true; // emails
@@ -40,6 +42,7 @@ function shouldSkipElement(el: Element | null): boolean {
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<AppLang>(() => getCurrentLang());
 
+  const origTitleRef = useRef<string>(typeof document !== 'undefined' ? document.title : '');
   const origTextMap = useRef(new WeakMap<Text, string>());
   const writtenBnTextMap = useRef(new WeakMap<Text, string>());
   const touchedTexts = useRef(new Set<Text>());
@@ -83,10 +86,20 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     [lang],
   );
 
-  // Automatic bidirectional phrase bridge for all module pages & attributes
+  // Automatic bidirectional full-page translation bridge (DOM text, attributes, portals, toasts, charts, title)
   useEffect(() => {
-    const root = document.getElementById('root');
-    if (!root) return;
+    const body = document.body;
+    if (!body) return;
+
+    if (lang === 'bn') {
+      if (!/[\u0980-\u09FF]/.test(document.title)) {
+        origTitleRef.current = document.title;
+      }
+      const nextTitle = translateText(origTitleRef.current, 'bn');
+      if (nextTitle !== document.title) document.title = nextTitle;
+    } else if (origTitleRef.current) {
+      document.title = origTitleRef.current;
+    }
 
     const processTextNode = (node: Text, targetLang: AppLang) => {
       if (!node.isConnected) return;
@@ -185,8 +198,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // Apply immediately on switch to 'bn' and observe async React renders
-    const raf = requestAnimationFrame(() => walkSubtree(root, 'bn'));
+    // Immediate pass + rAF follow-up pass for freshly rendered routes/charts
+    walkSubtree(body, 'bn');
+    const raf = requestAnimationFrame(() => walkSubtree(body, 'bn'));
 
     const observer = new MutationObserver((mutations) => {
       if (getCurrentLang() !== 'bn') return;
@@ -201,7 +215,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       }
     });
 
-    observer.observe(root, {
+    observer.observe(body, {
       childList: true,
       subtree: true,
       characterData: true,
@@ -245,16 +259,16 @@ export function LanguageToggle({ className = '' }: { className?: string }) {
       role="group"
       aria-label="Language switcher"
       data-no-translate="true"
-      className={`inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/90 dark:bg-slate-800/80 p-0.5 shrink-0 ${className}`}
+      className={`inline-flex items-center rounded-lg border border-slate-200/90 dark:border-white/[0.1] bg-slate-100/90 dark:bg-white/[0.06] p-0.5 shrink-0 ${className}`}
     >
       <button
         type="button"
         onClick={() => setLang('en')}
         aria-pressed={lang === 'en'}
-        className={`px-2.5 py-1 text-xs font-bold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+        className={`px-2.5 py-1 text-xs font-bold rounded-md transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
           lang === 'en'
-            ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-slate-950 shadow-sm'
-            : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700/70'
+            ? 'bg-[#2563EB] text-white shadow-sm'
+            : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/[0.08]'
         }`}
       >
         EN
@@ -263,10 +277,10 @@ export function LanguageToggle({ className = '' }: { className?: string }) {
         type="button"
         onClick={() => setLang('bn')}
         aria-pressed={lang === 'bn'}
-        className={`px-2.5 py-1 text-xs font-bold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+        className={`px-2.5 py-1 text-xs font-bold rounded-md transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
           lang === 'bn'
-            ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-slate-950 shadow-sm'
-            : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700/70'
+            ? 'bg-[#2563EB] text-white shadow-sm'
+            : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/[0.08]'
         }`}
       >
         বাংলা

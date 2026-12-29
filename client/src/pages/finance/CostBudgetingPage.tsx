@@ -8,6 +8,8 @@ import { KpiCard } from '../../components/ui/KpiCard';
 import { ConfirmDialog, QuickModal } from '../../components/ui/QuickModal';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { downloadCsvFile, fmtCurrency, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 export function CostBudgetingPage() {
   const qc = useQueryClient();
@@ -74,8 +76,8 @@ export function CostBudgetingPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         title="Cost &amp; Budgeting"
         description="Department fiscal budgets, actual spend tracking, utilization, and variance analysis."
         actions={
@@ -86,10 +88,10 @@ export function CostBudgetingPage() {
             </Button>
           </>
         }
-      />
+      /></Item>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Total Allocated"
           value={fmtCurrency(kpis.allocated)}
           icon={Wallet}
@@ -97,8 +99,8 @@ export function CostBudgetingPage() {
           loading={isLoading}
           subtitle={`${filtered.length} department budgets`}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Total Spent"
           value={fmtCurrency(kpis.spent)}
           icon={TrendingDown}
@@ -107,8 +109,8 @@ export function CostBudgetingPage() {
           subtitle="Actual recorded spend"
           progress={Math.min(100, Number(kpis.util ?? 0))}
           trendIcon="down"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Remaining Balance"
           value={fmtCurrency(kpis.remaining)}
           icon={TrendingUp}
@@ -117,20 +119,20 @@ export function CostBudgetingPage() {
           subtitle={kpis.remaining >= 0 ? 'Within fiscal plan' : 'Over allocated budget'}
           badge={kpis.remaining >= 0 ? { tone: 'ok', label: 'On Budget' } : { tone: 'critical', label: 'Over' }}
           trendIcon="none"
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Overall Utilization"
-          value={`${kpis.util}%`}
+          value={<NumberTicker value={Number(kpis.util ?? 0)} decimals={1} suffix="%" />}
           icon={Building2}
           tone="aqua"
           loading={isLoading}
           subtitle="Spent vs. allocated"
           progress={Math.min(100, Number(kpis.util ?? 0))}
           trendIcon="activity"
-        />
+        /></Item>
       </div>
 
-      <Card className="p-4 space-y-3">
+      <Item><Card className="p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[200px] max-w-sm">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
@@ -147,11 +149,11 @@ export function CostBudgetingPage() {
             <table className="w-full text-[13px] text-left">
               <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 bg-slate-50/90 dark:bg-slate-900/80 whitespace-nowrap"><th className="px-3.5 py-2.5">Department</th><th className="px-3.5 py-2.5">Fiscal Year</th><th className="px-3.5 py-2.5 text-right">Allocated</th><th className="px-3.5 py-2.5 text-right">Spent</th><th className="px-3.5 py-2.5 text-right">Remaining / Variance</th><th className="px-3.5 py-2.5 w-44">% Utilized</th><th className="px-3.5 py-2.5 text-right">Actions</th></tr></thead>
               <tbody>
-                {filtered.map((b) => {
+                {filtered.map((b, _rowIdx: number) => {
                   const pct = Math.min(100, Math.max(0, Number(b.utilizationPct ?? 0)));
                   const over = Number(b.remaining) < 0;
                   return (
-                    <tr key={b.id} className="border-b border-slate-200 dark:border-slate-800">
+                    <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={b.id} className="border-b border-slate-200 dark:border-slate-800">
                       <td className="px-3.5 py-2.5">
                         <div className="font-medium">{b.department?.name ?? b.departmentName ?? '—'}</div>
                       </td>
@@ -173,7 +175,7 @@ export function CostBudgetingPage() {
                         <Button variant="ghost" className="py-1 px-1.5" onClick={() => { setEditing(b); setForm({ departmentId: b.departmentId, fiscalYear: String(b.fiscalYear), allocated: String(b.allocated), spent: String(b.spent) }); setModalOpen(true); }}><Pencil className="h-3.5 w-3.5" /></Button>
                         <Button variant="ghost" className="py-1 px-1.5 text-rose-600" onClick={() => setDelTarget(b)}><Trash2 className="h-3.5 w-3.5" /></Button>
                       </td>
-                    </tr>
+                    </motion.tr>
                   );
                 })}
                 {filtered.length === 0 && <tr><td colSpan={7} className="py-8 text-center text-sm text-slate-400">No budgets match your filters.</td></tr>}
@@ -181,7 +183,7 @@ export function CostBudgetingPage() {
             </table>
           )}
         </div>
-      </Card>
+      </Card></Item>
 
       {modalOpen && (
         <QuickModal title={editing ? 'Edit Department Budget' : 'New Department Budget'} onClose={() => setModalOpen(false)}>
@@ -212,7 +214,7 @@ export function CostBudgetingPage() {
         </QuickModal>
       )}
 
-      <ConfirmDialog
+      <Item><ConfirmDialog
         open={Boolean(delTarget)}
         title="Delete Department Budget"
         message={
@@ -227,7 +229,7 @@ export function CostBudgetingPage() {
         onConfirm={() => {
           if (delTarget) delMut.mutate(delTarget.id);
         }}
-      />
-    </div>
+      /></Item>
+    </Stagger>
   );
 }

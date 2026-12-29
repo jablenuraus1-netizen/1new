@@ -23,6 +23,8 @@ import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { Avatar } from '../../components/ui/Avatar';
 import { PhotoUploader } from '../../components/ui/PhotoUploader';
 import { fmtCurrency, fmtDateOnly, fmtEnum, sortByNameAsc } from '../../lib/utils';
+import { motion } from "framer-motion";
+import { Item, Stagger, rowVariants, NumberTicker } from "../../motion";
 
 const STATUS_TONE: Record<string, 'emerald' | 'amber' | 'rose' | 'neutral'> = {
   OPERATIONAL: 'emerald',
@@ -387,8 +389,8 @@ export function BiomedicalPage() {
   const openWoCount = assets.reduce((s, a) => s + Number(a.openWorkOrders || 0), 0);
 
   return (
-    <div className="space-y-5">
-      <PageHeader
+    <Stagger className="space-y-5">
+      <Item><PageHeader
         eyebrow="Clinical Engineering"
         title="Biomedical Assets"
         subtitle="Clinical equipment inventory, calibration & PM compliance schedules, warranty tracking, repair work orders, downtime KPIs, and QR asset labels."
@@ -397,19 +399,19 @@ export function BiomedicalPage() {
             <Plus className="h-4 w-4" /> New Biomedical Asset
           </Button>
         }
-      />
+      /></Item>
 
-      {isError && (
+      <Item>{isError && (
         <ErrorState
           title="Failed to load biomedical assets"
           message="Could not retrieve equipment inventory and calibration schedules."
           onRetry={() => refetch()}
         />
-      )}
+      )}</Item>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <KpiCard
+        <Item><KpiCard
           title="Clinical Fleet"
           value={assets.length}
           icon={Activity}
@@ -417,18 +419,18 @@ export function BiomedicalPage() {
           subtitle={`${assets.filter((a) => a.riskClass === 'HIGH').length} High-Risk life support`}
           onClick={() => { setStatusFilter('ALL'); setRiskFilter('ALL'); setDueFilter('ALL'); setPage(1); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Operational Readiness"
-          value={`${assets.length ? Math.round((operationalCount / assets.length) * 100) : 0}%`}
+          value={<NumberTicker value={assets.length ? Math.round((operationalCount / assets.length) * 100) : 0} suffix="%" />}
           icon={CheckCircle2}
           tone="aqua"
           subtitle={`${operationalCount} of ${assets.length} operational`}
           progress={assets.length ? Math.round((operationalCount / assets.length) * 100) : 0}
           onClick={() => { setStatusFilter('OPERATIONAL'); setPage(1); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Calibration & PM Alerts"
           value={dueAlertsCount}
           icon={AlertTriangle}
@@ -443,19 +445,19 @@ export function BiomedicalPage() {
           }
           onClick={() => { setDueFilter(dueFilter === 'OVERDUE' ? 'ALL' : 'OVERDUE'); setPage(1); }}
           loading={isLoading}
-        />
-        <KpiCard
+        /></Item>
+        <Item><KpiCard
           title="Cumulative Downtime"
-          value={`${totalDowntime}h`}
+          value={<NumberTicker value={Number(totalDowntime ?? 0)} suffix="h" />}
           icon={Clock}
           tone="lime"
           subtitle={`${openWoCount} open repair work ${openWoCount === 1 ? 'order' : 'orders'}`}
           loading={isLoading}
-        />
+        /></Item>
       </div>
 
       {/* Filter Bar */}
-      <Card className="p-3 flex flex-wrap gap-2.5 items-center">
+      <Item><Card className="p-3 flex flex-wrap gap-2.5 items-center">
         <div className="relative w-full sm:flex-1 sm:min-w-[220px] sm:max-w-sm">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
           <Input
@@ -488,10 +490,10 @@ export function BiomedicalPage() {
           <option value="ALL">All Departments</option>
           {activeDepts.map((d) => <option key={d} value={d}>{d}</option>)}
         </Select>
-      </Card>
+      </Card></Item>
 
       {/* Asset Table */}
-      <Card className="overflow-hidden">
+      <Item><Card className="overflow-hidden">
         {isLoading ? (
           <TableSkeleton rows={5} cols={5} />
         ) : (
@@ -518,10 +520,10 @@ export function BiomedicalPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {paged.map((a) => {
+                {paged.map((a, _rowIdx: number) => {
                   const woCount = (a.workOrders ?? []).length;
                   return (
-                  <tr key={a.id} className="border-b border-slate-200 dark:border-slate-800 align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
+                  <motion.tr variants={rowVariants} initial="hidden" animate="show" custom={_rowIdx} key={a.id} className="border-b border-slate-200 dark:border-slate-800 align-top hover:bg-slate-100/80 dark:hover:bg-slate-800/50">
                     <td className="px-3.5 py-2.5 max-w-[175px]">
                       <div className="flex items-start gap-2">
                         {a.photoUrl ? (
@@ -587,7 +589,7 @@ export function BiomedicalPage() {
                         </Button>
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                   );
                 })}
                 {paged.length === 0 && (
@@ -614,7 +616,7 @@ export function BiomedicalPage() {
             </div>
           </>
         )}
-      </Card>
+      </Card></Item>
 
       {/* Create / Edit Asset Modal (Singular Title + Searchable Dept Picker) */}
       {assetModalOpen && (
@@ -884,6 +886,6 @@ export function BiomedicalPage() {
           </div>
         </QuickModal>
       )}
-    </div>
+    </Stagger>
   );
 }
